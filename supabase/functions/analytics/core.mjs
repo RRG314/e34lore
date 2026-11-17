@@ -8,7 +8,6 @@ import { getDomain } from "tldts";
 export const origins = [
   "https://e34lore.com",
   "https://www.e34lore.com",
-  "https://preview.example.invalid",
 ];
 export function referrerDomain(value) {
   try {
