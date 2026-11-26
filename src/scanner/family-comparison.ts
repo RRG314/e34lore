@@ -15,7 +15,7 @@ export const familyVectorsSchema = z.object({
   }
 });
 export type FamilyScore = { id:string; score:number; viewScores:number[]; votes:number };
-export type FamilyComparison = { candidates:FamilyScore[]; status:'review'|'inconclusive'; reason:string; views:number; accepted:false; strongestAlternative:{id:string;score:number}|null;recognizer?:'whole-part-hybrid-v2'|'licensed-family-v1'|'center-support-shape-v1';photoEvidence?:{familyId:string;similarity:number;margin:number;referenceIds:string[]}[];nextView?:string };
+export type FamilyComparison = { candidates:FamilyScore[]; status:'review'|'inconclusive'; reason:string; reasonCode?:'category-match'|'conflicting-views'|'non-part'|'insufficient-evidence'; views:number; accepted:false; strongestAlternative:{id:string;score:number}|null;recognizer?:'whole-part-hybrid-v2'|'licensed-family-v1'|'licensed-family-v2'|'center-support-shape-v1';photoEvidence?:{familyId:string;similarity:number;margin:number;referenceIds:string[]}[];nextView?:string };
 /** Engineering abstention rules, not calibrated confidence or an exact-part classifier. */
 export function compareFamilies(images:number[][], source:unknown):FamilyComparison {
   const data=familyVectorsSchema.parse(source);

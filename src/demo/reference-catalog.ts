@@ -69,16 +69,17 @@ export async function referenceCatalogRows(table: string, params: URLSearchParam
 
   const assembly = eq(params,"assembly_id"), position = table === "part_assembly_positions" && eq(params,"id");
   const part = eq(params,table === "parts" ? "id" : "part_id");
+  const number = table === 'parts' ? eq(params,'number_normalized') : null;
   const requestedAssembly = assembly || (position ? position.split("-").slice(0,-1).join("-") : null);
   if (requestedAssembly) {
     const ref = refs.find(ref => !!ref.catalog.assemblies[requestedAssembly]);
     return ref ? await positionRows(ref,requestedAssembly,signal) : [];
   }
-  if (!part) return [];
+  if (!part&&!number) return [];
   const parts: object[] = [], positions: CatalogPosition[] = [];
   for (const ref of refs) {
     const index = await loadCatalogSearch(signal,ref.catalog);
-    const matches = index.filter(row => row.partId === part);
+    const matches = index.filter(row => part ? row.partId === part : row.number === number);
     if (!matches.length) continue;
     if (table === "parts") {
       const match = matches[0], page = ref.catalog.assemblies[match.assemblyId];

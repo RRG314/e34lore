@@ -4,8 +4,11 @@ import { createHash } from "node:crypto";
 import index from "../data/scanner/licensed-family/reference-index.json";
 import media from "../data/parts-media/manifest.json";
 import { compareLicensedFamilies, licensedFamilyIndexSchema } from "../src/scanner/licensed-family-comparison";
-import {emptyPhotoDraft,recordPhotoComparison,restorePhotoDraft} from "../src/scanner/photo-session";
+import {currentPhotoComparison,emptyPhotoDraft,recordPhotoComparison,restorePhotoDraft} from "../src/scanner/photo-session";
 import { categoryMetrics } from "../src/scanner/evaluation-metrics";
+import {recognitionCoverage,recognitionPhotographs} from '../src/scanner/reference-library';
+import {assertPartitionSeparation} from '../tools/scanner/reference-integrity.mjs';
+import evaluation from '../data/scanner/licensed-family/evaluation-sources.json';
 
 describe("licensed category comparisons", () => {
   it("uses only current licensed family images, without exact numbers or retailer research", () => {
@@ -23,9 +26,26 @@ describe("licensed category comparisons", () => {
     for(const reference of index.records){
       const draft=emptyPhotoDraft(),comparison=compareLicensedFamilies([reference.embedding],index);
       const saved=recordPhotoComparison(draft,comparison,1200,draft.revision);
-      expect(restorePhotoDraft(saved)?.comparison?.value.recognizer).toBe("licensed-family-v1");
+      expect(restorePhotoDraft(saved)?.comparison?.value.recognizer).toBe("licensed-family-v2");
+      expect(currentPhotoComparison(saved)).toEqual(comparison);
       expect(saved.comparison?.value.photoEvidence?.[0].familyId).toBe(reference.family);
     }
+  });
+  it('keeps old scan photos recoverable without displaying an obsolete recognition result',()=>{
+    const draft=emptyPhotoDraft(),comparison=compareLicensedFamilies([index.records[0].embedding],index);
+    const current=recordPhotoComparison(draft,comparison,10,0);
+    const old=structuredClone(current);old.comparison!.value.recognizer='licensed-family-v1';
+    expect(restorePhotoDraft(old)?.comparison).toBeTruthy();expect(currentPhotoComparison(old)).toBeNull();
+    const changed={...current,revision:1};expect(currentPhotoComparison(changed)).toBeNull();
+  });
+  it('counts indexed photos and missing types separately and keeps evaluation objects out of the reference library',()=>{
+    const photos=recognitionPhotographs(),coverage=recognitionCoverage();
+    expect(photos.map(row=>row.id).sort()).toEqual(index.records.map(row=>row.id).sort());
+    expect(coverage.photos).toBe(index.records.length);expect(coverage.exactOemReferences).toBe(0);
+    expect(coverage.missingPhotographs).toContain('center-support-bearing');
+    expect(photos.some(row=>row.family==='packaging'&&row.negative)).toBe(true);
+    expect(photos.some(row=>row.family==='wheel'&&!row.negative)).toBe(true);
+    expect(()=>assertPartitionSeparation(index.records.map(row=>({...row,sha256:row.sourceSha256})),evaluation.records)).not.toThrow();
   });
   it("rejects a visually similar out-of-scope bearing and conflicting views without claiming an OEM identity", () => {
     const negative=index.records.find(row=>row.negative)!,engine=index.records.find(row=>row.family==="engine")!,starter=index.records.find(row=>row.family==="starter")!;

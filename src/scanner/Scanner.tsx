@@ -57,6 +57,7 @@ export function Scanner({ initialComponent }: { initialComponent?: Partial<Compo
   const selectedCar = eligibleCars.find(row => row.id === owned.activeId);
   const car = selectedCar?.id || "";
   const [capturePending,setCapturePending]=useState(false),[savePhotos,setSavePhotos]=useState(true),[photoConsent,setPhotoConsent]=useState<{key:string;enabled:boolean}|null>(null),[photoError,setPhotoError]=useState("");
+  const [savingScan,setSavingScan]=useState(false);
   const [mode, setMode] = useState<ScanMode>("loose"),
 
     [numbers, setNumbers] = useState<string[]>([]),
@@ -226,13 +227,6 @@ export function Scanner({ initialComponent }: { initialComponent?: Partial<Compo
     requestedScan.current=scan&&draft?{draftId:draft.id,revision:draft.revision}:null;
     setStatus(scan?'Preparing to scan this part…':'Photo ready. Scan this part, or add another angle.');
   }
-  const scanAcceptedPhoto=useEffectEvent(()=>void runScan());
-  useEffect(()=>{
-    const request=requestedScan.current;
-    if(!request||!photos.ready||photos.saving||capturePending||busy)return;
-    requestedScan.current=null;
-    if(request.draftId===photos.draft?.id&&request.revision===photos.draft.revision)scanAcceptedPhoto();
-  },[photos.ready,photos.saving,photos.draft?.id,photos.draft?.revision,capturePending,busy]);
   function chooseCatalogPart(part:Match,method:'marking'|'catalog-comparison'='catalog-comparison'){setPhotoError('');photos.choosePart(part,method);setLastScan('');requestAnimationFrame(()=>reviewHost.current?.scrollIntoView({block:'start',behavior:'smooth'}));}
   async function checkCatalog(input:string,method:'marking'|'catalog-comparison'='marking',selectSingle=false){
     const g=++generation.current;abort.current?.abort();inference.current.stop();
@@ -345,10 +339,10 @@ export function Scanner({ initialComponent }: { initialComponent?: Partial<Compo
     setTiming(t=>({...t,ocr:result.ms}));
     track("scanner_inference","/scanner",{code:"ocr",value:Math.min(300000,result.ms)});
     const {numbers:found,partials}=photoTextEvidence(result.views);
-    if(found.length)await lookup(found.join(' '),g,true);
-    else {setNumbers([]);setMatches([]);}
+    const catalogMatches=found.length?await lookup(found.join(' '),g,true):[];
+    if(!found.length){setNumbers([]);setMatches([]);}
     if(g!==generation.current)return;
-    setStatus(found.length?'Text read. Check the number against the photo.':partials.length?'Short marking found. You can compare it with catalog numbers below.':'No complete BMW number found. Try a closer photo of the marking, or enter the number yourself.');
+    setStatus(found.length?(catalogMatches?.length?'Text read. Check the number against the photo.':'Number read. No '+series.toUpperCase()+' catalog record matched. Check the digits or search by part name.'):partials.length?'Short marking found. You can compare it with catalog numbers below.':'No complete BMW number found. Try a closer photo of the marking, or enter the number yourself.');
   }
   async function analyze() {
     if (!image || !visualAllowed) return;
@@ -416,6 +410,7 @@ export function Scanner({ initialComponent }: { initialComponent?: Partial<Compo
     if (!image || !visualAllowed || capturePending || busy || !photos.ready) return;
     const g=++generation.current;
     abort.current?.abort(); inference.current.stop();
+    const controller=new AbortController();abort.current=controller;
     setBusy(true); setError(""); setLastScan("");
     setMatches([]);setNumbers([]);
     const photoRevision=photos.draft!.revision;
@@ -431,11 +426,30 @@ export function Scanner({ initialComponent }: { initialComponent?: Partial<Compo
       track("scanner_result", "/scanner", {results: result.comparison.candidates.length});
       requestAnimationFrame(()=>resultsHost.current?.scrollIntoView({block:"start",behavior:"smooth"}));
       setTiming(t=>({...t,retrieve:result.ms}));
-      setStatus(result.comparison.candidates.length?"Scan finished. Compare the suggested parts below.":"No clear match. Check the result below, add another angle, or search the catalog.");
+      if(result.comparison.reasonCode==='insufficient-evidence'){
+        setStatus('No clear photo match. Checking for a part number…');
+        try{
+          const previous=photos.draft?.photoText;
+          if(previous?.revision===photoRevision){
+            const found=photoTextEvidence(previous.views).numbers;
+            if(found.length)await lookup(found.join(' '),g,true);
+            if(g===generation.current)setStatus(found.length?'Check the part number and catalog matches below.':'No readable BMW number found. Try another angle or search by part name.');
+          }else await readAllText(g,photoRevision,controller.signal);
+        }catch{
+          if(g===generation.current)setStatus('No clear match. Try another angle or search by part name or BMW number.');
+        }
+      }else setStatus(result.comparison.candidates.length?"Scan finished. Compare the suggested parts below.":"No clear match. Check the result below, add another angle, or search the catalog.");
 
     } catch(e) {if(g===generation.current){setError(e instanceof Error?e.message:"Comparison could not finish.");setStatus("");}}
     finally {if(g===generation.current)setBusy(false);}
   }
+  const scanAcceptedPhoto=useEffectEvent(()=>void runScan());
+  useEffect(()=>{
+    const request=requestedScan.current;
+    if(!request||!photos.ready||photos.saving||capturePending||busy)return;
+    requestedScan.current=null;
+    if(request.draftId===photos.draft?.id&&request.revision===photos.draft.revision)scanAcceptedPhoto();
+  },[photos.ready,photos.saving,photos.draft?.id,photos.draft?.revision,capturePending,busy]);
   async function save(nodeId?: string,familyId?:string) {
     if(busy)return;
     if(selected&&!partConfirmationCurrent(photos.draft)){setError("Confirm the part number before saving.");return;}
@@ -448,7 +462,7 @@ export function Scanner({ initialComponent }: { initialComponent?: Partial<Compo
       setError("Choose a catalog record or component first.");
       return;
     }
-    savingObservation.current=true;
+    savingObservation.current=true;setSavingScan(true);
     setBusy(true);
     setError("");
     const g=++generation.current;
@@ -535,17 +549,17 @@ export function Scanner({ initialComponent }: { initialComponent?: Partial<Compo
       );
     }
     } catch(reason) {if(g===generation.current)setError(reason instanceof ScanContextError?reason.message:"The garage save could not be confirmed. Your photos and notes are still kept on this device.");}
-    finally {savingObservation.current=false;if(g===generation.current)setBusy(false);}
+    finally {savingObservation.current=false;setSavingScan(false);if(g===generation.current)setBusy(false);}
   }
   async function retrySavedPhotos(){
     if(!savedForCurrent||!persistedSave||!user)return;
-    const retryGeneration=++generation.current;savingObservation.current=true;setBusy(true);
+    const retryGeneration=++generation.current;savingObservation.current=true;setSavingScan(true);setBusy(true);
     const uploadController=new AbortController();abort.current?.abort();abort.current=uploadController;
     try{
       await uploadScanPhotos(persistedSave.id,photos.photos,persistedSave.photosShared,{signal:uploadController.signal,userId:user.id});
       if(retryGeneration===generation.current){setPhotoError("");photos.patch({savedScan:{...persistedSave,photoSave:'complete'}});setRefresh(n=>n+1);}
     }catch(e){if(retryGeneration===generation.current)setPhotoError(e instanceof Error?e.message:'Photos could not save. Try again.');}
-    finally{savingObservation.current=false;if(retryGeneration===generation.current)setBusy(false);}
+    finally{savingObservation.current=false;setSavingScan(false);if(retryGeneration===generation.current)setBusy(false);}
   }
   function startNewScan(){
     if(photos.photos.length&&!savedForCurrent&&!confirm('Start a new scan? Unsaved photos will be removed from this device.'))return;
@@ -620,7 +634,7 @@ export function Scanner({ initialComponent }: { initialComponent?: Partial<Compo
           <ImageCapture onPickerChange={open=>{nativePicker.current=open;}} onPendingChange={setCapturePending} ref={capture} key={(userId||"device")+":"+(photos.draft?.id||"loading")} canAdd={photos.photos.length<3} disabled={busy||photos.saving||!photos.ready||savedForCurrent} onImage={changed} onClear={()=>{if(image)photos.remove(image.id)}} scanAction={image&&<div className={'scan-runbar'+(comparison||selected?' is-complete':'')}><div><strong>{busy?'Scanning this part…':savedForCurrent?'Saved in My garage':comparison?'Scan complete':'Ready to scan this part'}</strong><small role="status">{photos.saving?'Saving photo on this device…':photos.error||(savedForCurrent?(persistedSave?.photoSave==='complete'?'Your result and photos are saved.':persistedSave?.photoSave==='pending'?'Your result is saved. Photos still need saving.':'Your result is saved.'):comparison?'Compare the results below.':'Photos stay on this device until you save them to your garage.')}</small></div><button className="button primary" disabled={capturePending||busy||photos.saving||!photos.ready} onClick={()=>savedForCurrent?startNewScan():void runScan()}><ScanLine size={18}/>{busy?'Scanning…':savedForCurrent?'Scan another part':mode==='markings'?'Read part number':'Scan this part'}</button>{comparison&&!busy&&<button className="text-link" onClick={()=>resultsHost.current?.scrollIntoView({block:'start',behavior:'smooth'})}>View results</button>}</div>}/>
           </div>
           {photos.photos.length>1&&<div className="scan-photo-set" aria-label="Views of this part">{photos.photos.map((photo,index)=><article key={photo.id}><button disabled={busy||capturePending||photos.saving} aria-pressed={image?.id===photo.id} onClick={()=>photos.select(photo.id)} aria-label={'View photo '+(index+1)}><img src={photo.url} alt={'Part view '+(index+1)}/><span>View {index+1}</span></button><button disabled={busy||capturePending||photos.saving} onClick={()=>photos.remove(photo.id)} aria-label={'Remove photo '+(index+1)}>Remove</button></article>)}</div>}
-          {busy&&!savingObservation.current&&<button className="button outline" onClick={()=>{generation.current++;abort.current?.abort();inference.current.stop();setBusy(false);setStatus('Scan stopped. All photos are still kept.')}}>Stop scan</button>}
+          {busy&&!savingScan&&<button className="button outline" onClick={()=>{generation.current++;abort.current?.abort();inference.current.stop();setBusy(false);setStatus('Scan stopped. All photos are still kept.')}}>Stop scan</button>}
           <div className="scan-actions"><button className="text-link" disabled={busy||photos.saving||!photos.ready} onClick={startNewScan}>Start new scan</button><button className="text-link" disabled={!image||capturePending||busy||!photos.ready} onClick={()=>void read()}>Read markings</button></div>
           {status&&<p className="scan-status" role="status" aria-live="polite">{status}</p>}{error&&<p className="scan-error" role="alert">{error}</p>}
           {photos.draft?.photoText&&<ScanTextResults result={photos.draft.photoText} revision={photos.draft.revision} disabled={busy||capturePending} onCheck={number=>{setText(number);void checkCatalog(number)}} onCheckEnding={ending=>void checkCatalogEnding(ending)}/>}
@@ -631,7 +645,7 @@ export function Scanner({ initialComponent }: { initialComponent?: Partial<Compo
             setText(number);void checkCatalog(number,'catalog-comparison',true);
           }}/>}
 
-          {(image||comparison)&&<section className="scan-record-picker"><h3>Choose the catalog part</h3><p>Review a proposed number above, or search by component name. The record you choose opens its complete reference below.</p><CatalogPartField contextId={sourceContextId} value={partQuery} selected={selected} onChange={value=>{setPartQuery(value);setSelected(null);setCatalogAnchor(null)}} onSelect={part=>{if(part.number_normalized)chooseCatalogPart({...part,number_normalized:part.number_normalized})}}/></section>}
+          <section className="scan-record-picker"><h3>Find the catalog part</h3><CatalogPartField catalogOnly disabled={busy||capturePending} label="Part name or BMW number" contextId={sourceContextId} value={partQuery} selected={selected} onChange={value=>{setPartQuery(value);setSelected(null);setCatalogAnchor(null)}} onSelect={part=>{if(part.number_normalized)chooseCatalogPart({...part,number_normalized:part.number_normalized})}}/>{partQuery.trim().length>=2&&!selected&&<DocumentLink href={journeyHref('/parts/catalog?q='+encodeURIComponent(partQuery),{vehicle:car,scan:savedId})}>See all catalog results</DocumentLink>}</section>
           </div>
           {previewFeatures.scannerExperiments && (
             <details className="scan-experimental">

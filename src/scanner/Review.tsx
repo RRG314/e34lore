@@ -4,6 +4,7 @@ import { db } from "../components/context";
 import { referenceIndexSchema } from "./contracts";
 import {ScannerPhotoReview} from "./PhotoReview";
 import { PageIntro } from "../components/common";
+import {recognitionPhotographs,recognitionCoverage} from './reference-library';
 type Correction = {
   id: string;
   proposed_part_id: string | null;
@@ -123,6 +124,13 @@ export function ScannerCredits() {
         description="Photo comparison suggests component categories. It does not identify an exact ordering number or confirm vehicle fitment."
       />
       <p>The photo finder uses CLIP ViT-B/32 and a prepared set of component descriptions. Recognition files download from Hugging Face; your photos are processed on your device. <a href="https://huggingface.co/Xenova/clip-vit-base-patch32/tree/6b7c523703ae26e39be4b03774966f8571c7f523" target="_blank" rel="noopener noreferrer">Model and source files ↗</a> · <a href="/THIRD-PARTY-NOTICES.txt">Software notices</a></p>
+      <h2>Recognition photographs</h2>
+      <p>{recognitionCoverage().coveredFamilies} component types have photo references. The library also includes lookalike parts and non-part objects to help reject unsuitable matches. Exact BMW numbers and fitment need catalog evidence.</p>
+      {recognitionPhotographs().map(photo=><section key={photo.id}>
+        <h3>{photo.family.replaceAll('-',' ')}{photo.negative?' · rejection example':''}</h3>
+        <p><a href={photo.source} target="_blank" rel="noopener noreferrer">{photo.rights.attribution}</a> · <a href={photo.rights.licenseUrl} target="_blank" rel="noopener noreferrer">{photo.rights.license}</a></p>
+        <p className="small">{photo.rights.changes}</p>
+      </section>)}
       <h2>Additional reference image credits</h2><p>The following photographs and illustrative renders belong to the separate, unreleased visual-reference experiment. They do not establish exact OEM identity.</p>
       {records.map((r) => (
         <section key={r.id}>
