@@ -7,7 +7,7 @@ export const photoRetentionMs=24*60*60*1000;
 const familyId=z.string().refine(id=>componentFamilies.some(f=>f.id===id));
 const photoFamilyId=z.string().refine(id=>componentFamilies.some(f=>f.id===id)||photoNegativeFamilies.some(f=>f.id===id));
 const score=z.object({id:familyId,score:z.number().finite().min(-1).max(1),viewScores:z.array(z.number().finite().min(-1).max(1)).min(1).max(3),votes:z.number().int().min(0).max(3)});
-export const storedComparisonSchema=z.object({candidates:z.array(score).max(3),status:z.enum(['review','inconclusive']),reason:z.string().max(1000),views:z.number().int().min(1).max(3),accepted:z.literal(false),strongestAlternative:z.object({id:familyId,score:z.number().finite().min(-1).max(1)}).nullable(),recognizer:z.enum(['whole-part-hybrid-v2','licensed-family-v1','center-support-shape-v1']).optional(),photoEvidence:z.array(z.object({familyId:photoFamilyId,similarity:z.number().finite().min(-1).max(1),margin:z.number().finite().min(-2).max(2),referenceIds:z.array(z.string().max(160)).min(1).max(2)})).min(1).max(3).optional(),nextView:z.string().max(600).optional()});
+export const storedComparisonSchema=z.object({candidates:z.array(score).max(3),status:z.enum(['review','inconclusive']),reason:z.string().max(1000),reasonCode:z.enum(['category-match','conflicting-views','non-part','insufficient-evidence']).optional(),views:z.number().int().min(1).max(3),accepted:z.literal(false),strongestAlternative:z.object({id:familyId,score:z.number().finite().min(-1).max(1)}).nullable(),recognizer:z.enum(['whole-part-hybrid-v2','licensed-family-v1','licensed-family-v2','center-support-shape-v1']).optional(),photoEvidence:z.array(z.object({familyId:photoFamilyId,similarity:z.number().finite().min(-1).max(1),margin:z.number().finite().min(-2).max(2),referenceIds:z.array(z.string().max(160)).min(1).max(2)})).min(1).max(3).optional(),nextView:z.string().max(600).optional()});
 export const photoViews=['unspecified','front','back','side','detail'] as const;
 export const photoSchema=z.object({id:z.string().min(1).max(100),blob:z.instanceof(Blob).refine(b=>b.size>0&&b.size<=4*1024*1024&&['image/jpeg','image/png','image/webp'].includes(b.type)),width:z.number().int().min(1).max(1600),height:z.number().int().min(1).max(1600),view:z.enum(photoViews).optional(),quality:z.object({brightness:z.number().finite(),detail:z.number().finite(),warnings:z.array(z.string().max(200)).max(6)})});
 const savedPart=z.object({id:z.string().min(1).max(200),name:z.string().max(300),number_normalized:z.string().regex(/^\d{11}$/),positionId:z.string().max(200).optional(),assemblyId:z.string().max(200).optional(),contextId:z.string().max(200).optional()});
@@ -31,7 +31,7 @@ export function resumablePhotoDraft(draft:PhotoDraft|null):PhotoDraft|null{
 }
 export function currentPhotoComparison(draft:PhotoDraft|null|undefined){
  const result=draft?.comparison;
- return result && result.revision===draft?.revision && ['licensed-family-v1','center-support-shape-v1'].includes(result.value.recognizer||'')?result.value:null;
+ return result && result.revision===draft?.revision && ['licensed-family-v2','center-support-shape-v1'].includes(result.value.recognizer||'')?result.value:null;
 }
 function changedPhotos(draft:PhotoDraft,photos:ScanPhoto[],activeId:string):PhotoDraft{
  const previousNumbers=photoTextEvidence(draft.photoText?.views||[]).numbers.join(' ');

@@ -44,3 +44,17 @@ export const componentFamilies: ComponentFamily[] = [
   { id:'person', name:'Person or hand without a clear part', negative:true, prompts:['a person standing in a room','a close photo of an empty hand','a selfie of a person'] },
   { id:'unusable', name:'Unclear image', negative:true, prompts:['a completely dark blurry photograph','an out of focus photograph with no clear object','a blank white image'] },
 ];
+
+/** Shared system IDs exist in both vehicle references. A family is broader than a numbered component. */
+export function componentFamilySystem(id:string) {
+  const systems:Record<string,string> = {
+    'engine-mount':'transmission','control-arm-bushing':'suspension','wheel-hub':'suspension',
+    'belt-pulley':'engine','water-pump':'cooling','alternator':'electrical','starter':'electrical',
+    'brake-caliper':'braking','brake-disc':'braking','thermostat':'cooling','oil-filter':'engine',
+    'air-filter':'engine-bay','radiator':'cooling','hose':'engine-bay','shock':'suspension',
+    'control-arm':'front-suspension','spark-plug':'engine','injector':'fuel','sensor':'electrical',
+    'headlight':'electrical','battery':'electrical','fastener':'body','gearbox':'transmission',
+    'engine':'engine','wheel':'suspension',
+  };
+  return componentFamilies.find(row=>row.id===id)?.system||systems[id];
+}

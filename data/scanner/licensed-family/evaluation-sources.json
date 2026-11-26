@@ -1,0 +1,326 @@
+{
+  "schema": 1,
+  "scope": "Category recognition and unknown rejection. No exact BMW number labels.",
+  "records": [
+    {
+      "id": "evaluation:suspension-diagram",
+      "file": "suspension-diagram.jpg",
+      "expected": "unknown",
+      "source": "https://commons.wikimedia.org/wiki/File:Control_Arm_Fahrwerk.JPG",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Control_Arm_Fahrwerk.JPG/960px-Control_Arm_Fahrwerk.JPG",
+      "sha256": "8ef0ec090ddc7368bf7a3229060e669e56a307c7d67b0916402c394424ec85cd",
+      "sourceGroup": "commons-creator:Cschirp",
+      "objectGroup": "commons-source-file:Control Arm Fahrwerk.JPG",
+      "rights": {
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "attribution": "Cschirp — Control Arm Fahrwerk.JPG"
+      },
+      "partition": "development-regression"
+    },
+    {
+      "id": "evaluation:sensor-diagram",
+      "file": "sensor-diagram.png",
+      "expected": "unknown",
+      "source": "https://commons.wikimedia.org/wiki/File:Crankshaft_sensor.png",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Crankshaft_sensor.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha256": "8f697fa78c28fbeac8472a239c0f34f94d9f0f1b76ec092135b734c69fdaaaba",
+      "sourceGroup": "commons-creator:Tamasflex",
+      "objectGroup": "commons-source-file:Crankshaft sensor.png",
+      "rights": {
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "attribution": "Tamasflex — Crankshaft sensor.png"
+      },
+      "partition": "development-regression"
+    },
+    {
+      "id": "evaluation:wide-engine-bay",
+      "file": "wide-engine-bay.jpg",
+      "expected": "unknown",
+      "source": "https://commons.wikimedia.org/wiki/File:Car_battery.jpg",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Car_battery.jpg/960px-Car_battery.jpg",
+      "sha256": "c70e4b11a96f7fa868666f401dcbfa5813c5d4ba7b001423f0382bacad30581c",
+      "sourceGroup": "commons-creator:Azorbli",
+      "objectGroup": "commons-source-file:Car battery.jpg",
+      "rights": {
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "attribution": "Azorbli — Car battery.jpg"
+      },
+      "partition": "development-regression"
+    },
+    {
+      "id": "evaluation:porsche-wheel",
+      "file": "porsche-wheel.jpg",
+      "expected": "wheel",
+      "source": "https://commons.wikimedia.org/wiki/File:Porsche_Boxster_986_Ph._2_brake_disc.JPG",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Porsche_Boxster_986_Ph._2_brake_disc.JPG/960px-Porsche_Boxster_986_Ph._2_brake_disc.JPG",
+      "sha256": "ecc4faf84303060450b3b77814cceda8585cd57047849704e8495dd438c11b13",
+      "sourceGroup": "commons-creator:Friday83260",
+      "objectGroup": "commons-source-file:Porsche Boxster 986 Ph. 2 brake disc.JPG",
+      "rights": {
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "attribution": "Friday83260 — Porsche Boxster 986 Ph. 2 brake disc.JPG"
+      },
+      "partition": "development-regression"
+    },
+    {
+      "id": "evaluation:brake-parts-box",
+      "file": "brake-parts-box.jpg",
+      "expected": "unknown",
+      "source": "https://commons.wikimedia.org/wiki/File:Discos_de_freno_de_Renault_Clio_-_(1).jpg",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Discos_de_freno_de_Renault_Clio_-_%281%29.jpg/960px-Discos_de_freno_de_Renault_Clio_-_%281%29.jpg",
+      "sha256": "81dafe5a8fb1bd420f9e3e32c935634870fc430a4e8c0e2610c7a47a159669db",
+      "sourceGroup": "commons-creator:Just a Man",
+      "objectGroup": "commons-source-file:Discos de freno de Renault Clio - (1).jpg",
+      "rights": {
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "attribution": "Just a Man — Discos de freno de Renault Clio - (1).jpg"
+      },
+      "partition": "development-regression"
+    },
+    {
+      "id": "evaluation:fag-bearing",
+      "file": "fag-bearing.jpg",
+      "expected": "ball-bearing",
+      "source": "https://commons.wikimedia.org/wiki/File:1990s_FAG_6304_RSR_single_row_deep_groove_ball_bearing_made_in_Germany_view_1.jpg",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/1990s_FAG_6304_RSR_single_row_deep_groove_ball_bearing_made_in_Germany_view_1.jpg/960px-1990s_FAG_6304_RSR_single_row_deep_groove_ball_bearing_made_in_Germany_view_1.jpg",
+      "sha256": "d8aec488d6de56bea827350d3ad079e010732d3a51400e4c52e952cbfa9e90a8",
+      "sourceGroup": "commons-creator:R. Henrik Nilsson",
+      "objectGroup": "commons-source-file:1990s FAG 6304 RSR single row deep groove ball bearing made in Germany view 1.jpg",
+      "rights": {
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "attribution": "R. Henrik Nilsson — 1990s FAG 6304 RSR single row deep groove ball bearing made in Germany view 1.jpg"
+      },
+      "partition": "development-regression"
+    },
+    {
+      "id": "evaluation:industrial-isolators",
+      "file": "industrial-isolators.jpg",
+      "expected": "unknown",
+      "source": "https://commons.wikimedia.org/wiki/File:Silentblock_de_cojin_de_hilo_de_acero_inoxidable_Silentflex.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/93/Silentblock_de_cojin_de_hilo_de_acero_inoxidable_Silentflex.jpg",
+      "sha256": "52aa6681883741f01a34424f74e944e043f0cc3366ef737f160564c055a83736",
+      "sourceGroup": "commons-creator:Silentblock",
+      "objectGroup": "commons-source-file:Silentblock de cojin de hilo de acero inoxidable Silentflex.jpg",
+      "rights": {
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "attribution": "Silentblock — Silentblock de cojin de hilo de acero inoxidable Silentflex.jpg"
+      },
+      "partition": "development-regression"
+    },
+    {
+      "id": "evaluation:diesel-injector",
+      "file": "diesel-injector.jpg",
+      "expected": "injector",
+      "source": "https://commons.wikimedia.org/wiki/File:Bosch_common_rail_injector.JPG",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Bosch_common_rail_injector.JPG/960px-Bosch_common_rail_injector.JPG",
+      "sha256": "d1af475e384937d957edd64ec60bca445a101e5e37d3fa7d721d0de96ec9fc8a",
+      "sourceGroup": "commons-creator:Panoha",
+      "objectGroup": "commons-source-file:Bosch common rail injector.JPG",
+      "rights": {
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "attribution": "Panoha — Bosch common rail injector.JPG"
+      },
+      "partition": "development-regression"
+    },
+    {
+      "id": "evaluation:household-radiator",
+      "file": "household-radiator.jpg",
+      "expected": "unknown",
+      "source": "https://commons.wikimedia.org/wiki/File:Radiator.jpg",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Radiator.jpg/960px-Radiator.jpg",
+      "sha256": "36e4889b6e6d85104f96fb36baa4d795cbbae77fadecb88582251cfaae7e279b",
+      "sourceGroup": "commons-creator:Daryl Mitchell from Saskatoon, Canada",
+      "objectGroup": "commons-source-file:Radiator.jpg",
+      "rights": {
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "attribution": "Daryl Mitchell from Saskatoon, Canada — Radiator.jpg"
+      },
+      "partition": "development-regression"
+    },
+    {
+      "id": "evaluation:bmw-i3-wheel",
+      "file": "bmw-i3-wheel.jpg",
+      "expected": "wheel",
+      "source": "https://commons.wikimedia.org/wiki/File:2019_BMW_i3_(Giga_Turbine_style_429_wheel).jpg",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/2019_BMW_i3_%28Giga_Turbine_style_429_wheel%29.jpg/960px-2019_BMW_i3_%28Giga_Turbine_style_429_wheel%29.jpg",
+      "sha256": "f0a6eb8f1b66536d661b75741c2fce7210dc01a2a966e00750ec53e73cbcab83",
+      "sourceGroup": "commons-creator:Original:  Dietmar Rabich (Derivative work:  Mliu92)",
+      "objectGroup": "commons-source-file:2019 BMW i3 (Giga Turbine style 429 wheel).jpg",
+      "rights": {
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "attribution": "Original:  Dietmar Rabich (Derivative work:  Mliu92) — 2019 BMW i3 (Giga Turbine style 429 wheel).jpg"
+      },
+      "partition": "development-regression"
+    },
+    {
+      "id": "evaluation:validation-0",
+      "file": "validation-0.jpg",
+      "expected": "battery",
+      "partition": "validation-convenience",
+      "source": "https://commons.wikimedia.org/wiki/File:Super_Start_Extreme_Car_Battery.jpg",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Super_Start_Extreme_Car_Battery.jpg/960px-Super_Start_Extreme_Car_Battery.jpg",
+      "sha256": "817c1be9f8e29f2f254a3511f6ef7eaa4f0ce2208eccef06e644c5d38ad7ec54",
+      "sourceGroup": "commons-creator:TaurusEmerald",
+      "objectGroup": "commons-source-file:Super Start Extreme Car Battery.jpg",
+      "rights": {
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "attribution": "TaurusEmerald — Super Start Extreme Car Battery.jpg"
+      }
+    },
+    {
+      "id": "evaluation:validation-1",
+      "file": "validation-1.jpg",
+      "expected": "battery",
+      "partition": "validation-convenience",
+      "source": "https://commons.wikimedia.org/wiki/File:Super_Start_Platinum_Car_Battery.jpg",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Super_Start_Platinum_Car_Battery.jpg/960px-Super_Start_Platinum_Car_Battery.jpg",
+      "sha256": "740045a42cd887236d61d8df18e7d423a7e20e369312b9d5ad6cb67c7580b2a4",
+      "sourceGroup": "commons-creator:TaurusEmerald",
+      "objectGroup": "commons-source-file:Super Start Platinum Car Battery.jpg",
+      "rights": {
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "attribution": "TaurusEmerald — Super Start Platinum Car Battery.jpg"
+      }
+    },
+    {
+      "id": "evaluation:validation-2",
+      "file": "validation-2.jpg",
+      "expected": "unknown",
+      "partition": "validation-convenience",
+      "source": "https://commons.wikimedia.org/wiki/File:Shock-absorber-denis-apel.jpg",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Shock-absorber-denis-apel.jpg/960px-Shock-absorber-denis-apel.jpg",
+      "sha256": "ab1d577b53dd508877f160e4e00ce750c33fad46dd408d1d3cc7995e5b63de99",
+      "sourceGroup": "commons-creator:Denis Apel",
+      "objectGroup": "commons-source-file:Shock-absorber-denis-apel.jpg",
+      "rights": {
+        "license": "CC BY 2.5",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+        "attribution": "Denis Apel — Shock-absorber-denis-apel.jpg"
+      }
+    },
+    {
+      "id": "evaluation:validation-3",
+      "file": "validation-3.jpg",
+      "expected": "brake-disc",
+      "partition": "validation-convenience",
+      "source": "https://commons.wikimedia.org/wiki/File:Discos_de_freno_de_Renault_Clio_-_(2).jpg",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Discos_de_freno_de_Renault_Clio_-_%282%29.jpg/960px-Discos_de_freno_de_Renault_Clio_-_%282%29.jpg",
+      "sha256": "61492ef93000532f12a193fc0f290c0b7c53499d7d879c13633fe033b51fb959",
+      "sourceGroup": "commons-creator:Just a Man",
+      "objectGroup": "commons-source-file:Discos de freno de Renault Clio - (2).jpg",
+      "rights": {
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "attribution": "Just a Man — Discos de freno de Renault Clio - (2).jpg"
+      }
+    },
+    {
+      "id": "evaluation:validation-4",
+      "file": "validation-4.jpg",
+      "expected": "ball-bearing",
+      "partition": "validation-convenience",
+      "source": "https://commons.wikimedia.org/wiki/File:HARP_bearing.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f6/HARP_bearing.jpg",
+      "sha256": "913413f94ff847407321f6b33e769974fa3726677c2ba57a7f2879b6f3965e90",
+      "sourceGroup": "commons-creator:Kovshenya",
+      "objectGroup": "commons-source-file:HARP bearing.jpg",
+      "rights": {
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "attribution": "Kovshenya — HARP bearing.jpg"
+      }
+    },
+    {
+      "id": "evaluation:validation-5",
+      "file": "validation-5.jpg",
+      "expected": "unknown",
+      "partition": "validation-convenience",
+      "source": "https://commons.wikimedia.org/wiki/File:Car_wheel.jpg",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Car_wheel.jpg/960px-Car_wheel.jpg",
+      "sha256": "6b2ca2bbe18f0bdb6b96628448b8e0ed66ebd3e61cf5de4bd4f93789223eaca5",
+      "sourceGroup": "commons-creator:ProjectManhattan",
+      "objectGroup": "commons-source-file:Car wheel.jpg",
+      "rights": {
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "attribution": "ProjectManhattan — Car wheel.jpg"
+      }
+    },
+    {
+      "id": "evaluation:validation-6",
+      "file": "validation-6.png",
+      "expected": "unknown",
+      "partition": "validation-convenience",
+      "source": "https://commons.wikimedia.org/wiki/File:Belt_tensioner.png",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Belt_tensioner.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha256": "89e0179039c8f4f0e33f7ef9d75508873e0584e2af6ec99b53297414483130f2",
+      "sourceGroup": "commons-creator:SuperBlobMonster",
+      "objectGroup": "commons-source-file:Belt tensioner.png",
+      "rights": {
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "attribution": "SuperBlobMonster — Belt tensioner.png"
+      }
+    },
+    {
+      "id": "evaluation:validation-7",
+      "file": "validation-7.jpg",
+      "expected": "unknown",
+      "partition": "validation-convenience",
+      "source": "https://commons.wikimedia.org/wiki/File:IC_Retaining_Clip.jpg",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/IC_Retaining_Clip.jpg/960px-IC_Retaining_Clip.jpg",
+      "sha256": "f9d46a80532ed39e87019a7651a228f919126a33bfe36a078443a71ca636d182",
+      "sourceGroup": "commons-creator:tony_duell",
+      "objectGroup": "commons-source-file:IC Retaining Clip.jpg",
+      "rights": {
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "attribution": "tony_duell — IC Retaining Clip.jpg"
+      }
+    },
+    {
+      "id": "evaluation:validation-8",
+      "file": "validation-8.jpg",
+      "expected": "flex-disc",
+      "partition": "validation-convenience",
+      "source": "https://commons.wikimedia.org/wiki/File:Giubo_BMW_E30_new.jpg",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Giubo_BMW_E30_new.jpg/960px-Giubo_BMW_E30_new.jpg",
+      "sha256": "2a5aaa6e81a7ff95caed4643547865f9e5e2c9fa93055cac777966fa896e7ae8",
+      "sourceGroup": "commons-creator:VirtualErn",
+      "objectGroup": "commons-source-file:Giubo BMW E30 new.jpg",
+      "rights": {
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "attribution": "VirtualErn — Giubo BMW E30 new.jpg"
+      }
+    },
+    {
+      "id": "evaluation:validation-9",
+      "file": "validation-9.png",
+      "expected": "unknown",
+      "partition": "validation-convenience",
+      "source": "https://commons.wikimedia.org/wiki/File:Motor_mount.png",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/19/Motor_mount.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha256": "ea638cf311a98fe52f1de5c5e6a73fce2d58bda83ee6d3ffeb8acf860babf3dd",
+      "sourceGroup": "commons-creator:Jstapko",
+      "objectGroup": "commons-source-file:Motor mount.png",
+      "rights": {
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "attribution": "Jstapko — Motor mount.png"
+      }
+    }
+  ]
+}

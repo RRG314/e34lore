@@ -2,7 +2,7 @@
 import {PartChoiceImage} from '../components/PartComparison';
 import type { Series } from '../series/registry';
 import {FamilyPartComparison} from './FamilyPartComparison';
-import {componentFamilies} from './families';
+import {componentFamilies,componentFamilySystem} from './families';
 import {centerSupportReference} from './center-support-reference';
 import type {FamilyComparison} from './family-comparison';
 import type {Vehicle} from '../data/catalog';
@@ -27,7 +27,8 @@ export function FamilyResults({comparison,disabled=false,chosen,onFamilyChange,v
  const driveshaftChoice=driveshaftChoices.find(choice=>choice.id===chosen);
  const e30DriveshaftNodes: Record<string,string> = {'center-support-bearing':'e30assembly:propeller:center-mount','flex-disc':'e30assembly:propeller:flex-disc'};
  const node=series==='e30'?e30DriveshaftNodes[chosen]:driveshaftChoice?.node;
- const systemLink='/workshop?system='+encodeURIComponent('system:'+family?.system)+(node?'&node='+encodeURIComponent(node):'');
+ const system=componentFamilySystem(chosen);
+ const systemLink='/workshop?system='+encodeURIComponent('system:'+system)+(node?'&node='+encodeURIComponent(node):'');
  return <section className="scan-family-results" aria-label="Part comparison">
   {comparison&&<><h2>{candidates.length?'Compare this part':'No clear match'}</h2>
    <p role="status">{comparison.reason}</p></>}
@@ -35,7 +36,14 @@ export function FamilyResults({comparison,disabled=false,chosen,onFamilyChange,v
    const f=componentFamilies.find(row=>row.id===candidate.id)!;
    return <button disabled={disabled} type="button" key={f.id} aria-pressed={chosen===f.id} onClick={()=>onFamilyChange(f.id)}><PartChoiceImage family={f.id}/><span className="scan-family-choice-copy"><strong>{f.name}</strong><small>Compare with the catalog</small></span><span className="scan-family-choice-action">Review ↗</span></button>;
   })}</div>}
-  {(!chosen||driveshaftChoice)&&<details>
+  <details>
+   <summary>Choose a component type</summary>
+   <label>Component type<select disabled={disabled} value={chosen} onChange={event=>onFamilyChange(event.target.value)}>
+    <option value="">Choose a type to compare</option>
+    {componentFamilies.filter(row=>!row.negative).toSorted((a,b)=>a.name.localeCompare(b.name)).map(row=><option key={row.id} value={row.id}>{row.name}</option>)}
+   </select></label>
+  </details>
+  {(driveshaftChoice||candidates.some(candidate=>driveshaftChoices.some(choice=>choice.id===candidate.id)))&&<details>
    <summary>Compare driveshaft parts</summary>
    <p className="small">For a center support photo, use a plain light background and keep both mounting slots and the bearing opening in view.</p>
    <div className="scan-family-list">{driveshaftChoices.map((choice,index)=><button type="button" key={choice.id} disabled={disabled} aria-pressed={chosen===choice.id} aria-label={choice.title} aria-describedby={'scan-shape-'+choice.id} onClick={()=>onFamilyChange(choice.id)}>
@@ -55,7 +63,7 @@ export function FamilyResults({comparison,disabled=false,chosen,onFamilyChange,v
    <FamilyPartComparison family={family.id} series={series} vehicle={vehicle} disabled={disabled} onCatalogNumber={onCatalogNumber}/>
    <div className="scan-next">
     {family.search&&<DocumentLink href={journeyHref('/parts/catalog?q='+encodeURIComponent(family.search),navigation)}>Search the OEM catalog</DocumentLink>}
-    {family.system&&<DocumentLink target="_blank" rel="noopener" href={workshop(systemLink)}>{family.id==='center-support-bearing'?'See the center support in the car ↗':driveshaftChoice?'See this part in the car ↗':'Explore this system in the car ↗'}</DocumentLink>}
+    {system&&<DocumentLink target="_blank" rel="noopener" href={workshop(systemLink)}>{family.id==='center-support-bearing'?'See the center support in the car ↗':driveshaftChoice?'See this part in the car ↗':'Explore this system in the car ↗'}</DocumentLink>}
     {series==='e34'&&family.guide&&<DocumentLink target="_blank" rel="noopener" href={journeyHref('/manual/'+family.guide+'?pdf=267',navigation)}>Driveshaft service manual · 260-7–260-8 ↗</DocumentLink>}
     <DocumentLink target="_blank" rel="noopener" href={journeyHref('/community/new?title='+encodeURIComponent('Help identifying '+family.name.toLowerCase())+(series==='e30'?'&series=e30':''),navigation)}>Ask the community to help identify it ↗</DocumentLink>
    </div>

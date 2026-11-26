@@ -1,19 +1,25 @@
-// Only public, frozen comparison images; private work directory, never app assets.
 import {readFile,writeFile,mkdir} from 'node:fs/promises';
-import {resolve} from 'node:path';
+import {resolve,join} from 'node:path';
 import {createHash} from 'node:crypto';
-const manifest=JSON.parse(await readFile('docs/scanner/bearing-test/evaluation-sources.json','utf8'));
-const root=resolve(process.argv[2]||'work/bearing-test');await mkdir(root,{recursive:true});
-const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
-for(const r of manifest.records){
- if(!/^[a-zA-Z0-9_.-]+$/.test(r.file))throw Error('Invalid local file');
- const file=resolve(root,r.file);
- try{if(hash(await readFile(file))===r.sha256){console.log('Cached',r.id);continue}}catch{}
- const url=new URL(r.imageUrl);
- if(url.protocol!=='https:'||!['www.fcpeuro.com','thumb.wikimedia.org','upload.wikimedia.org'].includes(url.hostname))throw Error('Unapproved image origin');
- const response=await fetch(url,{signal:AbortSignal.timeout(30000)});
- if(!response.ok)throw Error('Image download failed: '+r.id+' '+response.status);
- const bytes=Buffer.from(await response.arrayBuffer());
- if(bytes.length>8*1024*1024||hash(bytes)!==r.sha256)throw Error('Frozen image changed: '+r.id);
- await writeFile(file,bytes);console.log('Downloaded',r.id);
+
+const args=process.argv.slice(2);
+if(args.length!==4||args[0]!=='--manifest'||args[2]!=='--directory')throw Error('Use --manifest <sources.json> --directory <work directory>.');
+const manifest=JSON.parse(await readFile(args[1],'utf8')),root=resolve(args[3]);
+if(!root.startsWith(resolve('work')+'/'))throw Error('Keep downloaded evaluation images under work/.');
+await mkdir(root,{recursive:true});
+const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
+for(const row of manifest.records){
+  if(!/^[a-zA-Z0-9_-]+\.(jpg|jpeg|png|webp)$/.test(row.file)||!/^[a-f0-9]{64}$/.test(row.sha256))throw Error('Invalid frozen image record.');
+  if(!/^(CC BY(?:-SA)? (?:2\.0|2\.5|3\.0|4\.0)|CC0 1\.0|Public domain)$/.test(row.rights?.license||''))throw Error('Record a reusable image license before downloading.');
+  const file=join(root,row.file);
+  try{if(sha(await readFile(file))===row.sha256){console.log('Cached '+row.id);continue;}}catch(error){if(error.code!=='ENOENT')throw error;}
+  const url=new URL(row.imageUrl);
+  if(url.protocol!=='https:'||url.username||url.password||url.port||!['thumb.wikimedia.org','upload.wikimedia.org'].includes(url.hostname))throw Error('Unapproved image origin.');
+  const response=await fetch(url,{redirect:'error',signal:AbortSignal.timeout(30000)});
+  if(!response.ok||!response.body)throw Error('Image download failed: '+row.id);
+  const chunks=[];let size=0;
+  for await(const chunk of response.body){size+=chunk.length;if(size>8*1024*1024){await response.body.cancel().catch(()=>{});throw Error('Image exceeds 8 MB.');}chunks.push(chunk);}
+  const bytes=Buffer.concat(chunks);
+  if(sha(bytes)!==row.sha256)throw Error('Frozen image changed: '+row.id);
+  await writeFile(file,bytes);console.log('Downloaded '+row.id);
 }

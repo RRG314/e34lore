@@ -1,6 +1,8 @@
 import {describe, expect, it} from "vitest";
 import {centerSupportComparison, centerSupportShape} from "../src/scanner/center-support-shape";
 import {currentPhotoComparison, emptyPhotoDraft, recordPhotoComparison} from "../src/scanner/photo-session";
+import {RawImage} from '@huggingface/transformers';
+import {comparePartImages} from '../src/scanner/identify-part';
 
 function fixture(kind: "support" | "flex-disc" | "bare-bearing", tilt = 0) {
   const size = 176, data = new Uint8Array(size * size * 3);
@@ -20,6 +22,13 @@ function fixture(kind: "support" | "flex-disc" | "bare-bearing", tilt = 0) {
 }
 
 describe("numberless center support",()=>{
+  it('uses the same number-free shape decision in the browser pipeline without loading image weights',async()=>{
+    const image=fixture('support'),raw=new RawImage(image.data,image.width,image.height,3);
+    const result=await comparePartImages([raw,raw],null,async()=>{throw Error('Unexpected model load');});
+    expect(result).toMatchObject({recognizer:'center-support-shape-v1',views:2,accepted:false,status:'review'});
+    await expect(comparePartImages([],null,async()=>[])).rejects.toThrow('one to three');
+    await expect(comparePartImages([raw,raw,raw,raw],null,async()=>[])).rejects.toThrow('one to three');
+  });
   it("looks for two mounting slots to one side of the larger bore",()=>{
     expect(centerSupportShape(fixture("support"))).toBe(true);
     expect(centerSupportShape(fixture("support",.8))).toBe(true);
