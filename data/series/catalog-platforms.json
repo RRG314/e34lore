@@ -1,0 +1,38 @@
+{
+  "E34": {
+    "id": "e34",
+    "modelPrefix": "",
+    "firstYear": 1987,
+    "lastYear": 1997,
+    "modelAliases": {},
+    "bodyAliases": {
+      "Wagon": "Touring"
+    }
+  },
+  "E30": {
+    "id": "e30",
+    "modelPrefix": "e30-",
+    "firstYear": 1982,
+    "lastYear": 1994,
+    "modelAliases": {},
+    "bodyAliases": {
+      "Wagon": "Touring"
+    }
+  },
+  "E36": {
+    "id": "e36",
+    "modelPrefix": "e36-",
+    "firstYear": 1990,
+    "lastYear": 2000,
+    "modelAliases": {
+      "325is": {
+        "model": "325i",
+        "body": "Coupe"
+      }
+    },
+    "bodyAliases": {
+      "Wagon": "Touring",
+      "Hatchback": "Compact"
+    }
+  }
+}

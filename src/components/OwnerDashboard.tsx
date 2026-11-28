@@ -15,6 +15,7 @@ import { db, useApp } from "./context";
 import { Empty, Modal, Notice, PageIntro, Tag } from "./common";
 import { PhotoImage, PhotoLightbox, type CarPhoto } from "./CarPhotos";
 import { GuestSubmissions } from "./GuestAccess";
+import { OwnerDataStatus } from "./OwnerDataStatus";
 import {DocumentLink} from "./DocumentLink";
 import {
   ownerDashboardSchema,
@@ -256,6 +257,7 @@ export function OwnerDashboard() {
           {tab === "guests" && <GuestSubmissions review />}
           {tab === "overview" ? (
             <>
+              <OwnerDataStatus key={scope} refreshKey={JSON.stringify([scope, revision])} />
               <div className="owner-stat-grid">
                 {Object.entries(state.counts).map(([name, value]) => (
                   <div key={name}>
@@ -265,12 +267,11 @@ export function OwnerDashboard() {
                 ))}
               </div>
               <section>
-                <h2>Anonymous page counts</h2>
+                <h2>Public activity</h2>
                 <p>
-                  Last 30 days. These are optional section opens, not unique
-                  visitors. Members must opt in; private routes, search text,
-                  account IDs and IP addresses are excluded. Counts can include
-                  automated traffic.
+                  Section opens and recorded actions over the last 30 days.
+                  These totals are not unique visitors. Private routes, search
+                  text, account IDs and IP addresses are excluded.
                 </p>
                 <div className="usage-area-bars">
                   {Object.entries(usageTotals).map(([area, total]) => (
@@ -288,7 +289,7 @@ export function OwnerDashboard() {
                 </div>
                 {!state.usage.length && (
                   <p className="muted">
-                    No optional page counts have been recorded yet.
+                    No public activity has been recorded in this period.
                   </p>
                 )}
                 <details>
@@ -593,6 +594,7 @@ export function OwnerDashboard() {
             {tab === "members" && (
               <section>
                 <h2>Members</h2>
+                <p>{state.counts.members.toLocaleString()} confirmed accounts. A community profile is optional until someone contributes.</p>
                 <p>
                   Private email addresses and garage records are excluded. Use a
                   recorded reason for every restriction.
@@ -605,7 +607,7 @@ export function OwnerDashboard() {
                 {state.members.map((m) => (
                   <article className="dashboard-record" key={m.id}>
                     <div>
-                      <h3>{m.display_name || "Member"}</h3>
+                      <h3>{m.display_name || m.username || "Member without a community profile"}</h3>
                       <p>
                         Joined {new Date(m.created_at).toLocaleDateString()}
                       </p>

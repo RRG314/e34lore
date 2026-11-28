@@ -48,6 +48,21 @@ class PublicCatalogTest(unittest.TestCase):
   mapped=model_context({'context':context});self.assertIsNone(mapped['body']);self.assertIn('body unspecified',mapped['name'])
  def test_vendor_m5_key_maps_to_the_existing_canonical_model(self):
   mapped=model_context({'context':{**self.context(),'model':'m5'}});self.assertEqual(mapped['model_id'],'M5');self.assertEqual(mapped['selection']['model'],'m5')
+ def test_e36_sales_name_preserves_the_source_without_changing_body_or_fitment(self):
+  source={'platform':'E36','model':'325is','modelYear':1995,'body':'Coupe','engine':None,'market':None}
+  mapped=model_context({'context':source})
+  self.assertEqual(mapped['model_id'],'e36-325i');self.assertEqual(mapped['selection']['model'],'325is')
+  self.assertIsNone(mapped['market']);self.assertIsNone(mapped['engine'])
+  with self.assertRaisesRegex(ValueError,'body'):model_context({'context':{**source,'body':'Sedan'}})
+ def test_e36_parser_accepts_matching_facts_and_rejects_another_generation(self):
+  source={'platform':'E36','model':'325is','modelYear':1995,'body':'Coupe','engine':None,'market':None}
+  html=self.html().replace('525i | 1994 | Sedan(E34)','325is | 1995 | Coupe(E36)')
+  self.assertEqual(parse_page(html,'https://www.bmwpartsdeal.com/parts-list/1995-bmw-325is-coupe_e36/front_rear_axle/test.html',source)['parts'][0]['number'],'31331139452')
+  with self.assertRaisesRegex(ValueError,'chassis'):parse_page(self.html(),'https://www.bmwpartsdeal.com/parts-list/test',source)
+ def test_compact_body_alias_retains_the_observed_source_body(self):
+  source={'platform':'E36','model':'318ti','modelYear':1995,'body':'Hatchback','engine':None,'market':None}
+  mapped=model_context({'context':source})
+  self.assertEqual(mapped['body'],'Compact');self.assertEqual(mapped['selection']['body'],'Hatchback')
  def test_owned_snapshot_round_trip_and_tamper_detection(self):
   with tempfile.TemporaryDirectory() as folder:
    root=Path(folder);facts=root/'facts';facts.mkdir();raw=(json.dumps({'context':self.context(),'parts':[{'number':'07119905374'}]})+'\n').encode();(facts/'assemblies.jsonl').write_bytes(raw)
