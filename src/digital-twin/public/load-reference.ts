@@ -18,8 +18,9 @@ export const defaultVehicleReferenceId=automatic525i.id;
 const releasedVehicles=[localCandidate||releasedService,{...current,label:'525i Sedan · Manual',year:1995,model:'525i',body:'Sedan',engine:'M50TU',transmission:'Manual'},...variants].sort((a,b)=>a.model.localeCompare(b.model,undefined,{numeric:true})||(a.body==='Sedan'?0:1)-(b.body==='Sedan'?0:1)||(a.transmission==='Automatic'?0:1)-(b.transmission==='Automatic'?0:1));
 export const vehicleReferences = demoAssets ? [demoPins.e34] : releasedVehicles;
 const e30References = demoAssets ? [demoPins.e30] : localE30 ? [localE30,...localE30Variants] : [];
+const seriesReferences = { e34: vehicleReferences, e30: e30References } satisfies Record<Series, readonly VehicleReference[]>;
 export function referencesForSeries(series: Series): (VehicleReference & {label:string;revision:number;sha256:string})[] {
-  return series === 'e30' ? e30References : vehicleReferences;
+  return seriesReferences[series] ?? [];
 }
 export function referenceRelease(revision?:string|number,reference?:string){
  if (demoAssets) {

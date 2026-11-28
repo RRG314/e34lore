@@ -6,6 +6,16 @@ pack = os.environ.get("E34_ASSET_PACK")
 public = Path(pack) / "public" if pack else Path("public")
 
 class PipelineTests(unittest.TestCase):
+ def test_cad_reference_separates_published_and_reference_shaped_dimensions(self):
+  doc=json.loads((Path(__file__).parents[1]/'data/digital-twin/e36-325i-dimensions.json').read_text())
+  self.assertEqual(doc['units'],'mm')
+  for group in [doc['envelope'],{k:v for k,v in doc['frontDisc'].items() if isinstance(v,dict) and 'value' in v}]:
+   for dimension in group.values():
+    self.assertEqual(dimension['basis'],'published');self.assertGreater(dimension['value'],0)
+    self.assertTrue(dimension['sources']);self.assertTrue(set(dimension['sources'])<=doc['sources'].keys())
+  visual=doc['frontDisc']['visual'];self.assertEqual(visual['basis'],'reference-shaped')
+  self.assertIn('not independently measured',visual['limitations'])
+  envelope=doc['envelope'];self.assertEqual(envelope['length']['value'],sum(envelope[k]['value'] for k in ['frontOverhang','wheelbase','rearOverhang']))
  @unittest.skipUnless(pack, "Requires release assets")
  def test_actual_models(self):
   root=public/'models/e34-525i'
