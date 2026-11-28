@@ -61,6 +61,39 @@ describe('published E34 reference integration', () => {
         expect(() => parseReference(altered)).toThrow();
     } });
 });
+describe('version 2 model contracts', () => {
+    const fixture = (): ReferenceModel => {
+        const original = m.nodes.find(node => node.assetId)!;
+        const asset = { ...m.assets[0], url: '/models/e36-lore/r1/' + 'a'.repeat(64) + '.glb' };
+        const part = { ...original, parentId: 'vehicle', systemIds: [], assetId: asset.id, previousIds: undefined };
+        return { schemaVersion: 2, units: 'm', id: 'e36-surface-fixture', revision: 1, reference: 'Synthetic surface fixture',
+            assets: [asset], credit: m.credit, limits: 'Synthetic geometry for reader validation', nodes: [m.nodes.find(node => node.id === 'vehicle')!,
+                { ...part, id: 'panel:bonnet', exterior: true, paintSurface: true },
+                { ...part, id: 'e30body:inner-liner', exterior: false, paintSurface: false }] };
+    };
+    it('uses explicit surface roles without relying on generation-specific part names', () => {
+        const model = parseReference(fixture());
+        expect(visibleNodes(model, defaultView()).map(node => node.id)).toEqual(['panel:bonnet', 'e30body:inner-liner']);
+        expect(visibleNodes(model, { ...defaultView(), shell: 'hidden' }).map(node => node.id)).toEqual(['e30body:inner-liner']);
+    });
+    it('rejects missing roles and millimetre coordinates in a metre manifest', () => {
+        const missingUnits = fixture(); delete missingUnits.units;
+        expect(() => parseReference(missingUnits)).toThrow(/metres/);
+        const missingRoles = fixture(); delete missingRoles.nodes[1].exterior;
+        expect(() => parseReference(missingRoles)).toThrow(/surface roles/);
+        const wrongScale = fixture(); wrongScale.nodes[1].bounds = { min: [0, 0, 0], max: [4433, 1710, 1366] };
+        expect(() => parseReference(wrongScale)).toThrow(/metres/);
+        const obsolete = fixture(); obsolete.schemaVersion = 1;
+        expect(() => parseReference(obsolete)).toThrow(/version 2/);
+    });
+    it('accepts only registered packaged namespaces and hashed assets', () => {
+        for (const url of ['https://example.com/model.glb', '/models/e39-lore/r1/' + 'a'.repeat(64) + '.glb',
+            '/models/e36-lore/r1/../model.glb', '/models/e36-lore/r1/' + 'a'.repeat(64) + '.glb?token=private']) {
+            const altered = fixture(); altered.assets[0].url = url;
+            expect(() => parseReference(altered)).toThrow();
+        }
+    });
+});
 describe('series-specific seated views', () => {
     it('shows the authored cabin and glazing while keeping the drivetrain outside the seated view', () => {
         const original = m.nodes.find(n => n.assetId)!;

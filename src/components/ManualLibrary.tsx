@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ComponentType } from "react";
 import {
   ArrowUpRight,
   BookOpen,
@@ -21,14 +21,15 @@ import { searchRepairReferences } from "../domain/repair-search";
 import { systems, assemblies } from "../data/catalog";
 import { e34ElectricalManual } from "../data/fuse-panel-layouts";
 import { E30ManualLibrary } from "./E30ManualLibrary";
+import type { Series } from "../series/registry";
 import { db, useApp } from "./context";
 import { Empty, Notice, PageIntro, Tag } from "./common";
 type ManualProps = { chapterId?: string; initialQuery?: string; pdfPage?: string };
+const manualLibraries = { e34: IndexedManualLibrary, e30: E30ManualLibrary } satisfies Record<Series, ComponentType<ManualProps>>;
 export function ManualLibrary(props: ManualProps) {
   const { series } = useApp();
-  return series === "e30"
-    ? <E30ManualLibrary {...props}/>
-    : <IndexedManualLibrary {...props}/>;
+  const Reader = manualLibraries[series];
+  return Reader ? <Reader {...props}/> : <Empty title="No manual reference for this vehicle">Choose another vehicle reference.</Empty>;
 }
 function IndexedManualLibrary({ chapterId, initialQuery = "",pdfPage }: ManualProps) {
   const [query, setQuery] = useState(initialQuery.slice(0, 160)),

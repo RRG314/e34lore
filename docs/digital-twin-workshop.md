@@ -20,7 +20,23 @@ Wiring views add source-linked harness routes to supported references. Check the
 
 Store source dimensions, units, mounting faces and the applicable vehicle configuration with a model contribution. Validate both assembled and separated views. Dimensions inferred from a photograph should retain their uncertainty.
 
+New vehicle namespaces use manifest version 2. Coordinates, bounds and transform translations use metres; convert CAD millimetres once during export. Every renderable node explicitly declares `exterior` and `paintSurface` as booleans. These flags control body visibility and paint eligibility independently of node names. Installed bounds are checked for inverted axes and obvious unit errors. These checks validate the file contract, not the dimensional accuracy of the part.
+
+Packaged assets use a registered namespace and a content-hashed filename. Existing version 1 references remain supported so saved inspections can reopen their original geometry. Raw CAD masters and unlicensed reference documents belong outside the deployed asset directory.
+
 Nominal seal generators and import tools are in [tools/digital-twin](../tools/digital-twin). Imported models need creator, license and source information. CAD and photogrammetry adapters require their corresponding external tools.
+
+### CAD component masters
+
+[The E36 coupe definition](../data/digital-twin/e36-325i-dimensions.json) separates published dimensions from reference-shaped construction parameters. Each published value cites its applicable source. An aftermarket equivalent's dimensions do not establish an OEM casting profile or VIN fitment.
+
+With FreeCAD installed, generate its datums and component master with:
+
+```sh
+freecadcmd tools/generations/build-e36-325i-cad.py --pass --output work/e36/cad
+```
+
+The generator checks the disc solid and its published envelope, then writes a FreeCAD document, STEP master, millimetre STL and component receipt. The body envelope is a wire datum, not a substitute body model. Component-local geometry remains separate from installed mounting coordinates. Convert to metres during runtime export, and verify placement against the assembled reference before registering a release asset. Keep generated masters and downloaded reference material outside the public asset tree.
 
 ## Saved inspections and authoring
 

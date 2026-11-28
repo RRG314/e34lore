@@ -45,7 +45,10 @@ const e30Topics: RepairTopic[] = [...e30Jobs.values()].map(job => ({
   ...job, series: 'e30', factory: e30FactoryJobs.find(source => source.id === job.id),
   guide: job.id === 'e30-cooling-system' ? 'e30-cold-cooling-inspection' : e30Guides.find(guide => guide.slug === job.id)?.slug,
 }));
-export const repairTopicsFor = (series: Series) => series === 'e30' ? e30Topics : repairTopics;
+const topicLibraries = { e34: repairTopics, e30: e30Topics } satisfies Record<Series, RepairTopic[]>;
+const guideLibraries = { e34: manualGuides, e30: e30Guides } satisfies Record<Series, readonly { slug: string }[]>;
+export const repairTopicsFor = (series: Series) => topicLibraries[series] ?? [];
+export const guidesForSeries = (series: Series) => guideLibraries[series] ?? [];
 export function repairTopic(id: string | null | undefined, series?: Series) {
   const match = [...repairTopics, ...nativeTopics, ...e30Topics].find(t => t.id === id);
   return !series || (match?.series ?? 'e34') === series ? match : undefined;
@@ -53,7 +56,7 @@ export function repairTopic(id: string | null | undefined, series?: Series) {
 export function topicForGuide(id: string) {
   return manualTopics.find(t => t.guide === id) || nativeTopics.find(t => t.guide === id) || e30Topics.find(t => t.guide === id);
 }
-export function topicGuide(topic: RepairTopic) { return (topic.series === 'e30' ? e30Guides : manualGuides).find(g => g.slug === topic.guide); }
+export function topicGuide(topic: RepairTopic) { return guidesForSeries(topic.series ?? 'e34').find(g => g.slug === topic.guide); }
 export function manualTopicHref(topic: RepairTopic) {
   return topic.manual ? `/manual/${topic.manual.chapter}?pdf=${topic.manual.pdfPage}#${topic.manual.anchor}` : '';
 }
