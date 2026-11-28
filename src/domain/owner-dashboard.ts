@@ -65,10 +65,25 @@ export const ownerDashboardSchema = z.object({
       id: z.string(),
       display_name: displayName,
       created_at: z.string(),
+      username: z.string().nullable().optional(),
+      has_profile: z.boolean().optional(),
     }),
   ),
 });
 export type OwnerDashboardData = z.infer<typeof ownerDashboardSchema>;
+
+export const ownerDataStatusSchema = z.object({
+  generated_at: z.string(),
+  accounts: z.object({ registered: count, confirmed: count, unconfirmed: count,
+    guests: count, active_30d: count, community_profiles: count, latest_signup: z.string().nullable() }),
+  signups: z.array(z.object({ day: z.string(), registered: count, confirmed: count })),
+  database: z.object({ bytes: count, budget_bytes: count, reserve_bytes: count,
+    import_headroom_bytes: count, read_only: z.boolean(),
+    tables: z.array(z.object({ name: z.string(), bytes: count, estimated_rows: count })) }),
+  storage: z.object({ budget_bytes: count,
+    buckets: z.array(z.object({ bucket_id: z.string(), objects: count, bytes: count })) }),
+});
+export type OwnerDataStatus = z.infer<typeof ownerDataStatusSchema>;
 
 export const reviewDeskSchema = z.object({
   roles: z.array(z.string()),

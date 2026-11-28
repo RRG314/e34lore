@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   communityModerationSchema,
   ownerDashboardSchema,
+  ownerDataStatusSchema,
   reviewDeskSchema,
 } from "../src/domain/owner-dashboard";
 
@@ -36,6 +37,22 @@ describe("owner dashboard response contract", () => {
     ]) {
       expect(ownerDashboardSchema.safeParse(value).success).toBe(false);
     }
+  });
+  it("retains confirmed members who have not created a community profile", () => {
+    const data = ownerDashboardSchema.parse({ ...empty, members: [{ id: "member-without-profile", display_name: null,
+      username: null, has_profile: false, created_at: "2026-11-28T00:00:00Z" }] });
+    expect(data.members[0].has_profile).toBe(false);
+    expect(data.members[0].display_name).toBeNull();
+  });
+  it("keeps account status and available import storage separate", () => {
+    const data = { generated_at: "2026-11-28T00:00:00Z",
+      accounts: { registered: 6, confirmed: 5, unconfirmed: 1, guests: 4, active_30d: 5, community_profiles: 4, latest_signup: null },
+      signups: [], database: { bytes: 338000000, budget_bytes: 524288000, reserve_bytes: 67108864,
+        import_headroom_bytes: 119179136, read_only: false, tables: [] }, storage: { budget_bytes: 1073741824, buckets: [] } };
+    expect(ownerDataStatusSchema.parse(data).accounts.confirmed).toBe(5);
+    expect(ownerDataStatusSchema.parse(data).database.import_headroom_bytes).toBeLessThan(data.database.budget_bytes-data.database.bytes);
+    expect(ownerDataStatusSchema.safeParse({ ...data, database: { ...data.database, import_headroom_bytes: -1 } }).success).toBe(false);
+    expect(ownerDataStatusSchema.safeParse({ ...data, accounts: null }).success).toBe(false);
   });
   it("preserves review evidence and public car attribution", () => {
     const parsed = ownerDashboardSchema.parse({

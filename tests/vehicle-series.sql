@@ -50,7 +50,7 @@ insert into public.parts(id,assembly_id,name,number_normalized,review_status) va
 insert into public.part_assembly_positions(
   id,assembly_id,part_id,context_id,reference,source_name,source_url,source_sha256,record_sha256,active
 )
-select id,context,part,context,'1',name,'https://www.bmwpartsdeal.com/parts-list/test.html',repeat('a',64),repeat('b',64),active
+select id,context,part,context,'1',name,'https://www.bmwpartsdeal.com/parts-list/test.html',repeat('a',64),encode(sha256(convert_to(part||name,'UTF8')),'hex'),active
 from (values
   ('series-test-pos-1','series-test-coupe','series-test-shared','Fixture bracket',true),
   ('series-test-pos-2','series-test-m3','series-test-shared','Fixture bracket',true),

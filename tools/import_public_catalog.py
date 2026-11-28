@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Compile public E34 ordering facts into an owned, source-addressed catalog.
+"""Compile public BMW ordering facts into a source-addressed catalog.
 Never executes source scripts, calls private APIs, copies prices or imports user state.
 """
 from __future__ import annotations
 import argparse, datetime as dt, gzip, hashlib, json, re, time, urllib.request, urllib.parse, urllib.robotparser
 from pathlib import Path
 from html import unescape
+from catalog_platforms import validate_source_context
 
 HOST='www.bmwpartsdeal.com'
 UA='E34CollectiveReferenceImport/0.1'
@@ -75,7 +76,7 @@ def parse_page(html,url,context):
     if not isinstance(data,dict) or not isinstance(data.get('partList'),list):raise ValueError('Catalog fact table is missing')
     vehicle=data.get('cartVehicle') or {}
     label=text(vehicle.get('vehicleInfo') or data.get('requiredInfo'),300)
-    if context.get('platform') not in ('E34','E30'):raise ValueError('Unsupported generation')
+    validate_source_context(context)
     if label and context['platform'] not in label:raise ValueError('Source selected a different chassis')
     if label and str(context['modelYear']) not in label:raise ValueError('Source model-year selection changed')
     if label and not re.search(r'\b'+re.escape(context['model'])+r'\b',label,re.I):raise ValueError('Source model selection changed')
@@ -138,7 +139,8 @@ def main():
         if 'public' in folder.resolve().parts or 'src' in folder.resolve().parts:parser.error('Raw source cache and import batches must stay outside public/src')
         folder.mkdir(parents=True,exist_ok=True)
     inventory=json.loads(args.inventory.read_text());context=inventory['context'];routes=inventory['routes'][:args.limit];prefix=source_prefix(inventory)
-    if context.get('platform') not in ('E34','E30'):parser.error('Only registered E34/E30 source contexts are accepted')
+    try:validate_source_context(context)
+    except ValueError as error:parser.error(str(error))
     robots=urllib.robotparser.RobotFileParser('https://'+HOST+'/robots.txt')
     if not args.offline:
         with urllib.request.urlopen(urllib.request.Request(robots.url,headers={'User-Agent':UA}),timeout=25) as response:robots.parse(response.read().decode().splitlines())
