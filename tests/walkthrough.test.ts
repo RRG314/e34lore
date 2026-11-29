@@ -6,6 +6,7 @@ import {
   stepDiscussionHref,
 } from "../src/domain/walkthrough";
 import { e30Guides } from "../src/series/e30-repairs";
+import { e36Guides } from "../src/series/e36-repairs";
 import { manualGuides } from "../src/data/manual";
 import revisions from "../src/data/guide-revisions.json";
 import { createHash } from "node:crypto";
@@ -13,7 +14,7 @@ import fs from "node:fs";
 import vm from "node:vm";
 describe("walkthrough identities and progress", () => {
   it("pins every canonical guide to its actual content and step order", () => {
-    const guides = [...manualGuides, ...e30Guides];
+    const guides = [...manualGuides, ...e30Guides, ...e36Guides];
     for (const g of guides) {
       const r = guideRevision(g.slug)!;
       expect(r.revision).toBe(

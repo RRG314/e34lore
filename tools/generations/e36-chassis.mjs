@@ -2,9 +2,12 @@ import {Mesh,Group,MeshStandardMaterial,Matrix4,Quaternion,Vector3} from 'three'
 import {box,cylinder,ring,tube} from '../geometry/525i-visual-details.mjs';
 import {along,loft} from '../geometry/525i-fabrication.mjs';
 import {addBolt,addNut,addWasher,fastenerFrame,nutGeometry} from './e36-fasteners.mjs';
+import suspensionDefinition from '../../data/digital-twin/e36-325i-suspension.json' with {type:'json'};
+import {nativeSuspensionPart} from '../geometry/native-suspension-parts.mjs';
 import {E36} from './e36-325i-body.mjs';
 
 const link=(g,a,b,r,M)=>tube(g,[a,b],r,M);
+const coatedSteel=new MeshStandardMaterial({name:'E36_Suspension_Ecoat',color:0x282c2e,roughness:.48,metalness:.46});
 const bump=new MeshStandardMaterial({name:'E36_Microcellular_Bump_Stop',color:0xad9669,roughness:.92});
 function coil(g,r,length,M,turns=6.5){
  const p=[];for(let i=0;i<=260;i++){const t=i/260,a=t*turns*Math.PI*2,y=Math.max(0,Math.min(length,(t-.035)/.93*length));p.push([Math.cos(a)*r,y,Math.sin(a)*r]);}tube(g,p,.0064,M,260);
@@ -21,7 +24,7 @@ export function buildE36Corner(add,{corner,side,s,x,track,parent,axle,discShape}
   if(front){
    for(const y of [.242,.373]){link(g,[x,cy,z-s*.036],[x-.028,y,z-s*.052],.025,M.iron);ring(g,.017,.0065,.035,[x-.028,y,z-s*.055],M.iron,'x',32);}
    link(g,[x,cy,z-s*.045],[x,.290,s*.650],.028,M.iron);
-  }else for(const a of [[x+.15,.291,s*.649],[x-.02,.27,s*.63]])link(g,[x,cy,z-s*.04],a,.031,M.iron);
+  }else for(const a of ['upper','lower'].map(arm=>suspensionDefinition.parts.find(part=>part.id==='rear-'+arm+'-arm').mounts[1].map((n,i)=>n*.001*(i===2?s:1))))link(g,[x,cy,z-s*.04],a,.031,M.iron);
  },p,{direction:[0,-.18,s*.65]});
  addPart('hub',axle+' wheel hub and five-bolt mounting flange',g=>{
   cylinder(g,.030,.060,[x,cy,z-s*.005],M.machined,'z',40);
@@ -70,16 +73,17 @@ export function buildE36Corner(add,{corner,side,s,x,track,parent,axle,discShape}
  bolt('abs-sensor-screw','ABS sensor retaining screw','abs-sensor',[sensor[0]+.015,sensor[1]+.017,sensor[2]],'y',{page:p,number:front?'07129905386':'07129905536',diameter:.006,length:front?.030:.016,drive:'torx',direction:[.12,.2,-s*.3]});
  for(let i=0;i<(front?1:4);i++){const at=lead[i+1];addPart('abs-clip-'+(i+1),'ABS sensor cable holder '+(i+1),g=>{ring(g,.006,.0034,.005,at,M.plastic,'x',20);box(g,[.014,.008,.007],[at[0],at[1]-.006,at[2]],M.plastic,.001);},p,{number:front?'33181181310':'33181181218',direction:[.10,.14,-s*.40]});}
  if(front){
-  const lower=[x,.30,s*.650],upper=[x-.10,.775,s*.568];
+  const strutPoint=at=>at.map((n,i)=>n*.001*(i===2?s:1));
+  const lower=strutPoint(suspensionDefinition.frontStrutMounts.lower),upper=strutPoint(suspensionDefinition.frontStrutMounts.upper);
   const inStrut=draw=>g=>along(g,lower,upper,draw);
   const strutDirection=new Vector3(...upper).sub(new Vector3(...lower)).normalize();
-  const springFrame=new Matrix4().compose(new Vector3(...lower).addScaledVector(strutDirection,.247),new Quaternion().setFromUnitVectors(new Vector3(0,1,0),strutDirection),new Vector3(1,1,1)).toArray();
-  addPart('strut','front strut damper housing',inStrut((f,l)=>{cylinder(f,.026,l*.63,[0,l*.315,0],M.iron,'y',40);ring(f,.093,.026,.012,[0,.235,0],M.iron,'y',56);}),p,{direction:[.05,.35,s*.50]});
+  const springFrame=new Matrix4().compose(new Vector3(...lower).addScaledVector(strutDirection,.2519),new Quaternion().setFromUnitVectors(new Vector3(0,1,0),strutDirection),new Vector3(1,1,1)).toArray();
+  addPart('strut','front strut damper housing',inStrut(f=>nativeSuspensionPart(f,'front-strut',coatedSteel)),p,{direction:[.05,.35,s*.50]});
   addPart('strut-rod','front strut piston rod and M14 threaded end',inStrut((f,l)=>{cylinder(f,.010,l*.56,[0,l*.70,0],M.machined,'y',32);cylinder(f,.007,.038,[0,l,0],M.machined,'y',28);}),p,{direction:[.05,.55,s*.5]});
   const mountPage='guide_support_spring_pad_attaching_parts';
-  addPart('spring','front coil spring',inStrut((f)=>{const g=new Group();g.position.y=.247;f.add(g);coil(g,.072,.195,M.iron);}),mountPage,{localFrame:springFrame,direction:[.08,.65,s*.38]});
+  addPart('spring','front coil spring',inStrut((f)=>{const g=new Group();g.position.y=.2519;f.add(g);coil(g,.072,.1852,M.iron);}),mountPage,{localFrame:springFrame,direction:[.08,.65,s*.38]});
   for(const [key,y,number]of [['lower',.244,'31331090479'],['upper',.445,'31331128523']])addPart('spring-pad-'+key,key+' front spring rubber pad',inStrut(f=>ring(f,.083,.028,.003,[0,y,0],M.rubber,'y',56)),mountPage,{number,direction:[.06,key==='upper'?.75:.3,s*.4]});
-  addPart('spring-plate','front upper spring plate',inStrut(f=>{ring(f,.088,.017,.011,[0,.453,0],M.iron,'y',56);ring(f,.049,.017,.010,[0,.462,0],M.iron,'y',48);}),mountPage,{number:'31331135580',direction:[.04,.82,s*.3]});
+  addPart('spring-plate','front upper spring plate',inStrut(f=>{ring(f,.088,.017,.011,[0,.452,0],M.iron,'y',56);ring(f,.049,.017,.010,[0,.462,0],M.iron,'y',48);}),mountPage,{number:'31331135580',direction:[.04,.82,s*.3]});
   addPart('bump-stop','front auxiliary bump stop',inStrut(f=>{for(let i=0;i<5;i++)ring(f,.022+(i%2)*.004,.010,.017,[0,.347+i*.016,0],bump,'y',32);}),mountPage,{direction:[.05,.55,s*.2]});
   addPart('dust-boot','front damper protection tube',inStrut(f=>ring(f,.030,.026,.140,[0,.336,0],M.rubber,'y',40)),mountPage,{number:'31331137932',direction:[.05,.48,s*.6]});
   addPart('top-mount','front strut guide support and bearing',inStrut((f,l)=>{ring(f,.069,.015,.026,[0,l-.008,0],M.rubber,'y',56);ring(f,.045,.015,.008,[0,l+.002,0],M.machined,'y',48);for(let i=0;i<3;i++){const a=i*Math.PI*2/3;cylinder(f,.004,.036,[Math.cos(a)*.049,l+.008,Math.sin(a)*.049],M.machined,'y',20);}}),mountPage,{number:'31336779613',direction:[.03,.9,s*.3]});
@@ -91,8 +95,8 @@ export function buildE36Corner(add,{corner,side,s,x,track,parent,axle,discShape}
   for(let i=0;i<2;i++)bolt('strut-bolt-'+(i+1),'strut-to-knuckle M12×20 bolt '+(i+1),'strut',[x-.042,.320+i*.049,s*.650],'x',{number:'31311136465',diameter:.012,length:.020,direction:[-.25,.1,s*.4]});
   bolt('strut-fit-bolt','strut-to-knuckle M12×42 fit bolt','strut',[x+.018,.335,s*.650],'x',{number:'07119905853',diameter:.012,length:.042,direction:[.25,.1,s*.4]});
   nut('strut-fit-nut','strut-to-knuckle M12 locknut','strut',[x-.031,.335,s*.650],'x',{number:'07119905753',diameter:.012,direction:[-.3,.1,s*.4]});
-  const a=[1.27,.214,s*.25],b=[.91,.231,s*.42],c=[1.35,.248,s*.639],armPage='front_axle_support_wishbone';
-  addPart('control-arm','front wishbone forging',g=>{link(g,a,c,.021,M.iron);link(g,b,c,.022,M.iron);link(g,a,b,.018,M.iron);},armPage,{direction:[.15,-.38,s*.45]});
+  const forging=suspensionDefinition.parts.find(part=>part.id==='front-wishbone'),point=at=>at.map((n,i)=>n*.001*(i===2?s:1)),[a,c]=forging.ballJoints.map(point),b=point(forging.rearStem),armPage='front_axle_support_wishbone';
+  addPart('control-arm','front wishbone forging',g=>nativeSuspensionPart(g,'front-wishbone',coatedSteel,s<0),armPage,{number:s<0?'31126758513':'31126758514',direction:[.15,-.38,s*.45]});
   for(const [key,at,d]of [['inner',a,.014],['outer',c,.012]]){
    addPart('ball-joint-'+key,'front '+key+' ball joint and boot',g=>{cylinder(g,.023,.029,at,M.iron,'y',36);ring(g,.025,.009,.018,[at[0],at[1]+.014,at[2]],M.rubber,'y',36);cylinder(g,d/2,.040,[at[0],at[1]+.026,at[2]],M.machined,'y',24);},armPage,{number:key==='outer'?'31126758510':undefined,direction:[.15,-.20,s*.6]});
    nut('ball-joint-'+key+'-nut','front '+key+' ball-joint nut','control-arm',[at[0],at[1]+.046,at[2]],'y',{page:armPage,number:key==='outer'?'32216769539':'31106774714',diameter:d,flange:true,direction:[.1,.16,s*.5]});
@@ -113,11 +117,8 @@ export function buildE36Corner(add,{corner,side,s,x,track,parent,axle,discShape}
   bolt('trailing-pivot-bolt','rear trailing-arm M12×1.5×70 pivot bolt','trailing-console',[pivot[0],pivot[1],pivot[2]+s*.045],'z',{number:'33326760389',diameter:.012,length:.070,direction:[.18,-.24,s*.8]});
   for(let i=0;i<3;i++)bolt('console-bolt-'+(i+1),'rear trailing-arm console M12×43 screw '+(i+1),'trailing-console',[pivot[0]+(i-1)*.047,pivot[1]+.046,pivot[2]+(i%2?.031:-.031)],'y',{number:'33326760386',diameter:.012,length:.043,sign:-1,direction:[.15,-.6,s*.4]});
   for(const [arm,h]of [['upper',.315],['lower',.179]]){
-   const a=[-1.35,h,s*.23],b=[-1.37,.27,s*.63];
-   addPart(arm+'-lateral-arm','rear '+arm+' lateral control arm',g=>{
-    if(arm==='upper'){link(g,a,b,.019,M.iron);link(g,[-1.31,h,s*.23],[-1.31,.27,s*.53],.016,M.iron);}
-    else {loft(g,[[a,.026,.016],[[-1.36,.195,s*.42],.033,.020],[b,.026,.016]],M.iron,{sides:16,roundness:.35});ring(g,.078,.026,.006,[-1.36,.210,s*.466],M.iron,'y',48);}
-   },p,{number:arm==='upper'?(s<0?'33321095555':'33321095556'):'33326770813',direction:[-.1,-.35,s*.50]});
+   const [a,b]=suspensionDefinition.parts.find(part=>part.id==='rear-'+arm+'-arm').mounts.map(at=>at.map((n,i)=>n*.001*(i===2?s:1)));
+   addPart(arm+'-lateral-arm','rear '+arm+' lateral control arm',g=>nativeSuspensionPart(g,'rear-'+arm+'-arm',coatedSteel,s<0),p,{number:arm==='upper'?(s<0?'33321095555':'33321095556'):'33326770813',direction:[-.1,-.35,s*.50]});
    for(const [end,at]of [['inner',a],['outer',b]]){
     addPart(arm+'-'+end+'-bushing','rear '+arm+' arm '+end+' mounting',g=>ring(g,.023,.0065,.048,at,end==='outer'&&arm==='upper'?M.machined:M.rubber,'x',40),p,{number:end==='outer'?(arm==='upper'?'33326775551':'33326771828'):(arm==='upper'?'33321092247':'33326770824'),direction:[-.12,-.18,s*.7]});
     bolt(arm+'-'+end+'-bolt','rear '+arm+' arm '+end+' M12 mounting screw',arm+'-lateral-arm',[at[0]+.042,at[1],at[2]],'x',{number:arm==='lower'&&end==='inner'?'33326863853':end==='inner'?'33321139132':'33171090824',diameter:.012,length:end==='inner'?.082:.080,direction:[.25,-.25,s*.45]});
@@ -125,7 +126,7 @@ export function buildE36Corner(add,{corner,side,s,x,track,parent,axle,discShape}
    }
   }
   const rearPage='single_components_for_rear_spring_strut';
-  addPart('spring','rear coil spring',g=>{const f=new Group();f.position.set(-1.36,.221,s*.466);g.add(f);coil(f,.065,.156,M.iron,6);},rearPage,{direction:[-.1,.4,s*.45]});
+  addPart('spring','rear coil spring',g=>{const f=new Group();f.position.set(-1.36,.2274,s*.466);g.add(f);coil(f,.065,.1467,M.iron,6);},rearPage,{direction:[-.1,.4,s*.45]});
   for(const [key,y,number]of [['lower',.217,'33531135420'],['upper',.383,'33531136385']])addPart('spring-pad-'+key,'rear '+key+' spring pad',g=>ring(g,.076,.026,key==='upper'?.005:.008,[-1.36,y,s*.466],M.rubber,'y',48),rearPage,{number,direction:[-.1,key==='upper'?.55:.2,s*.45]});
   const bottom=[-1.39,.289,s*.649],top=[-1.50,.799,s*.588],shock=draw=>g=>along(g,bottom,top,draw);
   addPart('shock-tower','rear wheel-housing shock mounting cup',shock((f,l)=>{
