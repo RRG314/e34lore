@@ -1,5 +1,7 @@
-import { articles, models, systems, quickSymptoms } from "../data/catalog";
-import { manualGuides, manualChapters } from "../data/manual";
+import { articles, systems, quickSymptoms } from "../data/catalog";
+import { manualChapters } from "../data/manual";
+import { seriesDefinitions, modelKey, type Series } from '../series/registry';
+import { guidesForSeries } from '../repair/library';
 import {
   communityCategories,
   communityTags,
@@ -32,9 +34,10 @@ export type CommunityDraft = {
   guideStep: string;
   observations: { question: string; answer: string }[];
 };
+export const communityDraftStorageKey=(base:string,userId?:string)=>base+'.'+(userId?'owner.'+userId:'guest.v2');
 
 /** Preserve real draft text while rejecting stale or malformed local metadata. */
-export function restoreCommunityDraft(value: unknown): Partial<CommunityDraft> {
+export function restoreCommunityDraft(value: unknown, series: Series = 'e34'): Partial<CommunityDraft> {
   if (!value || typeof value !== "object" || Array.isArray(value)) return {};
   const v = value as Record<string, unknown>,
     out: Partial<CommunityDraft> = {};
@@ -72,12 +75,12 @@ export function restoreCommunityDraft(value: unknown): Partial<CommunityDraft> {
   )
     out.template = v.template as TemplateId;
   for (const [key, allowed] of Object.entries({
-    model: models.map((m) => m.id),
+    model: seriesDefinitions[series].models.map(m=>modelKey(series,m.id)),
     component: systems.map((s) => s.id),
-    chapter: [...manualChapters.map((c) => c.id), "EWD", "INDEX"],
-    guide: manualGuides.map((g) => g.slug),
-    article: articles.map((a) => a.slug),
-    diagnostic: quickSymptoms.map((s) => s.id),
+    chapter: [...(series==='e34'?manualChapters.map((c) => c.id):[]), "EWD", "INDEX"],
+    guide: guidesForSeries(series).map((g) => g.slug),
+    article: series==='e34'?articles.map((a) => a.slug):[],
+    diagnostic: series==='e34'?quickSymptoms.map((s) => s.id):[],
     starter: editorials.map((e) => e.slug),
   })) {
     if (typeof v[key] === "string")

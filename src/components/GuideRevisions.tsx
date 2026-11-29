@@ -1,13 +1,13 @@
 "use client";
 import {useKeyedResource} from "../hooks/use-keyed-resource";
 import { useEffect, useState } from "react";
-import { manualGuides, type ManualGuide } from "../data/manual";
+import { type ManualGuide } from "../data/manual";
 import { guideRevision } from "../domain/walkthrough";
-import { e30Guides } from "../series/e30-repairs";
+import { guidesForSeries } from "../repair/library";
 import { db, useApp } from "./context";
 export function useGuideRevision(slug: string, requested?: string) {
   const { series } = useApp();
-  const current = (series === "e30" ? e30Guides : manualGuides).find((g) => g.slug === slug),
+  const current = guidesForSeries(series).find((g) => g.slug === slug),
     latest = guideRevision(slug)?.revision || "";
   const archived=!!requested&&requested!==latest;
   const resource=useKeyedResource<ManualGuide>(JSON.stringify([slug,requested]),async signal=>{

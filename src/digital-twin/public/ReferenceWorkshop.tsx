@@ -19,7 +19,7 @@ import { catalogModelMatches, findCatalogNode, bindingFor } from './catalog';
 import { PageIntro } from '../../components/common';
 import { useApp } from '../../components/context';
 import { useFullscreen } from '../../components/useFullscreen';
-import { automaticGearboxScope, manualGearboxScope, isGearboxInspection, bodyTrimScope, engineInspectionScopes, isEngineInspection, engineBayScope, frontSuspensionScope, rearSuspensionScope, defaultView, canOpenPanels, toggleOpening, findNode, matches, members, visibleNodes, resolveInitial, savedView, mergeReferenceViews, type OpeningPanel, type ReferenceModel, type ReaderView, type Viewpoint } from './model';
+import { automaticGearboxScope, manualGearboxScope, isGearboxInspection, bodyTrimScope, isCabinTrimInspection, engineInspectionScopes, isEngineInspection, engineBayScope, frontSuspensionScope, rearSuspensionScope, defaultView, canOpenPanels, toggleOpening, findNode, matches, members, visibleNodes, resolveInitial, savedView, mergeReferenceViews, type OpeningPanel, type ReferenceModel, type ReaderView, type Viewpoint } from './model';
 import { isWiringNode, isWiringScope, wiringFor, wiringNodeId, wiringScope } from '../../data/wiring-routes';
 import { wiringBranch, withWiring } from './wiring-model';
 import { WiringDetails } from './WiringDetails';
@@ -158,7 +158,7 @@ export function ReferenceWorkshop({embedded=false,referenceControls,buildAppeara
                 ...(wiring && !wasWiring ? defaultView() : v),
                 scope:id, assemblyService:undefined, selected:part?.assetId ? id : null, hidden:[], explosion:wiring&&wasWiring ? v.explosion : 0, cabin:null,
                 shell:wiring ? wasWiring ? v.shell : 'hidden' : wasWiring ? 'solid' : v.shell,
-                internals:!wiring&&(isGearboxInspection(id)||isEngineInspection(id)||(id!==bodyTrimScope&&v.scope!==bodyTrimScope&&!isGearboxInspection(v.scope)&&!isEngineInspection(v.scope)&&v.internals)),
+                internals:!wiring&&(isGearboxInspection(id)||isEngineInspection(id)||(id!=='vehicle'&&id!==bodyTrimScope&&!isCabinTrimInspection(id)&&v.scope!==bodyTrimScope&&!isCabinTrimInspection(v.scope)&&!isGearboxInspection(v.scope)&&!isEngineInspection(v.scope)&&v.internals)),
             };
         });
         if (wiring || !part?.assetId) setDetails(!!part?.assetId);
@@ -237,7 +237,7 @@ export function ReferenceWorkshop({embedded=false,referenceControls,buildAppeara
     const automaticInternals = release.revision >= 14 && view.explosion > 0;
     const gearboxScope = isGearboxInspection(view.scope);
     const engineInspection = isEngineInspection(view.scope);
-    const trimInspection = view.scope === bodyTrimScope;
+    const trimInspection = view.scope === bodyTrimScope || isCabinTrimInspection(view.scope);
     const wireView = isWiringScope(view.scope);
     const wireReference = model && wiringFor(model);
     const selectedWire = model && selected && wiringBranch(model, selected.id);
@@ -247,7 +247,7 @@ export function ReferenceWorkshop({embedded=false,referenceControls,buildAppeara
     const axle = view.scope === frontSuspensionScope ? 'front' : view.scope === rearSuspensionScope ? 'rear' : null;
     const exteriorOnly = model?.exteriorOnly || ('exteriorOnly' in release && release.exteriorOnly);
     const hasBay = model?.nodes.some(node=>node.id===engineBayScope);
-    const hoodId = model?.nodes.some(node=>node.id==='e30body:hood') ? 'e30body:hood' : 'e34body:hood';
+    const hoodId = model?.openingPanels?.find(panel=>panel.label==='Hood')?.id || model?.nodes.find(node=>node.assetId&&node.id.endsWith('body:hood'))?.id || '';
     const hoodHidden = view.hidden.includes(hoodId);
     const openingPanels=!embedded&&!repairMode&&canOpenPanels(view)?model?.openingPanels??[]:[];
     const selectedOpening = openingPanels.find(panel => panel.id === selected?.id);
@@ -315,7 +315,7 @@ export function ReferenceWorkshop({embedded=false,referenceControls,buildAppeara
         if(n.id!=='system:engine'||!detailedEngine)return [n];
         return view.scope===n.id?[n,detailedEngine]:[detailedEngine];
     });
-    const trimParts=trimInspection&&model?visibleNodes(model,view).filter(n=>n.trimCover||n.id.startsWith('e34trim:')):[];
+    const trimParts=trimInspection&&model?visibleNodes(model,view).filter(n=>n.trimCover||n.behindTrim||n.cabinVisible):[];
     const gearboxParts = gearboxScope && model ? visibleNodes(model,view).filter(node=>node.gearbox) : [];
     return <div className={'page reference-workshop'+(guidedRepair?' workshop-repair-mode':'')}>
  {!embedded&&<PageIntro eyebrow={"BMW "+series.toUpperCase()+" / WORKSHOP"}

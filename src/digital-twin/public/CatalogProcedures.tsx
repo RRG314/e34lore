@@ -2,9 +2,9 @@
 import {DocumentLink} from '../../components/DocumentLink';
 import {useApp} from '../../components/context';
 import {seriesHref, type Series} from '../../series/registry';
-import {e30Guides} from '../../series/e30-repairs';
+import {guidesForSeries} from '../../repair/library';
 import {useEffect,useState} from "react";
-import {loadReference} from "./load-reference";
+import {loadReference,referencesForSeries} from "./load-reference";
 import {assemblyCatalogParts,availableAssemblyServices,type AssemblyProcedure} from "./assembly-service";
 import {guidedRepairHref} from "./assembly-links";
 import {componentGuideHref, componentWorkshopHref, requestedComponent, type ComponentContext} from "../../servicing/context";
@@ -32,7 +32,7 @@ export function ServiceLinks({ guideIds, manual, navigation,vehicleOverride,seri
     component?:Partial<ComponentContext>;
 }) {
     const app = useApp(), series = seriesOverride || app.series;
-    const guideById = series === 'e30' ? Object.fromEntries(e30Guides.map(guide => [guide.slug,guide])) : componentCatalog.guides;
+    const guideById = series === 'e34' ? componentCatalog.guides : Object.fromEntries(guidesForSeries(series).map(guide => [guide.slug,guide]));
     const guides = [...new Set(guideIds)].filter(id => guideById[id]), context = useNavigation(navigation), href = (path: string) => seriesHref(journeyHref(path, context), series);
     return <section className="component-service"><h3>Service information</h3>{guides.map(id => <div key={id}><DocumentLink className="reference-related-guide" series={series} href={componentGuideHref(id,component,context)}><span>{guideById[id].title}<small>{guideById[id].kind} walkthrough · source-based guide</small></span><ArrowUpRight size={14}/></DocumentLink><ServiceOverview series={series} guideId={id} navigation={context} vehicleOverride={vehicleOverride} component={component} compact/>{previewFeatures.interactiveRepairs && id === 'm50-water-pump-job-planning' && <a className="button outline" href={href('/workshop/repair')}>Open interactive M50 repair <ArrowUpRight size={14}/></a>}</div>)}{manual.map(m => {
       const external = m.href.startsWith('https://');
@@ -49,12 +49,14 @@ export function CatalogProcedureLinks({ partId, positionId, assemblyId, catalogC
  const [loaded,setLoaded]=useState<{key:string;catalog:CatalogIndex|null;nodes:ReadonlySet<string>;services:AssemblyProcedure[];error:boolean}|null>(null),[retry,setRetry]=useState(0);
  useEffect(()=>{
   const requested = requestedComponent(Object.fromEntries(new URLSearchParams(location.search)));
-  const id = referenceId || requested.referenceId;
+  const catalogReference = series !== 'e34' && catalogContextId
+    ? referencesForSeries(series).find(candidate=>candidate.contextId===catalogContextId) : undefined;
+  const id = referenceId || requested.referenceId || catalogReference?.id;
   const selectedRevision = modelRevision ?? requested.modelRevision;
   const revision = selectedRevision ? String(selectedRevision) : undefined;
   // eslint-disable-next-line react-hooks/set-state-in-effect -- Read explicit URL context after hydration; server output remains the established default reference.
   setReference({key:[id||'',revision||''].join(':'),id,revision,nodeId:requested.nodeId,initialized:true});
- },[referenceId,modelRevision]);
+ },[referenceId,modelRevision,series,catalogContextId]);
  useEffect(()=>{if(!reference.id&&!reference.revision)return;let active=true;const controller=new AbortController();
   loadReference(controller.signal,reference.revision,reference.id).then(model=>{if(active)setLoaded({key:reference.key,catalog:model.catalog||null,nodes:new Set(model.nodes.map(node=>node.id)),services:availableAssemblyServices(model),error:false});}).catch(()=>{if(active&&!controller.signal.aborted)setLoaded({key:reference.key,catalog:null,nodes:new Set(),services:[],error:true});});
   return()=>{active=false;controller.abort();};
@@ -71,7 +73,7 @@ export function CatalogProcedureLinks({ partId, positionId, assemblyId, catalogC
     !matchingRepairs.some(other=>other.side==='left'&&other.scope===service.scope&&other.topic===service.topic));
  const number = partNumber || partId;
  const specs = specsForPart(series,number);
- const sharedGuide = e30GuidesByNumber[number.replace(/^bmw-/, '')];
+ const sharedGuide = series==='e30' ? e30GuidesByNumber[number.replace(/^bmw-/, '')] : undefined;
  const related = series === 'e34' ? partGuideIds[partId] || [] : sharedGuide ? [sharedGuide] : [];
  const {guideIds,manual}=supplementalServiceLinks(specs,[...links.guides,...related],links.manual);
  if (!index && !guideIds.length && !specs.length && !current?.error) return <DocumentLink className="reference-related-guide" series={series} href="/repairs">{series.toUpperCase()} repair walkthroughs <ArrowUpRight size={14}/></DocumentLink>;

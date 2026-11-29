@@ -78,7 +78,7 @@ export function CatalogBrowser({
   type CanonicalPart={id:string;name:string;number_normalized:string;detail:Record<string,unknown>;sources:{title:string;url:string}|null};
   const [identity,setIdentity]=useScopedState<CanonicalPart|null>(selectionScope,null);
   const [contexts,setContexts]=useState<CatalogContext[]>([]),[contextId,setContextId]=useScopedState(selectionScope,preferredCatalogContext(contexts,vehicle)?.id||''),[assemblyId,setAssemblyId]=useScopedState(selectionScope,''),[preferredSelectedId,setSelectedId]=useScopedState(selectionScope,''),[archived,setArchived]=useScopedState<CatalogPosition|null>(selectionScope,null),[category,setCategory]=useScopedState(selectionScope,''),[assemblyFilter,setAssemblyFilter]=useScopedState(selectionScope,''),[positionFilter,setPositionFilter]=useScopedState(assemblyId,''),[reference,setReference]=useScopedState(assemblyId,''),[query,setQuery]=useScopedState(selectionScope,''),[debounced,setDebounced]=useState(''),[searchCursor,setSearchCursor]=useState<{number:string;id:string}|null>(null),[booting,setBooting]=useState(true),[localError,setError]=useScopedState(selectionScope,'');
-  const searchAll = series === "e30" && (seriesSearch || !contextId);
+  const searchAll = series !== "e34" && (seriesSearch || !contextId);
   function changeSearchScope(all: boolean) {
     setSeriesSearch(all);
     setSearchCursor(null);
@@ -383,7 +383,7 @@ export function CatalogBrowser({
       />
     </div>
   );
-  const seriesSearchActive = series === "e30" && query.trim().length >= 2;
+  const seriesSearchActive = series !== "e34" && query.trim().length >= 2;
   return (
     <div className="page catalog-page">
       <PageIntro
@@ -503,10 +503,10 @@ export function CatalogBrowser({
         </Empty>
       ) : (
         <>
-          {series === "e30" && <div className="catalog-series-search">
+          {series !== "e34" && <div className="catalog-series-search">
             {searchInput}
             {contextId && <select aria-label="Catalog search scope" value={searchAll ? "series" : "vehicle"} onChange={event => changeSearchScope(event.target.value === "series")}>
-              <option value="series">All E30 catalogs</option>
+              <option value="series">All {series.toUpperCase()} catalogs</option>
               <option value="vehicle">{context?.name || "Selected catalog"}</option>
             </select>}
           </div>}
@@ -550,7 +550,7 @@ export function CatalogBrowser({
                   "Engine/option variants retained in source conditions"}
               </span>
             </div> : <div className="catalog-coverage"><strong>Select a source catalog</strong><span>No matching source is indexed for this vehicle.</span>{series === "e30" && <DocumentLink target="_blank" rel="noopener noreferrer" href={sourceIndex?.href ?? e30CatalogArchive}>{sourceIndex ? "Open the " + sourceIndex.year + " " + sourceIndex.model + " " + sourceIndex.body + " source ↗" : "Browse the original E30 catalog ↗"}</DocumentLink>}</div>}
-            {series !== "e30" && searchInput}
+            {series === "e34" && searchInput}
           </div>
           {workshopControls}
           {series === "e30" && <details className="catalog-coverage">
@@ -622,10 +622,10 @@ export function CatalogBrowser({
                 </div>
               ) : (
                 <Empty
-                  title={currentSearch?.error || (hits.length ? "No results in this transmission view" : searchAll ? "No matches in the E30 catalog" : "No matches in this source catalog")}
+                  title={currentSearch?.error || (hits.length ? "No results in this transmission view" : searchAll ? "No matches in the "+series.toUpperCase()+" catalog" : "No matches in this source catalog")}
                   action={
-                    !searchAll && (series === "e30"
-                      ? <button className="button outline" onClick={() => changeSearchScope(true)}>Search all E30 catalogs</button>
+                    !searchAll && (series !== "e34"
+                      ? <button className="button outline" onClick={() => changeSearchScope(true)}>Search all {series.toUpperCase()} catalogs</button>
                       : <DocumentLink className="button outline" href={"/search?q=" + encodeURIComponent(debounced)}>Search all catalog records</DocumentLink>)
                   }
                 >

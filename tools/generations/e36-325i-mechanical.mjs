@@ -5,6 +5,7 @@ import {box,cylinder,ring,lathe,tube,visualMaterials} from '../geometry/525i-vis
 import {along,loft} from '../geometry/525i-fabrication.mjs';
 import {patch,lerp} from '../geometry/vehicle-surfaces.mjs';
 import {E36,bodyMaterials} from './e36-325i-body.mjs';
+import {buildE36ManualGearbox} from './e36-manual-gearbox.mjs';
 
 const M={...visualMaterials,
   iron:new MeshStandardMaterial({name:'E36_Cast_Iron',color:0x4d5356,roughness:.58,metalness:.62}),
@@ -29,10 +30,6 @@ function wheel(g,s){
   for(const side of [-1,1])for(let i=0;i<88;i++){
     const a=i*Math.PI*2/88,r=.3125;const tread=box(g,[.012,.0025,.028],[Math.cos(a)*r,Math.sin(a)*r,side*.051],M.iron,.0005);tread.rotation.z=a-Math.PI/2;tread.material=M.rubber;
   }
-}
-function gear(g,r,length,at,axis='x'){
-  cylinder(g,r,length,at,M.machined,axis,48);
-  for(let i=0;i<30;i++){const a=i*Math.PI*2/30;const p=[at[0],at[1]+r*Math.cos(a),at[2]+r*Math.sin(a)];const t=box(g,[length*.9,.005,.008],p,M.alloy,.001);t.rotation.x=a;}
 }
 export async function buildE36Mechanical(add,scope){
   const front=scope('front-axle','Front struts, control arms and rack steering',['front-suspension','suspension','steering']);
@@ -129,36 +126,19 @@ export async function buildE36Mechanical(add,scope){
         cylinder(g,.045,.035,[-1.50,.799,s*.588],M.rubber,'y',32);
       },{page:'rear_spring_strut_mounting_parts',direction:[-.2,.48,s*.65]});
       add(corner+':halfshaft',side+' rear driveshaft and CV joints',parent,['differential'],g=>{
-        cylinder(g,.014,.48,[-1.35,.296,s*.42],M.machined,'z',28);
-        for(const z of [.20,.62]){cylinder(g,.048,.062,[-1.35,.296,s*z],M.iron,'z',32);cylinder(g,.033,.084,[-1.35,.296,s*(z+.025)],M.rubber,'z',32);}
+        tube(g,[[-1.33,.286,s*.20],[E36.rearAxle,E36.axleHeight,s*.62]],.014,M.machined);
+        for(const [x,y,z]of [[-1.33,.286,.20],[E36.rearAxle,E36.axleHeight,.62]]){
+          cylinder(g,.048,.062,[x,y,s*z],M.iron,'z',32);cylinder(g,.033,.084,[x,y,s*(z+(z<.4?.025:-.025))],M.rubber,'z',32);
+        }
       },{page:'output_shaft',direction:[-.1,-.28,s*.70]});
     }
   }
-  add('e36gearbox:bellhousing','Getrag clutch bellhousing',transmission,['transmission'],g=>{
-    loft(g,[[[.738,.329,0],.172,.175],[[.663,.329,0],.176,.172],[[.482,.317,0],.111,.115]],M.alloy,{sides:40,roundness:.65});
-    for(let i=0;i<9;i++){const a=i*Math.PI*2/9;hardware(g,[.735,.329+Math.sin(a)*.160,Math.cos(a)*.160],'x',.009);}
-  },{page:'housing_mounting_parts_s5d',direction:[0,-.45,.30]});
-  add('e36gearbox:case','Getrag S5D 250G ribbed case',transmission,['manual-gearbox'],g=>{
-    loft(g,[[[.482,.317,0],.111,.115],[[.379,.305,0],.111,.105],[[.092,.302,0],.098,.090],[[-.042,.306,0],.059,.063]],M.alloy,{sides:32,roundness:.40});
-    for(let i=0;i<9;i++)ring(g,.110,.099,.008,[.10+i*.038,.305,0],M.alloy,'x',28);
-    for(const s of [-1,1])box(g,[.354,.014,.021],[.267,.254,s*.091],M.alloy,.003);
-    hardware(g,[.272,.283,-.108],'z',.014);hardware(g,[.169,.211,0],'y',.014);
-  },{page:'manual_gearbox_s5d',number:'23001434410',direction:[0,-.65,0]});
-  add('e36gearbox:crossmember','Transmission crossmember and rubber mounts',transmission,['transmission'],g=>{
-    box(g,[.09,.028,.62],[.038,.168,0],M.iron,.012);
-    for(const s of [-1,1]){cylinder(g,.032,.048,[.038,.203,s*.095],M.rubber,'y',28);hardware(g,[.038,.231,s*.095]);}
-  },{page:'gearbox_suspension',direction:[0,-.8,0]});
-  for(const [name,x,r]of [['flywheel',.742,.138],['clutch-disc',.710,.114],['pressure-plate',.672,.130]])add('e36gearbox:'+name,name.replaceAll('-',' '),transmission,['transmission'],g=>{
-    ring(g,r,.024,name==='clutch-disc'?.010:.024,[x,.329,0],name==='clutch-disc'?M.iron:M.machined,'x',64);
-    if(name==='pressure-plate')for(let i=0;i<18;i++){const a=i*Math.PI*2/18;link(g,[x-.015,.329+.034*Math.sin(a),.034*Math.cos(a)],[x-.022,.329+.085*Math.sin(a),.085*Math.cos(a)],.003,M.machined);}
-  },{page:'clutch',internal:true,direction:[.20,-.35,.2]});
-  for(const [name,y,z]of [['input-shaft',.320,0],['countershaft',.259,.047]])add('e36gearbox:'+name,name.replaceAll('-',' '),transmission,['manual-gearbox'],g=>{
-    cylinder(g,.014,.44,[.310,y,z],M.machined,'x',32);
-    for(let i=0;i<5;i++)gear(g,.027+(name==='countershaft'?4-i:i)*.006,.024,[.11+i*.065,y,z]);
-  },{page:name==='input-shaft'?'drive_shaft_output_shaft_s5d':'countershaft_reverse_gear_s5d',internal:true,direction:[0,-.45,z===0?-.25:.25]});
+  buildE36ManualGearbox(add,transmission,M);
   add('e36driveshaft:shaft','Two-piece propeller shaft and universal joint',drivetrain,['driveshaft'],g=>{
-    for(const [a,b]of [[-.09,-.51],[-.59,-1.14]])cylinder(g,.027,Math.abs(a-b),[(a+b)/2,.303,0],M.iron,'x',36);
-    for(const x of [-.06,-.55,-1.15]){ring(g,.048,.022,.021,[x,.303,0],M.machined,'x',36);link(g,[x,.27,-.025],[x,.34,.025],.009,M.machined);}
+    cylinder(g,.027,.42,[-.30,.303,0],M.iron,'x',36);
+    tube(g,[[-.59,.303,0],[-1.14,.286,0]],.027,M.iron);
+    ring(g,.048,.022,.018,[-.083,.303,0],M.machined,'x',36);
+    for(const [x,y]of [[-.55,.303],[-1.15,.286]]){ring(g,.048,.022,.021,[x,y,0],M.machined,'x',36);link(g,[x,y-.034,-.025],[x,y+.034,.025],.009,M.machined);}
   },{page:'drive_shaft',direction:[0,-.9,0]});
   add('e36driveshaft:center-support','Driveshaft centre support bearing and bracket',drivetrain,['driveshaft'],g=>{
     ring(g,.060,.032,.036,[-.548,.303,0],M.rubber,'x',48);ring(g,.032,.018,.031,[-.548,.303,0],M.machined,'x',40);
@@ -173,18 +153,49 @@ export async function buildE36Mechanical(add,scope){
     loft(g,[[[.805,.249,0],.145,.022],[[.858,.213,0],.145,.070],[[1.067,.213,0],.145,.070],[[1.18,.264,0],.142,.020],[[1.51,.264,0],.128,.020]],M.alloy,{sides:24,roundness:.36});
     for(let i=0;i<10;i++)box(g,[.013,.007,.254],[.84+i*.030,.148,0],M.alloy,.001);
   },{page:'oil_pan_oil_level_indicator',direction:[0,-.45,0]});
+  for(let i=0;i<4;i++)add('e36bay:pump-pulley-bolt-'+(i+1),'Water-pump pulley bolt '+(i+1),cooling,['engine','cooling','engine-bay'],g=>{
+    const a=i*Math.PI/2;hardware(g,[1.532,.464966+Math.sin(a)*.030,.0785+Math.cos(a)*.030],'x',.0055);
+  },{page:'belt_drive_water_pump_alternator',direction:[.45,.08,.10]});
+  add('e36bay:pump-seal','Water-pump O-ring',cooling,['engine','cooling','engine-bay'],g=>ring(g,.047,.043,.004,[1.413,.464966,.0785],M.rubber,'x',48),{page:'water_pump_thermostat',number:'11511711484',internal:true,direction:[.48,.08,-.12]});
   add('e36bay:radiator','Radiator core and side tanks',cooling,['cooling'],g=>{
     box(g,[.044,.414,.600],[1.810,.537,0],M.iron,.008);
     for(const s of [-1,1])box(g,[.065,.436,.054],[1.810,.537,s*.320],M.plastic,.012);
     for(let i=0;i<45;i++)box(g,[.003,.002,.573],[1.836,.340+i*.009,0],M.machined,.0004);
   },{page:'radiator_expansion_tank_frame',direction:[.85,.4,0]});
-  add('e36bay:fan-shroud','Mechanical cooling fan and shroud',cooling,['cooling'],g=>{
-    ring(g,.207,.196,.055,[1.731,.523,0],M.plastic,'x',64);cylinder(g,.072,.055,[1.731,.523,0],M.alloy,'x',48);
-    for(let i=0;i<11;i++){const a=i*Math.PI*2/11;const f=new Group();f.position.set(1.728,.523,0);f.rotation.x=a;box(f,[.018,.106,.050],[0,.140,0],M.plastic,.012);g.add(f);}
+  add('e36bay:fan-shroud','Radiator fan shroud',cooling,['cooling'],g=>{
+    ring(g,.213,.202,.055,[1.643,.464966,.0785],M.plastic,'x',64);
+    for(const s of [-1,1]){box(g,[.028,.035,.034],[1.765,.744,s*.290],M.plastic,.005);tube(g,[[1.765,.744,s*.290],[1.68,.687,s*.19],[1.643,.663,.0785+s*.070]],.012,M.plastic);}
+  },{page:'radiator_expansion_tank_frame',direction:[.45,.50,0]});
+  add('e36bay:cooling-fan','Eleven-blade mechanical cooling fan',cooling,['cooling'],g=>{
+    ring(g,.075,.035,.025,[1.643,.464966,.0785],M.plastic,'x',48);
+    for(let i=0;i<11;i++){const a=i*Math.PI*2/11;const f=new Group();f.position.set(1.640,.464966,.0785);f.rotation.x=a;box(f,[.018,.106,.050],[0,.140,0],M.plastic,.012);g.add(f);}
   },{page:'cooling_system_fan_fan_coupling',direction:[.65,.2,0]});
+  add('e36bay:fan-clutch','Viscous fan coupling and left-thread nut',cooling,['cooling'],g=>{
+    cylinder(g,.010,.034,[1.541,.464966,.0785],M.machined,'x',24);
+    cylinder(g,.069,.040,[1.609,.464966,.0785],M.alloy,'x',48);
+    for(let i=0;i<36;i++){const a=i*Math.PI*2/36;box(g,[.008,.024,.003],[1.588,.464966+Math.cos(a)*.048,.0785+Math.sin(a)*.048],M.alloy,.0005).rotation.x=a;}
+    cylinder(g,.0185,.018,[1.558,.464966,.0785],M.machined,'x',6);
+  },{page:'cooling_system_fan_fan_coupling',direction:[.65,.12,0]});
   add('e36bay:airbox','Intake silencer and air filter housing',cooling,['engine-bay'],g=>{
-    box(g,[.31,.192,.257],[1.390,.662,-.479],M.plastic,.019);box(g,[.329,.031,.271],[1.39,.771,-.479],M.plastic,.012);
+    box(g,[.31,.012,.257],[1.390,.572,-.479],M.plastic,.009);
+    for(const z of [-.601,-.357])box(g,[.31,.178,.012],[1.390,.662,z],M.plastic,.007);
+    for(const x of [1.241,1.539])box(g,[.012,.178,.257],[x,.662,-.479],M.plastic,.007);
+  },{page:'intake_silencer_filter_cartridge',direction:[.3,.3,-.4]});
+  add('e36bay:airbox-lid','Ribbed air-cleaner lid',cooling,['engine-bay'],g=>{
+    box(g,[.329,.031,.271],[1.39,.771,-.479],M.plastic,.012);
     for(let i=0;i<13;i++)box(g,[.282,.004,.004],[1.39,.789,-.596+i*.019],M.plastic,.001);
+  },{page:'intake_silencer_filter_cartridge',direction:[.3,.65,-.4]});
+  add('e36bay:air-filter','Pleated air-filter element',cooling,['engine-bay'],g=>{
+    const paper=new MeshStandardMaterial({name:'E36_Air_Filter_Paper',color:0xc8ba8b,roughness:1});
+    for(const z of [-.596,-.362])box(g,[.294,.018,.008],[1.39,.743,z],M.rubber,.003);
+    for(const x of [1.247,1.533])box(g,[.008,.018,.235],[x,.743,-.479],M.rubber,.003);
+    for(let i=0;i<44;i++)box(g,[.003,.020,.225],[1.253+i*.0064,.739,-.479],paper,.0005);
+  },{page:'intake_silencer_filter_cartridge',internal:true,direction:[.1,.80,-.25]});
+  for(let i=0;i<2;i++)add('e36bay:airbox-clip-'+(i+1),'Air-cleaner spring clip '+(i+1),cooling,['engine-bay'],g=>{
+    const x=1.39,z=i?-.615:-.343;
+    tube(g,[[x-.011,.743,z],[x-.011,.785,z],[x+.011,.785,z],[x+.011,.743,z]],.0019,M.machined);
+  },{page:'intake_silencer_filter_cartridge',number:'13711707044',direction:[.25,.4,i%2?-.5:.2]});
+  add('e36bay:airbox-outlet','Airflow meter connection and intake duct',cooling,['engine-bay'],g=>{
     tube(g,[[1.42,.724,-.479],[1.23,.720,-.424],[1.10,.715,-.292]],.042,M.rubber);
   },{page:'intake_silencer_filter_cartridge',direction:[.3,.55,-.4]});
   add('e36bay:washer-tank','Washer fluid tank, cap and pump',cooling,['engine-bay'],g=>{

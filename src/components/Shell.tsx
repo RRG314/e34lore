@@ -87,7 +87,7 @@ function Site({
         Skip to content
       </DocumentLink>
       <div className="masthead">
-        <span>{sharedSection && vehicleSeriesEnabled ? "BMW E30 & E34 LORE" : "BMW " + series.toUpperCase() + " TECHNICAL REFERENCE"}</span>
+        <span>{sharedSection && vehicleSeriesEnabled ? "BMW TECHNICAL COMMUNITY" : "BMW " + series.toUpperCase() + " TECHNICAL REFERENCE"}</span>
         <DocumentLink href="/manual">
           Service manual
           <ArrowUpRight size={12} />

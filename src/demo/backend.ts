@@ -13,7 +13,7 @@ const tables: Record<string, object[]> = {
 const referenceTables = new Set(["catalog_inventory", "assemblies", "parts", "part_assembly_positions", "technical_drawings"]);
 const searches = new Set(["catalog_search_parts", "catalog_find_parts", "catalog_find_series_parts"]);
 const emptyQueries = new Set([
-  "approved_part_photos", "browse_community", "browse_garage_entries",
+  "approved_part_photos", "browse_community", "browse_series_community", "browse_garage_entries",
   "public_advertisements", "public_affiliate_offers", "public_affiliate_retailers",
 ]);
 

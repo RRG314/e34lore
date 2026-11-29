@@ -21,10 +21,10 @@ export function buildReview(command) {
   const e30ReleaseFile = path.resolve("work/e30/release.json");
   const e30ArchivesFile = path.resolve("work/e30/releases.json");
   const e30ReferenceModule = "\0local-e30-reference";
-  const fixtureOrigin = new URL(JSON.parse(fs.readFileSync(filename, "utf8")).url).origin;
+  const fixtureUrl = new URL(JSON.parse(fs.readFileSync(filename, "utf8")).url),fixtureOrigin=fixtureUrl.origin;
   const lanHosts = new Set(Object.values(networkInterfaces()).flat()
     .filter(address => address.family === "IPv4" && !address.internal)
-    .map(address => address.address + ":3012"));
+    .map(address => address.address + (fixtureUrl.port?":"+fixtureUrl.port:"")));
   return {
     name: "e34-disposable-build-review",
     enforce: "pre",
@@ -124,6 +124,7 @@ export function buildReview(command) {
     },
     config() {
       return {
+        define: { "import.meta.env.E34_E30_BUILD": "true" },
         server: {
           fs:{deny:['**/docs/**']},
           proxy: {

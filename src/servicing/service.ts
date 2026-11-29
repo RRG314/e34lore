@@ -1,7 +1,8 @@
-import { manualGuides, type ManualGuide } from '../data/manual';
+import { type ManualGuide } from '../data/manual';
 import { guideRevision } from '../domain/walkthrough';
 import { repairPlan, type RepairOperation } from '../repair/plan';
-import { e30Guides } from '../series/e30-repairs';
+import { guidesForSeries } from '../repair/library';
+import { seriesForModel } from '../series/registry';
 import type { Vehicle } from '../data/catalog';
 export type ToolCategory='essential'|'special'|'measuring'|'safety'|'consumable'|'optional'|'reference';
 export type ToolRequirement={id:string;name:string;category:ToolCategory;operations:string[];stepNumbers?:number[];source:string;specification:string|null};
@@ -52,7 +53,7 @@ export function prerequisites(operationId:string,operations:readonly RepairOpera
  visit(operationId);return operations.filter(op=>included.has(op.id));
 }
 export function serviceGuide(slug:string,revision?:string){
- const guide=(slug.startsWith('e30-') ? e30Guides : manualGuides).find(g=>g.slug===slug);
+ const guide=guidesForSeries(seriesForModel(slug)).find(g=>g.slug===slug);
  const current=guideRevision(slug);
  if(!guide||!current||(revision&&revision!==current.revision))return null;
  return {guide,revision:current.revision,tools:toolList(guide),operations:slug===repairPlan.guide?repairPlan.operations:[]};
