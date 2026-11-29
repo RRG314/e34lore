@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 1,
+  "reference": "e36-325i-coupe-manual",
+  "units": "mm",
+  "dimensions": "data/digital-twin/e36-325i-dimensions.json",
+  "document": "work/e36/cad/body-structure.FCStd",
+  "scope": "Cabin perimeter component sources. The floor, rear side frames, skin panels and mounting reinforcements are separate assemblies.",
+  "evidence": {
+    "coordinateBasis": "Published axle spacing and coupe envelope",
+    "shapeBasis": "Photo-matched to coupe body and cabin references; not manufacturing drawings",
+    "sectionBasis": "Formed-sheet visual construction; wall thickness, flange widths and section depths require measurement",
+    "sources": [
+      "https://historicdb.fia.com/sites/default/files/car_attachment/1731517801/homologation_form_number_5454_group_a.pdf",
+      "https://manuals.sucatisse.com/e36/400/400-2",
+      "https://www.bmwpartsdeal.com/parts-list/1995-bmw-325is-coupe_e36/bodywork/single_components_for_body_side_frame.html",
+      "https://www.bmwpartsdeal.com/parts-list/1995-bmw-325is-coupe_e36/bodywork/roof.html",
+      "https://bringatrailer.com/listing/1995-bmw-325is-18/",
+      "https://bringatrailer.com/listing/1995-bmw-325is-15/"
+    ],
+    "unresolved": [
+      "OEM section contours and sheet thicknesses",
+      "Spot-weld locations, hole centres and local reinforcements",
+      "Installed fit to the replacement floor, rear side frames and closure assemblies"
+    ]
+  },
+  "stationFields": ["x", "y", "z", "width", "depth", "flange", "wall"],
+  "parts": [
+    {
+      "id": "e36structure:lower-a-rocker",
+      "object": "LowerARocker",
+      "name": "Lower A-pillar and rocker",
+      "sides": ["left", "right"],
+      "catalog": {"assembly": "Single Components For Body-Side Frame", "position": "01", "left": "41008209929", "right": "41008209930"},
+      "stations": [
+        [-1190, 315, 770, 100, 38, 16, 1.2],
+        [-980, 308, 778, 106, 40, 16, 1.2],
+        [-650, 303, 780, 110, 40, 16, 1.2],
+        [200, 303, 780, 110, 40, 16, 1.2],
+        [475, 315, 772, 106, 38, 16, 1.2],
+        [563, 353, 762, 100, 36, 15, 1.2],
+        [612, 431, 751, 90, 34, 14, 1.2],
+        [632, 650, 731, 76, 32, 12, 1.2],
+        [650, 900, 710, 68, 30, 12, 1.2]
+      ],
+      "endTangent": [-0.5, 0.866025404, -0.08],
+      "lofts": [[0, 1, 2, 3, 4], [4, 5, 6], [6, 7, 8]],
+      "color": [0.49, 0.56, 0.62]
+    },
+    {
+      "id": "e36structure:upper-a-roof-rail",
+      "object": "UpperARoofRail",
+      "name": "Upper A-pillar and roof rail",
+      "sides": ["left", "right"],
+      "catalog": {"assembly": "Single Components For Body-Side Frame", "position": "03", "left": "41008151923", "right": "41008151924"},
+      "stations": [
+        [650, 900, 710, 68, 30, 12, 1.2],
+        [588, 986, 674, 64, 30, 12, 1.2],
+        [413, 1104, 610, 58, 29, 11, 1.2],
+        [241, 1229, 554, 52, 28, 10, 1.2],
+        [110, 1318, 524, 48, 28, 10, 1.2],
+        [-130, 1331, 513, 44, 27, 9, 1.2],
+        [-650, 1325, 516, 44, 27, 9, 1.2],
+        [-1090, 1306, 534, 46, 28, 10, 1.2]
+      ],
+      "startTangent": [-0.5, 0.866025404, -0.08],
+      "lofts": [[0, 1, 2, 3, 4], [4, 5, 6, 7]],
+      "color": [0.61, 0.67, 0.72]
+    },
+    {
+      "id": "e36structure:inner-sill",
+      "object": "InnerSill",
+      "name": "Inner sill reinforcement",
+      "sides": ["left", "right"],
+      "catalog": {"assembly": "Single Components For Body-Side Frame", "position": "09", "left": "41128153759", "right": "41128153760"},
+      "stations": [
+        [-1150, 316, 730, 76, 20, 12, 1.2],
+        [-980, 308, 737, 82, 22, 12, 1.2],
+        [-650, 303, 739, 84, 22, 12, 1.2],
+        [200, 303, 739, 84, 22, 12, 1.2],
+        [475, 315, 733, 80, 20, 12, 1.2]
+      ],
+      "color": [0.69, 0.63, 0.49]
+    },
+    {
+      "id": "e36structure:windshield-header",
+      "object": "WindshieldHeader",
+      "name": "Windshield header",
+      "sides": ["centre"],
+      "catalog": {"assembly": "Roof", "position": "05", "identityStatus": "Assembly locator; exact production variant unresolved"},
+      "sectionAxis": [0, -1, 0],
+      "stations": [
+        [110, 1318, -524, 48, 23, 10, 1.2],
+        [131, 1334, -410, 52, 23, 10, 1.2],
+        [151, 1345, -205, 56, 23, 10, 1.2],
+        [158, 1349, 0, 58, 23, 10, 1.2],
+        [151, 1345, 205, 56, 23, 10, 1.2],
+        [131, 1334, 410, 52, 23, 10, 1.2],
+        [110, 1318, 524, 48, 23, 10, 1.2]
+      ],
+      "color": [0.61, 0.67, 0.72]
+    },
+    {
+      "id": "e36structure:rear-window-upper",
+      "object": "RearWindowUpper",
+      "name": "Rear window upper frame",
+      "sides": ["centre"],
+      "catalog": {"assembly": "Roof", "position": "02", "centre": "41328151465"},
+      "sectionAxis": [0, -1, 0],
+      "stations": [
+        [-1090, 1306, -534, 46, 25, 10, 1.2],
+        [-1152, 1322, -410, 52, 25, 10, 1.2],
+        [-1203, 1332, -205, 58, 25, 10, 1.2],
+        [-1220, 1335, 0, 60, 25, 10, 1.2],
+        [-1203, 1332, 205, 58, 25, 10, 1.2],
+        [-1152, 1322, 410, 52, 25, 10, 1.2],
+        [-1090, 1306, 534, 46, 25, 10, 1.2]
+      ],
+      "color": [0.61, 0.67, 0.72]
+    },
+    {
+      "id": "e36structure:rear-window-lower",
+      "object": "RearWindowLower",
+      "name": "Rear window lower frame",
+      "sides": ["centre"],
+      "catalog": {"assembly": "Roof", "position": "04", "centre": "41328153262"},
+      "sectionAxis": [0, -1, 0],
+      "stations": [
+        [-1645, 956, -710, 60, 27, 12, 1.2],
+        [-1671, 969, -530, 67, 27, 12, 1.2],
+        [-1690, 979, -265, 72, 27, 12, 1.2],
+        [-1695, 982, 0, 74, 27, 12, 1.2],
+        [-1690, 979, 265, 72, 27, 12, 1.2],
+        [-1671, 969, 530, 67, 27, 12, 1.2],
+        [-1645, 956, 710, 60, 27, 12, 1.2]
+      ],
+      "color": [0.49, 0.56, 0.62]
+    },
+    {
+      "id": "e36structure:roof-bow",
+      "object": "RoofBow",
+      "name": "Rear roof bow",
+      "sides": ["centre"],
+      "catalog": {"assembly": "Roof", "position": "03", "centre": "41321977910"},
+      "sectionAxis": [0, -1, 0],
+      "stations": [
+        [-900, 1314, -526, 36, 19, 8, 1.0],
+        [-900, 1331, -400, 40, 19, 8, 1.0],
+        [-900, 1345, -200, 44, 19, 8, 1.0],
+        [-900, 1350, 0, 44, 19, 8, 1.0],
+        [-900, 1345, 200, 44, 19, 8, 1.0],
+        [-900, 1331, 400, 40, 19, 8, 1.0],
+        [-900, 1314, 526, 36, 19, 8, 1.0]
+      ],
+      "color": [0.69, 0.63, 0.49]
+    }
+  ],
+  "interfaces": [
+    {"id": "left-a-pillar-section", "first": "e36structure:lower-a-rocker:left", "firstStation": -1, "second": "e36structure:upper-a-roof-rail:left", "secondStation": 0, "type": "shared-section", "toleranceMm": 0.001},
+    {"id": "right-a-pillar-section", "first": "e36structure:lower-a-rocker:right", "firstStation": -1, "second": "e36structure:upper-a-roof-rail:right", "secondStation": 0, "type": "shared-section", "toleranceMm": 0.001}
+  ],
+  "acceptance": {
+    "topology": "Each physical component must be a valid single solid with fully constrained source profiles",
+    "interfaces": "Shared sections must meet without a gap or duplicate installed transform",
+    "visual": "Review each component, both sides of the assembly, section views and neighboring installed surfaces",
+    "runtimeReplacementApproved": false
+  }
+}

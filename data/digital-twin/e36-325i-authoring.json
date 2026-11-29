@@ -11,6 +11,15 @@
     "steering": "LHD"
   },
   "dimensions": "data/digital-twin/e36-325i-dimensions.json",
+  "sourceAssemblies": [
+    {
+      "id": "e36-cabin-perimeter",
+      "definition": "data/digital-twin/e36-325i-structure.json",
+      "document": "work/e36/cad/body-structure.FCStd",
+      "generator": "tools/generations/build-e36-325i-structure.py",
+      "stage": 1
+    }
+  ],
   "scope": "All physical assemblies and hardware for the selected configuration. Catalog alternatives retain their production and equipment conditions; an unrepresented option is not automatically a missing installed part.",
   "coordinateContract": {
     "cadUnits": "mm",

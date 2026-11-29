@@ -129,6 +129,15 @@ def inventory(definition, model, facts, cad_receipt):
             'editableCadInstances': sum(row['cadState'] == 'editable-cad' for row in rows),
             'replacementReady': False})
     catalog_numbers = {row['number'] for row in catalog}
+    source_assemblies = []
+    for entry in definition.get('sourceAssemblies', []):
+        checked = next((r for r in cad_receipt.get('sourceAssemblies', []) if r['id'] == entry['id']), None)
+        path, source = ROOT/entry['document'], ROOT/entry['definition']
+        current = bool(checked and path.is_file() and source.is_file()
+            and checked.get('documentSha256') == digest(path)
+            and checked.get('definitionSha256') == digest(source))
+        source_assemblies.append({**entry, 'inspectionCurrent': current,
+            'parts': checked['parts'] if current else [], 'runtimeReplacementApproved': False})
     summary = {'renderableInstances': len(parts), 'cadMasterDefinitions': len(cad),
         'cadMappedInstances': sum(row['cadMaster'] is not None for row in parts),
         'editableCadMasters': sum(row['state'] == 'editable-cad' for row in cad.values()),
@@ -138,9 +147,10 @@ def inventory(definition, model, facts, cad_receipt):
         'catalogPositions': len(catalog), 'catalogUniqueNumbers': len(catalog_numbers),
         'catalogNumbersWithExplicitModelNumber': len(catalog_numbers & represented),
         'unassignedModelInstances': sum(row['owner'] is None for row in parts),
+        'editableSourceAssemblyParts': sum(p['editableFeatureHistory'] for a in source_assemblies for p in a['parts']),
         'construction': dict(Counter(row['construction'] for row in parts))}
     return {'schemaVersion': 1, 'reference': model['id'], 'revision': model['revision'],
-        'summary': summary, 'assemblies': groups, 'masters': list(cad.values()),
+        'summary': summary, 'assemblies': groups, 'masters': list(cad.values()), 'sourceAssemblies': source_assemblies,
         'parts': parts, 'catalog': catalog, 'stages': definition['stages'],
         'electrical': {**definition['electrical'], 'reviewState': 'harness and conductor audit required'},
         'limits': ['Renderable instances are not a count of accurately reconstructed physical parts.',
@@ -159,6 +169,8 @@ def report(data):
         f"{s['cadMappedInstances']} instances map to {s['cadMasterDefinitions']} CAD component master; "
         f"{s['editableCadMasters']} masters have an inspected editable feature history. "
         'These counts do not establish shape accuracy or completeness.', '',
+        f"{s['editableSourceAssemblyParts']} additional physical parts have inspected editable CAD sources. "
+        'They are counted separately from replacements installed in the browser vehicle.', '',
         f"The catalog contains {s['catalogAssemblies']} assemblies, {s['catalogPositions']:,} source positions "
         f"and {s['catalogUniqueNumbers']:,} different BMW numbers. The model has explicit numbers for "
         f"{s['modelUniqueExplicitNumbers']} component types. Catalog alternatives need configuration review before being treated as installed parts.", '',
