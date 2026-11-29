@@ -92,36 +92,6 @@ export function text(g,value,at,height,material){
   }
  }
 }
-function seamDepth(z){return .0045*Math.exp(-(((Math.abs(z)-.152)/.009)**2));}
-export function frontCushion(g,leather,insert,seam){
- const top=(u,v)=>{
-  const lateral=2*v-1,z=lateral*(.236-.012*Math.abs(2*u-1)**6),x=lerp(-.245,.245,u)-.016*Math.abs(lateral)**8*(2*u-1);
-  const y=.040+.048*smooth((Math.abs(lateral)-.60)/.34)-.015*Math.abs(2*u-1)**6+.010*u-seamDepth(z);
-  return[x,y,z];
- };
- patch(g,leather,top,42,36);
- const edge=t=>{const s=t*4,k=Math.min(3,Math.floor(s)),f=s-k;return k===0?top(0,f):k===1?top(f,1):k===2?top(1,1-f):top(1-f,0);};
- patch(g,leather,(u,v)=>{const[x,y,z]=edge(u);return[x*(1-.04*v),lerp(y,-.061,v),z*(1-.065*v)];},88,12);
- patch(g,leather,(u,v)=>{const[x,,z]=edge(u);return[x*.96*v,-.061,z*.935*v];},72,6);
- patch(g,insert,(u,v)=>{const p=top(.06+.88*u,.19+.62*v);return[p[0],p[1]+.001,p[2]];},38,28);
- for(const u of [.34,.68])bead(g,seam,v=>{const p=top(u,.19+.62*v);return[p[0],p[1]+.0018,p[2]];},.0008,28);
- for(const v of [.19,.81])bead(g,seam,u=>{const p=top(.045+.91*u,v);return[p[0],p[1]+.0015,p[2]];},.0010,36);
- bead(g,seam,u=>{const[x,y,z]=edge(u);return[x,y-.012,z*1.003];},.0012,88);
-}
-export function frontBackrest(g,leather,insert,seam){
- const outline=[[-.191,-.041],[-.216,-.022],[-.225,.035],[-.222,.310],[-.211,.433],[-.193,.480],[-.168,.490],[.168,.490],[.193,.480],[.211,.433],[.222,.310],[.225,.035],[.216,-.022],[.191,-.041]];
- solid(g,outline,.106,[-.014,0,0],leather,.009);
- const face=(u,v)=>{
-  const lateral=2*v-1,width=.217-.025*smooth((u-.70)/.30),z=width*lateral;
-  const roll=Math.sin(Math.PI*u)**.45*Math.cos(lateral*Math.PI/2)**.5;
-  const bolster=.043*Math.exp(-(((Math.abs(lateral)-.77)/.18)**2));
-  return[.039+roll*(.008+bolster)-seamDepth(z),lerp(-.023,.479,u),z];
- };
- patch(g,leather,face,44,48);
- patch(g,insert,(u,v)=>{const p=face(.08+.80*u,.18+.64*v);return[p[0]+.0007,p[1],p[2]];},36,30);
- for(const u of [.34,.66])bead(g,seam,v=>{const p=face(u,.18+.64*v);return[p[0]+.0013,p[1],p[2]];},.00065,28);
- for(const v of [.18,.82])bead(g,seam,u=>{const p=face(.07+.82*u,v);return[p[0]+.0012,p[1],p[2]];},.00085,36);
-}
 export function headrest(g,leather,seam){
  const outline=rect(.270,.180,.035);
  solid(g,outline,.103,[0,0,0],leather,.014);

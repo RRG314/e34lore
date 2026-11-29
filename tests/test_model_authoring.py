@@ -91,6 +91,30 @@ class ModelAuthoringTests(unittest.TestCase):
             self.assertEqual(pipeline.freecad_command(), '/Applications/FreeCAD.app/Contents/Resources/bin/freecadcmd')
         self.assertIn('.fcstd', pipeline.FORMATS)
 
+    def test_edited_definition_invalidates_an_existing_native_master_inspection(self):
+        with tempfile.TemporaryDirectory() as directory, patch.object(audit, 'ROOT', Path(directory)):
+            path = Path(directory)/'seat.FCStd'
+            path.write_bytes(b'native seat')
+            definition = {'masters': [{'id': 'seat', 'document': 'seat.FCStd',
+                                      'object': 'Cushion', 'runtimeIds': ['cushion']}]}
+            row = {'id': 'seat', 'document': 'seat.FCStd', 'object': 'Cushion',
+                   'documentSha256': audit.digest(path), 'sourceCurrent': False,
+                   'geometryValid': True, 'editableFeatureHistory': True}
+            records, _ = audit.native_records(definition, {'masters': [row]})
+            self.assertEqual(records['seat']['state'], 'not-inspected')
+            self.assertFalse(records['seat']['inspectionCurrent'])
+            source, generator = Path(directory)/'seat.json', Path(directory)/'seat.py'
+            source.write_text('{"width":480}')
+            generator.write_text('native_loft()')
+            definition['masters'][0].update({'definition':'seat.json','generator':'seat.py'})
+            row.update({'sourceCurrent':True, 'definitionSha256':audit.digest(source),
+                        'generatorSha256':audit.digest(generator)})
+            records, _ = audit.native_records(definition, {'masters': [row]})
+            self.assertTrue(records['seat']['inspectionCurrent'])
+            source.write_text('{"width":490}')
+            records, _ = audit.native_records(definition, {'masters': [row]})
+            self.assertFalse(records['seat']['inspectionCurrent'])
+
 
 if __name__ == '__main__':
     unittest.main()

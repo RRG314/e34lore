@@ -501,6 +501,181 @@
       "requiredAuthoring": "editable-cad-features",
       "evidenceDefinition": "data/digital-twin/e36-325i-dimensions.json",
       "evidenceKey": "frontDisc"
+    },
+    {
+      "id": "e36:cabin:cushion",
+      "document": "work/e36/cad/seat-console.FCStd",
+      "object": "SportCushion",
+      "runtimeIds": [
+        "e36cabin:seat-left:cushion",
+        "e36cabin:seat-right:cushion"
+      ],
+      "definition": "data/digital-twin/e36-325i-seat-console.json",
+      "generator": "tools/generations/build-e36-325i-seat-console.py",
+      "authoredBoundsMm": [
+        420.0000000000001,
+        159.62958287719727,
+        473.262488921324
+      ],
+      "dimensionToleranceMm": 0.001,
+      "shapeBasis": "Photo-matched upholstery and console contours within the cabin datums. Section coordinates are authoring dimensions, not BMW manufacturing measurements."
+    },
+    {
+      "id": "e36:cabin:thigh",
+      "document": "work/e36/cad/seat-console.FCStd",
+      "object": "ThighExtension",
+      "runtimeIds": [
+        "e36cabin:seat-left:thigh-extension",
+        "e36cabin:seat-right:thigh-extension"
+      ],
+      "definition": "data/digital-twin/e36-325i-seat-console.json",
+      "generator": "tools/generations/build-e36-325i-seat-console.py",
+      "authoredBoundsMm": [
+        117.00000000000014,
+        94.25435696621751,
+        324.94384458382814
+      ],
+      "dimensionToleranceMm": 0.001,
+      "shapeBasis": "Photo-matched upholstery and console contours within the cabin datums. Section coordinates are authoring dimensions, not BMW manufacturing measurements."
+    },
+    {
+      "id": "e36:cabin:backrest",
+      "document": "work/e36/cad/seat-console.FCStd",
+      "object": "SportBackrest",
+      "runtimeIds": [
+        "e36cabin:seat-left:backrest",
+        "e36cabin:seat-right:backrest"
+      ],
+      "definition": "data/digital-twin/e36-325i-seat-console.json",
+      "generator": "tools/generations/build-e36-325i-seat-console.py",
+      "authoredBoundsMm": [
+        183.73066548048473,
+        562.0,
+        470.30403185441287
+      ],
+      "dimensionToleranceMm": 0.001,
+      "shapeBasis": "Photo-matched upholstery and console contours within the cabin datums. Section coordinates are authoring dimensions, not BMW manufacturing measurements."
+    },
+    {
+      "id": "e36:cabin:back-cover",
+      "document": "work/e36/cad/seat-console.FCStd",
+      "object": "BackrestShell",
+      "runtimeIds": [
+        "e36cabin:seat-left:back-cover",
+        "e36cabin:seat-right:back-cover"
+      ],
+      "definition": "data/digital-twin/e36-325i-seat-console.json",
+      "generator": "tools/generations/build-e36-325i-seat-console.py",
+      "authoredBoundsMm": [
+        36.53505646846817,
+        442.0000000000001,
+        423.8105559522069
+      ],
+      "dimensionToleranceMm": 0.001,
+      "shapeBasis": "Photo-matched upholstery and console contours within the cabin datums. Section coordinates are authoring dimensions, not BMW manufacturing measurements."
+    },
+    {
+      "id": "e36:cabin:headrest",
+      "document": "work/e36/cad/seat-console.FCStd",
+      "object": "HeadRestraint",
+      "runtimeIds": [
+        "e36cabin:seat-left:headrest",
+        "e36cabin:seat-right:headrest"
+      ],
+      "definition": "data/digital-twin/e36-325i-seat-console.json",
+      "generator": "tools/generations/build-e36-325i-seat-console.py",
+      "authoredBoundsMm": [
+        105.08759813876277,
+        180.5258922385798,
+        274.0323450124464
+      ],
+      "dimensionToleranceMm": 0.001,
+      "shapeBasis": "Photo-matched upholstery and console contours within the cabin datums. Section coordinates are authoring dimensions, not BMW manufacturing measurements."
+    },
+    {
+      "id": "e36:cabin:console-front",
+      "document": "work/e36/cad/seat-console.FCStd",
+      "object": "FrontConsole",
+      "runtimeIds": [
+        "e36cabin:console"
+      ],
+      "definition": "data/digital-twin/e36-325i-seat-console.json",
+      "generator": "tools/generations/build-e36-325i-seat-console.py",
+      "authoredBoundsMm": [
+        307.0000000000001,
+        79.0,
+        298.00000000000006
+      ],
+      "dimensionToleranceMm": 0.001,
+      "shapeBasis": "Photo-matched upholstery and console contours within the cabin datums. Section coordinates are authoring dimensions, not BMW manufacturing measurements."
+    },
+    {
+      "id": "e36:cabin:console-rear",
+      "document": "work/e36/cad/seat-console.FCStd",
+      "object": "RearConsole",
+      "runtimeIds": [
+        "e36cabin:console:rear-shell"
+      ],
+      "definition": "data/digital-twin/e36-325i-seat-console.json",
+      "generator": "tools/generations/build-e36-325i-seat-console.py",
+      "authoredBoundsMm": [
+        581.0,
+        124.0,
+        250.0
+      ],
+      "dimensionToleranceMm": 0.001,
+      "shapeBasis": "Photo-matched upholstery and console contours within the cabin datums. Section coordinates are authoring dimensions, not BMW manufacturing measurements."
+    },
+    {
+      "id": "e36:cabin:shifter-surround",
+      "document": "work/e36/cad/seat-console.FCStd",
+      "object": "ShiftSurround",
+      "runtimeIds": [
+        "e36cabin:console:shift-surround"
+      ],
+      "definition": "data/digital-twin/e36-325i-seat-console.json",
+      "generator": "tools/generations/build-e36-325i-seat-console.py",
+      "authoredBoundsMm": [
+        168.0,
+        5.000000000000114,
+        150.0
+      ],
+      "dimensionToleranceMm": 0.001,
+      "shapeBasis": "Photo-matched upholstery and console contours within the cabin datums. Section coordinates are authoring dimensions, not BMW manufacturing measurements."
+    },
+    {
+      "id": "e36:cabin:cup-insert",
+      "document": "work/e36/cad/seat-console.FCStd",
+      "object": "CupHolderInsert",
+      "runtimeIds": [
+        "e36cabin:console:cup-holder"
+      ],
+      "definition": "data/digital-twin/e36-325i-seat-console.json",
+      "generator": "tools/generations/build-e36-325i-seat-console.py",
+      "authoredBoundsMm": [
+        202.0,
+        5.000000000000057,
+        75.0
+      ],
+      "dimensionToleranceMm": 0.001,
+      "shapeBasis": "Photo-matched upholstery and console contours within the cabin datums. Section coordinates are authoring dimensions, not BMW manufacturing measurements."
+    },
+    {
+      "id": "e36:cabin:armrest",
+      "document": "work/e36/cad/seat-console.FCStd",
+      "object": "ArmrestPad",
+      "runtimeIds": [
+        "e36cabin:armrest"
+      ],
+      "definition": "data/digital-twin/e36-325i-seat-console.json",
+      "generator": "tools/generations/build-e36-325i-seat-console.py",
+      "authoredBoundsMm": [
+        231.00000000000003,
+        57.69246428622192,
+        136.43643135224997
+      ],
+      "dimensionToleranceMm": 0.001,
+      "shapeBasis": "Photo-matched upholstery and console contours within the cabin datums. Section coordinates are authoring dimensions, not BMW manufacturing measurements."
     }
   ],
   "partContract": {
