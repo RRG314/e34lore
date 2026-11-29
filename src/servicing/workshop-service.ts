@@ -3,6 +3,7 @@ import {e36RepairManual,e36ElectricalManual} from '../series/e36-manual';
 import {e30Handbook} from '../series/e30-manual';
 import type {Series} from '../series/registry';
 import {e36Services} from '../digital-twin/public/e36-service';
+import {e36ChassisManuals} from '../digital-twin/public/e36-chassis-service';
 
 export type ServiceLink = {label: string; href: string};
 type ServiceJob = {
@@ -73,14 +74,17 @@ export function workshopGuide(series:Series, slug:string) {
 export function workshopPartService(series:Series,node:NodeIdentity,referenceId?:string):PartService | undefined {
   const {id}=node, e30=series==='e30';
   if(series==='e36'){
-    const jobs=Object.values(e36Services).filter(job=>job.catalogParts.includes(id)).map(job=>({
+    const jobs=Object.values(e36Services).filter(job=>job.catalogParts?.includes(id)).map(job=>({
       title:job.title,guide:job.topic,tools:[...new Set(job.steps.flatMap(step=>step.tools?[step.tools]:[]))],manual:{label:job.manuals[0].title,href:job.manuals[0].href},
     }));
     if(jobs.length)return {jobs};
-    const manual={label:'BMW 1995 325is service information',href:e36RepairManual};
-    if(/^wheel:(?:front|rear)-(?:left|right)$/.test(id))return {
-      facts:referenceId==='e36-325i-coupe-manual'?[{label:'Reference wheel',value:'7J×15 · 205/60 R15',source:{label:'1995 325is catalog',href:'https://www.bmwpartsdeal.com/parts-list/1995-bmw-325is-coupe_e36/wheels/bmw_light_alloy_wheel_cross_spoke.html'}}]:[],
-      check:placard,jobs:[{title:'Wheel and tire service',manual}],
+    if(/^e36axle:(?:front|rear)-(?:left|right):abs-(?:sensor|lead)/.test(id))return {
+      jobs:[{title:'ABS wheel-speed sensor circuit',tools:['Inspection light','Electrical test equipment specified for the selected circuit'],manual:{label:'BMW 1995 E36 ETM · 3450.0-00 · ABS',href:e36ElectricalManual.url+'#page=178'}}],
+      check:'Use the ABS circuit and connector pin tables for the installed system. Keep sensor leads clear through steering and suspension travel.',
+    };
+    if(/^wheel:(?:front|rear)-(?:left|right)(?::|$)/.test(id))return {
+      facts:referenceId==='e36-325i-coupe-manual'?[{label:'Reference wheel',value:'BMW Style 18 · 7J×15 ET47 · 205/60 R15',source:{label:'BMW Style 18 · 36111092968',href:'https://shop.bmw.co.uk/product/genuine-alloy-wheel-x1-15-round-spoke-18-rim-36-11-1-092-968'}}]:[],
+      check:placard,jobs:[{title:'Remove or install the wheel',tools:['Wheel chock, suitable jack and rated stands','Socket matching the fitted wheel-bolt heads','Calibrated torque wrench covering 75 lbf·ft (about 102 N·m)'],manual:{label:e36ChassisManuals.wheelBolts.title,href:e36ChassisManuals.wheelBolts.href}}],
     };
     if(id==='e36bay:fuse-box')return {jobs:[{title:'Identify a fuse or relay',manual:{label:e36ElectricalManual.title,href:e36ElectricalManual.url}}]};
     return undefined;

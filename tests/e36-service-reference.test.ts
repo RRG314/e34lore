@@ -8,6 +8,10 @@ import {serviceGuide} from '../src/servicing/service';
 import {workshopPartService} from '../src/servicing/workshop-service';
 import {componentCoverage} from '../src/servicing/component-coverage';
 import {communityTagsForSeries} from '../src/community/content';
+import {e36Guides} from '../src/series/e36-repairs';
+import {wiringAsset,wiringScope,wiringReferences,wiringFor} from '../src/data/wiring-routes';
+import {withWiring,wiringGeometry} from '../src/digital-twin/public/wiring-model';
+import {offsets} from '../src/digital-twin/public/layout';
 
 describe('E36 service navigation and source separation',()=>{
  it('offers E36 model and engine tags without E34-only choices',()=>{
@@ -40,18 +44,102 @@ describe('E36 service navigation and source separation',()=>{
    const final=assemblyScene({id:job.id,completed:job.steps.length});
    expect([...final.offsets.values()].every(offset=>offset.every(value=>value===0))).toBe(true);
    expect(final.openPanels).toHaveLength(0);
+   expect([...final.scaleY.values()].every(scale=>scale===1)).toBe(true);
+  }
+ });
+ it('uses one guide for each repair and keeps independent side selections',()=>{
+  expect(Object.keys(e36Services)).toHaveLength(14);
+  expect(e36Guides).toHaveLength(9);
+  expect(new Set(e36Guides.map(guide=>guide.slug)).size).toBe(e36Guides.length);
+  for(const kind of ['front-brakes','rear-brakes','front-strut','rear-shock','front-arms']){
+   const left=e36Services[`e36-left-${kind}` as keyof typeof e36Services];
+   const right=e36Services[`e36-right-${kind}` as keyof typeof e36Services];
+   expect(left.title).toBe(right.title);
+   expect(left.topic).toBe(right.topic);
+   expect(left.steps.map(step=>step.action)).toEqual(right.steps.map(step=>step.action));
   }
  });
 });
 
 const receiptFile='work/e36/model/review.json';
 const receipt=existsSync(receiptFile)?JSON.parse(readFileSync(receiptFile,'utf8')):null;
-describe.skipIf(!receipt||receipt.release.revision<30)('E36 generated model integration',()=>{
+describe.skipIf(!receipt||receipt.release.revision<43)('E36 generated model integration',()=>{
  const model=receipt?parseReference(JSON.parse(readFileSync('work/e36/model'+receipt.release.manifestUrl,'utf8'))):null!;
  it('offers all registered repairs only with their modeled access parts',()=>{
   expect(availableAssemblyServices(model).map(job=>job.id).sort()).toEqual(Object.keys(e36Services).sort());
   const pump=model.nodes.find(node=>node.id==='m50:water-pump')!;
   expect(componentCoverage(pump,model.catalog?.bindings[pump.id],{id:model.id,revision:model.revision}).authoredRepairGuides).toBe(1);
+  expect(availableAssemblyServices({...model,revision:42}).some(job=>job.id==='e36-left-front-strut')).toBe(false);
+  const missing={...model,nodes:model.nodes.filter(node=>node.id!=='e36bay:fan-screw-1')};
+  expect(availableAssemblyServices(missing).some(job=>job.id==='e36-water-pump')).toBe(false);
+ });
+ it('separates the verified Style 18 wheels, tires and five bolts at every corner',()=>{
+  for(const axle of ['front','rear'])for(const side of ['left','right']){
+   const root=`wheel:${axle}-${side}`,rim=model.nodes.find(node=>node.id===root)!;
+   expect(rim.oem).toBe('36111092968');
+   expect(model.nodes.filter(node=>node.id.startsWith(root+':bolt-'))).toHaveLength(5);
+   const tire=model.nodes.find(node=>node.id===root+':tire')!;
+   expect(tire.parentId).toBe(root);
+   expect(Math.abs(tire.bounds!.max[1]-tire.bounds!.min[1]-.627)).toBeLessThan(.002);
+   expect(model.nodes.find(node=>node.id===root+':center-cap')?.assetId).toBe(rim.assetId);
+  }
+ });
+ it('provides separately selectable column shells and suspension mounting hardware',()=>{
+  const node=(id:string)=>model.nodes.find(node=>node.id===id)!;
+  expect(node('e36cabin:column-trim-upper').oem).toBe('32311093251');
+  expect(node('e36cabin:column-trim-lower').oem).toBe('32311093274');
+  expect(model.nodes.filter(n=>/^e36cabin:column-trim-clip-/.test(n.id))).toHaveLength(3);
+  expect(model.nodes.filter(n=>/^e36cabin:column-bracket:bolt-/.test(n.id))).toHaveLength(2);
+  for(const side of ['left','right']){
+   expect(model.nodes.filter(n=>n.id.startsWith(`e36axle:front-${side}:top-nut-`))).toHaveLength(3);
+   expect(model.nodes.filter(n=>n.id.startsWith(`e36axle:rear-${side}:shock-top-nut-`))).toHaveLength(2);
+   expect(node(`e36axle:front-${side}:rod-washer`).oem).toBe('31336776760');
+   const spring=node(`e36axle:front-${side}:spring`);
+   expect(spring.matrix[13]).toBeGreaterThan(.50);
+   expect(spring.matrix[13]).toBeLessThan(.60);
+   expect(spring.bounds!.min[1]).toBeGreaterThan(-.01);
+   expect(spring.bounds!.max[1]).toBeLessThan(.21);
+   expect(Math.abs(spring.matrix[4])).toBeGreaterThan(.1);
+   expect(node(`e36axle:rear-${side}:shock-tower`).assetId).toBeTruthy();
+   expect(node(`e36axle:front-${side}:abs-sensor`).oem).toBe('34521163027');
+   expect(node(`e36axle:rear-${side}:abs-sensor`).oem).toBe('34521163028');
+  }
+ });
+ it('keeps the fan hardware and trunk-trim retainers with their removed assemblies',()=>{
+  const fan=assemblyScene({id:'e36-water-pump',completed:2});
+  for(let i=1;i<=3;i++){
+   expect(fan.offsets.get('e36bay:fan-screw-'+i)).toEqual(fan.offsets.get('e36bay:cooling-fan'));
+   expect(fan.offsets.get('e36bay:fan-washer-'+i)).toEqual(fan.offsets.get('e36bay:cooling-fan'));
+  }
+  const trunk=assemblyScene({id:'e36-left-rear-shock',completed:1});
+  expect(trunk.offsets.get('e36luggage:side-trim-left:rivet')).toEqual(trunk.offsets.get('e36luggage:side-trim-left'));
+  expect(model.nodes.filter(n=>/^e36gearbox:case-bolt-/.test(n.id))).toHaveLength(9);
+ });
+ it('connects and independently isolates E36 harness branches with removable sleeves',()=>{
+  expect(wiringFor(model)).toBe(wiringReferences.e36);
+  const wired=withWiring(model),view={...defaultView(),scope:wiringScope,shell:'hidden' as const};
+  const parts=visibleNodes(wired,view);
+  expect(wiringReferences.e36.routes).toHaveLength(31);
+  expect(parts).toHaveLength(62);
+  expect(parts.every(node=>node.assetId===wiringAsset)).toBe(true);
+  const half=offsets(wired,{...view,explosion:2});
+  for(const node of parts){const geometry=wiringGeometry(wired,node.id)!;
+   expect(geometry.points.length).toBeGreaterThan(1);
+   expect(half.get(node.id)?.every(Number.isFinite)).toBe(true);
+   if(geometry.sleeve)expect(half.get(node.id)).not.toEqual([0,0,0]);
+   else expect(half.get(node.id)).toEqual([0,0,0]);
+  }
+  const routes=wiringReferences.e36.routes,get=(id:string)=>routes.find(route=>route.id===id)!.points;
+  expect(get('front-body')[0]).toEqual(get('dashboard')[0]);
+  expect(get('right-sill')[0]).toEqual(get('dashboard').at(-1));
+  expect(get('left-sill')[0]).toEqual(get('dashboard')[1]);
+  expect(get('right-sill').at(-1)).toEqual(get('rear-lamps').at(-1));
+  for(let i=1;i<=6;i++)for(const [kind,junction]of [['injector',[.81,.62,.03]],['coil',[.78,.66,.25]]] as const){
+   expect(get(kind+'-'+i)[0]).toEqual(junction);
+   expect(get('engine-main')).toContainEqual(junction);
+  }
+  const single=visibleNodes(wired,{...view,scope:'wiring:engine-main'});
+  expect(single.map(node=>node.id)).toEqual(['wiring:engine-main','wiring:engine-main:sleeve']);
  });
  it('moves glove-box hardware with the lid and retains its part record',()=>{
   const opened=toggleOpening(model,defaultView(),'e36cabin:glovebox');
@@ -69,7 +157,8 @@ describe.skipIf(!receipt||receipt.release.revision<30)('E36 generated model inte
   const nodes=visibleNodes(model,{...defaultView(),scope:'system:door-trim-front-left',internals:true});
   expect(nodes.some(node=>node.id==='e36body:door-left:regulator')).toBe(true);
   expect(nodes.some(node=>node.id==='e36body:door-left:door-card')).toBe(false);
-  expect(model.nodes.filter(node=>/^e36cabin:pillar-lining-/.test(node.id)&&node.assetId)).toHaveLength(6);
+  expect(model.nodes.filter(node=>/^e36cabin:pillar-lining-(?:a|c|rail)-(?:left|right)$/.test(node.id)&&node.assetId)).toHaveLength(6);
+  expect(model.nodes.filter(node=>/^e36cabin:pillar-lining-a-(?:left|right):clip-/.test(node.id)&&node.assetId)).toHaveLength(6);
   expect(model.nodes.filter(node=>/^e36cabin:grab-handle-.*:screw-/.test(node.id)&&node.assetId)).toHaveLength(6);
  });
  it('keeps selector-fork information separate from clutch service and reaches the clutch with the input shaft',()=>{

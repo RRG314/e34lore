@@ -85,7 +85,7 @@ export function buildReview(command) {
       // Source photos/manuals, editor files and arbitrary paths stay inaccessible.
       server.middlewares.use((req,res,next)=>{
         const url=new URL(req.url||'/', 'http://localhost').pathname;
-        if (url === "/brand/e30-grille.svg" || /^\/catalog\/workshop\/e30-325i-(?:sedan-1989|coupe-1991)\/r[1-9]\d{3}\/[a-f0-9]{64}\.json$/.test(url) || /^\/models\/e30-lore\/(?:r[1-9]\d{3}|exterior-r1)\/(?:manifest\.)?[a-f0-9]{64}\.(?:json|glb)$/.test(url)) {
+        if (/^\/catalog\/workshop\/e30-325i-(?:sedan-1989|coupe-1991)\/r[1-9]\d{3}\/[a-f0-9]{64}\.json$/.test(url) || /^\/models\/e30-lore\/(?:r[1-9]\d{3}|exterior-r1)\/(?:manifest\.)?[a-f0-9]{64}\.(?:json|glb)$/.test(url)) {
           if (!["GET","HEAD"].includes(req.method)) {res.writeHead(405).end();return;}
           try {
             const bytes=fs.readFileSync(e30Root+url);

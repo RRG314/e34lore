@@ -1,4 +1,4 @@
-import {MeshStandardMaterial,MeshPhysicalMaterial,DoubleSide} from 'three';
+import {MeshStandardMaterial,MeshPhysicalMaterial,DoubleSide,CatmullRomCurve3,Vector3} from 'three';
 import {patch,bead,lerp,smooth} from '../geometry/vehicle-surfaces.mjs';
 import {box,cylinder,ring,tube,lathe} from '../geometry/525i-visual-details.mjs';
 import {bodyMaterials as B,sideWidth,roofPoint,windshieldBase} from './e36-325i-body.mjs';
@@ -63,6 +63,23 @@ export function buildE36Cabin(add,scope){
  const cabin=scope('cabin','Cabin and interior trim',['interior']);
  const cockpit=scope('cockpit','Dashboard, steering and controls',['interior','steering'],cabin);
  const console=scope('console','Centre console and gearshift',['interior'],cabin);
+ for(const [side,s]of [['left',-1],['right',1]]){
+  const id='e36cabin:pillar-lining-a-'+side,curve=new CatmullRomCurve3(fit.aPillar.path.map(([x,y,z])=>new Vector3(x,y,s*z)),false,'centripetal');
+  const point=(u,v,depth=0)=>{
+   const p=curve.getPoint(u),t=curve.getTangent(u),across=new Vector3(t.y,-t.x,0).normalize();
+   const width=fit.aPillar.width*(.78+.22*Math.sin(Math.PI*u));
+   p.addScaledVector(across,(v-.5)*width);p.z-=s*(.004*Math.sin(Math.PI*v)+depth);return p.toArray();
+  };
+  add(id,side+' formed A-pillar trim',cabin,['interior'],g=>{
+   for(const depth of [0,fit.aPillar.thickness])patch(g,M.headliner,(u,v)=>point(u,v,depth),64,16);
+   for(const v of [0,1])bead(g,M.edge,u=>point(u,v,.001),.0013,64);
+  },{page:'covering_column_center',cabin:true,direction:[-.08,-.20,-s*.22]});
+  for(let i=0;i<3;i++)add(id+':clip-'+(i+1),side+' A-pillar trim spring clip '+(i+1),id,['interior'],g=>{
+   const at=curve.getPoint(.18+i*.30);at.z+=s*.005;
+   box(g,[.018,.012,.003],at.toArray(),M.metal,.001);
+   for(const y of [-.005,.005])box(g,[.014,.002,.007],[at.x,at.y+y,at.z+s*.003],M.metal,.001);
+  },{page:'covering_column_center',behindTrim:true,direction:[-.08,-.12,-s*.30]});
+ }
  add('e36cabin:floor','Floor pan, transmission tunnel and footwells',cabin,['body'],g=>{
   patch(g,B.paint,(u,v)=>{const x=lerp(-1.525,.635,u),z=lerp(-.710,.710,v);return[x,carpetHeight(x,z)-.028,z];},88,26);
   patch(g,B.paint,(u,v)=>{const a=v*Math.PI;return[lerp(-1.53,.72,u),.222+.147*Math.sin(a),.172*Math.cos(a)];},40,26);
@@ -101,14 +118,22 @@ export function buildE36Cabin(add,scope){
   patch(g,M.plastic,(u,v)=>[lerp(.285,.623,u),.515,lerp(-.748,-.157,v)],28,22);
   solid(g,rect(.095,.030,.005),.012,[.263,.580,-.661],M.edge);
  },{page:'trim_panel_leg_room',cabin:true,direction:[-.22,-.16,-.1]});
- add('e36cabin:steering-column','Steering column, shaft and lower shroud',cockpit,['interior','steering'],g=>{
+ add('e36cabin:steering-column','Steering-column shaft and support tube',cockpit,['interior','steering'],g=>{
   rod(g,[.110,.740,-.385],[.540,.562,-.385],.013,M.metal,24);
+  rod(g,[.155,.721,-.385],[.397,.620,-.385],.023,M.metal,32);
+ },{page:'fixed_steering_column_tube',behindTrim:true,direction:[.05,-.24,0]});
+ for(const [part,s,number]of [['upper',1,'32311093251'],['lower',-1,'32311093274']])add('e36cabin:column-trim-'+part,part+' steering-column trim shell','e36cabin:steering-column',['interior','steering'],g=>{
   const shell=placed(g,[.225,.691,-.385],radians(-23));
-  solid(shell,rect(.121,.105,.023),.245,[0,0,0],M.plastic,.003);
+  for(const depth of [0,.003])patch(shell,M.plastic,(u,v)=>{const x=lerp(-.122,.122,u),a=v*Math.PI,w=.055+.005*Math.sin(u*Math.PI),h=.046+.005*Math.sin(u*Math.PI);return[x,s*Math.sin(a)*(h-depth),Math.cos(a)*(w-depth)];},36,28);
+  for(const edge of [-1,1])patch(shell,M.plastic,(u,v)=>{const a=u*Math.PI,w=.055,h=.046;return[edge*.122,s*Math.sin(a)*(h-v*.003),Math.cos(a)*(w-v*.003)];},28,4);
+  for(const z of [-.055,.055])bead(shell,M.edge,t=>[lerp(-.122,.122,t),s*.0005,z],.0007,32);
+ },{page:'fixed_steering_column_tube',number,cabin:true,direction:[0,s*.22,0]});
+ add('e36cabin:column-lock','Steering lock and ignition cylinder','e36cabin:steering-column',['interior','steering'],g=>{
+  box(g,[.050,.043,.030],[.253,.687,-.327],M.metal,.008);
   cylinder(g,.024,.026,[.253,.687,-.307],M.edge,'z',32);
   cylinder(g,.017,.004,[.253,.687,-.292],M.metal,'z',32);
   box(g,[.013,.002,.002],[.253,.687,-.289],M.edge,0);
- },{page:'steering_column',cabin:true,direction:[.05,-.24,0]});
+ },{page:'steering_lock_ignition_switch',cabin:true,direction:[.05,-.12,.22]});
  add('e36cabin:steering-wheel','Four-spoke leather steering wheel',cockpit,['interior','steering'],g=>{
   const w=placed(g,wheel.center,radians(wheel.tiltDegrees));
   torus(w,wheel.outerRadius-wheel.rimRadius,wheel.rimRadius,[0,0,0],M.leather);
@@ -127,7 +152,7 @@ export function buildE36Cabin(add,scope){
   for(let quadrant=0;quadrant<4;quadrant++)patch(w,quadrant%2?M.blue:M.white,(u,v)=>{const a=(quadrant+u)*Math.PI/2,r=.0135*v;return[-.059,.023+Math.sin(a)*r,Math.cos(a)*r];},12,5);
   text(w,'BMW',[-.059,.039,0],.0047,M.white);
  },{page:'steering_wheel_airbag',cabin:true,direction:[-.61,.10,-.07]});
- for(const s of [-1,1])add('e36cabin:column-stalk-'+(s<0?'left':'right'),s<0?'Turn signal and high-beam stalk':'Wiper and washer stalk',cockpit,['interior','steering'],g=>{
+ for(const s of [-1,1])add('e36cabin:column-stalk-'+(s<0?'left':'right'),s<0?'Turn signal and high-beam stalk':'Wiper and washer stalk','e36cabin:steering-column',['interior','steering'],g=>{
   rod(g,[.200,.716,-.385+s*.047],[.156,.734,-.385+s*.159],.005,M.edge,12);
   solid(g,rect(.047,.023,.005),.028,[.149,.737,-.385+s*.163],M.edge,.001);
   text(g,s<0?'L R':'I II',[.131,.740,-.385+s*.163],.003,M.white);
@@ -403,8 +428,16 @@ export function buildE36Cabin(add,scope){
     for(const z of [-.610,.610])box(g,[.036,.48,.040],[-1.48,.703,z],M.carpet,.009);
     for(const y of [.481,.933])box(g,[.036,.035,1.26],[-1.48,y,0],M.carpet,.009);
     box(g,[.275,.018,1.26],[-1.597,.925,0],M.carpet,.012);
-    for(const s of [-1,1])box(g,[.78,.29,.035],[-1.885,.659,s*.660],M.carpet,.024);
   },{page:'floor_panel',direction:[0,-.60,0]});
+  for(const [side,s]of [['left',-1],['right',1]])add('e36luggage:side-trim-'+side,side+' luggage-compartment side carpet and access trim',luggage,['interior'],g=>{
+    const top=x=>.665+.187*Math.exp(-(((x+1.50)/.25)**2)),inner=x=>.650-.175*Math.exp(-(((x+1.50)/.26)**2));
+    patch(g,M.carpet,(u,v)=>{const x=lerp(-2.28,-1.42,u);return[x,lerp(.586,top(x),v),s*(lerp(.614,inner(x),v)+.018*Math.sin(v*Math.PI))];},56,22);
+    patch(g,M.carpet,(u,v)=>{const x=lerp(-2.28,-1.42,u);return[x,top(x)+.009*Math.sin(v*Math.PI),s*lerp(inner(x),.704,v)];},56,18);
+    bead(g,M.edge,u=>{const x=lerp(-2.28,-1.42,u);return[x,top(x)+.001,s*inner(x)];},.0018,56);
+  },{page:'trunk_trim_panel',number:s<0?'51478119213':'51478119214',direction:[-.15,.25,s*.5]});
+  for(const [side,s]of [['left',-1],['right',1]])add('e36luggage:side-trim-'+side+':rivet',side+' side-carpet expanding rivet · 8 mm','e36luggage:side-trim-'+side,['interior'],g=>{
+    cylinder(g,.004,.017,[-1.94,.650,s*.654],M.edge,'z',24);cylinder(g,.009,.002,[-1.94,.650,s*.644],M.edge,'z',32);
+  },{page:'trunk_trim_panel',number:'51471911992',direction:[-.15,.25,s*.65]});
   add('e36luggage:spare-wheel','Spare wheel and retaining screw',luggage,['body'],g=>{
     const spare=placed(g,[-1.93,.386,0]);
     lathe(spare,[[.1905,-.1025],[.287,-.1025],[.306,-.088],[.3135,-.060],[.3135,.060],[.306,.088],[.287,.1025],[.1905,.1025]],B.rubber,'y',64);

@@ -3,6 +3,7 @@ import {box,cylinder,ring,tube} from '../geometry/525i-visual-details.mjs';
 import {loft} from '../geometry/525i-fabrication.mjs';
 import {patch} from '../geometry/vehicle-surfaces.mjs';
 import {buildE36GearTrain} from './e36-gear-train.mjs';
+import {boltGeometry,fastenerFrame} from './e36-fasteners.mjs';
 
 // Installed contours follow the S5D catalog drawings; diameters without published dimensions remain reference shapes.
 export function buildE36ManualGearbox(add,parent,M){
@@ -11,7 +12,7 @@ export function buildE36ManualGearbox(add,parent,M){
  const diaphragm=M.machined.clone();diaphragm.name='E36_Diaphragm_Spring';diaphragm.side=DoubleSide;
  const addPart=(key,name,draw,options={})=>{
   const direction=options.direction??[0,-.45,.25];
-  const aligned=/^(?:flywheel|clutch-|pressure-plate|input-guide|release-|fork-|slave-)/.test(key);
+  const aligned=/^(?:flywheel|clutch-|pressure-plate|input-(?:guide|seal)|guide-bolt-|release-|fork-|slave-)/.test(key);
   return add('e36gearbox:'+key,name,parent,['transmission','manual-gearbox'],g=>{
    if(!aligned){draw(g);return;}
    const f=new Group(),slope=.026/.780;
@@ -38,6 +39,17 @@ export function buildE36ManualGearbox(add,parent,M){
   ring(g,.026,.017,.120,[.583,.329,0],M.machined,'x',40);
   ring(g,.043,.019,.008,[.520,.329,0],M.alloy,'x',40);
  },{internal:true,number:'23117510016'});
+ for(let i=0;i<9;i++)addPart('case-bolt-'+(i+1),'Housing joint screw M8×35 · '+(i+1),g=>{
+  const a=(i+.5)*Math.PI*2/9;boltGeometry(fastenerFrame(g,[.494,.317+Math.sin(a)*.108,Math.cos(a)*.108],'x'),M,{diameter:.008,length:.035,af:.013});
+ },{number:'23117545738',direction:[.25,-.18,(i%2?1:-1)*.25]});
+ for(let i=0;i<4;i++)addPart('guide-bolt-'+(i+1),'Input guide-tube screw M6×12 · '+(i+1),g=>{
+  const a=Math.PI/4+i*Math.PI/2;boltGeometry(fastenerFrame(g,[.529,.329+Math.sin(a)*.034,Math.cos(a)*.034],'x'),M,{diameter:.006,length:.012,af:.010});
+ },{number:'23137545708',internal:true,direction:[.35,-.1,.15]});
+ addPart('input-seal','Input-shaft radial seal · 30×50×7 mm',g=>ring(g,.025,.015,.007,[.514,.329,0],M.rubber,'x',48),{internal:true,direction:[.36,.10,-.15]});
+ addPart('selector-seal','Selector-shaft radial seal · 15×21×5 mm',g=>ring(g,.0105,.0075,.005,[.041,.398,0],M.rubber,'x',40),{direction:[-.20,.15,0]});
+ addPart('selector-output','Selector shaft, joint and retaining pin',g=>{
+  cylinder(g,.0075,.082,[.046,.398,0],M.machined,'x',28);box(g,[.037,.026,.027],[.002,.398,0],M.iron,.004);cylinder(g,.003,.033,[.002,.398,0],M.machined,'z',20);
+ },{page:'inner_gear_shifting_parts_s5d',direction:[-.30,.15,0]});
  for(const [key,at,axis]of [['fill-plug',[.272,.283,-.112],'z'],['drain-plug',[.169,.205,0],'y']])addPart(key,key==='fill-plug'?'Gearbox oil filler plug':'Gearbox oil drain plug',g=>{
   cylinder(g,.012,.010,at,M.machined,axis,32);
   const p=[...at];p[axis==='y'?1:2]-=.0052;

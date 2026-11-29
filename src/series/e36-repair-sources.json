@@ -1,7 +1,7 @@
 [
   {
     "id": "e36-water-pump",
-    "title": "Water pump",
+    "title": "M50TU water-pump replacement",
     "systems": [
       "cooling"
     ],
@@ -10,7 +10,7 @@
     ],
     "series": "e36",
     "reference": {
-      "title": "BMW 1995 325is \u00b7 Water pump",
+      "title": "BMW 1995 325is · Water pump",
       "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Cooling%20System/Water%20Pump/Service%20and%20Repair/"
     }
   },
@@ -25,7 +25,7 @@
     ],
     "series": "e36",
     "reference": {
-      "title": "BMW 1995 325is \u00b7 Thermostat",
+      "title": "BMW 1995 325is · Thermostat",
       "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Cooling%20System/Thermostat/"
     }
   },
@@ -40,13 +40,13 @@
     ],
     "series": "e36",
     "reference": {
-      "title": "BMW 1995 325is \u00b7 Oil filter housing",
+      "title": "BMW 1995 325is · Oil filter housing",
       "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Engine%20Lubrication/Oil%20Filter%20Housing/"
     }
   },
   {
     "id": "e36-front-brakes",
-    "title": "Front brake pads",
+    "title": "Front brake pads and discs",
     "systems": [
       "brakes"
     ],
@@ -55,13 +55,13 @@
     ],
     "series": "e36",
     "reference": {
-      "title": "BMW 1995 325is \u00b7 Front brake pads",
-      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Brakes%20and%20Traction%20Control/Disc%20Brake%20System/Brake%20Pad/Service%20and%20Repair/Front/"
+      "title": "BMW 1995 325is · Front caliper replacement",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Brakes%20and%20Traction%20Control/Disc%20Brake%20System/Brake%20Caliper/Service%20and%20Repair/Replacement/Front/"
     }
   },
   {
     "id": "e36-rear-brakes",
-    "title": "Rear brake pads",
+    "title": "Rear brake pads and discs",
     "systems": [
       "brakes"
     ],
@@ -70,13 +70,13 @@
     ],
     "series": "e36",
     "reference": {
-      "title": "BMW 1995 325is \u00b7 Rear brake pads",
-      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Brakes%20and%20Traction%20Control/Disc%20Brake%20System/Brake%20Pad/Service%20and%20Repair/Rear/"
+      "title": "BMW 1995 325is · Rear caliper replacement",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Brakes%20and%20Traction%20Control/Disc%20Brake%20System/Brake%20Caliper/Service%20and%20Repair/Replacement/Rear/"
     }
   },
   {
     "id": "e36-clutch",
-    "title": "Clutch",
+    "title": "Clutch and release mechanism",
     "systems": [
       "drivetrain"
     ],
@@ -85,7 +85,7 @@
     ],
     "series": "e36",
     "reference": {
-      "title": "BMW 1995 325is \u00b7 Clutch",
+      "title": "BMW 1995 325is · Clutch",
       "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Clutch/Service%20and%20Repair/"
     }
   },
@@ -100,7 +100,7 @@
     ],
     "series": "e36",
     "reference": {
-      "title": "BMW 1995 325is \u00b7 Manual transmission removal and refit",
+      "title": "BMW 1995 325is · Manual transmission removal and refit",
       "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Manual%20Transmission%2FTransaxle/Service%20and%20Repair/Remove%20and%20Replace/"
     }
   },
@@ -115,7 +115,7 @@
     ],
     "series": "e36",
     "reference": {
-      "title": "BMW 1995 325is \u00b7 Manual gearbox oil service",
+      "title": "BMW 1995 325is · Manual gearbox oil service",
       "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Manual%20Transmission%2FTransaxle/Service%20and%20Repair/Oil%20Change%20In%20Manual%20Transmission/"
     }
   },
@@ -130,7 +130,7 @@
     ],
     "series": "e36",
     "reference": {
-      "title": "BMW 1995 325is \u00b7 Rear final drive removal and refit",
+      "title": "BMW 1995 325is · Rear final drive removal and refit",
       "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Differential%20Assembly/Service%20and%20Repair/Removing%20and%20Installing%20or%20Replacing%20Final%20Drive/"
     }
   },
@@ -145,13 +145,13 @@
     ],
     "series": "e36",
     "reference": {
-      "title": "BMW 1995 325is \u00b7 Steering tie rods",
+      "title": "BMW 1995 325is · Steering tie rods",
       "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Steering%20and%20Suspension/Steering/Tie%20Rod/Service%20and%20Repair/"
     }
   },
   {
     "id": "e36-front-strut",
-    "title": "Struts and shock absorbers",
+    "title": "Front strut and spring",
     "systems": [
       "suspension"
     ],
@@ -160,13 +160,13 @@
     ],
     "series": "e36",
     "reference": {
-      "title": "BMW 1995 325is \u00b7 Struts and shock absorbers",
-      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Steering%20and%20Suspension/Suspension/Suspension%20Strut%20%2F%20Shock%20Absorber/"
+      "title": "BMW 1995 325is · Front strut removal and dismantling",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Steering%20and%20Suspension/Suspension/Suspension%20Strut%20%2F%20Shock%20Absorber/Service%20and%20Repair/Suspension%20Strut/"
     }
   },
   {
     "id": "e36-control-arm",
-    "title": "Suspension control arms",
+    "title": "Front control arm and rear bushing",
     "systems": [
       "suspension"
     ],
@@ -175,8 +175,8 @@
     ],
     "series": "e36",
     "reference": {
-      "title": "BMW 1995 325is \u00b7 Suspension control arms",
-      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Steering%20and%20Suspension/Suspension/Control%20Arm/"
+      "title": "BMW 1995 325is · Front control arm removal",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Steering%20and%20Suspension/Suspension/Control%20Arm/Service%20and%20Repair/Front/"
     }
   },
   {
@@ -190,7 +190,7 @@
     ],
     "series": "e36",
     "reference": {
-      "title": "BMW 1995 325is \u00b7 Battery",
+      "title": "BMW 1995 325is · Battery",
       "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Starting%20and%20Charging/Battery/Service%20and%20Repair/"
     }
   },
@@ -205,7 +205,7 @@
     ],
     "series": "e36",
     "reference": {
-      "title": "BMW 1995 325is \u00b7 Sunroof panel removal and refit",
+      "title": "BMW 1995 325is · Sunroof panel removal and refit",
       "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Body%20and%20Frame/Roof%20and%20Associated%20Components/Sunroof%20%2F%20Moonroof/Service%20and%20Repair/Removing%20and%20Installing%20Sun%20Roof%20Lid/"
     }
   },
@@ -220,7 +220,7 @@
     ],
     "series": "e36",
     "reference": {
-      "title": "BMW 1995 325is \u00b7 Sunroof frame",
+      "title": "BMW 1995 325is · Sunroof frame",
       "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Body%20and%20Frame/Roof%20and%20Associated%20Components/Sunroof%20%2F%20Moonroof/Service%20and%20Repair/Replacing%20Complete%20Slide%2FTilt%20Sunroof%20%28Framework%2FPower%29/"
     }
   },
@@ -235,8 +235,38 @@
     ],
     "series": "e36",
     "reference": {
-      "title": "BMW 1995 325is \u00b7 Front seat backrest cover",
+      "title": "BMW 1995 325is · Front seat backrest cover",
       "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Body%20and%20Frame/Seats/Seat%20Back/Service%20and%20Repair/Front/Replacing%20Backrest%20Cover%20For%20Front%20Seat/"
+    }
+  },
+  {
+    "id": "e36-rear-shock",
+    "title": "Rear shock and upper mount",
+    "systems": [
+      "suspension"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Standard rear shock removal and installation",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Steering%20and%20Suspension/Suspension/Suspension%20Strut%20%2F%20Shock%20Absorber/Service%20and%20Repair/Standard%20Shock%20Absorber/"
+    }
+  },
+  {
+    "id": "e36-air-filter",
+    "title": "Engine air-filter element",
+    "systems": [
+      "engine"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Air-cleaner construction and filter",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Powertrain%20Management/Fuel%20Delivery%20and%20Air%20Induction/Air%20Cleaner%20Housing/Description%20and%20Operation/"
     }
   }
 ]

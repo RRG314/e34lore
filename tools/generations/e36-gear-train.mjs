@@ -30,26 +30,29 @@ export function buildE36GearTrain(add,parent,M){
  },{page,internal:!/^output-(?:flange|nut|seal)$|^rear-cover$/.test(key),direction,gearbox:{section:key==='rear-cover',spread:direction}});
  part('input-shaft','Splined input shaft and integral drive gear',.600,0,0,g=>{
   cylinder(g,.014,.290,[-.010,0,0],M.machined,'x',32);
+  cylinder(g,.015,.023,[-.105,0,0],M.machined,'x',32);
   cylinder(g,.00745,.020,[.145,0,0],M.machined,'x',24);
   for(let i=0;i<18;i++){const a=i*Math.PI/9;box(g,[.075,.0025,.0025],[.107,.014*Math.sin(a),.014*Math.cos(a)],M.machined,.0004);}
   const gear=new Group();gear.position.x=-.145;g.add(gear);helical(gear,.031,.026,M);
  });
  part('output-shaft','Output shaft and integral third / fourth gears',.205,0,0,g=>{
   cylinder(g,.014,.488,[0,0,0],M.machined,'x',32);
-  for(const [x,r,l]of [[-.18,.018,.032],[.025,.021,.080],[.120,.020,.050]])cylinder(g,r,l,[x,0,0],M.machined,'x',36);
+  cylinder(g,.0199,.022,[-.230,0,0],M.machined,'x',36);
+  for(const [x,r,l]of [[-.190,.015,.022],[.025,.021,.080],[.120,.020,.050]])cylinder(g,r,l,[x,0,0],M.machined,'x',36);
   for(let i=0;i<18;i++){const a=i*Math.PI/9;box(g,[.034,.0025,.0025],[-.225,.014*Math.sin(a),.014*Math.cos(a)],M.machined,.0004);}
   for(const [x,r]of [[.045,.040],[.115,.034]]){const gear=new Group();gear.position.x=x;g.add(gear);helical(gear,r,.024,M);}
  });
  part('countershaft','Countershaft and integral gear cluster',.253,-.061,.047,g=>{
-  cylinder(g,.014,.445,[0,0,0],M.machined,'x',32);
+  cylinder(g,.0125,.490,[0,0,0],M.machined,'x',32);
   for(const [x,r]of [[-.148,.022],[-.078,.030],[.202,.046]]){const gear=new Group();gear.position.x=x;g.add(gear);helical(gear,r,.024,M,-1);}
  },'countershaft_reverse_gear_s5d',[0,-.38,.27]);
  for(const [name,x,mainRadius,counterRadius]of [['first',.105,.055,.022],['second',.175,.047,.030],['third',.250,.040,.037],['fourth',.320,.034,.043]]){
   if(name==='first'||name==='second'){
-   part('output-'+name+'-gear',name+' speed output-shaft gear',x,0,0,g=>helical(g,mainRadius,.024,M), 'drive_shaft_output_shaft_s5d',[0,.18,-.30]);
+   part('output-'+name+'-gear',name+' speed output-shaft gear',x,0,0,g=>helical(g,mainRadius,name==='first'?.032:.036,M), 'drive_shaft_output_shaft_s5d',[0,.18,-.30]);
    part('needle-'+name,name+' speed gear needle cage',x,0,0,g=>{
-    for(let i=0;i<16;i++){const a=i*Math.PI/8;cylinder(g,.002,.021,[0,.018*Math.sin(a),.018*Math.cos(a)],M.machined,'x',12);}
-    for(const s of [-1,1])ring(g,.021,.015,.002,[s*.011,0,0],M.iron,'x',32);
+    const inner=name==='first'?.019:.021,outer=inner+.0025,length=name==='first'?.0298:.034,r=(inner+outer)/2;
+    for(let i=0;i<20;i++){const a=i*Math.PI/10;cylinder(g,.0012,length-.002,[0,r*Math.sin(a),r*Math.cos(a)],M.machined,'x',12);}
+    for(const s of [-1,1])ring(g,outer,inner,.001,[s*(length/2-.0005),0,0],M.iron,'x',40);
    },'drive_shaft_output_shaft_s5d',[0,.28,-.40]);
   }
   if(name==='third'||name==='fourth')part('counter-'+name+'-gear',name+' speed countershaft gear',x,-.061,.047,g=>helical(g,counterRadius,.024,M,-1),'countershaft_reverse_gear_s5d',[0,-.25,.38]);
@@ -77,12 +80,12 @@ export function buildE36GearTrain(add,parent,M){
  part('reverse-idler-pin','Reverse idler shaft and needle cage',.395,-.050,-.002,g=>{
   cylinder(g,.007,.066,[0,0,0],M.machined,'x',24);ring(g,.012,.007,.024,[0,0,0],M.iron,'x',32);
  },'countershaft_reverse_gear_s5d',[0,-.55,-.15]);
- for(const [name,x,dy,z]of [['input-front',.450,0,0],['output-rear',-.025,0,0],['counter-front',.475,-.061,.047],['counter-rear',.025,-.061,.047]])part('bearing-'+name,name.replaceAll('-',' ')+' shaft bearing',x,dy,z,g=>{
-  ring(g,.029,.015,.017,[0,0,0],M.machined,'x',48);
-  for(let i=0;i<12;i++){const a=i*Math.PI/6;cylinder(g,.003,.013,[0,.022*Math.sin(a),.022*Math.cos(a)],M.machined,'x',12);}
+ for(const [name,x,dy,z,inner,outer,width]of [['input-front',.495,0,0,.015,.036,.020],['output-rear',.015,0,0,.015,.0325,.018],['counter-front',.475,-.061,.047,.0125,.022,.01965],['counter-rear',.025,-.061,.047,.0125,.028,.028]])part('bearing-'+name,name.replaceAll('-',' ')+' shaft bearing · '+[inner*2000,outer*2000,width*1000].map(mm=>Number(mm.toFixed(3))).join('×')+' mm',x,dy,z,g=>{
+  ring(g,outer,inner,width,[0,0,0],M.machined,'x',48);
+  for(let i=0;i<12;i++){const a=i*Math.PI/6,r=(inner+outer)/2;cylinder(g,(outer-inner)*.19,width*.75,[0,r*Math.sin(a),r*Math.cos(a)],M.machined,'x',12);}
  },'housing_mounting_parts_s5d',[0,-.30,z?.40:-.40]);
  part('rear-cover','Rear housing bearing face',-.019,0,0,g=>ring(g,.059,.029,.009,[0,0,0],M.alloy,'x',48),'housing_mounting_parts_s5d',[-.20,0,.15]);
- part('output-seal','Output-shaft radial seal',-.025,0,0,g=>ring(g,.029,.015,.007,[0,0,0],M.rubber,'x',48),'housing_mounting_parts_s5d',[-.25,0,.20]);
+ part('output-seal','Output-shaft radial seal · 40×55×8 mm',-.025,0,0,g=>ring(g,.0275,.020,.008,[0,0,0],M.rubber,'x',48),'housing_mounting_parts_s5d',[-.25,0,.20]);
  part('output-flange','Three-arm gearbox output flange',-.035,0,0,g=>{
   cylinder(g,.026,.014,[0,0,0],M.iron,'x',40);
   for(let i=0;i<3;i++){const a=i*Math.PI*2/3;tube(g,[[0,Math.sin(a)*.018,Math.cos(a)*.018],[0,Math.sin(a)*.048,Math.cos(a)*.048]],.013,M.iron);ring(g,.015,.0055,.014,[0,Math.sin(a)*.048,Math.cos(a)*.048],M.iron,'x',24);}

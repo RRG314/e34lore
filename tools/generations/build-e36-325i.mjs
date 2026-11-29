@@ -110,7 +110,7 @@ const systemNames={engine:'Engine','engine-bay':'Engine bay',transmission:'Trans
 for(const[key,name]of Object.entries(systemNames))nodes.push({...nodes[0],id:'system:'+key,name,parentId:'vehicle',kind:'system'});
 for(const [key,name]of [['m50-engine','M50TU engine internals'],['m50-short-block','M50TU short block'],['m50-head','M50TU cylinder head'],['m50-timing','M50TU timing drive'],['m50-oil','M50TU lubrication']])nodes.push({...nodes[0],id:'system:'+key,name,parentId:'system:engine',kind:'system'});
 for(const [key,name]of [['body-trim','Interior trim and fasteners'],['dashboard-trim','Dashboard and footwell trim'],['center-console','Centre console and shifter'],['front-seat-left','Driver seat trim and frame'],['front-seat-right','Passenger seat trim and frame'],['carpet-trim','Carpet, mats and sill covers'],['front-seat-belts','Front seat belts and guides'],['pillar-trim','Pillar trim'],['headliner-trim','Headlining and roof fittings'],['door-trim-front-left','Left door trim and regulator'],['door-trim-front-right','Right door trim and regulator']])nodes.push({...nodes[0],id:'system:'+key,name,parentId:'system:interior',kind:'system'});
-const scenes={body:new Group(),cabin:new Group(),mechanical:new Group(),engine:new Group()};
+const scenes={body:new Group(),cabin:new Group(),wheels:new Group(),axles:new Group(),gearbox:new Group(),mechanical:new Group(),engine:new Group()};
 const bindings={},seen=new Set(nodes.map(n=>n.id));
 function scope(key,name,systems,parent='vehicle'){
   const nodeId='e36assembly:'+key;if(seen.has(nodeId))return nodeId;seen.add(nodeId);
@@ -132,10 +132,15 @@ function add(nodeId,name,parentId,systems,draw,options={}){
   const group=new Group();group.name=nodeId.replaceAll(/[^a-zA-Z0-9_-]/g,'_');draw(group);
   if(!group.children.length)throw Error('Empty E36 part: '+nodeId);
   compactPart(group);
+  const matrix=options.localFrame??identity;
+  if(options.localFrame){
+    const inverse=new Matrix4().fromArray(matrix).invert();
+    group.traverse(object=>{if(object.isMesh)object.geometry.applyMatrix4(inverse);});
+  }
   const bounds=new Box3().setFromObject(group,true);
   if(bounds.isEmpty()||!bounds.min.toArray().every(Number.isFinite)||!bounds.max.toArray().every(Number.isFinite))throw Error('Invalid E36 geometry: '+nodeId);
-  const asset=options.exterior?'body':options.cabin||nodeId.startsWith('e36cabin:')?'cabin':'mechanical';scenes[asset].add(group);
-  const node={...nodes[0],id:nodeId,name,parentId,kind:'part',systemIds:systems.map(s=>'system:'+s),assetId:'e36:'+asset,meshNames:[group.name],bounds:{min:bounds.min.toArray(),max:bounds.max.toArray()},exterior:!!options.exterior,paintSurface:!!options.paint,displayDirection:options.direction||[0,.25,0],internal:!!options.internal,
+  const asset=options.exterior?'body':options.cabin||nodeId.startsWith('e36cabin:')?'cabin':nodeId.startsWith('wheel:')?'wheels':nodeId.startsWith('e36axle:')?'axles':nodeId.startsWith('e36gearbox:')?'gearbox':'mechanical';scenes[asset].add(group);
+  const node={...nodes[0],id:nodeId,name,parentId,kind:'part',matrix,systemIds:systems.map(s=>'system:'+s),assetId:'e36:'+asset,meshNames:[group.name],bounds:{min:bounds.min.toArray(),max:bounds.max.toArray()},exterior:!!options.exterior,paintSurface:!!options.paint,displayDirection:options.direction||[0,.25,0],internal:!!options.internal,
     ...(options.cabin||options.glazing?{cabinVisible:true}:{}),...(options.glazing?{cabinGlazing:true}:{}),...(options.behindTrim?{behindTrim:true}:{}),
     ...(options.gearbox?{gearbox:options.gearbox}:nodeId.startsWith('e36gearbox:')?{gearbox:{section:false,spread:options.direction??[0,-.4,.2]}}:{})};
   nodes.push(node);bind(node,sourcePage(options.page),options.number);return node;
@@ -169,6 +174,7 @@ function exteriorSeparation(id){
   return[0,.42,side*1.40];
 }
 for(const part of artist.parts){
+  if(/^e36cabin:pillar-lining-a-/.test(part.id))continue;
   if(seen.has(part.id)||!part.meshNames.every(name=>artistNames.has(name)))throw Error('Invalid E36 body component: '+part.id);
   seen.add(part.id);
   const direction=exteriorSeparation(part.id);
@@ -318,7 +324,7 @@ for(const node of nodes.filter(node=>node.assetId)){
       [/^e36body:door-left(?::|$)/,'door-trim-front-left'],[/^e36body:door-right(?::|$)/,'door-trim-front-right'],
     ];
     node.systemIds.push('system:body-trim',...targets.filter(([pattern])=>pattern.test(node.id)).map(([,key])=>'system:'+key));
-    if(!node.behindTrim&&(/^e36cabin:(?:carpet|dashboard$|knee-panel$|console$|center-stack$|armrest$|shifter-boot$|glovebox$|toe-trim-|b-pillar-.*:trim$)|^e36cabin:seat-(?:left|right):(?:cushion|backrest|back-cover|side-trim)$|^e36cabin:(?:pillar-lining-|headliner$|grab-handle-.*:cap-)|^e36body:sunroof:lining$|^e36body:door-(?:left|right):(?:door-card|pull|pocket|latch-handle|speakers)$/.test(node.id)))node.trimCover=true;
+    if(!node.behindTrim&&(/^e36cabin:(?:carpet|dashboard$|knee-panel$|column-trim-(?:upper|lower)$|console$|center-stack$|armrest$|shifter-boot$|glovebox$|toe-trim-|b-pillar-.*:trim$)|^e36cabin:seat-(?:left|right):(?:cushion|backrest|back-cover|side-trim)$|^e36cabin:(?:pillar-lining-|headliner$|grab-handle-.*:cap-)|^e36body:sunroof:lining$|^e36body:door-(?:left|right):(?:door-card|pull|pocket|latch-handle|speakers)$/.test(node.id)))node.trimCover=true;
   }
   const guideIds=serviceParts.filter(job=>job.parts.has(node.id)&&job.guide).map(job=>job.guide);
   node.guideIds=guideIds;if(bindings[node.id])bindings[node.id].guideIds=guideIds;
@@ -331,7 +337,7 @@ await fs.writeFile(root+artistUrl,artistBytes);
 const assets=[{id:'e36:exterior',url:artistUrl,sha256:artistHash,bytes:artistBytes.length}];
 for(const[key,scene]of Object.entries(scenes)){
   const bytes=await compressGeometryGlb(Buffer.from(await new GLTFExporter().parseAsync(scene,{binary:true})));
-  if(bytes.length>8*1024*1024)throw Error('E36 asset exceeds the viewer budget');
+  if(bytes.length>8*1024*1024)throw Error('E36 '+key+' asset exceeds the viewer budget: '+bytes.length+' bytes');
   const loaded=await loader.parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength),'');
   const names=new Set();loaded.scene.traverse(object=>names.add(object.name));
   for(const node of nodes.filter(node=>node.assetId==='e36:'+key))if(!node.meshNames.some(name=>names.has(name)))throw Error('Exported component is missing: '+node.id);

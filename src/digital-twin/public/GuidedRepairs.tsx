@@ -13,6 +13,7 @@ const areas: Record<string, string> = {
   'system:rear-suspension': 'Rear suspension',
   'system:front-brakes': 'Brakes',
   'system:rear-brakes': 'Brakes',
+  'system:braking': 'Brakes',
   'system:front-suspension': 'Suspension & steering',
   'system:steering': 'Suspension & steering',
   'system:automatic-gearbox': 'Transmission',
