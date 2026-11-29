@@ -134,6 +134,7 @@ def inventory(definition, model, facts, cad_receipt):
         checked = next((r for r in cad_receipt.get('sourceAssemblies', []) if r['id'] == entry['id']), None)
         path, source = ROOT/entry['document'], ROOT/entry['definition']
         current = bool(checked and path.is_file() and source.is_file()
+            and checked.get('definitionCurrent')
             and checked.get('documentSha256') == digest(path)
             and checked.get('definitionSha256') == digest(source))
         source_assemblies.append({**entry, 'inspectionCurrent': current,

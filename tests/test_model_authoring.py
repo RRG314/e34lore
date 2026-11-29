@@ -1,4 +1,5 @@
 import importlib.util
+import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
@@ -64,6 +65,26 @@ class ModelAuthoringTests(unittest.TestCase):
                                   {'id': 'two', 'runtimeIds': ['part']}]}
         with self.assertRaisesRegex(ValueError, 'Multiple CAD masters'):
             audit.native_records(definition, {})
+
+    def test_stale_cad_source_is_not_counted_as_current_vehicle_coverage(self):
+        with tempfile.TemporaryDirectory() as directory, patch.object(audit, 'ROOT', Path(directory)):
+            root = Path(directory)
+            (root/'source.FCStd').write_bytes(b'cad source')
+            (root/'definition.json').write_text('{}')
+            definition = {'reference': 'reference', 'masters': [], 'stages': [], 'assemblies': [], 'electrical': {},
+                'sourceAssemblies': [{'id': 'structure', 'document': 'source.FCStd', 'definition': 'definition.json'}]}
+            checked = {'id': 'structure', 'documentSha256': audit.digest(root/'source.FCStd'),
+                'definitionSha256': audit.digest(root/'definition.json'), 'definitionCurrent': False,
+                'parts': [{'editableFeatureHistory': True}]}
+            model = {'id': 'reference', 'revision': 1, 'nodes': []}
+            receipt = {'sourceAssemblies': [checked]}
+            stale = audit.inventory(definition, model, [], receipt)
+            self.assertEqual(stale['summary']['editableSourceAssemblyParts'], 0)
+            checked['definitionCurrent'] = True
+            current = audit.inventory(definition, model, [], receipt)
+            self.assertEqual(current['summary']['editableSourceAssemblyParts'], 1)
+            self.assertEqual(current['summary']['renderableInstances'], 0)
+            self.assertFalse(current['sourceAssemblies'][0]['runtimeReplacementApproved'])
 
     def test_freecad_app_bundle_is_discovered_without_a_path_alias(self):
         with patch.object(pipeline.shutil, 'which', return_value=None), patch.object(pipeline.Path, 'is_file', return_value=True):
