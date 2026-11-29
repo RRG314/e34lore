@@ -115,6 +115,11 @@ def inspect_assembly(entry):
     try:
         result['documentSha256'] = sha(path)
         result['definitionSha256'] = sha(ROOT/entry['definition'])
+        provenance = doc.getObject('SourceDefinition')
+        result['definitionCurrent'] = bool(provenance and
+            getattr(provenance, 'DefinitionSha256', '') == result['definitionSha256'] and
+            getattr(provenance, 'GeneratorSha256', '') == sha(ROOT/entry['generator']) and
+            getattr(provenance, 'ProfilesSha256', '') == sha(ROOT/'tools/digital-twin/freecad_profiles.py'))
         for part in definition['parts']:
             for side in part['sides']:
                 obj = doc.getObject(part['object']+side.title())
