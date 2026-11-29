@@ -79,17 +79,20 @@ def build(output):
     datums.Label = 'Published coupe datums'
     envelope = data['envelope']
     wb, width, height = (envelope[k]['value'] for k in ['wheelbase', 'width', 'height'])
-    front, rear = envelope['frontOverhang']['value'], -wb-envelope['rearOverhang']['value']
+    front_axle, rear_axle = wb/2, -wb/2
+    front = front_axle+envelope['frontOverhang']['value']
+    rear = rear_axle-envelope['rearOverhang']['value']
     # Wire datums, rather than solid proxy panels: they cannot be mistaken for a completed body.
     corners = [App.Vector(x, y, z) for x in [rear, front] for y in [0, height] for z in [-width/2, width/2]]
     edges = [Part.makeLine(a, b) for i, a in enumerate(corners) for b in corners[i+1:]
              if sum(abs(a[k]-b[k]) > .001 for k in range(3)) == 1]
     feature(doc, datums, 'BodyEnvelope', 'Nominal coupe envelope', Part.makeCompound(edges))
-    for name, x, track in [('FrontAxle', 0, envelope['frontTrack']['value']),
-                            ('RearAxle', -wb, envelope['rearTrack']['value'])]:
-        obj = feature(doc, datums, name, name.replace('Axle', ' axle track'),
+    for name, x, track in [('FrontAxle', front_axle, envelope['frontTrack']['value']),
+                            ('RearAxle', rear_axle, envelope['rearTrack']['value'])]:
+        obj = feature(doc, datums, name, name.replace('Axle', ' track · ground projection'),
                       Part.makeLine(App.Vector(x, 0, -track/2), App.Vector(x, 0, track/2)))
         obj.addProperty('App::PropertyLength', 'PublishedTrack', 'Dimensions').PublishedTrack = track
+        obj.addProperty('App::PropertyString', 'DatumScope', 'Dimensions').DatumScope = 'Axle X plane and track projected onto the ground; no suspension hardpoint height is inferred.'
     assembly = doc.addObject('App::DocumentObjectGroup', 'FrontBrakes')
     assembly.Label = 'Front brakes · component masters'
     spec = data['frontDisc']
@@ -110,6 +113,9 @@ def build(output):
     receipt = {
         'schemaVersion': 1, 'reference': data['id'], 'units': 'mm',
         'definitionSha256': hashlib.sha256(source.read_bytes()).hexdigest(),
+        'vehicleDatums': {'origin': data['coordinateSystem']['origin'],
+            'frontAxleX': front_axle, 'rearAxleX': rear_axle,
+            'bodyMinX': rear, 'bodyMaxX': front},
         'component': {'id': 'e36:front-brake-disc', 'partNumber': spec['partNumber'],
             'file': 'front-disc.stl', 'sha256': hashlib.sha256((output/'front-disc.stl').read_bytes()).hexdigest(),
             'triangles': mesh.CountFacets, 'coordinateScope': 'component-local',
