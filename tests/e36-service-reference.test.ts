@@ -2,7 +2,7 @@ import {describe,it,expect} from 'vitest';
 import {existsSync,readFileSync} from 'node:fs';
 import {e36Services} from '../src/digital-twin/public/e36-service';
 import {assemblyScene,availableAssemblyServices} from '../src/digital-twin/public/assembly-service';
-import {parseReference,defaultView,visibleNodes,toggleOpening} from '../src/digital-twin/public/model';
+import {parseReference,defaultView,visibleNodes,toggleOpening,hasCabinOpening} from '../src/digital-twin/public/model';
 import {guidesForSeries,repairTopic} from '../src/repair/library';
 import {serviceGuide} from '../src/servicing/service';
 import {workshopPartService} from '../src/servicing/workshop-service';
@@ -147,6 +147,10 @@ describe.skipIf(!receipt||receipt.release.revision<43)('E36 generated model inte
   for(const id of ['hinge-1','hinge-2','latch'])expect(model.nodes.find(node=>node.id==='e36cabin:glovebox:'+id)?.parentId).toBe('e36cabin:glovebox');
   expect(model.catalog?.bindings['e36cabin:glovebox'].manual[0].href).toContain('/Glove%20Compartment/');
  });
+ it('can operate the seats, doors and sunroof from within the cabin',()=>{
+  for(const id of ['e36cabin:glovebox','e36cabin:rear-backrest-left','e36cabin:seat-right:backrest','e36body:door-left','e36body:sunroof'])expect(hasCabinOpening(model,id)).toBe(true);
+  expect(hasCabinOpening(model,'e36body:hood')).toBe(false);
+ });
  it('exposes the E36 seat frame and fasteners without keeping the cushion in the way',()=>{
   const nodes=visibleNodes(model,{...defaultView(),scope:'system:front-seat-left',internals:true});
   expect(nodes.some(node=>node.id==='e36cabin:seat-left:frame')).toBe(true);
@@ -160,6 +164,36 @@ describe.skipIf(!receipt||receipt.release.revision<43)('E36 generated model inte
   expect(model.nodes.filter(node=>/^e36cabin:pillar-lining-(?:a|c|rail)-(?:left|right)$/.test(node.id)&&node.assetId)).toHaveLength(6);
   expect(model.nodes.filter(node=>/^e36cabin:pillar-lining-a-(?:left|right):clip-/.test(node.id)&&node.assetId)).toHaveLength(6);
   expect(model.nodes.filter(node=>/^e36cabin:grab-handle-.*:screw-/.test(node.id)&&node.assetId)).toHaveLength(6);
+ });
+ it.skipIf(!receipt||receipt.release.revision<44)('fits the cabin mouldings inside their panels and retains independent opening parts',()=>{
+  const part=(id:string)=>model.nodes.find(node=>node.id===id)!;
+  for(const side of ['left','right']){
+   const door=part('e36body:door-'+side),card=part(door.id+':door-card');
+   expect(card.bounds!.min[0]).toBeGreaterThan(door.bounds!.min[0]);
+   expect(card.bounds!.max[0]).toBeLessThan(door.bounds!.max[0]);
+   expect(card.bounds!.min[1]).toBeGreaterThan(door.bounds!.min[1]);
+   expect(card.bounds!.max[1]).toBeLessThan(door.bounds!.max[1]);
+   for(const suffix of ['door-card','pull','pocket','latch-handle','speakers'])expect(part(door.id+':'+suffix).parentId).toBe(door.id);
+   const back=part(`e36cabin:seat-${side}:backrest`),cover=part(`e36cabin:seat-${side}:back-cover`),cushion=part(`e36cabin:seat-${side}:cushion`);
+   expect(cover.bounds!.min[0]).toBeLessThan(back.bounds!.min[0]);
+   expect(cover.bounds!.min[2]).toBeGreaterThan(back.bounds!.min[2]);
+   expect(cover.bounds!.max[2]).toBeLessThan(back.bounds!.max[2]);
+   expect(back.bounds!.min[1]).toBeLessThan(cushion.bounds!.max[1]);
+   expect(cover.parentId).toBe(back.id);
+   expect(part(`e36cabin:seat-${side}:headrest`).parentId).toBe(back.id);
+   expect(part('e36cabin:rear-bolster-'+side).parentId).not.toBe('e36cabin:rear-backrest-'+side);
+  }
+  expect(part('e36cabin:dashboard-vent-right').parentId).not.toBe('e36cabin:glovebox');
+  expect(part('e36cabin:glovebox-liner').parentId).not.toBe('e36cabin:glovebox');
+  const leftBack=part('e36cabin:rear-backrest-left').bounds!,rightBack=part('e36cabin:rear-backrest-right').bounds!;
+  expect(rightBack.min[2]-leftBack.max[2]).toBeGreaterThan(0);
+  expect(rightBack.min[2]-leftBack.max[2]).toBeLessThan(.004);
+  expect(leftBack.max[2]-leftBack.min[2]).toBeGreaterThan((rightBack.max[2]-rightBack.min[2])*1.4);
+  const rearTrim=part('e36luggage:rear-trim').bounds!,lid=part('e36body:trunk').bounds!;
+  expect(rearTrim.min[0]).toBeGreaterThan(lid.min[0]+.060);
+  expect(rearTrim.max[1]).toBeLessThan(lid.max[1]-.012);
+  expect(model.catalog?.bindings['e36cabin:headliner'].manual.length).toBeGreaterThan(0);
+  expect(model.catalog?.bindings['e36cabin:dead-pedal'].assemblyIds.length).toBeGreaterThan(0);
  });
  it('keeps selector-fork information separate from clutch service and reaches the clutch with the input shaft',()=>{
   expect(model.catalog?.bindings['e36gearbox:fork-first-second'].guideIds).not.toContain('e36-clutch');

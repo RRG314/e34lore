@@ -1,4 +1,5 @@
-import {CatmullRomCurve3,CylinderGeometry,Group,Mesh,TorusGeometry,Vector3} from 'three';
+import {CylinderGeometry,ExtrudeGeometry,Group,Mesh,Shape,TorusGeometry,Vector3} from 'three';
+import {mergeVertices} from 'three/addons/utils/BufferGeometryUtils.js';
 import {patch,lerp,smooth,bead} from '../geometry/vehicle-surfaces.mjs';
 import fit from '../../data/digital-twin/e36-325i-cabin.json' with {type:'json'};
 import {sideWidth} from './e36-325i-body.mjs';
@@ -21,16 +22,19 @@ export function rect(width,height,radius=.008){
  return points;
 }
 export function solid(g,outline,depth,at,material,crown=.002){
- const curve=new CatmullRomCurve3(outline.map(([z,y])=>new Vector3(0,y,z)),true,'centripetal');
- const edge=u=>curve.getPoint(u%1),[x,y,z]=at;
- patch(g,material,(u,v)=>{const p=edge(u);return[x-depth/2-crown*(1-v*v),y+p.y*v,z+p.z*v];},Math.max(40,outline.length*2),10);
- patch(g,material,(u,v)=>{const p=edge(u);return[x+depth/2,y+p.y*v,z+p.z*v];},40,6);
- patch(g,material,(u,v)=>{const p=edge(u);return[lerp(x-depth/2,x+depth/2,v),y+p.y,z+p.z];},Math.max(40,outline.length*2),3);
- return curve;
+ const bevel=Math.min(crown,depth*.24),zs=outline.map(p=>p[0]),ys=outline.map(p=>p[1]),width=Math.max(...zs)-Math.min(...zs),height=Math.max(...ys)-Math.min(...ys),cy=(Math.max(...ys)+Math.min(...ys))/2,cz=(Math.max(...zs)+Math.min(...zs))/2;
+ const shape=new Shape();outline.forEach(([z,y],i)=>shape[i?'lineTo':'moveTo'](-(cz+(z-cz)*(1-2*bevel/width)),cy+(y-cy)*(1-2*bevel/height)));shape.closePath();
+ let geometry=new ExtrudeGeometry(shape,{depth:Math.max(.0001,depth-2*bevel),bevelEnabled:bevel>0,bevelSize:bevel,bevelThickness:bevel,bevelSegments:5,steps:1});
+ geometry.translate(0,0,-depth/2+bevel);geometry.rotateY(Math.PI/2);
+ geometry.deleteAttribute('normal');geometry.deleteAttribute('uv');const welded=mergeVertices(geometry,.000001);geometry.dispose();geometry=welded;geometry.computeVertexNormals();
+ const mesh=new Mesh(geometry,material);mesh.position.fromArray(at);g.add(mesh);return mesh;
 }
 export function torus(g,radius,tube,at,material){const geometry=new TorusGeometry(radius,tube,12,80);geometry.rotateY(Math.PI/2);const mesh=new Mesh(geometry,material);mesh.position.fromArray(at);g.add(mesh);return mesh;}
 export function doorPoint(u,y,side,inset=.028){
- const d=fit.door,x=lerp(d.rearIntercept+d.rearSlope*y+.004,d.frontIntercept+d.frontSlope*y-.004,u);
+ const d=fit.door,edge=d.frontEdge;
+ const found=edge?.findIndex(p=>p[0]>=y),i=edge?(found<0?edge.length-1:Math.max(1,found)):0,a=edge?.[i-1],b=edge?.[i];
+ const front=edge?lerp(a[1],b[1],Math.max(0,Math.min(1,(y-a[0])/(b[0]-a[0])))):d.frontIntercept+d.frontSlope*y;
+ const x=lerp(d.rearIntercept+d.rearSlope*y+.004,front-.006,u);
  return[x,y,side*(sideWidth(x,y)-inset)];
 }
 export function doorTrace(g,material,side,points,inset=.03,r=.002){
@@ -39,15 +43,31 @@ export function doorTrace(g,material,side,points,inset=.03,r=.002){
   return doorPoint(lerp(points[a][0],points[a+1][0],f),lerp(points[a][1],points[a+1][1],f),side,inset);
  },r,points.length*10);
 }
+// The moulding has its own inner surface; it does not inherit the exterior shoulder.
+export function doorTrimPoint(u,y,side,depth=0){
+ const p=doorPoint(u,y,side,0),inner=.758-.035*smooth((y-.52)/.40)-.006*Math.sin(u*Math.PI);
+ p[2]=side*(Math.min(Math.abs(p[2])-.017,inner)-depth);return p;
+}
+export function doorMoulding(g,material,side,outline,depth,thickness=.008,bevel=.003){
+ const length=1.21,shape=new Shape();outline.forEach(([u,y],i)=>shape[i?'lineTo':'moveTo'](u*length,y));shape.closePath();
+ const geometry=new ExtrudeGeometry(shape,{depth:Math.max(.001,thickness-2*bevel),bevelEnabled:bevel>0,bevelSize:bevel,bevelThickness:bevel,bevelSegments:5,steps:1});
+ const p=geometry.attributes.position;
+ for(let i=0;i<p.count;i++)p.setXYZ(i,...doorTrimPoint(p.getX(i)/length,p.getY(i),side,depth+p.getZ(i)));
+ geometry.deleteAttribute('normal');geometry.deleteAttribute('uv');const welded=mergeVertices(geometry,.000001);geometry.dispose();welded.computeVertexNormals();g.add(new Mesh(welded,material));
+}
+export function columnPoint(distance,lateral=0,vertical=0){
+ const angle=radians(fit.steeringWheel.tiltDegrees),[x,y,z]=fit.steeringWheel.center;
+ return[x+Math.cos(angle)*distance-Math.sin(angle)*vertical,y+Math.sin(angle)*distance+Math.cos(angle)*vertical,z+lateral];
+}
 export function pillarPoint(y,side,inset=.025){
  const path=fit.bPillar.path,found=path.findIndex(point=>point[0]>=y),index=found<0?path.length-1:Math.max(1,found);
  const a=path[index-1],b=path[index],t=Math.max(0,Math.min(1,(y-a[0])/(b[0]-a[0])));
  return[fit.door.rearIntercept+fit.door.rearSlope*y-fit.bPillar.width/2-.006,y,side*(lerp(a[1],b[1],t)-inset)];
 }
 export function carpetHeight(x,z){
- const floor=.239+.177*(1-smooth((x+1.15)/.12))+Math.max(0,(Math.abs(z)-.600)/.135)*.080;
- const toe=.239+.218*smooth((x-.39)/.245);
- return Math.max(floor,toe);
+ const rear=.177*(1-smooth((x+1.20)/.20)),toe=.215*smooth((x-.35)/.33);
+ const sill=.054*smooth((Math.abs(z)-.610)/.125);
+ return .239+rear+toe+sill;
 }
 const segments={a:[[0,1],[.6,1]],b:[[.6,1],[.6,.5]],c:[[.6,.5],[.6,0]],d:[[.6,0],[0,0]],e:[[0,0],[0,.5]],f:[[0,.5],[0,1]],g:[[0,.5],[.6,.5]]};
 const digits=['abcdef','bc','abged','abgcd','fgbc','afgcd','afgecd','abc','abcdefg','abfgcd'];
@@ -89,41 +109,40 @@ export function frontCushion(g,leather,insert,seam){
  bead(g,seam,u=>{const[x,y,z]=edge(u);return[x,y-.012,z*1.003];},.0012,88);
 }
 export function frontBackrest(g,leather,insert,seam){
- const surface=(u,v)=>{
-  const a=v*Math.PI*2,c=Math.cos(a),s=Math.sin(a),h=u*(.49-.013*Math.abs(s)**4);
-  const round=.85+.15*smooth(Math.min(u/.08,(1-u)/.08));
-  const width=(.224-.018*smooth((u-.72)/.28)) * round;
-  const z=width*Math.sign(s)*Math.abs(s)**.60;
-  const x=.009+(.053+.022*smooth((Math.abs(z)-.12)/.085))*Math.sign(c)*Math.abs(c)**.60+.010*Math.sin(u*Math.PI)-seamDepth(z)*Math.max(0,c);
-  return[x,h,z];
+ const outline=[[-.191,-.041],[-.216,-.022],[-.225,.035],[-.222,.310],[-.211,.433],[-.193,.480],[-.168,.490],[.168,.490],[.193,.480],[.211,.433],[.222,.310],[.225,.035],[.216,-.022],[.191,-.041]];
+ solid(g,outline,.106,[-.014,0,0],leather,.009);
+ const face=(u,v)=>{
+  const lateral=2*v-1,width=.217-.025*smooth((u-.70)/.30),z=width*lateral;
+  const roll=Math.sin(Math.PI*u)**.45*Math.cos(lateral*Math.PI/2)**.5;
+  const bolster=.043*Math.exp(-(((Math.abs(lateral)-.77)/.18)**2));
+  return[.039+roll*(.008+bolster)-seamDepth(z),lerp(-.023,.479,u),z];
  };
- patch(g,leather,surface,42,64);
- for(const h of [0,1])patch(g,leather,(u,v)=>{const p=surface(h,u);return[p[0]*v,p[1],p[2]*v];},60,7);
- patch(g,insert,(u,v)=>{const p=surface(.06+.87*u,lerp(-.12,.12,v));return[p[0]+.001,p[1],p[2]];},38,30);
- for(const h of [.35,.68])bead(g,seam,v=>{const p=surface(h,lerp(-.12,.12,v));return[p[0]+.002,p[1],p[2]];},.0008,28);
- for(const v of [-.12,.12])bead(g,seam,u=>{const p=surface(.04+.91*u,v);return[p[0]+.0015,p[1],p[2]];},.0010,38);
+ patch(g,leather,face,44,48);
+ patch(g,insert,(u,v)=>{const p=face(.08+.80*u,.18+.64*v);return[p[0]+.0007,p[1],p[2]];},36,30);
+ for(const u of [.34,.66])bead(g,seam,v=>{const p=face(u,.18+.64*v);return[p[0]+.0013,p[1],p[2]];},.00065,28);
+ for(const v of [.18,.82])bead(g,seam,u=>{const p=face(.07+.82*u,v);return[p[0]+.0012,p[1],p[2]];},.00085,36);
 }
 export function headrest(g,leather,seam){
- const power=(n,p)=>Math.sign(n)*Math.abs(n)**p;
- const surface=(u,v)=>{const a=u*Math.PI*2,b=v*Math.PI,y=.074*power(Math.cos(b),.6),r=Math.sin(b)**.55;return[.050*power(Math.cos(a),.58)*r,y,.135*power(Math.sin(a),.42)*r];};
- patch(g,leather,surface,48,32);
- for(const u of [.25,.75])bead(g,seam,v=>{const p=surface(u,.06+.88*v);return[p[0],p[1],p[2]*1.008];},.0011,32);
+ const outline=rect(.270,.180,.035);
+ solid(g,outline,.103,[0,0,0],leather,.014);
+ for(const side of [-1,1])bead(g,seam,t=>[-.043,lerp(-.057,.057,t),side*.131],.0008,20);
 }
 export function rearCushion(g,leather,seam){
- const p=(u,v)=>{const z=lerp(-.635,.635,v),x=lerp(-1.385,-.870,u),bucket=Math.exp(-(((Math.abs(z)-.34)/.18)**4));return[x,.493-.032*Math.sin(u*Math.PI)*bucket+.020*(Math.abs(z)/.635)**8,z];};
+ const cushion=fit.rearSeat.cushion;
+ const p=(u,v)=>{const z=lerp(-.635,.635,v),x=lerp(cushion.rearX,cushion.frontX,u),bucket=Math.exp(-(((Math.abs(z)-.34)/.18)**4));return[x,.493-.032*Math.sin(u*Math.PI)*bucket+.020*(Math.abs(z)/.635)**8,z];};
  patch(g,leather,p,40,64);
  for(const end of [0,1])patch(g,leather,(u,v)=>{const[x,y,z]=p(end,u);return[x,lerp(y,.419,v),z];},64,9);
  for(const end of [0,1])patch(g,leather,(u,v)=>{const[x,y,z]=p(u,end);return[x,lerp(y,.419,v),z];},40,9);
- patch(g,leather,(u,v)=>[lerp(-1.385,-.870,u),.419,lerp(-.635,.635,v)],30,42);
+ patch(g,leather,(u,v)=>[lerp(cushion.rearX,cushion.frontX,u),.419,lerp(-.635,.635,v)],30,42);
  for(const z of [-.49,-.18,.18,.49])bead(g,seam,u=>{const[x,y]=p(.06+.88*u,(z+.635)/1.27);return[x,y+.0015,z];},.001,36);
  for(const side of [-1,1])for(const u of [.34,.68])bead(g,seam,v=>{const z=side*lerp(.18,.49,v),[x,y]=p(u,(z+.635)/1.27);return[x,y+.0015,z];},.0008,28);
 }
-export function rearBackrest(g,leather,seam){
- const p=(u,v)=>{const z=lerp(-.304,.304,v),y=u*.454-.022;return[.042+.022*(Math.abs(z)/.304)**6+.015*Math.sin(u*Math.PI),y,z*(1-.025*u)];};
+export function rearBackrest(g,leather,seam,halfWidth=.304,backing=leather){
+ const p=(u,v)=>{const z=lerp(-halfWidth,halfWidth,v),y=u*.454-.022,pad=.006*Math.sin(u*3*Math.PI)**2;return[.042+.022*(Math.abs(z)/halfWidth)**6+.015*Math.sin(u*Math.PI)+pad,y,z];};
  patch(g,leather,p,36,40);
  for(const side of [0,1])patch(g,leather,(u,v)=>{const[x,y,z]=p(u,side);return[lerp(x,-.035,v),y,z];},36,8);
  for(const end of [0,1])patch(g,leather,(u,v)=>{const[x,y,z]=p(end,u);return[lerp(x,-.035,v),y,z];},40,8);
- patch(g,leather,(u,v)=>[-.035,u*.454-.022,lerp(-.304,.304,v)],24,30);
- for(const z of [-.16,.16])bead(g,seam,u=>{const[x,y]=p(.04+.92*u,(z+.304)/.608);return[x+.0015,y,z];},.001,34);
+ patch(g,backing,(u,v)=>[-.035,u*.454-.022,lerp(-halfWidth,halfWidth,v)],24,30);
+ for(const z of [-halfWidth*.53,halfWidth*.53])bead(g,seam,u=>{const[x,y]=p(.04+.92*u,(z+halfWidth)/(halfWidth*2));return[x+.0015,y,z];},.001,34);
  for(const h of [.35,.68])bead(g,seam,v=>{const[x,y,z]=p(h,lerp(.24,.76,v));return[x+.0015,y,z];},.0008,28);
 }
