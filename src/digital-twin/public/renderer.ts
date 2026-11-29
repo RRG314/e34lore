@@ -15,7 +15,7 @@ import { isGearboxInspection, bodyTrimScope, brakeHydraulicsScope, engineCutaway
 import { installedBounds, offsets, referenceFrame, servicePivotTransforms, openingPose } from './layout';
 import { isWiringNode, isWiringScope, wiringAsset } from '../../data/wiring-routes';
 import { wiringGeometry } from './wiring-model';
-import {configureCameraControls,moveCamera as translateCamera,lookCamera,panCamera,lookTouchGesture,type CameraMode,type CameraMove} from '../../graphics/camera-navigation';
+import {configureCameraControls,setCameraTouchCount,moveCamera as translateCamera,lookCamera,type CameraMode,type CameraMove} from '../../graphics/camera-navigation';
 const isE30RoadWheel=(id:string)=>/^e30assembly:(front|rear)-(left|right):wheel$/.test(id);
 const isRoadWheel=(id:string)=>id.startsWith('wheel:')||isE30RoadWheel(id);
 function coupeStudio(lowerReflectors: boolean) {
@@ -620,7 +620,7 @@ export class ReferenceRenderer {
     cameraPose(): ModelCamera { return { position: this.camera.position.toArray() as Vec, target: this.controls.target.toArray() as Vec, fov: this.camera.fov }; }
     setCameraMode(mode:CameraMode){
         if(this.cameraMode===mode)return;
-        this.cameraMode=mode;this.destination=null;this.keys.clear();this.cameraMoves.clear();this.gestures.clear();
+        this.cameraMode=mode;this.destination=null;this.keys.clear();this.cameraMoves.clear();this.gestures.clear();this.activePointers.clear();
         configureCameraControls(this.controls,mode);this.invalidate();
     }
     moveCamera(direction:CameraMove,active:boolean){
@@ -649,35 +649,28 @@ export class ReferenceRenderer {
     private bindInput() {
         const canvas = this.renderer.domElement;
         const on = (target: EventTarget, event: string, handler: EventListener, options?: AddEventListenerOptions) => { target.addEventListener(event, handler, options); this.cleanup.push(() => target.removeEventListener(event, handler, options)); };
-        on(canvas, 'pointerdown', ((e: PointerEvent) => { this.gestures.set(e.pointerId,{x:e.clientX,y:e.clientY,button:e.button});if(this.cameraMode==='look')canvas.setPointerCapture(e.pointerId); this.activePointers.add(e.pointerId); if(this.activePointers.size>1){this.pointer=null;return;} canvas.focus({ preventScroll: true }); this.pointer = { id: e.pointerId, x: e.clientX, y: e.clientY, startX: e.clientX, startY: e.clientY, button: e.button }; if (this.cameraMode==='look') {
+        on(canvas, 'pointerdown', ((e: PointerEvent) => { this.gestures.set(e.pointerId,{x:e.clientX,y:e.clientY,button:e.button});if(this.cameraMode==='look')canvas.setPointerCapture(e.pointerId); this.activePointers.add(e.pointerId);setCameraTouchCount(this.controls,this.activePointers.size); if(this.activePointers.size>1){this.pointer=null;return;} canvas.focus({ preventScroll: true }); this.pointer = { id: e.pointerId, x: e.clientX, y: e.clientY, startX: e.clientX, startY: e.clientY, button: e.button }; if (this.cameraMode==='look') {
             this.destination = null;
-            canvas.setPointerCapture(e.pointerId);
-        } }) as EventListener);
+        } }) as EventListener,{capture:true});
         on(window, 'pointermove', ((e: PointerEvent) => {
             const p=this.gestures.get(e.pointerId);if(!p)return;
-            const before=[...this.gestures.values()].map(p=>({...p}));
             const dx=e.clientX-p.x,dy=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;
-            if(this.cameraMode!=='look')return;
+            if(this.cameraMode!=='look'||this.gestures.size!==1||p.button!==0)return;
             this.destination=null;
-            if(before.length>=2){
-                lookTouchGesture(this.camera,this.controls.target,before,[...this.gestures.values()],canvas.clientHeight);
-            }else if(p.button===0)lookCamera(this.camera,this.controls.target,dx,dy);
-            else panCamera(this.camera,this.controls.target,dx,dy,canvas.clientHeight);
+            lookCamera(this.camera,this.controls.target,dx,dy);
             this.controls.update();this.invalidate();
         }) as EventListener);
-        on(window, 'pointerup', ((e: PointerEvent) => { this.gestures.delete(e.pointerId);this.activePointers.delete(e.pointerId); const p = this.pointer; if(p?.id===e.pointerId)this.pointer=null; if (!p || p.id !== e.pointerId || p.button !== 0 || Math.hypot(e.clientX - p.startX, e.clientY - p.startY) > 5)
-            return; this.pick(e.clientX, e.clientY, false); }) as EventListener);
-        on(window, 'pointercancel', ((e: PointerEvent) => { this.gestures.delete(e.pointerId);this.activePointers.delete(e.pointerId); if(this.pointer?.id===e.pointerId)this.pointer=null; }) as EventListener);
+        on(window, 'pointerup', ((e: PointerEvent) => { this.gestures.delete(e.pointerId);this.activePointers.delete(e.pointerId);setCameraTouchCount(this.controls,this.activePointers.size); const p = this.pointer; if(p?.id===e.pointerId)this.pointer=null; if (!p || p.id !== e.pointerId || p.button !== 0 || Math.hypot(e.clientX - p.startX, e.clientY - p.startY) > 5)
+            return; this.pick(e.clientX, e.clientY, false); }) as EventListener,{capture:true});
+        on(window, 'pointercancel', ((e: PointerEvent) => { this.gestures.delete(e.pointerId);this.activePointers.delete(e.pointerId);setCameraTouchCount(this.controls,this.activePointers.size); if(this.pointer?.id===e.pointerId)this.pointer=null; }) as EventListener,{capture:true});
         on(canvas,'contextmenu',event=>event.preventDefault());
         on(canvas, 'dblclick', ((e: MouseEvent) => this.pick(e.clientX, e.clientY, true)) as EventListener);
-        on(canvas, 'wheel', ((e: WheelEvent) => { if (this.cameraMode!=='look')
-            return; e.preventDefault();this.destination=null;translateCamera(this.camera,this.controls.target,['forward'],-Math.sign(e.deltaY)*T.MathUtils.clamp(this.camera.position.distanceTo(this.controls.target)*.12,.001,.5));this.controls.update();this.invalidate(); }) as EventListener, { passive: false });
         on(window, 'keydown', ((e: KeyboardEvent) => { if (document.activeElement !== canvas || !['w', 'a', 's', 'd', 'q', 'e','arrowup','arrowdown','arrowleft','arrowright','shift'].includes(e.key.toLowerCase()))
             return; e.preventDefault(); this.keys.add(e.key.toLowerCase()); this.invalidate(); }) as EventListener);
         on(window, 'keyup', ((e: KeyboardEvent) => { this.keys.delete(e.key.toLowerCase()); }) as EventListener);
         on(canvas,'blur',()=>this.keys.clear());
-        on(window, 'blur', () => { this.keys.clear();this.cameraMoves.clear();this.gestures.clear(); this.pointer = null; this.activePointers.clear(); });
-        on(document,'visibilitychange',()=>{if(document.hidden){this.keys.clear();this.cameraMoves.clear();this.gestures.clear();this.pointer=null;this.activePointers.clear();}});
+        on(window, 'blur', () => { this.keys.clear();this.cameraMoves.clear();this.gestures.clear(); this.pointer = null; this.activePointers.clear();setCameraTouchCount(this.controls,0); });
+        on(document,'visibilitychange',()=>{if(document.hidden){this.keys.clear();this.cameraMoves.clear();this.gestures.clear();this.pointer=null;this.activePointers.clear();setCameraTouchCount(this.controls,0);}});
         on(canvas, 'webglcontextlost', ((e: Event) => { e.preventDefault(); this.status('The 3D view was interrupted. Reload the model to continue.', true); }) as EventListener);
     }
     private pick(x: number, y: number, isolate: boolean) {

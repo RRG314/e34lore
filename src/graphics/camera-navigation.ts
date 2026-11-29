@@ -5,18 +5,23 @@ export type CameraMode='orbit'|'pan'|'look';
 export type CameraMove='forward'|'back'|'left'|'right'|'up'|'down';
 
 export function configureCameraControls(controls:OrbitControls,mode:CameraMode){
- controls.enabled=mode!=='look';
+ controls.enabled=true;
  controls.enablePan=true;
  controls.enableRotate=mode==='orbit';
  controls.enableZoom=true;
  controls.screenSpacePanning=true;
- controls.zoomToCursor=true;
+ controls.zoomToCursor=false;
  controls.minPolarAngle=0;
  controls.maxPolarAngle=Math.PI;
  controls.mouseButtons.LEFT=mode==='pan'?MOUSE.PAN:MOUSE.ROTATE;
  controls.mouseButtons.RIGHT=MOUSE.PAN;
  controls.touches.ONE=mode==='pan'?TOUCH.PAN:TOUCH.ROTATE;
  controls.touches.TWO=TOUCH.DOLLY_PAN;
+}
+
+// A pinch changes distance only. Moving the centre point uses a separate drag.
+export function setCameraTouchCount(controls:OrbitControls,count:number){
+ controls.enablePan=count<2;
 }
 
 export function moveCamera(camera:PerspectiveCamera,target:Vector3,moves:Iterable<CameraMove>,distance:number){
@@ -44,24 +49,4 @@ export function lookCamera(camera:PerspectiveCamera,target:Vector3,dx:number,dy:
  direction.set(Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),Math.cos(yaw)*Math.cos(pitch));
  target.copy(camera.position).addScaledVector(direction,distance);
  camera.lookAt(target);
-}
-
-export function cameraPixelSize(camera:PerspectiveCamera,target:Vector3,height:number){
- return 2*Math.max(.005,camera.position.distanceTo(target))*Math.tan(MathUtils.degToRad(camera.fov)/2)/Math.max(height,1);
-}
-
-export function lookTouchGesture(camera:PerspectiveCamera,target:Vector3,before:readonly {x:number;y:number}[],after:readonly {x:number;y:number}[],height:number){
- if(before.length<2||after.length<2)return;
- const mid=(points:typeof before)=>({x:(points[0].x+points[1].x)/2,y:(points[0].y+points[1].y)/2});
- const a=mid(before),b=mid(after),distance=(points:typeof before)=>Math.hypot(points[0].x-points[1].x,points[0].y-points[1].y);
- panCamera(camera,target,b.x-a.x,b.y-a.y,height);
- moveCamera(camera,target,['forward'],(distance(after)-distance(before))*cameraPixelSize(camera,target,height));
-}
-
-export function panCamera(camera:PerspectiveCamera,target:Vector3,dx:number,dy:number,height:number){
- camera.updateMatrixWorld();
- const delta=new Vector3().setFromMatrixColumn(camera.matrixWorld,0).multiplyScalar(-dx)
-  .addScaledVector(new Vector3().setFromMatrixColumn(camera.matrixWorld,1),dy)
-  .multiplyScalar(cameraPixelSize(camera,target,height));
- camera.position.add(delta);target.add(delta);
 }
