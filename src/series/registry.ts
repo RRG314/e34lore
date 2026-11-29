@@ -29,6 +29,13 @@ export const seriesDefinitions = {
     reference: "e30-325i-coupe-manual",
     defaultModel: { model: "325i", engine: "M20", body: "Coupe", year: "1991", transmission: "Manual" },
   },
+  e36: {
+    name: "E36 Lore", designation: "BMW 3 Series", grille: "/brand/e36-grille.svg",
+    models: [{ id: "325i", engines: ["M50TU"], label: "325i Coupe · US 325is", coverage: "1995 US coupe reference" }],
+    years: [1990, 2000], bodies: ["Sedan", "Coupe", "Convertible", "Touring", "Compact"],
+    reference: "e36-325i-coupe-manual",
+    defaultModel: { model: "325i", engine: "M50TU", body: "Coupe", year: "1995", transmission: "Manual" },
+  },
 } satisfies Record<string, SeriesDefinition>;
 
 export type Series = keyof typeof seriesDefinitions;

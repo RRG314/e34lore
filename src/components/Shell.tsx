@@ -4,7 +4,7 @@ import { Search, ArrowUpRight, Menu, X, UserRound, ChevronRight, ScanLine } from
 import { previewFeatures } from "../release/features";
 import { demoAssets, demoBackend } from "../lib/backend";
 import { defaultSeries, seriesDefinitions, seriesHref, seriesIds, type Series } from "../series/registry";
-import { vehicleSeriesEnabled } from "../series/availability";
+import { vehicleSeriesEnabled, e36Enabled } from "../series/availability";
 import { OemNavigation } from "./OemNavigation";
 import { AppProvider, useApp } from "./context";
 import { useOwnedCars } from "../vehicle/use-owned-cars";
@@ -95,7 +95,7 @@ function Site({
       </div>
       <header className="site-header">
         {vehicleSeriesEnabled ? <nav className="generation-brands" aria-label="BMW series">
-          {seriesIds.map(id => <a key={id} href={seriesHref("/", id)} aria-current={series === id ? "location" : undefined}>
+          {seriesIds.filter(id => id !== 'e36' || e36Enabled).map(id => <a key={id} href={seriesHref("/", id)} aria-current={series === id ? "location" : undefined}>
             <img src={seriesDefinitions[id].grille} alt="" width={96} height={22}/>{seriesDefinitions[id].name}
           </a>)}
         </nav> : <DocumentLink className="brand" href="/" aria-label="E34 Lore home">
@@ -196,8 +196,8 @@ function Site({
         ) : section === "guides" ? (
           <GuidePage key={accountKey} slug={path[1]} revision={query.revision} component={requestedComponent(query)} />
         ) : section === "parts" ? (
-          path[1]==="reference" && series === "e30" ? <ManualLibrary/> : path[1]==="interchange" ? <Suspense fallback={<p className="page">Loading interchange records…</p>}><Interchange initialPart={query.part}/></Suspense> : path[1] === "catalog" ||
-          (series === "e30" || !path[1] && !query.assembly && !query.part) ||
+          path[1]==="reference" && series !== "e34" ? <ManualLibrary/> : path[1]==="interchange" ? <Suspense fallback={<p className="page">Loading interchange records…</p>}><Interchange initialPart={query.part}/></Suspense> : path[1] === "catalog" ||
+          (series !== "e34" || !path[1] && !query.assembly && !query.part) ||
           (query.part && !parts.some((p) => p.id === query.part)) ? (
             <Suspense fallback={<p className="loading-state">Loading the parts catalog…</p>}><CatalogBrowser
               initialPart={query.part}

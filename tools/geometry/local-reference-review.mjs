@@ -23,6 +23,7 @@ export async function replaceJson(path, value) {
 export async function localReferenceTools() {
   const bundle = await build({
     stdin: { contents: `export {parseReference,members,visibleNodes,defaultView,resolveInitial} from './src/digital-twin/public/model.ts';
+      export {parts as canonicalParts} from './src/data/catalog.ts';
       export {planFor,separationOffset} from './src/digital-twin/public/explosion.ts';
       export {availableAssemblyServices} from './src/digital-twin/public/assembly-service.ts';`, resolveDir: process.cwd() },
     bundle: true, platform: 'node', format: 'esm', write: false, logLevel: 'silent',

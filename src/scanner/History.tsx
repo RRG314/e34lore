@@ -12,9 +12,9 @@ import { DocumentLink } from '../components/DocumentLink';
 import { garageIdentificationHref, journeyHref, scanCursor } from '../domain/repair-journey';
 import { useOwnedCars } from '../vehicle/use-owned-cars';
 import { CatalogProcedureLinks } from '../digital-twin/public/CatalogProcedures';
-import { seriesForModel } from '../series/registry';
+import {type Series, seriesForModel } from '../series/registry';
 type SavedIdentification = StoredScanContext & {
-  series?: 'e30' | 'e34';
+  series?: Series;
   id: string; vehicle_id: string | null; part_id: string | null; node_id: string | null; status: string; notes: string; created_at: string; evidence?:unknown;
   parts: { id: string; name: string; number_normalized: string } | null;
   scanner_components: { title: string } | null;

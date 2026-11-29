@@ -1,11 +1,12 @@
 import { loadCatalogPage, loadCatalogSearch, type CatalogIndex } from "../digital-twin/public/catalog";
-import { loadReference } from "../digital-twin/public/load-reference";
+import { loadReference, referenceRelease } from "../digital-twin/public/load-reference";
 import type { CatalogContext, CatalogHit, CatalogPosition } from "../domain/catalog";
-import type { Series } from "../series/registry";
+import { modelKey, type Series } from "../series/registry";
 
 const references = {
   e30: "e30-325i-coupe-manual",
   e34: "e34-525i-sedan-automatic",
+  e36: "e36-325i-coupe-manual",
 } satisfies Record<Series, string>;
 
 type BrowseReference = Awaited<ReturnType<typeof browseReference>>;
@@ -17,8 +18,8 @@ async function browseReference(series: Series) {
   if (!catalog || !vehicle) throw Error("The local catalog reference could not load.");
   const context: CatalogContext & { series: Series } = {
     id: catalog.context.id, name: catalog.context.name, scope: catalog.context.scope,
-    series, model_id: vehicle.model, model_year: vehicle.year, body: vehicle.body,
-    engine: vehicle.engine, market: null, expected_pages: catalog.coverage.expectedPages,
+    series, model_id: modelKey(series,vehicle.model), model_year: vehicle.year, body: vehicle.body,
+    engine: series === "e36" ? null : vehicle.engine, market: null, expected_pages: catalog.coverage.expectedPages,
     imported_pages: catalog.coverage.sourcePages, assembly_count: Object.keys(catalog.assemblies).length,
     position_count: catalog.coverage.sourcePositions, distinct_parts: catalog.coverage.distinctNumbers,
     import_status: catalog.coverage.sourcePages >= catalog.coverage.expectedPages ? "complete" : "partial",
@@ -59,9 +60,13 @@ async function positionRows(ref: BrowseReference, assemblyId: string, signal: Ab
   } satisfies CatalogPosition & { assemblies: ReturnType<typeof assemblyRow>; vehicle_catalog_contexts: CatalogContext; package_quantity: number | null }));
 }
 
-export async function referenceCatalogRows(table: string, params: URLSearchParams, signal: AbortSignal): Promise<object[]> {
-  const series = !eq(params,"series") ? Object.keys(references) as Series[] :
-    (Object.keys(references) as Series[]).filter(key => key === eq(params,"series"));
+export async function referenceCatalogRows(table: string, params: URLSearchParams, signal: AbortSignal, preferredSeries?:Series): Promise<object[]> {
+  const contextId=eq(params,'catalog_context_id')||eq(params,'context_id')||eq(params,'assemblies.catalog_context_id');
+  const series=(Object.keys(references)as Series[]).filter(key=>{
+    const release=referenceRelease(undefined,references[key]);
+    return !!release&&(!eq(params,'series')||key===eq(params,'series'))&&
+      (contextId?'contextId' in release&&release.contextId===contextId:!preferredSeries||key===preferredSeries);
+  });
   const refs = await Promise.all(series.map(reference));
   signal.throwIfAborted();
   if (table === "catalog_inventory") return refs.map(ref => ref.context);
@@ -73,7 +78,9 @@ export async function referenceCatalogRows(table: string, params: URLSearchParam
   const requestedAssembly = assembly || (position ? position.split("-").slice(0,-1).join("-") : null);
   if (requestedAssembly) {
     const ref = refs.find(ref => !!ref.catalog.assemblies[requestedAssembly]);
-    return ref ? await positionRows(ref,requestedAssembly,signal) : [];
+    if(!ref)return [];
+    if(table==='technical_drawings')return (await loadCatalogPage(requestedAssembly,signal,ref.catalog)).drawings??[];
+    return await positionRows(ref,requestedAssembly,signal);
   }
   if (!part&&!number) return [];
   const parts: object[] = [], positions: CatalogPosition[] = [];
@@ -96,7 +103,7 @@ export async function referenceCatalogRows(table: string, params: URLSearchParam
 
 export async function referenceCatalogSearch(data: Record<string, unknown>, signal: AbortSignal): Promise<CatalogHit[]> {
   const words = typeof data.search_query === "string" ? data.search_query.toLowerCase().match(/[a-z0-9]+/g) || [] : [];
-  const series = (Object.keys(references) as Series[]).filter(key => !data.series_filter || data.series_filter === key);
+  const series = (Object.keys(references) as Series[]).filter(key => !!referenceRelease(undefined,references[key])&&(!data.series_filter || data.series_filter === key));
   const results: CatalogHit[] = [];
   for (const ref of await Promise.all(series.map(reference))) {
     if (data.context_filter && data.context_filter !== ref.context.id) continue;

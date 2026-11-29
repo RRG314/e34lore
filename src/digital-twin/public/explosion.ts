@@ -142,6 +142,7 @@ export function planFor(m: ReferenceModel, scope: string, n: ReferenceNode): Sep
         return separation(n.id, branch ? [sleeve, sleeve.map((value, axis) => value + branch[axis]) as Vec] : sleeve, 0, branch ? 1 : .5);
     }
     if (isWiringScope(scope)) return stationary();
+    if(m.schemaVersion===2&&n.displayDirection)return scope===n.id?stationary():separation(n.id,n.displayDirection,0,1);
     if (isCabinTrimInspection(scope) && (scope!=='system:hvac' || m.nodes.some(node=>isHvacServiceScope(node.id))))
         return separation(n.id, referenceVariantOffsets(m, scope).get(n.id) ?? [0, 0, 0]);
     if (m.mechanicalExplosion) return e30Plan(scope,n);

@@ -1,5 +1,5 @@
-import {manualGuides} from '../data/manual';
-import {e30Guides} from '../series/e30-repairs';
+import {guidesForSeries} from '../repair/library';
+import {e36RepairManual,e36ElectricalManual} from '../series/e36-manual';
 import {e30Handbook} from '../series/e30-manual';
 import type {Series} from '../series/registry';
 
@@ -66,11 +66,20 @@ const e30Jobs: [RegExp,ServiceJob][] = [
 ];
 
 export function workshopGuide(series:Series, slug:string) {
-  return (series==='e30' ? e30Guides : manualGuides).find(guide=>guide.slug===slug);
+  return guidesForSeries(series).find(guide=>guide.slug===slug);
 }
 
 export function workshopPartService(series:Series,node:NodeIdentity,referenceId?:string):PartService | undefined {
   const {id}=node, e30=series==='e30';
+  if(series==='e36'){
+    const manual={label:'BMW 1995 325is service information',href:e36RepairManual};
+    if(/^wheel:(?:front|rear)-(?:left|right)$/.test(id))return {
+      facts:referenceId==='e36-325i-coupe-manual'?[{label:'Reference wheel',value:'7J×15 · 205/60 R15',source:{label:'1995 325is catalog',href:'https://www.bmwpartsdeal.com/parts-list/1995-bmw-325is-coupe_e36/wheels/bmw_light_alloy_wheel_cross_spoke.html'}}]:[],
+      check:placard,jobs:[{title:'Wheel and tire service',manual}],
+    };
+    if(id==='e36bay:fuse-box')return {jobs:[{title:'Identify a fuse or relay',manual:{label:e36ElectricalManual.title,href:e36ElectricalManual.url}}]};
+    return undefined;
+  }
   const stockReference=e30 ? /^e30-325i-coupe-(?:manual|automatic|rear-spoiler)$/.test(referenceId ?? '')
     : referenceId==='e34-525i-sedan-automatic'||referenceId==='e34-reconstruction-reference';
   if (/^(?:wheel:(?:front|rear)-(?:left|right)|e30assembly:(?:front|rear)-(?:left|right):wheel)$/.test(id)) {
@@ -129,6 +138,7 @@ const manualSystems: [string, ServiceLink, ServiceLink][] = [
   ['body', e34Manual('400','Bentley · body'), e30Manual('41','BMW factory manual · body')],
 ];
 export function workshopManualForSystem(series:Series,node:NodeIdentity):ServiceLink {
+  if(series==='e36')return node.systemIds.includes('system:electrical')?{label:e36ElectricalManual.title,href:e36ElectricalManual.url}:{label:'BMW 1995 325is service index',href:e36RepairManual};
   const match=manualSystems.find(([system])=>node.systemIds.includes('system:'+system));
   return match?.[series==='e30'?2:1] ?? {label:'Browse the service manual',href:'/manual'};
 }

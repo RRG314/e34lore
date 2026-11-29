@@ -22,9 +22,9 @@ export function publicShareUrl(input: string, previewOrigin?: string): string | 
     return null;
   }
   const path = url.pathname;
-  const e30 = /^\/e30(?:\/|$)/.test(path);
-  const route = e30 ? path.slice(4)||'/' : path;
-  if (e30 && !/^\/(?:$|(?:repairs|guides|reference|encyclopedia|workshop|manual|quick-reference|parts|models|articles|resources)(?:\/|$))/.test(route)) return null;
+  const generation = /^\/e(?:30|36)(?:\/|$)/.test(path);
+  const route = generation ? path.slice(4)||'/' : path;
+  if (generation && !/^\/(?:$|(?:repairs|guides|reference|encyclopedia|workshop|manual|quick-reference|parts|models|articles|resources)(?:\/|$))/.test(route)) return null;
   if (["/roadmap","/roadmap/","/support","/support/"].includes(route)) return new URL(path,origin).href;
   if (
     !/^\/(?:$|repairs(?:\/[^/]+)?\/?$|guides(?:\/[^/]+)?\/?$|reference(?:\/[^/]+)?\/?$|encyclopedia\/?$|workshop\/?$|manual(?:\/[^/]+)?\/?$|quick-reference(?:\/(?:fluids|fuses|locations))?\/?$|parts(?:\/[^/]+)?\/?$|models(?:\/[^/]+)?\/?$|articles(?:\/[^/]+)?\/?$|resources\/?$|partnerships\/?$|garages(?:\/[^/]+){0,2}\/?$|community(?:\/(?:cars|topics(?:\/[^/]+)?|policies|[0-9a-f-]{36}))?\/?$)/.test(
@@ -62,7 +62,8 @@ export function publicShareUrl(input: string, previewOrigin?: string): string | 
       out.searchParams.set(key, value);
   }
   if (community) {
-    if (url.searchParams.get('series')==='e30') out.searchParams.set('series','e30');
+    const series=url.searchParams.get('series');
+    if(series==='e30'||series==='e36')out.searchParams.set('series',series);
     for (const key of ['board','tag']) {
       const value = url.searchParams.get(key);
       if (value && /^[a-z0-9-]{1,48}$/.test(value)) out.searchParams.set(key,value);

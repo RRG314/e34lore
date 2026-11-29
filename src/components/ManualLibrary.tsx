@@ -21,11 +21,12 @@ import { searchRepairReferences } from "../domain/repair-search";
 import { systems, assemblies } from "../data/catalog";
 import { e34ElectricalManual } from "../data/fuse-panel-layouts";
 import { E30ManualLibrary } from "./E30ManualLibrary";
+import { E36ManualLibrary } from "./E36ManualLibrary";
 import type { Series } from "../series/registry";
 import { db, useApp } from "./context";
 import { Empty, Notice, PageIntro, Tag } from "./common";
 type ManualProps = { chapterId?: string; initialQuery?: string; pdfPage?: string };
-const manualLibraries = { e34: IndexedManualLibrary, e30: E30ManualLibrary } satisfies Record<Series, ComponentType<ManualProps>>;
+const manualLibraries = { e34: IndexedManualLibrary, e30: E30ManualLibrary, e36: E36ManualLibrary } satisfies Record<Series, ComponentType<ManualProps>>;
 export function ManualLibrary(props: ManualProps) {
   const { series } = useApp();
   const Reader = manualLibraries[series];

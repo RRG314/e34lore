@@ -12,6 +12,8 @@ import { HeroCarousel } from "./HeroCarousel";
 import { MemberCount } from "./MemberCount";
 import { displayModel, seriesDefinitions, seriesHref } from "../series/registry";
 import { e30Guides } from "../series/e30-repairs";
+import {guidesForSeries,repairTopicsFor} from "../repair/library";
+import {e36Sources} from "../series/e36-manual";
 import { useVehicleCatalog } from "../lib/use-vehicle-catalog";
 import catalogInventory from "../../data/catalog-snapshots/inventory.json";
 export function Home() {
@@ -21,8 +23,8 @@ export function Home() {
   const brand = seriesDefinitions[series];
   const isE30 = series === "e30";
   const seriesCode = series.toUpperCase();
-  const guides = isE30 ? e30Guides : manualGuides.filter(g => ["identify-your-engine", "m50-engine-oil-and-filter", "front-strut-component-identification"].includes(g.slug));
-  const communityCompose = isE30 ? "/community/new?series=e30" : "/community/new";
+  const guides = guidesForSeries(series).filter(g=>series!=="e34"||["identify-your-engine", "m50-engine-oil-and-filter", "front-strut-component-identification"].includes(g.slug));
+  const communityCompose = seriesHref("/community/new",series);
   const catalog = useVehicleCatalog();
   useEffect(() => {
     db.rpc("browse_community", { page_size: 3 })
@@ -151,7 +153,7 @@ export function Home() {
               <h2>Find parts by assembly.</h2>
             </div>
           </div>
-          <DocumentLink className="catalog-home-card" href={isE30 ? "/parts/catalog?q=water+pump" : "/parts/catalog?part=coolant-pump&workspace=part"}>
+          <DocumentLink className="catalog-home-card" href={series!=="e34" ? "/parts/catalog?q=water+pump" : "/parts/catalog?part=coolant-pump&workspace=part"}>
             <strong>Water pump &amp; thermostat</strong>
             <p>Compare part numbers, check application notes and open the original catalog drawing.</p>
             <span>Open part workspace <ArrowUpRight size={18} /></span>
@@ -197,6 +199,7 @@ export function Home() {
           <LinkArrow href="/repairs">All repair & inspection guides</LinkArrow>
         </div>
         <div className="guide-card-grid">
+          {series==="e36"&&repairTopicsFor(series).slice(0,3).map(topic=><DocumentLink className="guide-card" key={topic.id} href={"/repairs/"+topic.id}><div className="guide-card-body"><span className="source-line">BMW FACTORY SERVICE INFORMATION</span><h3>{topic.title}<ArrowUpRight size={18}/></h3><p>Open the matching manual procedure and component references.</p></div></DocumentLink>)}
           {guides.map((g) => (
               <DocumentLink className="guide-card" key={g.slug} href={"/guides/" + g.slug}>
                 {!isE30 && <GuidePreview slug={g.slug} />}
@@ -297,18 +300,18 @@ export function Home() {
       <HomeInstallSection />
       <div className="coverage-strip">
         <div>
-          <strong>{isE30 ? 3 : manualChapters.length}</strong>
-          <span>{isE30 ? "SERVICE MANUAL SOURCES" : "MANUAL CHAPTER REFERENCES"}</span>
+          <strong>{series==="e36"?e36Sources.length:isE30 ? 3 : manualChapters.length}</strong>
+          <span>{series!=="e34" ? "SERVICE MANUAL SOURCES" : "MANUAL CHAPTER REFERENCES"}</span>
         </div>
         <div>
-          <strong>{isE30 ? e30Guides.length : manualGuides.length}</strong>
-          <span>SOURCED EDITORIAL GUIDES</span>
+          <strong>{series==="e36"?repairTopicsFor(series).length:isE30 ? e30Guides.length : manualGuides.length}</strong>
+          <span>{series==="e36"?"FACTORY PROCEDURE REFERENCES":"SOURCED EDITORIAL GUIDES"}</span>
         </div>
         <div>
           <strong>
-            {(isE30 ? catalog.rows.length : catalogInventory.registered_bmw_numbers).toLocaleString()}
+            {(series!=="e34" ? catalog.rows.length : catalogInventory.registered_bmw_numbers).toLocaleString()}
           </strong>
-          <span>{isE30 ? "CATALOG CONFIGURATIONS" : "BMW NUMBERS INDEXED"}</span>
+          <span>{series!=="e34" ? "CATALOG CONFIGURATIONS" : "BMW NUMBERS INDEXED"}</span>
         </div>
         <DocumentLink href="/resources#evidence">
           Know what’s covered.

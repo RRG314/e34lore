@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { type ReferenceModel, parseReference, defaultView, visibleNodes, members, matches, findNode, resolveInitial, partHref, savedView, toggleOpening } from '../src/digital-twin/public/model';
-import { installedBounds, offsets, viewBounds } from '../src/digital-twin/public/layout';
+import { installedBounds, offsets, viewBounds, referenceFrame } from '../src/digital-twin/public/layout';
 import { assemblyAccess, assemblyCatalogParts, assemblyProcedures, assemblyScene, availableAssemblyServices, sumpSteps, type AssemblyServiceId } from '../src/digital-twin/public/assembly-service';
 import { reconstructionAccess } from '../src/digital-twin/public/access';
 import{usageArea}from'../src/domain/usage';
@@ -606,4 +606,16 @@ it.each(['e30-air-cleaner','e34-air-cleaner'] as const)('releases the airbox and
     expect(final.openPanels).toEqual([]);
     expect([...final.offsets.values()].every(point=>point.every(value=>value===0))).toBe(true);
     expect([...final.rotationsX.values()].every(angle=>angle===0)).toBe(true);
+});
+
+it('frames an open panel and its trim together, and restores closed framing',()=>{
+ const matrix=[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
+ const base=m.nodes.find(node=>node.assetId)!;
+ const door={...base,id:'door',parentId:'vehicle',matrix,bounds:{min:[0,0,0],max:[2,1,.02]},exterior:true,internal:false};
+ const trim={...door,id:'trim',parentId:'door',bounds:{min:[0,.1,-.05],max:[2,.9,-.03]}};
+ const model={...m,nodes:[{...m.nodes[0],id:'vehicle'},door,trim],openingPanels:[{id:'door',label:'Door',pivot:[0,0,0],axis:[0,1,0],angle:90,slide:[0,0,0]}]} as ReferenceModel;
+ const closed=viewBounds(model,defaultView()),open=viewBounds(model,{...defaultView(),openPanels:['door']});
+ expect(closed.max.x).toBeCloseTo(2);expect(open.min.z).toBeCloseTo(-2);expect(open.min.x).toBeCloseTo(-.05);
+ expect(referenceFrame(model,{...defaultView(),openPanels:['door']},[1,0,0],1.5,42)).not.toEqual(referenceFrame(model,defaultView(),[1,0,0],1.5,42));
+ expect(viewBounds(model,{...defaultView(),openPanels:[]})).toEqual(closed);
 });
