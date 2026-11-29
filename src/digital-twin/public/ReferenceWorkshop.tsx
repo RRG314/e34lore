@@ -19,7 +19,7 @@ import { catalogModelMatches, findCatalogNode, bindingFor } from './catalog';
 import { PageIntro } from '../../components/common';
 import { useApp } from '../../components/context';
 import { useFullscreen } from '../../components/useFullscreen';
-import { automaticGearboxScope, manualGearboxScope, isGearboxInspection, bodyTrimScope, isCabinTrimInspection, engineInspectionScopes, isEngineInspection, engineBayScope, frontSuspensionScope, rearSuspensionScope, defaultView, canOpenPanels, toggleOpening, findNode, matches, members, visibleNodes, resolveInitial, savedView, mergeReferenceViews, type OpeningPanel, type ReferenceModel, type ReaderView, type Viewpoint } from './model';
+import { automaticGearboxScope, manualGearboxScope, isGearboxInspection, bodyTrimScope, isCabinTrimInspection, engineInspectionScopes, isEngineInspection, engineBayScope, frontSuspensionScope, rearSuspensionScope, defaultView, canOpenPanels, toggleOpening, hasCabinOpening, findNode, matches, members, visibleNodes, resolveInitial, savedView, mergeReferenceViews, type OpeningPanel, type ReferenceModel, type ReaderView, type Viewpoint } from './model';
 import { isWiringNode, isWiringScope, wiringFor, wiringNodeId, wiringScope } from '../../data/wiring-routes';
 import { wiringBranch, withWiring } from './wiring-model';
 import { WiringDetails } from './WiringDetails';
@@ -262,15 +262,16 @@ export function ReferenceWorkshop({embedded=false,referenceControls,buildAppeara
         if (!model) return;
         const opening = !view.openPanels?.includes(panel.id);
         const showCabin = opening && panel.label === 'Glove box' && !model.exteriorOnly;
+        const keepCabin = !!view.cabin && hasCabinOpening(model,panel.id);
         selectOpeningPanel(model, panel.id);
         setView(v => ({
             ...v,
-            cabin: showCabin ? 'driver' : opening && panel.label !== 'Glove box' ? null : v.cabin,
+            cabin: showCabin ? 'driver' : opening && !keepCabin ? null : v.cabin,
             hidden: v.hidden.filter(id => id !== panel.id && id !== panel.requires),
         }));
         const camera = panel.camera;
-        if (opening && camera) requestAnimationFrame(() => renderer.current?.restoreCamera({ ...camera, fov: 48 }));
-        else if (view.cabin && opening && panel.label !== 'Glove box') {
+        if (opening && camera && (showCabin || !keepCabin)) requestAnimationFrame(() => renderer.current?.restoreCamera({ ...camera, fov: 48 }));
+        else if (view.cabin && opening && !showCabin && !keepCabin) {
             setCameraAction(action => ({ seq: action.seq + 1, preset: 'overview' }));
         }
     }

@@ -174,7 +174,7 @@ function exteriorSeparation(id){
   return[0,.42,side*1.40];
 }
 for(const part of artist.parts){
-  if(/^e36cabin:pillar-lining-a-/.test(part.id))continue;
+  if(/^e36cabin:pillar-lining-a-/.test(part.id)||part.id==='e36cabin:headliner')continue;
   if(seen.has(part.id)||!part.meshNames.every(name=>artistNames.has(name)))throw Error('Invalid E36 body component: '+part.id);
   seen.add(part.id);
   const direction=exteriorSeparation(part.id);
@@ -369,7 +369,7 @@ const openingPanels=[
   {id:'e36luggage:floor-cover',label:'Spare-wheel cover',requires:'e36body:trunk',pivot:[-1.51,.578,0],axis:[0,0,1],angle:-58,slide:[0,.045,0]},
   ...[['left',-1],['right',1]].flatMap(([side,s])=>[
     {id:'e36cabin:seat-'+side+':backrest',label:side==='left'?'Driver seat back':'Passenger seat back',pivot:[...cabinFit.frontSeat.backPivot,s*cabinFit.frontSeat.lateral],axis:[0,0,1],angle:cabinFit.frontSeat.foldDegrees,slide:[0,0,0]},
-    {id:'e36cabin:rear-backrest-'+side,label:side==='left'?'Left rear seat back':'Right rear seat back',pivot:[cabinFit.rearSeat.pivotX,cabinFit.rearSeat.pivotY,s*cabinFit.rearSeat.lateral],axis:[0,0,1],angle:cabinFit.rearSeat.foldDegrees,slide:[0,0,0]},
+    {id:'e36cabin:rear-backrest-'+side,label:side==='left'?'Left rear seat back':'Right rear seat back',pivot:[cabinFit.rearSeat.pivotX,cabinFit.rearSeat.pivotY,cabinFit.rearSeat.sections[side].centerZ],axis:[0,0,1],angle:cabinFit.rearSeat.foldDegrees,slide:[0,0,0]},
   ]),
 ];
 const manifest={schemaVersion:2,units:'m',id,revision,reference:'1995 BMW 325i Coupe · US 325is · M50TU · Getrag S5D 250G',mechanicalExplosion:true,studioLighting:true,vehicleReference:configuration,openingPanels,cabin:{driver:{position:[-.50,1.045,-.36],target:[.25,.79,-.11]},rear:{position:[-1.22,1.08,0],target:[.25,.77,0]},movement:{min:[-1.40,.48,-.58],max:[.19,1.18,.58]}},assets,nodes,catalog,credit:{author:'E34 Lore contributors / Ricy / UVZZZ / Silbergrau',url:'https://github.com/RRG314/e34lore',license:'CC BY 4.0',licenseUrl:'https://creativecommons.org/licenses/by/4.0/'},credits:[artist.credit,donor.credit],limits:'Attributed Ricy coupe body, adapted to the published envelope and axle locations, with authored cabin and chassis details and shared M50 reference components. Published dimensions are recorded separately from photo-matched surfaces. Castings, interior contours, clearances and installed mounting coordinates remain reference geometry; this is not manufacturing CAD or a verified removal procedure.'};

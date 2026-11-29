@@ -4,13 +4,158 @@
   "units": "m",
   "basis": "Photo-matched cabin contours fitted to the dimensioned coupe envelope; component manufacturing dimensions are not inferred from photographs.",
   "sources": [
-    {"title": "1995 BMW 325is Coupe: dashboard, four-spoke wheel and leather comfort seats", "url": "https://bringatrailer.com/listing/1995-bmw-325is-18/"},
-    {"title": "BMW 1995 325is factory service information", "url": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/"}
+    {
+      "title": "1995 BMW 325is Coupe: dashboard, four-spoke wheel and leather comfort seats",
+      "url": "https://bringatrailer.com/listing/1995-bmw-325is-18/"
+    },
+    {
+      "title": "1995 BMW 325is Coupe: roof, door mouldings and rear seat interfaces",
+      "url": "https://bringatrailer.com/listing/1995-bmw-325is-15/"
+    },
+    {
+      "title": "BMW 1995 325is factory service information",
+      "url": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/"
+    }
   ],
-  "door": {"frontIntercept": 0.542, "frontSlope": 0.113, "rearIntercept": -0.556, "rearSlope": -0.1, "minHeight": 0.292, "maxHeight": 0.928, "lateralThreshold": 0.48},
-  "frontSeat": {"centerX": -0.25, "lateral": 0.375, "railHeight": 0.285, "width": 0.472, "length": 0.49, "backPivot": [-0.50, 0.455], "backHeight": 0.49, "reclineDegrees": 12, "foldDegrees": -48},
-  "rearSeat": {"pivotX": -1.43, "pivotY": 0.515, "halfWidth": 0.309, "lateral": 0.314, "backHeight": 0.432, "reclineDegrees": 13, "foldDegrees": -103},
-  "steeringWheel": {"center": [0.065, 0.753, -0.385], "outerRadius": 0.188, "rimRadius": 0.017, "tiltDegrees": -15},
-  "bPillar": {"width": 0.092, "path": [[0.28, 0.718], [0.91, 0.744], [1.09, 0.662], [1.25, 0.578]], "beltGuideHeight": 1.115},
-  "aPillar": {"path": [[0.643,0.872,0.694],[0.603,0.925,0.683],[0.474,0.996,0.651],[0.327,1.103,0.597],[0.166,1.224,0.539],[0.100,1.263,0.518]], "width": 0.054, "thickness": 0.003}
+  "door": {
+    "frontIntercept": 0.542,
+    "frontSlope": 0.113,
+    "rearIntercept": -0.556,
+    "rearSlope": -0.1,
+    "minHeight": 0.292,
+    "maxHeight": 0.928,
+    "lateralThreshold": 0.48,
+    "frontEdge": [
+      [
+        0.292,
+        0.575
+      ],
+      [
+        0.7,
+        0.62
+      ],
+      [
+        0.8,
+        0.62
+      ],
+      [
+        0.87,
+        0.596
+      ],
+      [
+        0.928,
+        0.605
+      ]
+    ]
+  },
+  "frontSeat": {
+    "centerX": -0.25,
+    "lateral": 0.375,
+    "railHeight": 0.285,
+    "width": 0.472,
+    "length": 0.49,
+    "backPivot": [
+      -0.5,
+      0.455
+    ],
+    "backHeight": 0.49,
+    "reclineDegrees": 12,
+    "foldDegrees": -48
+  },
+  "rearSeat": {
+    "pivotX": -1.43,
+    "pivotY": 0.515,
+    "backHeight": 0.432,
+    "reclineDegrees": 13,
+    "foldDegrees": -103,
+    "sections": {
+      "left": {
+        "centerZ": -0.244,
+        "halfWidth": 0.366,
+        "headrestZ": -0.314
+      },
+      "right": {
+        "centerZ": 0.368,
+        "halfWidth": 0.244,
+        "headrestZ": 0.314
+      }
+    },
+    "cushion": {
+      "rearX": -1.425,
+      "frontX": -0.87,
+      "width": 1.27
+    }
+  },
+  "steeringWheel": {
+    "center": [
+      0.065,
+      0.753,
+      -0.385
+    ],
+    "outerRadius": 0.188,
+    "rimRadius": 0.017,
+    "tiltDegrees": -24
+  },
+  "bPillar": {
+    "width": 0.092,
+    "path": [
+      [
+        0.28,
+        0.718
+      ],
+      [
+        0.91,
+        0.744
+      ],
+      [
+        1.09,
+        0.662
+      ],
+      [
+        1.25,
+        0.578
+      ],
+      [
+        1.312,
+        0.53
+      ]
+    ],
+    "beltGuideHeight": 1.115
+  },
+  "aPillar": {
+    "path": [
+      [
+        0.643,
+        0.872,
+        0.694
+      ],
+      [
+        0.603,
+        0.925,
+        0.683
+      ],
+      [
+        0.474,
+        0.996,
+        0.651
+      ],
+      [
+        0.327,
+        1.103,
+        0.597
+      ],
+      [
+        0.166,
+        1.224,
+        0.539
+      ],
+      [
+        0.1,
+        1.263,
+        0.518
+      ]
+    ],
+    "width": 0.054,
+    "thickness": 0.003
+  }
 }

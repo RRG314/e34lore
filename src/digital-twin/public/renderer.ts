@@ -76,6 +76,7 @@ export class ReferenceRenderer {
     // The 525i engine leans 30 degrees about its longitudinal axis.
     private engineSectionPlanes = [new T.Plane(new T.Vector3(0,.5,-Math.sqrt(.75)),-.181)];
     private scene = new T.Scene();
+    private cabinFill = new T.AmbientLight('#eeeae3', .48);
     private camera = new T.PerspectiveCamera(42, 1, .003, 150);
     private controls: OrbitControls;
     private objects = new Map<string, T.Group>();
@@ -181,6 +182,9 @@ export class ReferenceRenderer {
         this.controls.addEventListener('change', change);
         this.cleanup.push(() => { this.controls.removeEventListener('start', start); this.controls.removeEventListener('change', change); });
         this.scene.add(new T.HemisphereLight('#ecf1f0', '#696c6b', coupeFinish ? .45 : this.detailedVisuals ? .8 : 1.1));
+        this.cabinFill.visible = false;
+        this.scene.add(this.cabinFill);
+        this.cleanup.push(() => this.cabinFill.dispose());
         const lights = coupeFinish ? [[2.7, 8.0, 3.1, 1.75], [-4, 3, -4, .82]] : [[4, 8, 4, 3], [-4, 3, -4, 1.5]];
         for (const [index, [x, y, z, intensity]] of lights.entries()) {
             const light = new T.DirectionalLight('#ffffff', this.detailedVisuals?intensity*.72:intensity);
@@ -431,6 +435,7 @@ export class ReferenceRenderer {
         const animate = this.loaded && previous.scope === view.scope && !view.cabin && !previous.cabin && !reducedMotion && (this.partsMoving || previous.explosion !== view.explosion || (serviceChanged && !!service));
         if (serviceChanged || !animate) this.partWaypoints.clear();
         this.view = view;
+        this.cabinFill.visible = !!view.cabin && this.model.id.startsWith('e36-');
         if (isWiringScope(view.scope)) this.loadWiring();
         const containers=view.internals?enclosingParts(this.model,view.selected):new Set<string>();
         const highlights=new Set(view.highlights);

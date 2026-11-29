@@ -81,6 +81,10 @@ export function members(m: ReferenceModel, id: string) { const found = new Set([
             changed = true;
         }
 } return found; }
+export function hasCabinOpening(model:ReferenceModel,id:string) {
+    const attached=members(model,id);
+    return model.nodes.some(node=>attached.has(node.id)&&node.cabinVisible);
+}
 export function isExteriorNode(n:ReferenceNode){return n.exterior ?? (n.id.startsWith('e34body:')||(n.id.startsWith('e30body:')&&!n.systemIds.includes('system:interior'))||(!!n.assetId?.startsWith('assembled:body-')&&!n.systemIds.includes('system:interior')));}
 /** Reveal the containing assembly when inspecting a selected internal part. */
 export function enclosingParts(model:ReferenceModel,selected:string|null){
