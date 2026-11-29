@@ -5,6 +5,7 @@ import type { Series } from '../series/registry';
 import { e30ElectricalManual, e30ElectricalSupplement } from '../series/e30-manual';
 import { e34ElectricalManual } from './fuse-panel-layouts';
 import { wiringCircuits } from './wiring';
+import {e36WiringRoutes} from './e36-wiring-routes';
 
 export const wiringScope = 'system:wiring-harness';
 export const wiringAsset = 'workshop:wiring-routes';
@@ -85,7 +86,7 @@ const e34Doors = ([-1,1] as const).flatMap(side => ([false,true] as const).map((
 }));
 
 export const wiringReferences = {
-  e36: null,
+  e36: {id:'e36-325i-coupe-manual',revisions:[43],name:'1995 325is coupe · M50TU',coverage:'BMW harness-layout references. Bends, heights, sleeve sizes and clip positions remain illustrative; use the linked circuit for wire colours and pins.',routes:e36WiringRoutes},
   e30: {
     id: 'e30-325i-coupe-manual',
     revisions: [e30Release.revision, 1197, 1188, 1196, 1195, 1194, 1193, 1192, 1191, 1185, 1182, 1181, 1180, 1179],

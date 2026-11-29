@@ -2,6 +2,7 @@ import {patch,bead,lerp} from '../geometry/vehicle-surfaces.mjs';
 import {box,cylinder,tube} from '../geometry/525i-visual-details.mjs';
 import {fit,pillarPoint,carpetHeight,rod,solid,rect,placed} from './e36-cabin-surfaces.mjs';
 import {roofPoint} from './e36-325i-body.mjs';
+import {addBolt} from './e36-fasteners.mjs';
 
 export function buildCabinFittings(add,{cabin,cockpit,console,dashboardTop},M,B){
  const fastener=(id,name,parent,at,page,axis='x',radius=.003)=>add(id,name,parent,['interior'],g=>{
@@ -98,7 +99,17 @@ export function buildCabinFittings(add,{cabin,cockpit,console,dashboardTop},M,B)
   box(g,[.072,.018,.184],[.326,.725,-.385],M.metal,.005);
   for(const z of [-.459,-.311])box(g,[.036,.082,.018],[.326,.760,z],M.metal,.004);
  },{page:'fixed_steering_column_tube',behindTrim:true,direction:[.12,.14,-.08]});
- for(let i=0;i<2;i++)fastener('e36cabin:column-bracket:bolt-'+(i+1),'Steering-column bracket bolt '+(i+1),'e36cabin:column-bracket',[.326,.718,i?-.311:-.459],'fixed_steering_column_tube','y',.005);
+ for(let i=0;i<2;i++)addBolt(add,'e36cabin:column-bracket:bolt-'+(i+1),'Steering-column M8×25 fracture bolt '+(i+1),'e36cabin:column-bracket',['interior','steering'],[.326,.718,i?-.311:-.459],'y',{machined:M.metal,iron:M.edge},{page:'fixed_steering_column_tube',number:'32311160255',diameter:.008,length:.025,drive:'sheared',behindTrim:true});
+ for(let i=0;i<3;i++)add('e36cabin:column-trim-clip-'+(i+1),'Steering-column shell retaining clamp '+(i+1),'e36cabin:steering-column',['interior','steering'],g=>{
+  const f=placed(g,[.225,.691,-.385],-23*Math.PI/180),x=-.085+i*.085,z=i%2?-.053:.053;
+  tube(f,[[x-.006,.002,z],[x-.006,-.004,z-.004],[x+.006,-.004,z-.004],[x+.006,.002,z]],.0013,M.metal,12);
+ },{page:'fixed_steering_column_tube',number:'51131885399',behindTrim:true,direction:[-.06,-.12,i%2?-.15:.15]});
+ add('e36cabin:steering-slip-ring','Four-pole steering-wheel slip ring','e36cabin:steering-wheel',['interior','steering','electrical'],g=>{
+  const f=placed(g,fit.steeringWheel.center,fit.steeringWheel.tiltDegrees*Math.PI/180);
+  cylinder(f,.044,.014,[.047,0,0],M.edge,'x',48);
+  for(const r of [.025,.032,.039])tube(f,Array.from({length:49},(_,i)=>[.057,Math.cos(i*Math.PI/24)*r,Math.sin(i*Math.PI/24)*r]),.0012,M.metal,48);
+ },{page:'steering_wheel_airbag',number:'32341162111',behindTrim:true,direction:[-.18,.08,.12]});
+ for(const [side,s]of [['left',-1],['right',1]])addBolt(add,'e36cabin:steering-airbag:screw-'+side,'Airbag retaining Torx screw M6×15 · '+side,'e36cabin:steering-wheel',['interior','steering'],[.104,.748,s<0?-.465:-.305],'x',{machined:M.metal,iron:M.edge},{page:'steering_wheel_airbag',number:'32341097110',diameter:.006,length:.015,drive:'torx',behindTrim:true,direction:[.22,.05,s*.10]});
  for(let i=0;i<2;i++)fastener('e36cabin:instruments:mount-'+(i+1),'Instrument-cluster mounting screw '+(i+1),'e36cabin:instruments',[.248,.848,-.545+i*.320],'instrument_cluster');
  for(let i=0;i<4;i++)fastener('e36cabin:console:mount-'+(i+1),'Centre-console mounting screw '+(i+1),'e36cabin:console',[i<2?.180:-.600,i<2?.412:.386,i%2?.095:-.095],'centre_console','y');
  add('e36cabin:rear-console','Rear console closing panel and ashtray',console,['interior'],g=>{

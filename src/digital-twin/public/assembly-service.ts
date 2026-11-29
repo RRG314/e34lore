@@ -125,7 +125,7 @@ export function assemblyCatalogParts(procedure: AssemblyProcedure) {
 
 const procedureParts = new Map<AssemblyServiceId, ReadonlySet<string>>(Object.values(assemblyProcedures).map(procedure=>[
   procedure.id,
-  new Set([...procedure.parts, ...procedure.steps.flatMap(step=>[
+  new Set([...procedure.parts, ...Object.entries(procedure.attachedParts??{}).flatMap(([parent,children])=>[parent,...children]), ...procedure.steps.flatMap(step=>[
     ...step.focus, ...(step.pivot?.parts ?? []), ...(step.pivot?.between ?? []), ...(step.frame ?? []), ...(step.access ?? []), ...(step.panels ?? []).map(([id])=>id), ...(step.move ?? []).map(([id])=>id), ...(step.rotateX ?? []).map(([id])=>id), ...(step.rotateZ ?? []).map(([id])=>id), ...(step.scaleY ?? []).map(([id])=>id),
   ])].map(part=>nodeId(procedure,part))),
 ]));
@@ -134,7 +134,7 @@ export function availableAssemblyServices(model: ReferenceModel | null) {
   if (!model) return [];
   const modeled = new Set(model.nodes.filter(node=>node.assetId).map(node=>node.id));
   return Object.values(assemblyProcedures).filter(procedure=>
-    procedure.modelId===model.id && [...procedureParts.get(procedure.id)!].every(id=>modeled.has(id))
+    procedure.modelId===model.id && model.revision >= (procedure.minimumRevision??0) && [...procedureParts.get(procedure.id)!].every(id=>modeled.has(id))
     && procedure.steps.every(step=>(step.panels??[]).every(([id])=>model.openingPanels?.some(panel=>panel.id===nodeId(procedure,id)))));
 }
 

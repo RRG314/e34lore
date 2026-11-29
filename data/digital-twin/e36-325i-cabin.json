@@ -11,5 +11,6 @@
   "frontSeat": {"centerX": -0.25, "lateral": 0.375, "railHeight": 0.285, "width": 0.472, "length": 0.49, "backPivot": [-0.50, 0.455], "backHeight": 0.49, "reclineDegrees": 12, "foldDegrees": -48},
   "rearSeat": {"pivotX": -1.43, "pivotY": 0.515, "halfWidth": 0.309, "lateral": 0.314, "backHeight": 0.432, "reclineDegrees": 13, "foldDegrees": -103},
   "steeringWheel": {"center": [0.065, 0.753, -0.385], "outerRadius": 0.188, "rimRadius": 0.017, "tiltDegrees": -15},
-  "bPillar": {"width": 0.092, "path": [[0.28, 0.718], [0.91, 0.744], [1.09, 0.662], [1.25, 0.578]], "beltGuideHeight": 1.115}
+  "bPillar": {"width": 0.092, "path": [[0.28, 0.718], [0.91, 0.744], [1.09, 0.662], [1.25, 0.578]], "beltGuideHeight": 1.115},
+  "aPillar": {"path": [[0.643,0.872,0.694],[0.603,0.925,0.683],[0.474,0.996,0.651],[0.327,1.103,0.597],[0.166,1.224,0.539],[0.100,1.263,0.518]], "width": 0.054, "thickness": 0.003}
 }
