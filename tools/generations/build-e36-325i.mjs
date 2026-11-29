@@ -69,10 +69,10 @@ function manualLinks(page){
     [/\/(?:m_)?trim_panel_rear\.html$/, 'Body and Frame/Bumper/Rear Bumper/Service and Repair/Replacing Complete Rear Bumper/', 'Rear bumper replacement'],
     [/bumper_trim_panel_front/, 'Body and Frame/Bumper/Front Bumper/Service and Repair/Replacing Complete Front Bumper (E36)/', 'Front bumper replacement'],
     [/steering_wheel_airbag|dashboard_covering_passenger_s_airbag/, 'Restraints and Safety Systems/Air Bag Systems/Air Bag(s) Arming and Disarming/', 'Airbag system precautions'],
-    [/front_seat_(?:backrest|electrical_backrest)_frame/, 'Body and Frame/Seats/Seat Back/Service and Repair/Front/Replacing Backrest Shell on Front Seat (Electrical/Mechanical)/', 'Front seat backrest shell'],
+    [/front_seat_(?:backrest|electrical_backrest)_frame|bmw_sports_seat_frame/, 'Body and Frame/Seats/Seat Back/Service and Repair/Front/Replacing Backrest Shell on Front Seat (Electrical/Mechanical)/', 'Front seat backrest shell'],
     [/seat_front_head_restraint|rear_seat_head_restraint/, 'Body and Frame/Seats/Head Rest/', 'Head restraints'],
     [/front_seat_rail/, 'Body and Frame/Seats/Seat Track/', 'Seat runners and mounting'],
-    [/seat_front_cushion_cover|single_parts_of_front_seat_controls/, 'Body and Frame/Seats/Service and Repair/Front Seats/', 'Front seat removal and installation'],
+    [/seat_front_cushion_cover|pad_seat_pan_of_bmw_sports_seat|single_parts_of_front_seat_controls/, 'Body and Frame/Seats/Service and Repair/Front Seats/', 'Front seat removal and installation'],
     [/seat_rear_cushion_cover/, 'Body and Frame/Seats/Service and Repair/Rear Seats/Load Through System/Cushion and Backrest/', 'Load-through rear seat cushion and backrest'],
     [/safety_belt_front|safety_belt_rear/, 'Restraints and Safety Systems/Seat Belt Systems/Seat Belt/', 'Seat belts'],
     [/fixed_steering_column_tube/, 'Steering and Suspension/Steering/Steering Column/Service and Repair/Removing and Installing Complete Steering Column/', 'Steering column removal and installation'],
@@ -324,7 +324,7 @@ for(const node of nodes.filter(node=>node.assetId)){
       [/^e36body:door-left(?::|$)/,'door-trim-front-left'],[/^e36body:door-right(?::|$)/,'door-trim-front-right'],
     ];
     node.systemIds.push('system:body-trim',...targets.filter(([pattern])=>pattern.test(node.id)).map(([,key])=>'system:'+key));
-    if(!node.behindTrim&&(/^e36cabin:(?:carpet|dashboard$|knee-panel$|column-trim-(?:upper|lower)$|console$|center-stack$|armrest$|shifter-boot$|glovebox$|toe-trim-|b-pillar-.*:trim$)|^e36cabin:seat-(?:left|right):(?:cushion|backrest|back-cover|side-trim)$|^e36cabin:(?:pillar-lining-|headliner$|grab-handle-.*:cap-)|^e36body:sunroof:lining$|^e36body:door-(?:left|right):(?:door-card|pull|pocket|latch-handle|speakers)$/.test(node.id)))node.trimCover=true;
+    if(!node.behindTrim&&(/^e36cabin:(?:carpet|dashboard$|knee-panel$|column-trim-(?:upper|lower)$|console(?::(?:rear-shell|shift-surround|front-ashtray|cup-holder))?$|center-stack$|armrest$|shifter-boot$|glovebox$|toe-trim-|b-pillar-.*:trim$)|^e36cabin:seat-(?:left|right):(?:cushion|thigh-extension|backrest|back-cover|side-trim)$|^e36cabin:(?:pillar-lining-|headliner$|grab-handle-.*:cap-)|^e36body:sunroof:lining$|^e36body:door-(?:left|right):(?:door-card|pull|pocket|latch-handle|speakers)$/.test(node.id)))node.trimCover=true;
   }
   const guideIds=serviceParts.filter(job=>job.parts.has(node.id)&&job.guide).map(job=>job.guide);
   node.guideIds=guideIds;if(bindings[node.id])bindings[node.id].guideIds=guideIds;
@@ -373,7 +373,7 @@ const openingPanels=[
   ]),
 ];
 const manifest={schemaVersion:2,units:'m',id,revision,reference:'1995 BMW 325i Coupe · US 325is · M50TU · Getrag S5D 250G',mechanicalExplosion:true,studioLighting:true,vehicleReference:configuration,openingPanels,cabin:{driver:{position:[-.50,1.045,-.36],target:[.25,.79,-.11]},rear:{position:[-1.22,1.08,0],target:[.25,.77,0]},movement:{min:[-1.40,.48,-.58],max:[.19,1.18,.58]}},assets,nodes,catalog,credit:{author:'E34 Lore contributors / Ricy / UVZZZ / Silbergrau',url:'https://github.com/RRG314/e34lore',license:'CC BY 4.0',licenseUrl:'https://creativecommons.org/licenses/by/4.0/'},credits:[artist.credit,donor.credit],limits:'Attributed Ricy coupe body, adapted to the published envelope and axle locations, with authored cabin and chassis details and shared M50 reference components. Published dimensions are recorded separately from photo-matched surfaces. Castings, interior contours, clearances and installed mounting coordinates remain reference geometry; this is not manufacturing CAD or a verified removal procedure.'};
-parseReference(manifest);
+try{parseReference(manifest);}catch(error){throw Error('E36 reference validation failed: '+error.message);}
 const bytes=Buffer.from(JSON.stringify(manifest)),sha256=hash(bytes),manifestUrl=folder+'manifest.'+sha256+'.json';await fs.writeFile(root+manifestUrl,bytes);
 const release={...configuration,revision,guidedRepairs:true,label:'325i Coupe · Manual · US 325is',contextId:context.id,manifestUrl,sha256,renderableCount:nodes.filter(n=>n.assetId).length,assetBytes:assets.reduce((sum,a)=>sum+a.bytes,0)};
 await fs.writeFile(root+'/review.json',JSON.stringify({release,files:[{url:manifestUrl,sha256,bytes:bytes.length},...assets,...Object.values(assemblies).map(a=>({url:a.url,sha256:a.sha256,bytes:a.bytes})),catalog.search]},null,2)+'\n');

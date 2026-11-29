@@ -202,4 +202,29 @@ describe.skipIf(!receipt||receipt.release.revision<43)('E36 generated model inte
   expect(model.nodes.find(node=>node.id==='e36gearbox:pilot-bearing')?.oem).toBe('11211720310');
   expect(Object.values(model.catalog!.bindings).flatMap(binding=>binding.guideIds).every(id=>id.startsWith('e36-'))).toBe(true);
  });
+ it.skipIf(!receipt||receipt.release.revision<46)('keeps the sport-seat fittings attached and clears the console between both cushions',()=>{
+  const part=(id:string)=>model.nodes.find(node=>node.id===id)!;
+  const rearConsole=part('e36cabin:console:rear-shell').bounds!;
+  for(const side of ['left','right']){
+   const root=`e36cabin:seat-${side}`,back=part(root+':backrest'),cushion=part(root+':cushion');
+   expect(part(root+':thigh-extension').parentId).toBe(cushion.id);
+   expect(part(root+':headrest').parentId).toBe(back.id);
+   expect(part(root+':headrest-post-1').parentId).toBe(root+':headrest');
+   expect(part(root+':headrest-guide-1').parentId).toBe(back.id);
+   expect(part(root+':headrest').bounds!.max[1]).toBeLessThan(1.28);
+   if(side==='left')expect(rearConsole.min[2]-cushion.bounds!.max[2]).toBeGreaterThan(.002);
+   else expect(cushion.bounds!.min[2]-rearConsole.max[2]).toBeGreaterThan(.002);
+   const binding=model.catalog!.bindings[back.id];
+   expect(binding.visualSources?.some(link=>link.url.includes('bmw_sports_seat_frame_electrical'))).toBe(true);
+   expect(binding.manual[0].href).toContain('/1995/325is');
+   const open=toggleOpening(model,defaultView(),back.id);
+   expect(open.openPanels).toContain(back.id);
+   expect(toggleOpening(model,open,back.id).openPanels).not.toContain(back.id);
+  }
+  for(const suffix of ['shift-surround','window-switches','front-ashtray','cup-holder','handbrake']){
+   const node=part('e36cabin:console:'+suffix);
+   expect(node.assetId).toBeTruthy();
+   expect(model.catalog!.bindings[node.id].assemblyIds.length).toBeGreaterThan(0);
+  }
+ });
 });

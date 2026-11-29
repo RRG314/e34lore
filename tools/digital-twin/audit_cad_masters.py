@@ -49,6 +49,13 @@ def inspect_master(entry):
     doc = App.openDocument(str(path))
     try:
         result['documentSha256'] = sha(path)
+        provenance = doc.getObject('SourceDefinition')
+        if entry.get('definition'):
+            result['definitionSha256'] = sha(ROOT/entry['definition'])
+            result['generatorSha256'] = sha(ROOT/entry['generator'])
+        result['sourceCurrent'] = not entry.get('definition') or bool(provenance and
+            getattr(provenance, 'DefinitionSha256', '') == result['definitionSha256'] and
+            getattr(provenance, 'GeneratorSha256', '') == result['generatorSha256'])
         obj = doc.getObject(entry['object'])
         if obj is None or not hasattr(obj, 'Shape') or obj.Shape.isNull():
             result['gaps'] = ['Named component has no source shape']
@@ -61,13 +68,19 @@ def inspect_master(entry):
         result['nativeFeatures'] = history(obj)
         result['editableFeatureHistory'] = bool(result['nativeFeatures'])
         tolerance = entry['dimensionToleranceMm']
-        result['publishedEnvelopeMatches'] = all(abs(a-b) <= tolerance for a, b in
-                                                  zip(result['boundsMm'], entry['publishedBoundsMm']))
+        published = 'publishedBoundsMm' in entry
+        result['dimensionBasis'] = 'published-envelope' if published else 'photo-matched-authoring-envelope'
+        envelope = entry['publishedBoundsMm'] if published else entry['authoredBoundsMm']
+        result['envelopeMatches'] = all(abs(a-b) <= tolerance for a, b in zip(result['boundsMm'], envelope))
+        if published:
+            result['publishedEnvelopeMatches'] = result['envelopeMatches']
         result['gaps'] = []
         if not result['geometryValid'] or result['solidCount'] != 1:
             result['gaps'].append('Invalid or non-single-solid source component')
-        if not result['publishedEnvelopeMatches']:
+        if not result['envelopeMatches']:
             result['gaps'].append('Source shape differs from the declared dimensional envelope')
+        if not result['sourceCurrent']:
+            result['gaps'].append('Native source needs rebuilding from its current definition')
         if not result['editableFeatureHistory']:
             result['gaps'].append('Static B-rep: native editable feature history is missing')
         result['gaps'].append('Shape, installed interfaces and motion require recorded visual review')

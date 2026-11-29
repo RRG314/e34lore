@@ -117,7 +117,7 @@ export function buildCabinFittings(add,{cabin,cockpit,console,dashboardTop},M,B)
  for(let i=0;i<2;i++)fastener('e36cabin:instruments:mount-'+(i+1),'Instrument-cluster mounting screw '+(i+1),'e36cabin:instruments',[.248,.848,-.545+i*.320],'instrument_cluster');
  for(let i=0;i<4;i++)fastener('e36cabin:console:mount-'+(i+1),'Centre-console mounting screw '+(i+1),'e36cabin:console',[i<2?.180:-.600,i<2?.412:.386,i%2?.095:-.095],'centre_console','y');
  add('e36cabin:rear-console','Rear console closing panel and ashtray',console,['interior'],g=>{
-  patch(g,M.plastic,(u,v)=>[-.646+.010*Math.sin(v*Math.PI),lerp(.281,.395,v),lerp(-.123,.123,u)],26,18);
+  patch(g,M.plastic,(u,v)=>[-.646+.010*Math.sin(v*Math.PI),lerp(.281,.395,v),lerp(-.096,.096,u)],26,18);
   const f=placed(g,[-.649,.352,0]);f.rotation.y=Math.PI;
   solid(f,rect(.118,.052,.006),.012,[0,0,0],M.edge,.001);
   rod(g,[-.658,.370,-.035],[-.658,.370,.035],.002,M.plastic,12);

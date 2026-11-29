@@ -70,7 +70,11 @@ def native_records(definition, receipt):
         checked = inspected.get(key)
         path = ROOT/entry['document']
         current = bool(checked and path.is_file() and checked.get('document') == entry['document']
-            and checked.get('object') == entry['object'] and checked.get('documentSha256') == digest(path))
+            and checked.get('object') == entry['object'] and checked.get('documentSha256') == digest(path)
+            and checked.get('sourceCurrent', True))
+        if current and entry.get('definition'):
+            current = all((ROOT/entry[key]).is_file() and checked.get(key+'Sha256') == digest(ROOT/entry[key])
+                          for key in ['definition', 'generator'])
         state = 'not-inspected'
         if current:
             state = 'editable-cad' if checked['geometryValid'] and checked['editableFeatureHistory'] else 'static-brep' if checked['geometryValid'] else 'invalid-cad'

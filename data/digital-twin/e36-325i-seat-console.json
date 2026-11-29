@@ -1,0 +1,451 @@
+{
+  "schemaVersion": 1,
+  "units": "mm",
+  "reference": "e36-325i-coupe-manual",
+  "equipment": "S481 sport-seat reference; check the vehicle's equipment before ordering trim",
+  "shapeBasis": "Photo-matched upholstery and console contours within the cabin datums. Section coordinates are authoring dimensions, not BMW manufacturing measurements.",
+  "sources": [
+    {
+      "title": "1995 BMW 325is interior photographs",
+      "url": "https://bringatrailer.com/listing/1995-bmw-325is-18/"
+    },
+    {
+      "title": "BMW E36 sport-seat upholstery",
+      "url": "https://www.realoem.com/bmw/enUS/showparts?diagId=52_2121&id=BF43-USA-09-1995-E36-BMW-325is"
+    }
+  ],
+  "parts": [
+    {
+      "id": "cushion",
+      "object": "SportCushion",
+      "kind": "cushion",
+      "sections": [
+        [
+          -240,
+          174,
+          12,
+          40
+        ],
+        [
+          -220,
+          218,
+          32,
+          80
+        ],
+        [
+          -160,
+          239,
+          38,
+          103
+        ],
+        [
+          -40,
+          240,
+          40,
+          108
+        ],
+        [
+          100,
+          232,
+          44,
+          99
+        ],
+        [
+          164,
+          221,
+          41,
+          80
+        ],
+        [
+          180,
+          210,
+          33,
+          55
+        ]
+      ],
+      "bottom": -52
+    },
+    {
+      "id": "thigh",
+      "object": "ThighExtension",
+      "kind": "thigh",
+      "sections": [
+        [
+          171,
+          145,
+          27
+        ],
+        [
+          186,
+          162,
+          43
+        ],
+        [
+          247,
+          164,
+          48
+        ],
+        [
+          276,
+          157,
+          40
+        ],
+        [
+          288,
+          140,
+          20
+        ]
+      ],
+      "bottom": -42
+    },
+    {
+      "id": "backrest",
+      "object": "SportBackrest",
+      "kind": "backrest",
+      "sections": [
+        [
+          -65,
+          174,
+          18,
+          40,
+          -49
+        ],
+        [
+          -15,
+          215,
+          38,
+          85,
+          -65
+        ],
+        [
+          80,
+          241,
+          47,
+          112,
+          -70
+        ],
+        [
+          205,
+          238,
+          43,
+          116,
+          -73
+        ],
+        [
+          338,
+          223,
+          36,
+          101,
+          -71
+        ],
+        [
+          433,
+          200,
+          31,
+          68,
+          -61
+        ],
+        [
+          481,
+          178,
+          24,
+          40,
+          -48
+        ],
+        [
+          497,
+          151,
+          12,
+          22,
+          -32
+        ]
+      ]
+    },
+    {
+      "id": "back-cover",
+      "object": "BackrestShell",
+      "kind": "back-cover",
+      "sections": [
+        [
+          8,
+          181,
+          -65
+        ],
+        [
+          50,
+          202,
+          -75
+        ],
+        [
+          200,
+          203,
+          -82
+        ],
+        [
+          345,
+          186,
+          -76
+        ],
+        [
+          432,
+          165,
+          -64
+        ],
+        [
+          450,
+          145,
+          -56
+        ]
+      ]
+    },
+    {
+      "id": "headrest",
+      "object": "HeadRestraint",
+      "kind": "headrest",
+      "sections": [
+        [
+          -88,
+          77,
+          21
+        ],
+        [
+          -77,
+          117,
+          38
+        ],
+        [
+          -43,
+          140,
+          52
+        ],
+        [
+          12,
+          142,
+          55
+        ],
+        [
+          64,
+          131,
+          47
+        ],
+        [
+          86,
+          107,
+          28
+        ],
+        [
+          92,
+          68,
+          12
+        ]
+      ]
+    },
+    {
+      "id": "console-front",
+      "object": "FrontConsole",
+      "kind": "console",
+      "sections": [
+        [
+          -62,
+          125,
+          415,
+          355,
+          0
+        ],
+        [
+          0,
+          130,
+          423,
+          355,
+          0
+        ],
+        [
+          150,
+          139,
+          429,
+          359,
+          12
+        ],
+        [
+          245,
+          140,
+          432,
+          365,
+          28
+        ]
+      ],
+      "holes": [
+        {
+          "x": 102,
+          "z": 0,
+          "length": 151,
+          "width": 130,
+          "radius": 15
+        },
+        {
+          "x": 91,
+          "z": -111,
+          "length": 54,
+          "width": 32,
+          "radius": 4
+        },
+        {
+          "x": 91,
+          "z": 111,
+          "length": 54,
+          "width": 32,
+          "radius": 4
+        },
+        {
+          "x": -4,
+          "z": 0,
+          "length": 27,
+          "width": 33,
+          "radius": 4
+        },
+        {
+          "x": 210,
+          "z": 18,
+          "length": 54,
+          "width": 198,
+          "radius": 5
+        }
+      ]
+    },
+    {
+      "id": "console-rear",
+      "object": "RearConsole",
+      "kind": "console",
+      "sections": [
+        [
+          -646,
+          98,
+          397,
+          293
+        ],
+        [
+          -575,
+          100,
+          398,
+          300
+        ],
+        [
+          -390,
+          100,
+          400,
+          320
+        ],
+        [
+          -220,
+          106,
+          404,
+          337
+        ],
+        [
+          -65,
+          125,
+          415,
+          355
+        ]
+      ],
+      "holes": [
+        {
+          "x": -340,
+          "z": 36,
+          "length": 203,
+          "width": 76,
+          "radius": 7
+        },
+        {
+          "x": -285,
+          "z": -47,
+          "length": 153,
+          "width": 40,
+          "radius": 10
+        }
+      ]
+    },
+    {
+      "id": "shifter-surround",
+      "object": "ShiftSurround",
+      "kind": "plate",
+      "x": 102,
+      "y": 433,
+      "z": 0,
+      "length": 168,
+      "width": 150,
+      "radius": 17,
+      "thickness": 5,
+      "holes": [
+        {
+          "x": 102,
+          "z": 0,
+          "length": 145,
+          "width": 122,
+          "radius": 13
+        }
+      ]
+    },
+    {
+      "id": "cup-insert",
+      "object": "CupHolderInsert",
+      "kind": "plate",
+      "x": -340,
+      "y": 403,
+      "z": 36,
+      "length": 202,
+      "width": 75,
+      "radius": 7,
+      "thickness": 5,
+      "holes": [
+        {
+          "x": -291,
+          "z": 36,
+          "radius": 31
+        },
+        {
+          "x": -389,
+          "z": 36,
+          "radius": 31
+        }
+      ]
+    },
+    {
+      "id": "armrest",
+      "object": "ArmrestPad",
+      "kind": "armrest",
+      "sections": [
+        [
+          -116,
+          40,
+          9
+        ],
+        [
+          -104,
+          62,
+          22
+        ],
+        [
+          -75,
+          68,
+          28
+        ],
+        [
+          35,
+          69,
+          29
+        ],
+        [
+          99,
+          62,
+          24
+        ],
+        [
+          115,
+          44,
+          10
+        ]
+      ]
+    }
+  ]
+}
