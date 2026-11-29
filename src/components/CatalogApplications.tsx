@@ -5,13 +5,15 @@ import { useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { db } from "./context";
 import { catalogPositionHref } from "../domain/catalog";
+import { DocumentLink } from "./DocumentLink";
+import { seriesForModel } from "../series/registry";
 type Listing = {
   id: string;
   context_id: string;
   assembly_id: string;
   reference: string;
   assemblies: { title: string };
-  vehicle_catalog_contexts: { name: string };
+  vehicle_catalog_contexts: { name: string; model_id?: string };
 };
 export function CatalogApplications({
   partId,
@@ -28,7 +30,7 @@ function ApplicationListings({partId,currentPosition}:{partId:string;currentPosi
     const rows: Listing[]=[];
     const pageSize=100;
     for(let from=0;;from+=pageSize){
-      let query=db.from("part_assembly_positions").select("id,context_id,assembly_id,reference,assemblies(title),vehicle_catalog_contexts(name)").eq("part_id",partId).eq("active",true);
+      let query=db.from("part_assembly_positions").select("id,context_id,assembly_id,reference,assemblies(title),vehicle_catalog_contexts(name,model_id)").eq("part_id",partId).eq("active",true);
       if(currentPosition)query=query.neq("id",currentPosition);
       const result=await query.order("context_id").order("assembly_id").order("id").range(from,from+pageSize-1).abortSignal(signal);
       if(result.error)throw result.error;
@@ -46,7 +48,7 @@ function ApplicationListings({partId,currentPosition}:{partId:string;currentPosi
         retains its own conditions.
       </p>
       {rows.map((row) => (
-        <a key={row.id} href={catalogPositionHref(row)}>
+        <DocumentLink key={row.id} href={catalogPositionHref(row)} series={row.vehicle_catalog_contexts.model_id ? seriesForModel(row.vehicle_catalog_contexts.model_id) : undefined}>
           <span>
             <strong>{row.vehicle_catalog_contexts.name}</strong>
             <small>
@@ -54,7 +56,7 @@ function ApplicationListings({partId,currentPosition}:{partId:string;currentPosi
             </small>
           </span>
           <ArrowUpRight size={13} />
-        </a>
+        </DocumentLink>
       ))}
       {error && <p role="status">{error} <button className="text-link" onClick={resource.retry}>Retry source listings</button></p>}
       {loading && (

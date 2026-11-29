@@ -4,7 +4,7 @@ import type { RepairTopic } from './library';
 import { referenceScope } from '../../supabase/functions/_shared/external-reference.mjs';
 
 export function repairSources(topic: RepairTopic, vehicle: Record<string, unknown> = {}) {
-  return (topic.series === 'e30' ? e30Sources : sources).filter(source => source.targets.some(target =>
+  return (topic.series === 'e36' ? [] : topic.series === 'e30' ? e30Sources : sources).filter(source => source.targets.some(target =>
     (target.kind === 'repair' && target.id === topic.id) || (target.kind === 'guide' && target.id === topic.guide),
   )).map(source => ({ ...source, applicabilityMatch: referenceScope(source.scope, { ...vehicle, generation: topic.series ?? 'e34' }) }));
 }

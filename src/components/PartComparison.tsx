@@ -30,6 +30,7 @@ export function PartChoiceImage({ number, family }: { number?: string; family?: 
   return <ComparisonImage key={photo?.image || number || family} src={photo?.image} thumbnail alt={number ? 'Catalog reference for BMW ' + formatPartNumber(number) : 'Reference example of ' + (family || 'part').replaceAll('-', ' ')}/>;
 }
 export function bearingManualReference(number: string, series: Series = 'e34') {
+  if(series==='e36')return null;
   if (!['26121226657','26121225002','26121225071','26121226723'].includes(number)) return null;
   if (series === 'e30') {
     if (!['26121225071','26121226723'].includes(number)) return null;

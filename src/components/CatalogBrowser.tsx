@@ -391,7 +391,7 @@ export function CatalogBrowser({
         title={presentation === "workshop" ? series.toUpperCase() + " exploded diagrams." : "OEM number & assembly reference."}
         description={presentation === "workshop" ? "Choose a model, source year and body style. Explore engine, gearbox, body and trim diagrams with their BMW numbers and service references." : "Look up component diagrams, BMW numbers, quantities and application notes. E34 Lore does not sell vehicle parts."}
       >
-        <DocumentLink className="button outline" href={series === "e30" ? "/workshop" : "/parts/reference"}>
+        <DocumentLink className="button outline" href={series !== "e34" ? "/workshop" : "/parts/reference"}>
           <Box size={16} />
           Service figures & 3D references
         </DocumentLink>
@@ -488,7 +488,7 @@ export function CatalogBrowser({
               </button>
             </div>
             <PartWorkspace key={'workspace-'+identity.id} part={{...identity,positionId:typeof location==='undefined'?undefined:new URLSearchParams(location.search).get('position')||undefined,contextId:typeof location==='undefined'?undefined:new URLSearchParams(location.search).get('context')||undefined}} vehicle={vehicle} navigation={{ vehicle: journey.activeId, scan: journey.scanId }} initialReference={typeof location === 'undefined' ? undefined : new URLSearchParams(location.search).get('reference') || undefined} initialModelRevision={typeof location==='undefined'?undefined:Number(new URLSearchParams(location.search).get('model_revision'))||undefined}/>
-            <CatalogApplications key={identity.id} partId={identity.id} />
+            <CatalogApplications key={identity.id} partId={identity.id} currentPosition={initialPosition || (typeof location==='undefined'?undefined:new URLSearchParams(location.search).get('position')||undefined)} />
             <RelatedJournalEntries kind="part" id={identity.id} /><RelatedDiscussions kind="part" id={identity.id} />
           </div>
         </section>
@@ -498,7 +498,7 @@ export function CatalogBrowser({
         <p className="loading-state">Loading catalog selections…</p>
       ) : identity ? null : !contexts.length ? (
         <Empty title={error ? "Browse reference sources" : "No catalog sources available"}>
-          <DocumentLink href={series === "e30" ? "/workshop" : "/parts/reference"}>Open service figures and reference assemblies</DocumentLink>
+          <DocumentLink href={series !== "e34" ? "/workshop" : "/parts/reference"}>Open service figures and reference assemblies</DocumentLink>
           {series === "e30" && <> · <a href={sourceIndex?.href ?? e30CatalogArchive}>Open the original E30 catalog</a></>}
         </Empty>
       ) : (
@@ -550,7 +550,7 @@ export function CatalogBrowser({
                   "Engine/option variants retained in source conditions"}
               </span>
             </div> : <div className="catalog-coverage"><strong>Select a source catalog</strong><span>No matching source is indexed for this vehicle.</span>{series === "e30" && <DocumentLink target="_blank" rel="noopener noreferrer" href={sourceIndex?.href ?? e30CatalogArchive}>{sourceIndex ? "Open the " + sourceIndex.year + " " + sourceIndex.model + " " + sourceIndex.body + " source ↗" : "Browse the original E30 catalog ↗"}</DocumentLink>}</div>}
-            {series === "e34" && searchInput}
+            {series !== "e30" && searchInput}
           </div>
           {workshopControls}
           {series === "e30" && <details className="catalog-coverage">

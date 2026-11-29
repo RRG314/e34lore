@@ -15,8 +15,8 @@ const WorkshopDemo = lazy(() => import('./WorkshopDemo').then(m => ({ default: m
 export function HeroCarousel() {
     const { series } = useApp();
     const seriesCode = series.toUpperCase();
-    const photos = series === 'e30' ? e30Photos : e34Photos;
-    const label = demoAssets ? 'Workshop demonstration' : series === 'e30' ? '1991 325i Coupe' : '1995 525i';
+    const photos = series === 'e36' ? [] : series === 'e30' ? e30Photos : e34Photos;
+    const label = demoAssets ? 'Workshop demonstration' : series === 'e36' ? '1995 325i Coupe' : series === 'e30' ? '1991 325i Coupe' : '1995 525i';
     const [index, setIndex] = useState(0);
     const [paused, setPaused] = useState(false);
     const [hovered, setHovered] = useState(false);

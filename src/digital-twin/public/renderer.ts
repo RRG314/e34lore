@@ -12,7 +12,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { isGearboxInspection, bodyTrimScope, brakeHydraulicsScope, engineCutaway, isEngineInspection, engineBayScope, frontSuspensionScope, rearSuspensionScope, gearboxCutaway, visibleNodes, isExteriorNode,enclosingParts, canOpenPanels, type ReferenceModel, type ReaderView, type Viewpoint, type Vec } from './model';
-import { installedBounds, offsets, referenceFrame, servicePivotTransforms } from './layout';
+import { installedBounds, offsets, referenceFrame, servicePivotTransforms, openingPose } from './layout';
 import { isWiringNode, isWiringScope, wiringAsset } from '../../data/wiring-routes';
 import { wiringGeometry } from './wiring-model';
 const isE30RoadWheel=(id:string)=>/^e30assembly:(front|rear)-(left|right):wheel$/.test(id);
@@ -254,7 +254,7 @@ export class ReferenceRenderer {
                     } if (!matched)
                         return; const originals = (Array.isArray(o.material) ? o.material : [o.material]) as T.Material[];
                     const bindings=originals.map(mat=>({assetId:asset.id,sha256:asset.sha256,nodeId:node.id,materialIndex:gltf.parser.associations.get(mat)?.materials??-1,name:mat.name}));
-                    const clones=originals.map((mat,i)=>{const clone=mat.clone();clone.userData={source:mat,buildRole:node.paintSurface && ((mat.name==='Body' && bindings[i].materialIndex===0) || (this.model.id.startsWith('e30-') && mat.name==='E30_Body_Paint')) ? 'paint' : appearanceRole(bindings[i])};return clone;});
+                    const clones=originals.map((mat,i)=>{const clone=mat.clone();clone.userData={source:mat,buildRole:node.paintSurface && ((mat.name==='Body' && bindings[i].materialIndex===0) || (this.model.id.startsWith('e30-') && mat.name==='E30_Body_Paint') || (this.model.schemaVersion===2 && mat.name===this.model.id.split('-')[0].toUpperCase()+'_Body_Paint')) ? 'paint' : appearanceRole(bindings[i])};return clone;});
                     const surface=splitPaintSurfaces(o.geometry,clones,bindings);
                     this.materials.push(...surface.materials);if(surface.owned)this.appearanceGeometries.push(surface.geometry);
                     const mesh=new T.Mesh(surface.geometry,surface.materials.length===1?surface.materials[0]:surface.materials); mesh.matrixAutoUpdate = false; mesh.matrix.copy(o.matrixWorld); mesh.userData.partId = node.id; wrapper.add(mesh); });
@@ -673,7 +673,6 @@ export class ReferenceRenderer {
     private updateOpenings(dt:number,immediate=false,applyPositions=true) {
         const active=canOpenPanels(this.view)||!!this.view.assemblyService, open=this.view.openPanels??[];
         let moving=false;
-        const axis = new T.Vector3(), pivot = new T.Vector3(), shift = new T.Vector3();
         const rotations = new Map<string, T.Quaternion>();
         const transforms = new Map<string, T.Matrix4>();
         const panels = this.model.openingPanels ?? [];
@@ -684,22 +683,9 @@ export class ReferenceRenderer {
             const progress = Math.abs(next - target) < .001 ? target : next;
             moving ||= progress !== target;
             this.openingProgress.set(panel.id, progress);
-            const slideProgress = panel.angle === 0 ? progress : Math.min(progress * 2.4, 1);
-            const turnProgress = panel.slide.some(Boolean) ? Math.max(0, (progress - .22) / .78) : progress;
-            const rotation = new T.Quaternion().setFromAxisAngle(
-                axis.fromArray(panel.axis).normalize(), T.MathUtils.degToRad(panel.angle) * turnProgress,
-            );
-            pivot.fromArray(panel.pivot);
             const root = this.panelNodes.get(panel.id);
             const rootTarget = this.partTargets.get(panel.id);
-            if (root && rootTarget && active) pivot.y += rootTarget.y - root.matrix[13];
-            shift.fromArray(panel.slide).multiplyScalar(slideProgress);
-            if (panel.dropBeforeSlide) {
-                shift.x = panel.slide[0] * Math.max(0, (progress - .27) / .73);
-                shift.y = panel.slide[1] * Math.min(1, progress / .27);
-            }
-            const transform = new T.Matrix4().makeRotationFromQuaternion(rotation);
-            transform.setPosition(shift.add(pivot).sub(pivot.clone().applyQuaternion(rotation)));
+            const {rotation,transform}=openingPose(panel,progress,root&&rootTarget&&active?rootTarget.y-root.matrix[13]:0);
             transforms.set(panel.id, transform);
             rotations.set(panel.id, rotation);
         }

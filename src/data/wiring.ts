@@ -1,6 +1,7 @@
 import {e30ElectricalManual,e30ElectricalSupplement} from '../series/e30-manual';
 import {e34ElectricalManual} from './fuse-panel-layouts';
 import type {Series} from '../series/registry';
+import {e36ElectricalManual} from '../series/e36-manual';
 
 type CircuitRow = [group:string,title:string,section:string,page:number,keywords?:string];
 export type WiringCircuit = {
@@ -21,6 +22,7 @@ const e30Standard=[
   edition('e30',1992,'','1992 E30','Read the model list on the cover.'),
 ];
 export const wiringEditions:Record<Series,WiringEdition[]> = {
+  e36:[{year:1995,label:'1995 E36 · BMW of North America',href:e36ElectricalManual.url,scope:e36ElectricalManual.scope}],
   e30:[
     ...e30Standard,
     ...[1988,1989,1990,1992].map(year=>edition('e30',year,'co',year+' Convertible','Convertible wiring.')),
@@ -38,6 +40,7 @@ function sheets(url:string,edition:string,rows:CircuitRow[]):WiringCircuit[] {
   return rows.map(([group,title,section,page,keywords=''])=>({group,title,section,page,keywords,edition,href:url+'#page='+page}));
 }
 export const wiringCircuits:Record<Series,WiringCircuit[]> = {
+  e36:[{group:'Factory electrical manual',title:e36ElectricalManual.title,section:'Complete manual',page:1,keywords:'fuse power ground starter charging lights wiper connectors pin wiring schematic engine ABS window',edition:'BMW of North America · 1995',href:e36ElectricalManual.url}],
   e30:[
     {group:'Harness routing',title:'Main wire harness layout',section:'61-0/1',page:1132,keywords:'loom physical routing front left sill rear lights',edition:'BMW E30 factory workshop manual',href:'/manual/61?pdf=1132'},
     {group:'Harness routing',title:'Main harness access and connections',section:'61-0/2',page:1133,keywords:'loom removal trim rear lamp carrier defogger',edition:'BMW E30 factory workshop manual',href:'/manual/61?pdf=1133'},

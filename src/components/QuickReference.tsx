@@ -1,7 +1,7 @@
 "use client";
 import { DocumentLink } from "./DocumentLink";
 
-import { lazy, Suspense, useState } from "react";
+import { useState } from "react";
 import { ArrowRight, ArrowUpRight, BookOpen, Droplet, Layers, MapPin, Search, Zap } from "lucide-react";
 import {
   referenceSections, referenceModels, referenceScope, referenceModelLabel,
@@ -17,10 +17,12 @@ import { seriesHref } from "../series/registry";
 import { Notice, PageIntro } from "./common";
 import { ReferenceLocationMap } from "./ReferenceLocationMap";
 import { quickReferenceModelHref, quickReferenceModelTopic, quickReferenceModelTopics } from "../data/quick-reference-model";
+import {ModelReference} from './QuickReferenceModel';
+import {E36QuickReference} from './E36QuickReference';
 
 const base = "/quick-reference";
 const sectionIcons = { fluids: Droplet, fuses: Zap, locations: MapPin, model: Layers };
-const WorkshopExplorer = lazy(() => import("../digital-twin/public/WorkshopExplorer").then(module => ({ default: module.WorkshopExplorer })));
+
 const gearboxCapacities: [string, number][] = [
   ["Manual S5D 310 Z", 1.2],
   ["Manual S5D 250 G", 1],
@@ -45,6 +47,7 @@ export function QuickReference({ section, query }: {
   query: Record<string, string | undefined>;
 }) {
   const { series } = useApp();
+  if(series==='e36')return <E36QuickReference section={section} query={query}/>;
   const current = referenceSections.find((item) => item.id === section);
   return (
     <div className="page qr-page">
@@ -99,31 +102,6 @@ export function QuickReference({ section, query }: {
   );
 }
 
-function ModelReference({initialReference, initialFocus=""}:{initialReference?:string;initialFocus?:string}) {
-  const {series} = useApp();
-  const [focus,setFocus] = useState(initialFocus);
-  const topic = quickReferenceModelTopic(focus,series);
-  return <>
-    <div className="qr-model-topic">
-    <label className="reference-model-choice">
-      <span>Highlight on the car</span>
-      <select value={topic ? focus : ""} onChange={event=>{
-        const value=event.target.value;
-        setFocus(value);
-        updateQuery({focus:value||undefined});
-      }}>
-        <option value="">Whole car</option>
-        {topic?.fuse&&<option value={focus}>{topic.label}</option>}
-        {quickReferenceModelTopics(series).map(item=><option key={item.id} value={item.id}>{item.label}</option>)}
-      </select>
-    </label>
-    {topic&&<DocumentLink className="qr-text-link" href={topic.lookup.href}>{topic.lookup.label}<ArrowUpRight size={14}/></DocumentLink>}
-    </div>
-    <Suspense fallback={<p role="status">Loading the 3D view…</p>}>
-      <WorkshopExplorer quickReference initialReference={initialReference} referenceFocus={topic ? focus : ""}/>
-    </Suspense>
-  </>;
-}
 
 function Capacity({ liters }: { liters: number }) {
   return <><strong>{liters} L</strong><small> ≈ {(liters / 0.946352946).toFixed(2)} US qt</small></>;

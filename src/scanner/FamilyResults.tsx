@@ -26,7 +26,8 @@ export function FamilyResults({comparison,disabled=false,chosen,onFamilyChange,v
  const workshop=(path:string)=>journeyHref(path+(reference?'&reference='+encodeURIComponent(reference.id):''),navigation);
  const driveshaftChoice=driveshaftChoices.find(choice=>choice.id===chosen);
  const e30DriveshaftNodes: Record<string,string> = {'center-support-bearing':'e30assembly:propeller:center-mount','flex-disc':'e30assembly:propeller:flex-disc'};
- const node=series==='e30'?e30DriveshaftNodes[chosen]:driveshaftChoice?.node;
+ const e36Nodes:Record<string,string>={'center-support-bearing':'e36driveshaft:center-support','flex-disc':'e36driveshaft:flex-disc'};
+ const node=series==='e36'?e36Nodes[chosen]:series==='e30'?e30DriveshaftNodes[chosen]:driveshaftChoice?.node;
  const system=componentFamilySystem(chosen);
  const systemLink='/workshop?system='+encodeURIComponent('system:'+system)+(node?'&node='+encodeURIComponent(node):'');
  return <section className="scan-family-results" aria-label="Part comparison">
@@ -55,7 +56,7 @@ export function FamilyResults({comparison,disabled=false,chosen,onFamilyChange,v
    <h3>{family.name}</h3>
    {family.id==='center-support-bearing'?<>
     <p>The <strong>{bearing.label}</strong> catalog lists the complete mount and the bearing insert separately. Check the bracket, rubber cushion and bearing size against the diagram.</p>
-    {series==='e30'
+    {series==='e36'?<DocumentLink href={journeyHref('/manual?q=driveshaft',navigation)}>Driveshaft service information</DocumentLink>:series==='e30'
       ? <DocumentLink href={journeyHref('/guides/e30-driveshaft-center-support',navigation)}>Center support repair guide</DocumentLink>
       : <DocumentLink href={workshop('/workshop/repair?task=center-support-bearing&system=system%3Adriveshaft')}>Center support inspection checklist</DocumentLink>}
     <DocumentLink target="_blank" rel="noopener" href={bearing.source}>Open the {bearing.label} catalog drawing ↗</DocumentLink>
@@ -65,7 +66,7 @@ export function FamilyResults({comparison,disabled=false,chosen,onFamilyChange,v
     {family.search&&<DocumentLink href={journeyHref('/parts/catalog?q='+encodeURIComponent(family.search),navigation)}>Search the OEM catalog</DocumentLink>}
     {system&&<DocumentLink target="_blank" rel="noopener" href={workshop(systemLink)}>{family.id==='center-support-bearing'?'See the center support in the car ↗':driveshaftChoice?'See this part in the car ↗':'Explore this system in the car ↗'}</DocumentLink>}
     {series==='e34'&&family.guide&&<DocumentLink target="_blank" rel="noopener" href={journeyHref('/manual/'+family.guide+'?pdf=267',navigation)}>Driveshaft service manual · 260-7–260-8 ↗</DocumentLink>}
-    <DocumentLink target="_blank" rel="noopener" href={journeyHref('/community/new?title='+encodeURIComponent('Help identifying '+family.name.toLowerCase())+(series==='e30'?'&series=e30':''),navigation)}>Ask the community to help identify it ↗</DocumentLink>
+    <DocumentLink target="_blank" rel="noopener" href={journeyHref('/community/new?title='+encodeURIComponent('Help identifying '+family.name.toLowerCase())+(series!=='e34'?'&series='+series:''),navigation)}>Ask the community to help identify it ↗</DocumentLink>
    </div>
   </article>}
   {comparison?.nextView&&!chosen&&<details className="scan-next-view"><summary>Add a clearer angle</summary><p>{comparison.nextView}</p><button className="button outline" disabled={disabled} onClick={onAddView}>Review photos</button></details>}

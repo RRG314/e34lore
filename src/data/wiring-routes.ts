@@ -84,7 +84,8 @@ const e34Doors = ([-1,1] as const).flatMap(side => ([false,true] as const).map((
   };
 }));
 
-export const wiringReferences: Record<Series, RoutingReference> = {
+export const wiringReferences = {
+  e36: null,
   e30: {
     id: 'e30-325i-coupe-manual',
     revisions: [e30Release.revision, 1197, 1188, 1196, 1195, 1194, 1193, 1192, 1191, 1185, 1182, 1181, 1180, 1179],
@@ -240,13 +241,14 @@ export const wiringReferences: Record<Series, RoutingReference> = {
       ...e34Doors,
     ],
   },
-};
+} satisfies Record<Series, RoutingReference|null>;
 
 export function wiringFor(model: { id: string; revision: number }) {
-  return Object.values(wiringReferences).find(ref => ref.id === model.id && ref.revisions.includes(model.revision));
+  return Object.values(wiringReferences).find(ref => ref?.id === model.id && ref.revisions.includes(model.revision));
 }
 
 export function wiringWorkshopHref(series: Series) {
   const ref = wiringReferences[series];
+  if(!ref)return '/workshop';
   return '/workshop?' + new URLSearchParams({ reference: ref.id, model_revision: String(ref.revisions[0]), system: wiringScope });
 }

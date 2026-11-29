@@ -14,11 +14,11 @@ import { catalogOrderingRows } from "../lib/catalog-integrity";
 import { catalogSearchQuery } from "../domain/catalog";
 import { ShareControls } from "./ShareControls";
 import { e30ManualSources, e30CatalogArchive } from "../series/e30-manual";
-import { e30Guides } from "../series/e30-repairs";
 import e30Evidence from "../../data/series/e30-evidence.json";
 import { modelKey, seriesDefinitions, seriesHref } from "../series/registry";
 import { ServiceSourceIndex } from "./ServiceSourceIndex";
-import { repairTopicsFor } from "../repair/library";
+import {e36Sources} from "../series/e36-manual";
+import { guidesForSeries, repairTopicsFor } from "../repair/library";
 import { useGuideRevision, GuideRevisionHistory } from "./GuideRevisions";
 import { useRepairJourney } from '../repair/use-journey';
 import { topicForGuide } from '../repair/library';
@@ -36,7 +36,7 @@ import { Search, ArrowUpRight, ChevronRight, ArrowLeft, Printer, Flag, BookOpen,
 import { models, systems, parts, articles, assemblies } from "../data/catalog";
 import { modelSources } from "../data/model-sources";
 import { chapterSystems } from "../data/manual-navigation";
-import { manualSource, manualChapters, manualGuides } from "../data/manual";
+import { manualSource, manualChapters } from "../data/manual";
 import { searchRecords, getSearchTerms, type SearchRecord } from "../domain/search";
 import { e30FuseReference } from "../series/e30-quick-reference";
 import { quickReferenceSearch } from "../data/quick-reference";
@@ -182,7 +182,7 @@ export function ReferencePage({initialSystem="",initialTab}:{initialSystem?:stri
               className={!system ? "selected" : ""}
               onClick={() => setSystem("")}
             >
-              All systems<span>{series === "e30" ? repairTopicsFor(series).length : manualChapters.length}</span>
+              All systems<span>{series !== "e34" ? repairTopicsFor(series).length : manualChapters.length}</span>
             </button>
             {systems.map((s) => (
               <button
@@ -235,7 +235,7 @@ export function ReferencePage({initialSystem="",initialTab}:{initialSystem?:stri
                 ))}
             </div>
             <h3 className="subsection-label">
-              {series === "e30" ? "Repair and manual references" : <>Manual section references <span>{chapters.length}</span></>}
+              {series !== "e34" ? "Repair and manual references" : <>Manual section references <span>{chapters.length}</span></>}
             </h3>
             <div className="chapter-list">
               {chapters.map((c) => (
@@ -252,7 +252,7 @@ export function ReferencePage({initialSystem="",initialTab}:{initialSystem?:stri
                 </DocumentLink>
               ))}
             </div>
-            {series === "e30" && <div className="article-rows">
+            {series !== "e34" && <div className="article-rows">
               {repairTopicsFor(series).filter(job => !system || job.systems.includes(system)).map(job => <DocumentLink key={job.id} href={"/repairs/" + job.id}><BookOpen size={19}/><strong>{job.title}</strong><ArrowUpRight size={17}/></DocumentLink>)}
               <DocumentLink href="/manual"><BookOpen size={19}/><strong>Service manual sources</strong><ArrowUpRight size={17}/></DocumentLink>
             </div>}
@@ -332,7 +332,7 @@ export function ModelPage({ id }: { id: string }) {
       <RelatedDiscussions kind="model" id={modelKey(series, m.id)} />
       <h2>Connected knowledge</h2>
       <div className="article-rows">
-        {(series === "e30" ? e30Guides : manualGuides)
+        {guidesForSeries(series)
           .filter((g) =>
             g.engines.some((e) => (m.engines as readonly string[]).includes(e)),
           )
@@ -649,7 +649,7 @@ export function GuidePage({
           {g.relatedGuides && (
             <section className="related-links" aria-label="Related walkthroughs">
               {g.relatedGuides.flatMap((id) => {
-                const related = (series === "e30" ? e30Guides : manualGuides).find((guide) => guide.slug === id);
+                const related = guidesForSeries(series).find((guide) => guide.slug === id);
                 return related ? [<DocumentLink key={id} href={"/guides/" + id}>{related.title} <ArrowRight size={17} /></DocumentLink>] : [];
               })}
             </section>
@@ -727,7 +727,7 @@ export function GuidePage({
 }
 export function ResourcesPage({initialChapter=""}:{initialChapter?:string}) {
   const { series } = useApp();
-  return series === "e30"
+  return series === "e36" ? <ServiceSourceIndex title="Service literature & sources." description="E36 factory repair, catalog and electrical references." sources={e36Sources}/> : series === "e30"
     ? <ServiceSourceIndex title="Service literature & sources." description="E30 catalog, workshop and electrical references." sources={[...e30ManualSources,{id:"oem",title:"BMW E30 original parts archive",url:e30CatalogArchive,scope:"Select the original model, market, steering and build date.",systems:[]}]} />
     : <IndexedResourcesPage initialChapter={initialChapter}/>;
 }
@@ -966,9 +966,9 @@ export function SearchPage({ initialQuery = "" }: { initialQuery?: string }) {
     if(r.error)throw r.error;return (Array.isArray(r.data)?r.data:[]).map((t:{id:string;title:string;body:string})=>({id:t.id,title:t.title,summary:t.body.slice(0,200),kind:'Discussion' as const,href:'/community/'+t.id}));
   },{enabled:communityQuery.length>=2,delayMs:250,failureMessage:'Discussion search could not load.'});
   const catalogResource=useKeyedResource<SearchRecord[]>(JSON.stringify([series,safe,vehicle.model,vehicleCatalog.context?.id]),async signal=>{
-    const request=series==="e30"?db.rpc("catalog_find_series_parts",{search_query:catalogSearchQuery(safe),series_filter:series,context_preference:vehicleCatalog.context?.id||null,max_results:60}):vehicle.model?db.rpc('catalog_find_parts',{search_query:catalogSearchQuery(safe),context_filter:vehicleCatalog.context!.id,max_results:60}):db.rpc('catalog_search_parts',{search_query:catalogSearchQuery(safe),max_results:60});
+    const request=series!=="e34"?db.rpc("catalog_find_series_parts",{search_query:catalogSearchQuery(safe),series_filter:series,context_preference:vehicleCatalog.context?.id||null,max_results:60}):vehicle.model?db.rpc('catalog_find_parts',{search_query:catalogSearchQuery(safe),context_filter:vehicleCatalog.context!.id,max_results:60}):db.rpc('catalog_search_parts',{search_query:catalogSearchQuery(safe),max_results:60});
     const r=await request.abortSignal(signal);if(r.error)throw r.error;const seen=new Set<string>();
-    return catalogOrderingRows((r.data||[])as CatalogIdentityHit[]).filter(p=>{if(seen.has(p.part_id))return false;seen.add(p.part_id);return true;}).map(p=>({id:p.part_id,title:p.name,number:p.number_normalized,summary:p.position_id?p.context_name+' · '+p.assembly_title+' · position '+p.reference:series==='e30'?'Source-listed replacement number':'BMW number recorded · ordering position under review',kind:'Part' as const,href:catalogIdentityHref(p)}));
+    return catalogOrderingRows((r.data||[])as CatalogIdentityHit[]).filter(p=>{if(seen.has(p.part_id))return false;seen.add(p.part_id);return true;}).map(p=>({id:p.part_id,title:p.name,number:p.number_normalized,summary:p.position_id?p.context_name+' · '+p.assembly_title+' · position '+p.reference:series!=='e34'?'Source-listed replacement number':'BMW number recorded · ordering position under review',kind:'Part' as const,href:catalogIdentityHref(p)}));
   },{enabled:safe.length>=2&&vehicleCatalog.ready&&!sourceError,delayMs:250,failureMessage:'Catalog search is unavailable. You can still browse the parts catalog.'});
   const garageResource=useKeyedResource<SearchRecord[]>(JSON.stringify([scope,safe]),async signal=>{
     const r=await db.rpc('browse_garage_entries',{search_query:safe.slice(0,300),page_size:12}).abortSignal(signal);
@@ -977,10 +977,10 @@ export function SearchPage({ initialQuery = "" }: { initialQuery?: string }) {
   const threads=threadResource.data||[],catalogResults=catalogResource.data||[],garageResults=garageResource.data||[],remoteError=sourceError||catalogResource.error||threadResource.error||garageResource.error;
   const catalogDone=catalogResource.data?q+'|'+(vehicleCatalog.context?.id||''):'',communityDone=threadResource.data?q:'',garageDone=garageResource.data?q:'';
   const otherResults = [
-    ...(series === "e30" ? catalogResults : []),
+    ...(series !== "e34" ? catalogResults : []),
     ...searchRecords(
       [
-        ...(series === "e30" ? repairTopicsFor(series).map(job => ({id:job.id,title:job.title,summary:job.engines.join(" / "),kind:"Manual job" as const,href:"/repairs/"+job.id})) : referenceSearchRecords).filter(
+        ...(series !== "e34" ? repairTopicsFor(series).map(job => ({id:job.id,title:job.title,summary:job.engines.join(" / "),kind:"Manual job" as const,href:"/repairs/"+job.id})) : referenceSearchRecords).filter(
           (r) => !(vehicle.model&&r.kind==="Part")&&!catalogResults.some((p) => p.id === r.id),
         ),
         ...(series === "e34" ? catalogResults : []),
@@ -1009,7 +1009,7 @@ export function SearchPage({ initialQuery = "" }: { initialQuery?: string }) {
     : [];
   const results = (
     q.trim() && !exactOemQuery
-      ? [...wiringResults, ...quickReferenceSearch(q, series === "e30" ? e30FuseReference(vehicle) : e34FuseReference(vehicle.year,vehicle.model)), ...diagnosticResults, ...guides, ...manualJobResults, ...sources, ...otherResults]
+      ? [...wiringResults, ...(series==="e36"?[]:quickReferenceSearch(q, series === "e30" ? e30FuseReference(vehicle) : e34FuseReference(vehicle.year,vehicle.model))), ...diagnosticResults, ...guides, ...manualJobResults, ...sources, ...otherResults]
       : [...otherResults, ...guides, ...sources]
   ).filter((r) => type === "All" || r.kind === type);
   const outcomeKey=q+'|'+(vehicleCatalog.context?.id||'')+'|'+type;

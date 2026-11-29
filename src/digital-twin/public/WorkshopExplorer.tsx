@@ -29,7 +29,7 @@ export function WorkshopExplorer({ diagrams,buildMode,buildProject,workshopMode,
       <p>Choose an available 3D reference from the car model list.</p>}
   </section>;
   const repair = !diagrams && !buildMode && !modelProps.repairMode && !modelProps.repairTask &&
-    (workshopMode === 'repair' || !workshopMode && !modelProps.initialPart && !modelProps.initialNode &&
+    (workshopMode === 'repair' || !workshopMode && !(reference&&'guidedRepairs' in reference&&reference.guidedRepairs===false) && !modelProps.initialPart && !modelProps.initialNode &&
       !modelProps.initialSystem && !modelProps.initialCatalogPosition && !modelProps.initialModelRevision);
   const mode=diagrams?'diagrams':buildMode?'build':repair||modelProps.repairMode||modelProps.repairTask?'repair':'explore';
   const navigation={vehicle:modelProps.initialVehicle,scan:modelProps.initialScan};

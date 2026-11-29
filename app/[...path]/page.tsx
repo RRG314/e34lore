@@ -1,7 +1,7 @@
 import { defaultSeries, isSeries, isTechnicalSection, displayModel, seriesDefinitions, seriesRoute } from "../../src/series/registry";
 import { e30Guides } from "../../src/series/e30-repairs";
-import { vehicleSeriesEnabled } from "../../src/series/availability";
-import { repairTopic } from '../../src/repair/library';
+import { vehicleSeriesEnabled, e36Enabled } from "../../src/series/availability";
+import { repairTopic, guidesForSeries } from '../../src/repair/library';
 import { heldRoute } from "../../src/release/features";
 import { notFound, redirect } from "next/navigation";
 import type { Metadata } from "next";
@@ -50,7 +50,7 @@ export async function generateMetadata({
   const [{ path: requested }, query] = await Promise.all([params, searchParams]);
   const { series, path } = seriesRoute(requested);
   if (series !== defaultSeries) return {
-    title: (e30Guides.find(guide => path[0] === "guides" && guide.slug === path[1])?.title || titles[path[0]]?.replaceAll("E34", series.toUpperCase()) || seriesDefinitions[series].designation) + " · " + seriesDefinitions[series].name,
+    title: (guidesForSeries(series).find(guide => path[0] === "guides" && guide.slug === path[1])?.title || titles[path[0]]?.replaceAll("E34", series.toUpperCase()) || seriesDefinitions[series].designation) + " · " + seriesDefinitions[series].name,
     robots: {index: false, follow: false},
   };
   const guide = manualGuides.find(
@@ -130,6 +130,7 @@ export default async function Route({
     if (path[0] === "community" && path[1] === "new" && series !== defaultSeries) params.set("series",series);
     redirect("/" + path.map(encodeURIComponent).join("/") + (params.size ? "?" + params : ""));
   }
+  if (series === 'e36' && !e36Enabled) notFound();
   if (!path.length) return <Shell series={series} />;
   if (path[0] === "models" && path[1]?.startsWith(series + "-") && displayModel(path[1]) !== path[1])
     redirect("/" + series + "/models/" + encodeURIComponent(displayModel(path[1])));
@@ -178,7 +179,7 @@ export default async function Route({
   if(path[0]==='electrical'&&path.length!==1)notFound();
   if (path[0] === "partnerships" && path.length !== 1) notFound();
   if (path[0] === "repairs" && (path.length > 2 || (path[1] && !repairTopic(path[1], series)))) notFound();
-  if (path[0] === "guides" && !(series === "e30" ? e30Guides : manualGuides).some((g) => g.slug === path[1]))
+  if (path[0] === "guides" && !guidesForSeries(series).some((g) => g.slug === path[1]))
     notFound();
   if (path[0] === "articles" && (series !== defaultSeries || !articles.some((a) => a.slug === path[1])))
     notFound();
@@ -192,7 +193,7 @@ export default async function Route({
   if (
     path[0] === "manual" &&
     path[1] &&
-    !(series==="e30" ? ["EWD", ...e30ManualGroups.map(group=>group.id)] : [...manualChapters.map((c) => c.id), "EWD", "INDEX"]).includes(path[1])
+    !(series==="e36" ? ["EWD", "repair", "catalog"] : series==="e30" ? ["EWD", ...e30ManualGroups.map(group=>group.id)] : [...manualChapters.map((c) => c.id), "EWD", "INDEX"]).includes(path[1])
   )
     notFound();
   if (path[0] === "quick-reference" &&

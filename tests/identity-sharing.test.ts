@@ -27,6 +27,13 @@ describe("public sharing boundary", () => {
       "https://e34lore.com/parts/catalog?part=bmw-11511315559&drawing=11_1234",
     );
   });
+  it('shares E36 catalog and model links while dropping private garage context',()=>{
+    expect(publicShareUrl('/e36/workshop?reference=e36-325i-coupe-manual&vehicle=private&scan=private'))
+      .toBe('https://e34lore.com/e36/workshop?reference=e36-325i-coupe-manual');
+    expect(publicShareUrl('/e36/parts/catalog?q=11517527799&access_token=private'))
+      .toBe('https://e34lore.com/e36/parts/catalog?q=11517527799');
+    expect(publicShareUrl('/e36/garage')).toBeNull();
+  });
   it("retains a specific reply and published journal anchor", () => {
     const thread =
       "/community/12345678-1234-1234-1234-123456789abc?reply=abc#post-abc";

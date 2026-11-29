@@ -13,7 +13,7 @@
     "steering": "LHD"
   },
   "coordinateSystem": {
-    "origin": "Front axle centre projected onto the ground plane",
+    "origin": "Midpoint between axle centres projected onto the ground plane",
     "x": "Forward",
     "y": "Up",
     "z": "Right",
@@ -21,32 +21,32 @@
   },
   "sources": {
     "bmw-coupe": {
-      "title": "BMW AG Presse · Coupé specifications · 325i column",
+      "title": "BMW AG Presse \u00b7 Coup\u00e9 specifications \u00b7 325i column",
       "url": "https://s3.bimmerfile.com.s3.amazonaws.com/wp-content/uploads/2012/05/40Jahre_M_Fahrzeuge_gb.pdf",
       "scope": "Published European coupe dimensions; a dimensional reference for the shell, not confirmation of every US equipment or production variant."
     },
     "bmw-fia-base": {
-      "title": "BMW 325i E36/2 · FIA homologation 5454 · base form, page 2",
+      "title": "BMW 325i E36/2 \u00b7 FIA homologation 5454 \u00b7 base form, page 2",
       "url": "https://historicdb.fia.com/sites/default/files/car_attachment/1731517801/homologation_form_number_5454_group_a.pdf",
       "scope": "Base 1992 coupe envelope and overhangs; the form states dimensional tolerances. Competition extensions do not define the stock reference."
     },
     "bmw-front-disc": {
-      "title": "1995 325is Coupe · front brake / brake disc · position 02",
+      "title": "1995 325is Coupe \u00b7 front brake / brake disc \u00b7 position 02",
       "url": "https://www.bmwpartsdeal.com/parts-list/1995-bmw-325is-coupe_e36/brakes_pedals/front_brake_brake_disc.html",
-      "scope": "Source-listed 286 × 22 mm ventilated disc; equipment and production restrictions remain with each catalog position."
+      "scope": "Source-listed 286 \u00d7 22 mm ventilated disc; equipment and production restrictions remain with each catalog position."
     },
     "brembo-front-disc": {
-      "title": "Brembo 09.5390.31 · technical specifications",
+      "title": "Brembo 09.5390.31 \u00b7 technical specifications",
       "url": "https://www.bremboparts.com/africa/en/catalogue/disc/09-5390-31",
       "scope": "OE-equivalent component dimensions, not BMW manufacturing CAD. The catalog's unqualified tightening-torque field is not assigned to the disc retaining screw."
     },
     "bmw-front-brakes": {
-      "title": "1995 325is · front wheel brake dimensions",
+      "title": "1995 325is \u00b7 front wheel brake dimensions",
       "url": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Brakes%20and%20Traction%20Control/Specifications/Dimensions/Front%20Wheel%20Brakes/",
       "scope": "Factory service information reproduced by Operation CHARM; non-M3 ventilated brake specifications."
     },
     "coupe-side-photo": {
-      "title": "1993 BMW 325is · left side · Milkmandan",
+      "title": "1993 BMW 325is \u00b7 left side \u00b7 Milkmandan",
       "url": "https://commons.wikimedia.org/wiki/File:1993_bmw_325is_left.jpg",
       "scope": "Coupe silhouette reference; perspective, ride height and individual-car equipment do not supply manufacturing dimensions.",
       "license": "CC-BY-SA-3.0",
@@ -54,24 +54,115 @@
     }
   },
   "envelope": {
-    "length": { "value": 4433, "basis": "published", "sources": ["bmw-coupe", "bmw-fia-base"] },
-    "width": { "value": 1710, "basis": "published", "sources": ["bmw-coupe", "bmw-fia-base"] },
-    "height": { "value": 1366, "basis": "published", "sources": ["bmw-coupe"] },
-    "wheelbase": { "value": 2700, "basis": "published", "sources": ["bmw-coupe", "bmw-fia-base"] },
-    "frontOverhang": { "value": 748, "basis": "published", "sources": ["bmw-fia-base"] },
-    "rearOverhang": { "value": 985, "basis": "published", "sources": ["bmw-fia-base"] },
-    "frontTrack": { "value": 1408, "basis": "published", "sources": ["bmw-coupe"] },
-    "rearTrack": { "value": 1421, "basis": "published", "sources": ["bmw-coupe"] }
+    "length": {
+      "value": 4433,
+      "basis": "published",
+      "sources": [
+        "bmw-coupe",
+        "bmw-fia-base"
+      ]
+    },
+    "width": {
+      "value": 1710,
+      "basis": "published",
+      "sources": [
+        "bmw-coupe",
+        "bmw-fia-base"
+      ]
+    },
+    "height": {
+      "value": 1366,
+      "basis": "published",
+      "sources": [
+        "bmw-coupe"
+      ]
+    },
+    "wheelbase": {
+      "value": 2700,
+      "basis": "published",
+      "sources": [
+        "bmw-coupe",
+        "bmw-fia-base"
+      ]
+    },
+    "frontOverhang": {
+      "value": 748,
+      "basis": "published",
+      "sources": [
+        "bmw-fia-base"
+      ]
+    },
+    "rearOverhang": {
+      "value": 985,
+      "basis": "published",
+      "sources": [
+        "bmw-fia-base"
+      ]
+    },
+    "frontTrack": {
+      "value": 1408,
+      "basis": "published",
+      "sources": [
+        "bmw-coupe"
+      ]
+    },
+    "rearTrack": {
+      "value": 1421,
+      "basis": "published",
+      "sources": [
+        "bmw-coupe"
+      ]
+    }
   },
   "frontDisc": {
     "partNumber": "34116864060",
     "catalogPosition": "02",
-    "diameter": { "value": 286, "basis": "published", "sources": ["bmw-front-disc", "bmw-front-brakes", "brembo-front-disc"] },
-    "thickness": { "value": 22, "basis": "published", "sources": ["bmw-front-disc", "brembo-front-disc"] },
-    "height": { "value": 52, "basis": "published", "sources": ["brembo-front-disc"] },
-    "centringDiameter": { "value": 79, "basis": "published", "sources": ["brembo-front-disc"] },
-    "holeCount": { "value": 5, "basis": "published", "sources": ["brembo-front-disc"] },
-    "minimumThickness": { "value": 20.4, "basis": "published", "sources": ["bmw-front-brakes", "brembo-front-disc"] },
+    "diameter": {
+      "value": 286,
+      "basis": "published",
+      "sources": [
+        "bmw-front-disc",
+        "bmw-front-brakes",
+        "brembo-front-disc"
+      ]
+    },
+    "thickness": {
+      "value": 22,
+      "basis": "published",
+      "sources": [
+        "bmw-front-disc",
+        "brembo-front-disc"
+      ]
+    },
+    "height": {
+      "value": 52,
+      "basis": "published",
+      "sources": [
+        "brembo-front-disc"
+      ]
+    },
+    "centringDiameter": {
+      "value": 79,
+      "basis": "published",
+      "sources": [
+        "brembo-front-disc"
+      ]
+    },
+    "holeCount": {
+      "value": 5,
+      "basis": "published",
+      "sources": [
+        "brembo-front-disc"
+      ]
+    },
+    "minimumThickness": {
+      "value": 20.4,
+      "basis": "published",
+      "sources": [
+        "bmw-front-brakes",
+        "brembo-front-disc"
+      ]
+    },
     "visual": {
       "basis": "reference-shaped",
       "frictionInnerRadius": 91,
@@ -82,8 +173,43 @@
       "holeDiameter": 14.5,
       "retainingHoleRadius": 67,
       "retainingHoleDiameter": 9,
-      "hatWallProfile": [[39.5,46],[72,46],[78,20],[91,15],[91,22],[80,26],[76,52],[39.5,52]],
-      "sources": ["brembo-front-disc"],
+      "hatWallProfile": [
+        [
+          39.5,
+          46
+        ],
+        [
+          72,
+          46
+        ],
+        [
+          78,
+          20
+        ],
+        [
+          91,
+          15
+        ],
+        [
+          91,
+          22
+        ],
+        [
+          80,
+          26
+        ],
+        [
+          76,
+          52
+        ],
+        [
+          39.5,
+          52
+        ]
+      ],
+      "sources": [
+        "brembo-front-disc"
+      ],
       "limitations": "Hat profile, vent geometry and drilling positions are visual construction parameters. They are not independently measured OEM dimensions and must not be used for manufacture."
     }
   }
