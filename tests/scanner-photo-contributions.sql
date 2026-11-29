@@ -12,6 +12,10 @@ insert into e34_private.staff_roles(user_id,role)values('e34f0000-0000-4000-8000
 select set_config('request.jwt.claims','{"sub":"e34f0000-0000-4000-8000-000000000001","session_id":"e34f0000-0000-4000-9000-000000000001","role":"authenticated","aal":"aal1"}',true);
 set local role authenticated;
 insert into public.component_observations(id,part_id,status,mode)values('e34f0000-0000-4000-a000-000000000001','coolant-pump','owner_confirmed','loose');
+insert into public.owned_vehicles(id,nickname,model_id,configuration,acquired_year)values('e34f0000-0000-4000-c000-000000000001','Private E36 fixture','e36-325i','{"model":"325i","year":"1995"}',1995);
+insert into public.component_observations(id,vehicle_id,part_id,status,mode,series)values('e34f0000-0000-4000-a000-000000000036','e34f0000-0000-4000-c000-000000000001','coolant-pump','owner_confirmed','loose','e36');
+select id as e36_photo from public.reserve_observation_photo('e34f0000-0000-4000-a000-000000000036','e36-private-view',false,'','front') \gset
+select pg_temp.photo_check((select not reuse_opt_in and observation_id='e34f0000-0000-4000-a000-000000000036' from public.observation_photos where id=:'e36_photo'),'E36 photos use the same private owner storage');
 select id as private_photo from public.reserve_observation_photo('e34f0000-0000-4000-a000-000000000001','private-view',false,'','front') \gset
 select id as shared_photo from public.reserve_observation_photo('e34f0000-0000-4000-a000-000000000001','shared-view',true,'part-reference-v1','side') \gset
 select pg_temp.photo_check((select part_id='coolant-pump'and not reuse_opt_in and review_status='private'from public.observation_photos where id=:'private_photo'),'private by default, canonical part copied from saved observation');
@@ -31,6 +35,7 @@ reset role;
 set local role service_role;
 select public.complete_observation_photo('e34f0000-0000-4000-8000-000000000001',:'private_photo',300,300,5000,repeat('a',64));
 select public.complete_observation_photo('e34f0000-0000-4000-8000-000000000001',:'shared_photo',300,300,5000,repeat('b',64));
+select public.complete_observation_photo('e34f0000-0000-4000-8000-000000000001',:'e36_photo',300,300,5000,repeat('c',64));
 reset role;
 select set_config('request.jwt.claims','{"sub":"e34f0000-0000-4000-8000-000000000002","session_id":"e34f0000-0000-4000-9000-000000000002","role":"authenticated","aal":"aal1"}',true);
 set local role authenticated;
@@ -73,7 +78,8 @@ select public.queue_observation_photo_cleanup('e34f0000-0000-4000-8000-000000000
 reset role;
 select pg_temp.photo_check(exists(select 1 from e34_private.media_cleanup_queue where user_id='e34f0000-0000-4000-8000-000000000002'),'service role can queue cleanup after metadata disappeared');
 delete from public.component_observations where id='e34f0000-0000-4000-a000-000000000001';
-select pg_temp.photo_check(not exists(select 1 from public.observation_photos where user_id='e34f0000-0000-4000-8000-000000000001'),'observation deletion cascades photo metadata');
+select pg_temp.photo_check(not exists(select 1 from public.observation_photos where observation_id='e34f0000-0000-4000-a000-000000000001'),'observation deletion cascades its own photo metadata');
+select pg_temp.photo_check(exists(select 1 from public.observation_photos where id=:'e36_photo'),'deleting another scan leaves the E36 photo intact');
 select pg_temp.photo_check((select count(*)=2 from e34_private.media_cleanup_queue where user_id='e34f0000-0000-4000-8000-000000000001'),'deletion queues both private files for cleanup');
 rollback;
 select 'PASS: scanner photo consent, ownership, active sessions, MFA review, approved dataset, withdrawal and deletion cleanup' as verification;

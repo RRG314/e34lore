@@ -2,7 +2,8 @@ import {MeshStandardMaterial,MeshPhysicalMaterial,DoubleSide} from 'three';
 import {patch,bead,lerp,smooth} from '../geometry/vehicle-surfaces.mjs';
 import {box,cylinder,ring,tube,lathe} from '../geometry/525i-visual-details.mjs';
 import {bodyMaterials as B,sideWidth,roofPoint,windshieldBase} from './e36-325i-body.mjs';
-import {fit,radians,placed,rod,solid,rect,torus,text,doorPoint,doorTrace,frontCushion,frontBackrest,headrest,rearCushion,rearBackrest} from './e36-cabin-surfaces.mjs';
+import {fit,radians,placed,rod,solid,rect,torus,text,doorPoint,doorTrace,pillarPoint,carpetHeight,frontCushion,frontBackrest,headrest,rearCushion,rearBackrest} from './e36-cabin-surfaces.mjs';
+import {buildCabinFittings} from './e36-cabin-fittings.mjs';
 
 const M={
  plastic:new MeshStandardMaterial({name:'E36_Textured_Dashboard',color:0x222426,roughness:.66}),
@@ -63,15 +64,13 @@ export function buildE36Cabin(add,scope){
  const cockpit=scope('cockpit','Dashboard, steering and controls',['interior','steering'],cabin);
  const console=scope('console','Centre console and gearshift',['interior'],cabin);
  add('e36cabin:floor','Floor pan, transmission tunnel and footwells',cabin,['body'],g=>{
-  patch(g,B.paint,(u,v)=>{const x=lerp(-1.525,.725,u),z=lerp(-.710,.710,v);return[x,(x<-1.06?.390:.207)+Math.max(0,(Math.abs(z)-.50)/.21)*.105,z];},48,26);
-  box(g,[.018,.183,1.40],[-1.06,.300,0],B.paint,.004);
+  patch(g,B.paint,(u,v)=>{const x=lerp(-1.525,.635,u),z=lerp(-.710,.710,v);return[x,carpetHeight(x,z)-.028,z];},88,26);
   patch(g,B.paint,(u,v)=>{const a=v*Math.PI;return[lerp(-1.53,.72,u),.222+.147*Math.sin(a),.172*Math.cos(a)];},40,26);
   box(g,[.042,.53,1.36],[.677,.48,0],B.paint,.024);
  },{page:'floor_panel',behindTrim:true,direction:[0,-.75,0]});
  add('e36cabin:carpet','Moulded carpet and transmission tunnel',cabin,['interior'],g=>{
   for(const s of [-1,1]){
-   patch(g,M.carpet,(u,v)=>{const x=lerp(-1.50,.665,u),z=s*lerp(.178,.735,v);return[x,(x<-1.06?.416:.239)+Math.max(0,(Math.abs(z)-.50)/.235)*.100,z];},48,26);
-   patch(g,M.carpet,(u,v)=>[lerp(.41,.635,u),.252+u*.205,s*lerp(.175,.730,v)],24,20);
+   patch(g,M.carpet,(u,v)=>{const x=lerp(-1.50,.635,u),z=s*lerp(.178,.735,v);return[x,carpetHeight(x,z),z];},88,26);
    patch(g,M.carpet,(u,v)=>{const x=lerp(-.65,.635,u),y=lerp(.25,.535,v);return[x,y,s*(sideWidth(x,y)-.060)];},36,18);
   }
   patch(g,M.carpet,(u,v)=>{const a=v*Math.PI;return[lerp(-1.45,.665,u),.245+.146*Math.sin(a),.180*Math.cos(a)];},44,28);
@@ -133,9 +132,10 @@ export function buildE36Cabin(add,scope){
   solid(g,rect(.047,.023,.005),.028,[.149,.737,-.385+s*.163],M.edge,.001);
   text(g,s<0?'L R':'I II',[.131,.740,-.385+s*.163],.003,M.white);
  },{page:'steering_column_switch',cabin:true,direction:[-.18,.06,s*.25]});
- add('e36cabin:dashboard-vents','Left and right fresh-air outlets',cockpit,['interior'],g=>{
-  for(const z of [-.651,.641])vent(g,[.270,.756,z],.133,.090);
+ add('e36cabin:dashboard-vents','Driver fresh-air outlet',cockpit,['interior'],g=>{
+  vent(g,[.270,.756,-.651],.133,.090);
  },{page:'air_ducts',cabin:true,direction:[-.22,.08,0]});
+ add('e36cabin:dashboard-vent-right','Passenger fresh-air outlet',cockpit,['interior'],g=>vent(g,[.270,.756,.641],.133,.090),{page:'air_ducts',cabin:true,direction:[-.22,.08,.15]});
  add('e36cabin:passenger-airbag','Passenger airbag cover',cockpit,['interior'],g=>{
   patch(g,M.plastic,(u,v)=>{const x=lerp(.335,.590,u),z=lerp(.223,.642,v);return[x,dashboardTop(x,z)+.0009,z];},28,28);
   for(const x of [.335,.590])bead(g,M.edge,t=>{const z=lerp(.223,.642,t);return[x,dashboardTop(x,z)+.0014,z];},.0007,28);
@@ -143,7 +143,7 @@ export function buildE36Cabin(add,scope){
  add('e36cabin:center-stack','Centre-stack carrier and console side fairings',console,['interior'],g=>{
   for(const s of [-1,1]){
    patch(g,M.plastic,(u,v)=>{const y=lerp(.425,.805,u),z=s*lerp(.124,.141,u);return[stackX(y)+v*.055-.11*z,y,z+.035];},36,12);
-   patch(g,M.plastic,(u,v)=>{const x=lerp(-.59,.243,u),y=lerp(.285,.397+.037*u,v),z=s*lerp(.092,.141,u);return[x,y,z];},42,16);
+   patch(g,M.plastic,(u,v)=>{const x=lerp(-.644,.243,u),y=lerp(.285,.397+.037*u,v),z=s*(lerp(.124,.141,u)+.003*Math.sin(v*Math.PI));return[x,y,z];},42,20);
   }
   patch(g,M.plastic,(u,v)=>{const y=lerp(.425,.805,u),z=lerp(-.141,.141,v);return[stackX(y)-.11*z,y,z+.035];},38,30);
  },{page:'centre_console',cabin:true,direction:[-.05,.42,.08]});
@@ -195,7 +195,8 @@ export function buildE36Cabin(add,scope){
   box(g,[.045,.103,.095],[-.605,.442,0],M.plastic,.014);
  },{page:'armrest_front',cabin:true,direction:[-.10,.65,0]});
  add('e36cabin:shifter-boot','Leather gearshift boot and retaining frame',console,['interior'],g=>{
-  patch(g,M.leather,(u,v)=>{const a=u*Math.PI*2,r=lerp(.064,.015,v),fold=.003*Math.sin(a*5+v*3)*(1-v);return[.102+(r+fold)*Math.cos(a),.437+v*.096,(r+fold)*Math.sin(a)*.79];},44,22);
+  patch(g,M.leather,(u,v)=>{const a=u*Math.PI*2,c=Math.cos(a),s=Math.sin(a),t=smooth(v),fold=(.004*Math.sin(a*5+v*5)+.002*Math.sin(a*9-v*4))*Math.sin(v*Math.PI),x=lerp(.072*Math.sign(c)*Math.abs(c)**.28,.015*c,t),z=lerp(.059*Math.sign(s)*Math.abs(s)**.28,.015*s,t);return[.102+x+fold*c,.437+v*.096,z+fold*s];},80,34);
+  bead(g,M.edge,t=>{const a=t*Math.PI*2,c=Math.cos(a),s=Math.sin(a);return[.102+.073*Math.sign(c)*Math.abs(c)**.28,.438,.060*Math.sign(s)*Math.abs(s)**.28];},.0016,80);
  },{page:'gearshift_knobs_coverings_plaques',cabin:true,direction:[0,.23,0]});
  add('e36cabin:shift-knob','Five-speed gearshift knob',console,['interior','transmission'],g=>{
   cylinder(g,.009,.034,[.102,.541,0],M.metal,'y',16);
@@ -204,35 +205,47 @@ export function buildE36Cabin(add,scope){
   rod(g,[.103,.606,-.010],[.103,.606,.010],.0006,M.white,5);
  },{page:'gearshift_knobs_coverings_plaques',cabin:true,direction:[0,.40,0]});
  add('e36cabin:glovebox','Glove-box lid and recessed handle',cockpit,['interior'],g=>{
-  solid(g,[[-.225,.072],[.225,.072],[.218,-.069],[-.218,-.069]],.045,[.306,.642,.428],M.plastic,.002);
-  solid(g,rect(.095,.023,.005),.011,[.278,.696,.428],M.edge,.001);
-  for(const z of [.255,.600])cylinder(g,.007,.045,[.333,.568,z],M.metal,'z',16);
+  solid(g,[[-.218,.085],[.216,.085],[.226,.058],[.210,-.068],[.180,-.084],[-.192,-.084],[-.219,-.062],[-.225,.040]],.031,[.307,.641,.428],M.plastic,.006);
+  solid(g,rect(.071,.024,.004),.008,[.282,.697,.569],M.edge,.001);
+  cylinder(g,.0065,.003,[.276,.697,.599],M.metal,'x',20);
+  box(g,[.002,.007,.001],[.274,.697,.599],M.edge,0);
  },{page:'glove_box',cabin:true,direction:[-.28,-.15,.25]});
  add('e36cabin:glovebox-liner','Glove-box storage tray and housing',cockpit,['interior'],g=>{
   box(g,[.211,.010,.410],[.431,.570,.428],M.edge,.004);
   for(const z of [.226,.630])box(g,[.211,.140,.010],[.431,.635,z],M.edge,.004);
   box(g,[.010,.140,.410],[.532,.635,.428],M.edge,.004);
  },{page:'glove_box',cabin:true,direction:[.05,.1,.40]});
- for(const [id,z,w,h]of [['clutch',-.521,.052,.066],['brake',-.389,.061,.065],['accelerator',-.245,.038,.137]])add('e36cabin:pedal-'+id,id[0].toUpperCase()+id.slice(1)+' pedal',cockpit,['interior'],g=>{
+ for(const [id,z,w,h]of [['clutch',-.521,.052,.066],['brake',-.389,.061,.065]])add('e36cabin:pedal-'+id,id[0].toUpperCase()+id.slice(1)+' pedal',cockpit,['interior'],g=>{
   rod(g,[.546,.548,z],[.440,.332,z],.010,M.metal,14);
   solid(g,rect(w,h,.006),.015,[.432,id==='accelerator'?.318:.338,z],M.edge,.001);
   for(let i=0;i<6;i++)box(g,[.002,.0015,w-.009],[.422,.338-h*.38+i*h*.76/5,z],M.plastic,.0004);
  },{page:id==='accelerator'?'accelerator_pedal_bowden_cable':'pedals_supporting_bracket_'+id+'_pedal',cabin:true,direction:[-.15,-.16,0]});
+ add('e36cabin:pedal-accelerator','Floor-hinged accelerator pedal and lower bearing',cockpit,['interior'],g=>{
+  const x=.438,z=-.245,y=carpetHeight(x,z)+.006,f=placed(g,[x,y,z],radians(-35));
+  cylinder(g,.009,.044,[x,y,z],M.edge,'z',24);
+  solid(f,rect(.042,.154,.006),.014,[0,.077,0],M.edge,.0015);
+  for(let i=0;i<10;i++)box(f,[.002,.0015,.032],[-.008,.014+i*.014,0],M.plastic,.0004);
+  rod(g,[.528,.470,z],[.517,.400,z],.006,M.metal,12);
+ },{page:'accelerator_pedal_bowden_cable',cabin:true,direction:[-.12,.04,0]});
  for(const [side,s]of [['left',-1],['right',1]]){
   const assembly=scope('front-seat-'+side,s<0?'Driver comfort seat':'Passenger comfort seat',['interior'],cabin),z=s*seat.lateral;
   add('e36cabin:seat-'+side+':rails',side+' seat runners and mounting feet',assembly,['interior'],g=>{
    for(const dz of [-.164,.164]){
     box(g,[.531,.024,.031],[-.267,seat.railHeight,z+dz],M.metal,.003);
     box(g,[.415,.025,.030],[-.273,.307,z+dz],M.edge,.003);
-    for(const x of [-.490,-.050])box(g,[.055,.036,.049],[x,.261,z+dz],M.metal,.003);
+    for(const x of [-.490,-.050])box(g,[.055,.036,.049],[x,.257,z+dz],M.metal,.003);
    }
   },{page:'front_seat_rail',behindTrim:true,direction:[0,-.15,s*.15]});
   for(let i=0;i<4;i++)add('e36cabin:seat-'+side+':mount-bolt-'+(i+1),side+' seat mounting bolt '+(i+1),'e36cabin:seat-'+side+':rails',['interior'],g=>{
-   const x=i<2?-.49:-.05,dz=i%2?-.164:.164;screw(g,[x,.306,z+dz],'y',.006);ring(g,.010,.005,.002,[x,.300,z+dz],M.metal,'y',20);
+   const x=i<2?-.49:-.05,dz=i%2?-.164:.164;screw(g,[x,.303,z+dz],'y',.006);ring(g,.010,.005,.002,[x,.298,z+dz],M.metal,'y',20);
   },{page:'front_seat_rail',behindTrim:true,direction:[0,.23+i*.035,s*.16]});
   add('e36cabin:seat-'+side+':frame',side+' seat pan and powered adjuster',assembly,['interior'],g=>{
    box(g,[.42,.035,.38],[-.265,.329,z],M.metal,.010);
    for(const dz of [-.16,.16])rod(g,[-.48,.325,z+dz],[-.08,.348,z+dz],.013,M.metal,14);
+   for(const dz of [-.193,.193]){
+    box(g,[.064,.108,.018],[-.480,.382,z+dz],M.metal,.006);
+    rod(g,[-.475,.329,z+dz],[-.500,.437,z+dz],.012,M.metal,16);
+   }
    cylinder(g,.024,.143,[-.19,.332,z],M.edge,'z',24);
   },{page:'front_seat_electrical_backrest_frame',behindTrim:true,direction:[0,.10,s*.30]});
   add('e36cabin:seat-'+side+':cushion',side+' leather comfort-seat cushion',assembly,['interior'],g=>{
@@ -255,8 +268,8 @@ export function buildE36Cabin(add,scope){
   },{page:'seat_front_head_restraint',cabin:true,direction:[0,.79,s*.20]});
   add('e36cabin:seat-'+side+':back-frame',side+' backrest frame and recliner','e36cabin:seat-'+side+':backrest',['interior'],g=>{
    const f=frontSeatFrame(g,s);
-   for(const dz of [-.177,.177])rod(f,[0,.012,dz],[0,.457,dz],.014,M.metal,16);
-   rod(f,[0,.456,-.177],[0,.456,.177],.013,M.metal,16);
+   for(const dz of [-.177,.177])rod(f,[0,.012,dz],[0,.490,dz],.014,M.metal,16);
+   rod(f,[0,.490,-.177],[0,.490,.177],.013,M.metal,16);
    for(const dz of [-.193,.193])cylinder(f,.035,.019,[0,0,dz],M.metal,'z',28);
   },{page:'front_seat_electrical_backrest_frame',behindTrim:true,direction:[-.20,.32,s*.40]});
   add('e36cabin:seat-'+side+':release',side+' coupe backrest release lever','e36cabin:seat-'+side+':backrest',['interior'],g=>{
@@ -318,30 +331,31 @@ export function buildE36Cabin(add,scope){
    cylinder(g,.0035,.015,p,M.white,'z',12);cylinder(g,.0065,.003,doorPoint(u,y,s,.031),M.white,'z',16);
   },{page:'door_trim_panel',behindTrim:true,direction:[0,.04,-s*.85]});
   add('e36cabin:rear-side-trim-'+side,side+' rear quarter armrest and trim',cabin,['interior'],g=>{
-   patch(g,M.plastic,(u,v)=>{const x=lerp(-1.41,-.655,u),y=lerp(.363,.921,v),z=s*(.724-.022*Math.sin(u*Math.PI)*Math.sin(v*Math.PI));return[x,y,z];},34,26);
+   patch(g,M.plastic,(u,v)=>{const x=lerp(-1.41,-.655,u),y=lerp(carpetHeight(x,.724)-.004,.921,v),z=s*(.724-.022*Math.sin(u*Math.PI)*Math.sin(v*Math.PI));return[x,y,z];},34,26);
    tube(g,[[-1.29,.651,s*.684],[-.91,.646,s*.675],[-.75,.701,s*.702]],.023,M.leather,28);
    box(g,[.71,.027,.053],[-1.033,.901,s*.716],M.plastic,.009);
   },{page:'lateral_trim_panel',cabin:true,direction:[-.15,.15,-s*.45]});
   add('e36cabin:front-belt-'+side,side+' front belt webbing, reel and upper guide',cabin,['interior'],g=>{
-   box(g,[.046,.074,.064],[-.758,.302,s*.690],M.edge,.008);
-   patch(g,M.edge,(u,v)=>{const y=lerp(.335,1.125,u),x=lerp(-.752,-.741,u)+(v-.5)*.043,z=s*lerp(.682,.627,u);return[x,y,z];},32,6);
-   box(g,[.064,.020,.025],[-.740,1.126,s*.628],M.plastic,.006);
-   cylinder(g,.012,.009,[-.740,1.126,s*.635],M.metal,'z',20);
+   box(g,[.046,.074,.064],pillarPoint(.330,s,.045),M.edge,.008);
+   patch(g,M.edge,(u,v)=>{const y=lerp(.370,fit.bPillar.beltGuideHeight-.024,u),p=pillarPoint(y,s,.047);p[0]+=(v-.5)*.043;return p;},40,6);
+   const tongue=pillarPoint(.748,s,.050);box(g,[.046,.035,.004],tongue,M.metal,.004);
+   const slot=[tongue[0],tongue[1]-.004,tongue[2]-s*.003];box(g,[.026,.009,.002],slot,M.edge,.002);
   },{page:'safety_belt_front',cabin:true,direction:[-.08,.10,-s*.40]});
   add('e36cabin:grab-handle-'+side,side+' roof grab handle',cabin,['interior'],g=>{
    tube(g,[-.765,-.784,-.916,-.934].map((x,i)=>{const z=i===0||i===3?.49:.475;return[x,roofPoint(x,s*z)[1]-(i===0||i===3?.055:.073),s*z];}),.008,M.headliner,28);
-   for(const x of [-.765,-.934])box(g,[.029,.012,.020],[x,roofPoint(x,s*.49)[1]-.051,s*.49],M.headliner,.005);
   },{page:'headlining_handle',cabin:true,direction:[0,-.18,-s*.2]});
   add('e36cabin:visor-'+side,side+' sun visor and hinge',cabin,['interior'],g=>{
    const y=roofPoint(.01,s*.367)[1];box(g,[.139,.020,.303],[.01,y-.067,s*.367],M.headliner,.014);
-   rod(g,[.01,y-.049,s*.505],[.01,y-.059,s*.440],.0035,M.metal,12);
+   rod(g,[.01,roofPoint(.01,s*.505)[1]-.051,s*.505],[.01,y-.059,s*.440],.0035,M.metal,12);
   },{page:'sun_visors',cabin:true,direction:[.05,-.20,-s*.05]});
   add('e36cabin:sill-'+side,side+' door sill cover and carpet edge',cabin,['interior'],g=>{
    patch(g,M.plastic,(u,v)=>{const x=lerp(-.64,.56,u),z=s*lerp(.682,.748,v);return[x,.283+.008*Math.sin(v*Math.PI),z];},40,12);
   },{page:'cover_door_sill_wheel_arch',cabin:true,direction:[0,.24,-s*.18]});
   add('e36cabin:mat-'+side,side+' front floor mat',cabin,['interior'],g=>{
-   box(g,[.485,.007,.379],[.075,.251,s*.435],M.carpet,.018);
-   for(const dx of [-.23,.23])rod(g,[.075+dx,.257,s*.435-.176],[.075+dx,.257,s*.435+.176],.0014,M.edge,8);
+   const point=(u,v)=>{const x=lerp(-.168,.318,u),z=s*lerp(.246,.624,v);return[x,carpetHeight(x,z)+.006,z];};
+   patch(g,M.carpet,point,34,24);
+   for(const u of [0,1])bead(g,M.edge,v=>point(u,v),.0014,24);
+   for(const v of [0,1])bead(g,M.edge,u=>point(u,v),.0014,34);
   },{page:'floor_mats_lock',cabin:true,direction:[-.06,.30,s*.1]});
  }
  add('e36cabin:rear-bench','Contoured rear seat cushion',cabin,['interior'],g=>rearCushion(g,M.leather,M.edge),{page:'seat_rear_cushion_cover',cabin:true,direction:[0,.5,0]});
@@ -378,6 +392,7 @@ export function buildE36Cabin(add,scope){
   box(g,[.069,.004,.081],[.01,y-.010,0],M.white,.006);
   for(const z of [-.053,.053])box(g,[.021,.005,.018],[.01,y-.010,z],M.edge,.003);
  },{page:'headlining_handle',cabin:true,direction:[0,-.25,0]});
+ buildCabinFittings(add,{cabin,cockpit,console,dashboardTop},M,B);
   const luggage=scope('luggage','Trunk, spare wheel and trim',['interior','body']);
   add('e36luggage:well','Spare wheel well and trunk floor',luggage,['body'],g=>{
     const well=placed(g,[-1.93,.390,0]);

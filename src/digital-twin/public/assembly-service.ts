@@ -7,6 +7,7 @@ import { e30CoolingFanService, e34CoolingFanService } from './fan-service';
 import { frontAxleServices } from './front-axle-service';
 import { frontHubServices, type FrontHubServiceId } from './front-hub-service';
 import { airCleanerServices, type AirCleanerServiceId } from './air-cleaner-service';
+import { e36Services, type E36ServiceId } from './e36-service';
 import { e30RearBrakeService, e34RearBrakeService } from './rear-brake-service';
 import { e30FrontBrakeService } from './e30-front-brake-service';
 import { frontBrakeService } from './front-brake-service';
@@ -47,7 +48,7 @@ export type AssemblyServiceId = 'e34-sump' | 'e30-clutch' | 'e30-getrag' | 'e34-
   | 'e30-center-bearing' | 'e34-center-bearing' | 'e30-flex-disc' | 'e34-flex-disc'
   | 'e30-rear-differential' | 'e34-rear-differential'
   | 'e30-left-halfshaft' | 'e30-right-halfshaft' | 'e34-left-halfshaft' | 'e34-right-halfshaft'
-  | RearSuspensionServiceId | RearWheelBearingServiceId | FrontHubServiceId | AirCleanerServiceId;
+  | RearSuspensionServiceId | RearWheelBearingServiceId | FrontHubServiceId | AirCleanerServiceId | E36ServiceId;
 export type AssemblyProgress = { id: AssemblyServiceId; completed: number };
 
 export type AssemblyProcedure = {
@@ -110,10 +111,10 @@ const sump: AssemblyProcedure = {
   completed: 'Pan and filter reinstalled. The service ends after setting the fluid level and checking for leaks.',
 };
 
-export const assemblyProcedures = { 'e34-sump': sump, 'e30-clutch': clutchService, 'e30-getrag': getragService, 'e34-front-brakes': frontBrakeService, 'e30-front-brakes': e30FrontBrakeService,
+export const assemblyProcedures: Record<AssemblyServiceId,AssemblyProcedure> = { 'e34-sump': sump, 'e30-clutch': clutchService, 'e30-getrag': getragService, 'e34-front-brakes': frontBrakeService, 'e30-front-brakes': e30FrontBrakeService,
   'e30-rear-brakes': e30RearBrakeService, 'e34-rear-brakes': e34RearBrakeService, ...frontAxleServices,
   'e30-cooling-fan':e30CoolingFanService, 'e34-cooling-fan':e34CoolingFanService, ...coolantServices, ...driveshaftServices, ...rearFinalDriveServices,
-  ...rearSuspensionServices, ...rearWheelBearingServices, ...frontHubServices, ...airCleanerServices };
+  ...rearSuspensionServices, ...rearWheelBearingServices, ...frontHubServices, ...airCleanerServices, ...e36Services };
 function nodeId(procedure: AssemblyProcedure, part: string) {
   return part.includes(':') ? part : procedure.prefix + part;
 }

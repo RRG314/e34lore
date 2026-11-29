@@ -15,6 +15,7 @@ export function communityBoardSelection(query:Record<string,string|undefined> = 
     board:communityBoards.find(board=>board.id===query.board)?.id ?? '',
     tag:communityTags.find(tag=>tag.id===query.tag)?.id ?? '',
     q:(query.q??'').trim().slice(0,160),
+    ...(query.scope==='all'?{scope:'all' as const}:{}),
   };
 }
 export type CommunityBoardSelection = ReturnType<typeof communityBoardSelection>;

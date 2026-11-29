@@ -24,7 +24,7 @@ const titles: Record<string, string> = {
   parts: "OEM number & assembly reference",
   electrical: "Wiring & Electrical",
   workshop: "Interactive E34 workshop",
-  community: "E34 community",
+  community: "BMW community",
   garages: "Owner garages",
   builds: "E34 builds",
   shop: "E34 Lore merchandise · Coming soon",

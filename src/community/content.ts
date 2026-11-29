@@ -1,3 +1,5 @@
+import {seriesDefinitions,type Series} from '../series/registry';
+
 /** Original editorial prompts, not member posts or approved repair procedures. */
 export const communityCategories = [
   {
@@ -146,7 +148,7 @@ export const feedbackReasons = [
   ["outdated", "Outdated information"],
   ["other", "Another technical concern"],
 ] as const;
-export const communityTags = [
+const baseTags = [
   ...[
     "518i",
     "518g",
@@ -233,6 +235,19 @@ export const communityTags = [
     family: "Technical status",
   })),
 ];
+const additionalTags = Object.entries(seriesDefinitions).flatMap(([series,definition])=>[
+  ...(series==='e34'?[]:definition.models.map(model=>({id:'model:'+series+'-'+model.id.toLowerCase(),label:series.toUpperCase()+' '+model.id,family:'Model'}))),
+  ...definition.models.flatMap(model=>model.engines).map(engine=>({id:'engine:'+engine.toLowerCase(),label:engine,family:'Engine'})),
+  ...definition.bodies.map(body=>({id:'body:'+body.toLowerCase().replaceAll(' ','-'),label:body,family:'Body'})),
+]);
+export const communityTags = [...new Map([...baseTags,...additionalTags].map(tag=>[tag.id,tag])).values()];
+export function communityTagsForSeries(series:Series) {
+ const definition=seriesDefinitions[series];
+ const models=new Set(definition.models.map(model=>'model:'+(series==='e34'?'':series+'-')+model.id.toLowerCase()));
+ const engines=new Set(definition.models.flatMap(model=>model.engines).map(engine=>'engine:'+engine.toLowerCase()));
+ const bodies=new Set(definition.bodies.map(body=>'body:'+body.toLowerCase().replaceAll(' ','-')));
+ return communityTags.filter(tag=>tag.family==='Model'?models.has(tag.id):tag.family==='Engine'?engines.has(tag.id):tag.family==='Body'?bodies.has(tag.id):true);
+}
 type Source = { label: string; href: string };
 export const communitySources: Record<string, Source> = {
   manual: {

@@ -2,6 +2,7 @@
 begin;
 create function pg_temp.series_assert(ok boolean, message text) returns void
 language plpgsql as $$begin if ok is distinct from true then raise exception '%', message; end if; end$$;
+select pg_temp.series_assert(exists(select 1 from public.community_tags where id='model:e36-325i' and member_assignable), 'E36 discussion model tag must be registered');
 
 insert into auth.users(id,email,email_confirmed_at,is_anonymous) values
   ('b3040000-0000-4000-8000-000000000001','series-owner@example.invalid',now(),false),
@@ -10,13 +11,22 @@ select set_config('request.jwt.claims','{"sub":"b3040000-0000-4000-8000-00000000
 set local role authenticated;
 insert into public.owned_vehicles(id,nickname,model_id,configuration,acquired_year) values
   ('b3040000-0000-4000-a000-000000000001','E34 fixture','525i','{"model":"525i","year":"1995"}',1995),
-  ('b3040000-0000-4000-a000-000000000002','E30 fixture','e30-325i','{"model":"325i","year":"1989"}',1989);
-select pg_temp.series_assert((select count(*)=2 from public.owned_vehicles where nickname like 'E% fixture'),'Both cars should be in the same garage');
+  ('b3040000-0000-4000-a000-000000000002','E30 fixture','e30-325i','{"model":"325i","year":"1989"}',1989),
+  ('b3040000-0000-4000-a000-000000000003','E36 fixture','e36-325i','{"model":"325i","year":"1995","body":"Coupe","transmission":"Manual"}',1995);
+select pg_temp.series_assert((select count(*)=3 from public.owned_vehicles where nickname like 'E% fixture'),'All three generations should be in the same garage');
 select pg_temp.series_assert((select configuration->>'model'='325i' from public.save_vehicle_configuration(
   'b3040000-0000-4000-a000-000000000002',0,'{}')),'The E30 configuration must keep its own model and year');
 
 insert into public.component_observations(id,vehicle_id,mode,status,series) values
-  ('b3040000-0000-4000-9000-000000000001','b3040000-0000-4000-a000-000000000002','loose','candidate','e30');
+  ('b3040000-0000-4000-9000-000000000001','b3040000-0000-4000-a000-000000000002','loose','candidate','e30'),
+  ('b3040000-0000-4000-9000-000000000002','b3040000-0000-4000-a000-000000000003','loose','candidate','e36');
+insert into public.threads(id,title,body,category,model_id)values
+ ('b3040000-0000-4000-b000-000000000001','E36 service discussion fixture','A configuration-specific E36 repair question for the isolated database.','Technical help','e36-325i'),
+ ('b3040000-0000-4000-b000-000000000002','E30 service discussion fixture','A configuration-specific E30 repair question for the isolated database.','Technical help','e30-325i'),
+ ('b3040000-0000-4000-b000-000000000003','General BMW discussion fixture','A general discussion that is useful across BMW generations.','General discussion',null);
+select pg_temp.series_assert((select count(*)=2 from public.browse_series_community('discussion fixture','','','e36')),'E36 boards include E36 and general topics');
+select pg_temp.series_assert(not exists(select 1 from public.browse_series_community('discussion fixture','','','e36') where model_id='e30-325i'),'E30 technical threads stay out of the default E36 list');
+select pg_temp.series_assert((select count(*)=3 from public.browse_series_community('discussion fixture')),'All-generations browsing keeps all discussions available');
 do $$
 begin
   begin
@@ -30,6 +40,7 @@ end $$;
 select set_config('request.jwt.claims','{"sub":"b3040000-0000-4000-8000-000000000002","role":"authenticated","aal":"aal1"}',true);
 select pg_temp.series_assert((select count(*)=0 from public.owned_vehicles where nickname like 'E% fixture'),'Another member cannot see either car');
 select pg_temp.series_assert((select count(*)=0 from public.component_observations where id='b3040000-0000-4000-9000-000000000001'),'Another member cannot see the saved scan');
+select pg_temp.series_assert((select count(*)=0 from public.component_observations where id='b3040000-0000-4000-9000-000000000002'),'Another member cannot see the saved E36 scan');
 
 
 reset role;

@@ -143,9 +143,16 @@ def body_remainder(poly, material):
     if center.z > .90 and abs(center.y) > .35 and -1.70 < center.x < .90:
         side = side_of(poly)
         inside = [(p - n * .016, uv, -n) for p, uv, n in reversed(poly)]
-        emit(spec('e36cabin:pillar-lining-' + side, side.title() + ' fitted pillar trim',
-                  'covering_column_center', 'e36assembly:cabin', ['interior'],
-                  exterior=False, cabinVisible=True), inside, headliner)
+        for post, label, planes in [
+            ('a', 'A-pillar', [((1, 0, 0), .10, False)]),
+            ('c', 'C-pillar', [((1, 0, 0), -1.02, True)]),
+            ('rail', 'roof-side', [((1, 0, 0), .10, True), ((1, 0, 0), -1.02, False)]),
+        ]:
+            lining, _ = partition(inside, planes)
+            if lining:
+                emit(spec('e36cabin:pillar-lining-' + post + '-' + side,
+                          side.title() + ' ' + label + ' trim', 'covering_column_center',
+                          'e36assembly:cabin', ['interior'], exterior=False, cabinVisible=True), lining, headliner)
 
 
 def route(o, poly, material):

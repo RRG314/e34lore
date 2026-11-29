@@ -1,5 +1,6 @@
 "use client";
 import { DocumentLink } from "./DocumentLink";
+import type {Series} from '../series/registry';
 
 import { useEffect, useState } from "react";
 import {
@@ -16,6 +17,7 @@ import {
   communityCategories,
   communitySources,
   communityTags,
+  communityTagsForSeries,
   editorials,
   editorialHref,
   starterHref,
@@ -28,10 +30,13 @@ import { CatalogPartField, type PartIdentity } from "./CatalogPartField";
 export function CommunityTagPicker({
   value,
   onChange,
+  seriesOverride,
 }: {
   value: string[];
   onChange: (tags: string[]) => void;
+  seriesOverride?:Series;
 }) {
+  const {series}=useApp(),tags=communityTagsForSeries(seriesOverride??series);
   return (
     <fieldset className="community-tag-picker">
       <legend>
@@ -61,9 +66,9 @@ export function CommunityTagPicker({
           }}
         >
           <option value="">Model, engine, symptom or system…</option>
-          {[...new Set(communityTags.map((t) => t.family))].map((f) => (
+          {[...new Set(tags.map((t) => t.family))].map((f) => (
             <optgroup label={f} key={f}>
-              {communityTags
+              {tags
                 .filter((t) => t.family === f && !value.includes(t.id))
                 .map((t) => (
                   <option value={t.id} key={t.id}>

@@ -858,5 +858,55 @@
       "Cycle the steering",
       "Recheck level and leaks"
     ]
+  },
+  {
+    "guide": "e36-gearbox-oil",
+    "revision": "ad289650d447bebf9ea39693",
+    "title": "Manual gearbox oil service",
+    "steps": [
+      "Prepare the oil service",
+      "Open the filler first",
+      "Drain the gearbox",
+      "Refit the drain plug",
+      "Fill to the lower edge of the opening",
+      "Close the filler and check for leaks"
+    ]
+  },
+  {
+    "guide": "e36-clutch",
+    "revision": "dde4b49d4efcd3f1540a5707",
+    "title": "Clutch and release mechanism",
+    "steps": [
+      "Begin with the transmission removed",
+      "Unload the diaphragm spring evenly",
+      "Lift off the pressure plate",
+      "Remove and inspect the clutch disc",
+      "Remove the release bearing",
+      "Unclip and lift the release fork",
+      "Refit the fork, spring and bearing",
+      "Centre the new disc",
+      "Seat the pressure plate and start the screws",
+      "Tighten for the actual screw grade",
+      "Return to transmission installation"
+    ]
+  },
+  {
+    "guide": "e36-water-pump",
+    "revision": "25e003c805ed4a338701aaa5",
+    "title": "M50TU water-pump replacement",
+    "steps": [
+      "Open the hood and drain the cold system",
+      "Remove the fan and coupling",
+      "Lift out the fan shroud",
+      "Release the belt and remove the pulley",
+      "Release the pump mountings",
+      "Press the pump out evenly",
+      "Inspect the bore and fit the new seal",
+      "Seat the pump and tighten its mountings",
+      "Refit the pulley and belt",
+      "Refit the shroud and fan coupling",
+      "Refill, bleed and check for leaks",
+      "Finish the job"
+    ]
   }
 ]

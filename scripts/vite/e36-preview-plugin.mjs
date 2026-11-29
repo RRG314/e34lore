@@ -23,7 +23,14 @@ export function e36PreviewPlugin(command){
       server.watcher.add(receiptFile);
       server.watcher.on('change',changed=>{if(path.resolve(changed)===receiptFile)void server.restart();});
       server.middlewares.use((req,res,next)=>{
-      const asset=files.get(new URL(req.url||'/','http://localhost').pathname);if(!asset)return next();
+      const pathname=new URL(req.url||'/','http://localhost').pathname;
+      if(pathname==='/brand/e36-grille.svg'){
+        if(!['GET','HEAD'].includes(req.method)){res.writeHead(405).end();return;}
+        const bytes=fs.readFileSync('public/brand/e36-grille.svg');
+        res.setHeader('Content-Type','image/svg+xml');res.setHeader('Cache-Control','no-cache');res.setHeader('X-Content-Type-Options','nosniff');
+        res.end(req.method==='HEAD'?undefined:bytes);return;
+      }
+      const asset=files.get(pathname);if(!asset)return next();
       if(!['GET','HEAD'].includes(req.method)){res.writeHead(405).end();return;}
       res.setHeader('Content-Type',asset.url.endsWith('.glb')?'model/gltf-binary':'application/json');res.setHeader('Cache-Control','public,max-age=31536000,immutable');
       res.setHeader('Content-Length',asset.bytes);res.setHeader('X-Content-Type-Options','nosniff');if(req.method==='HEAD'){res.end();return;}fs.createReadStream(root+asset.url).on('error',()=>res.destroy()).pipe(res);

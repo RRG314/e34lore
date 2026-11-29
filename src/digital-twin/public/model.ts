@@ -98,7 +98,7 @@ function visibleInCabin(model:ReferenceModel,node:ReferenceNode) {
         || (node.assetId?.startsWith('authored:') && node.systemIds.includes('system:interior'));
 }
 export function visibleNodes(m: ReferenceModel, v: ReaderView) { const scope = members(m, v.scope), hidden = new Set(v.hidden.flatMap(id => [...members(m, id)])), focusedComponent=!!m.nodes.find(s=>s.id===v.scope)?.assetId,
-    section=engineCutaway(v), sectionGearbox=gearboxCutaway(v), exposedTrim=v.scope===bodyTrimScope&&v.internals&&!v.explosion;
+    section=engineCutaway(v), sectionGearbox=gearboxCutaway(v), exposedTrim=(v.scope===bodyTrimScope||isCabinTrimInspection(v.scope))&&v.internals&&!v.explosion;
     if (v.assemblyService) {
         const { parts } = assemblyScene(v.assemblyService);
         return m.nodes.filter(node => node.assetId && parts.has(node.id));
@@ -115,7 +115,7 @@ export function visibleNodes(m: ReferenceModel, v: ReaderView) { const scope = m
             if(parent)task.add(parent);
         }
     }
-    const trimExposed = isCabinTrimInspection(v.scope) || focusedComponent || v.internals || v.explosion>0;
+    const trimExposed = focusedComponent || v.internals || v.explosion>0;
     return m.nodes.filter(n => n.assetId && n.assetId!==wiringAsset && scope.has(n.id) && !hidden.has(n.id) && (!task||task.has(n.id)||isExteriorNode(n)) && !(section&&n.engine==='cover') && !(sectionGearbox&&n.gearbox?.hideInCutaway) && !(exposedTrim&&n.trimCover) && (!n.internal || v.internals || focusedComponent || (m.revision >= 14 && v.explosion > 0)) && (!n.behindTrim || trimExposed || v.selected===n.id || v.highlights?.includes(n.id)) && !(v.shell === 'hidden' && isExteriorNode(n)) && (!v.cabin || visibleInCabin(m,n))); }
 export function findNode(m: ReferenceModel, value?: string) { if (!value)
     return null; const normalized = value.replaceAll(/[^a-z0-9]/gi, '').toLowerCase(); return m.nodes.find(n => n.id === value) || m.nodes.find(n => n.previousIds?.includes(value)) || m.nodes.find(n => n.canonicalId === value) || m.nodes.find(n => n.oem && n.oem.replaceAll(/\D/g, '') === (normalized.startsWith('bmw') ? normalized.slice(3) : normalized)) || m.nodes.find(n => n.canonicalId && n.canonicalId.replaceAll(/[^a-z0-9]/gi, '').toLowerCase() === normalized) || null; }

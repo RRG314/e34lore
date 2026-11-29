@@ -2,6 +2,7 @@ import {guidesForSeries} from '../repair/library';
 import {e36RepairManual,e36ElectricalManual} from '../series/e36-manual';
 import {e30Handbook} from '../series/e30-manual';
 import type {Series} from '../series/registry';
+import {e36Services} from '../digital-twin/public/e36-service';
 
 export type ServiceLink = {label: string; href: string};
 type ServiceJob = {
@@ -72,6 +73,10 @@ export function workshopGuide(series:Series, slug:string) {
 export function workshopPartService(series:Series,node:NodeIdentity,referenceId?:string):PartService | undefined {
   const {id}=node, e30=series==='e30';
   if(series==='e36'){
+    const jobs=Object.values(e36Services).filter(job=>job.catalogParts.includes(id)).map(job=>({
+      title:job.title,guide:job.topic,tools:[...new Set(job.steps.flatMap(step=>step.tools?[step.tools]:[]))],manual:{label:job.manuals[0].title,href:job.manuals[0].href},
+    }));
+    if(jobs.length)return {jobs};
     const manual={label:'BMW 1995 325is service information',href:e36RepairManual};
     if(/^wheel:(?:front|rear)-(?:left|right)$/.test(id))return {
       facts:referenceId==='e36-325i-coupe-manual'?[{label:'Reference wheel',value:'7J×15 · 205/60 R15',source:{label:'1995 325is catalog',href:'https://www.bmwpartsdeal.com/parts-list/1995-bmw-325is-coupe_e36/wheels/bmw_light_alloy_wheel_cross_spoke.html'}}]:[],

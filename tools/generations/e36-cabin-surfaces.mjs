@@ -39,6 +39,16 @@ export function doorTrace(g,material,side,points,inset=.03,r=.002){
   return doorPoint(lerp(points[a][0],points[a+1][0],f),lerp(points[a][1],points[a+1][1],f),side,inset);
  },r,points.length*10);
 }
+export function pillarPoint(y,side,inset=.025){
+ const path=fit.bPillar.path,found=path.findIndex(point=>point[0]>=y),index=found<0?path.length-1:Math.max(1,found);
+ const a=path[index-1],b=path[index],t=Math.max(0,Math.min(1,(y-a[0])/(b[0]-a[0])));
+ return[fit.door.rearIntercept+fit.door.rearSlope*y-fit.bPillar.width/2-.006,y,side*(lerp(a[1],b[1],t)-inset)];
+}
+export function carpetHeight(x,z){
+ const floor=.239+.177*(1-smooth((x+1.15)/.12))+Math.max(0,(Math.abs(z)-.600)/.135)*.080;
+ const toe=.239+.218*smooth((x-.39)/.245);
+ return Math.max(floor,toe);
+}
 const segments={a:[[0,1],[.6,1]],b:[[.6,1],[.6,.5]],c:[[.6,.5],[.6,0]],d:[[.6,0],[0,0]],e:[[0,0],[0,.5]],f:[[0,.5],[0,1]],g:[[0,.5],[.6,.5]]};
 const digits=['abcdef','bc','abged','abgcd','fgbc','afgcd','afgecd','abc','abcdefg','abfgcd'];
 const glyphs={
@@ -80,7 +90,7 @@ export function frontCushion(g,leather,insert,seam){
 }
 export function frontBackrest(g,leather,insert,seam){
  const surface=(u,v)=>{
-  const a=v*Math.PI*2,c=Math.cos(a),s=Math.sin(a),h=u*.49;
+  const a=v*Math.PI*2,c=Math.cos(a),s=Math.sin(a),h=u*(.49-.013*Math.abs(s)**4);
   const round=.85+.15*smooth(Math.min(u/.08,(1-u)/.08));
   const width=(.224-.018*smooth((u-.72)/.28)) * round;
   const z=width*Math.sign(s)*Math.abs(s)**.60;
@@ -109,11 +119,11 @@ export function rearCushion(g,leather,seam){
  for(const side of [-1,1])for(const u of [.34,.68])bead(g,seam,v=>{const z=side*lerp(.18,.49,v),[x,y]=p(u,(z+.635)/1.27);return[x,y+.0015,z];},.0008,28);
 }
 export function rearBackrest(g,leather,seam){
- const p=(u,v)=>{const z=lerp(-.304,.304,v),y=u*.432;return[.042+.022*(Math.abs(z)/.304)**6+.015*Math.sin(u*Math.PI),y,z*(1-.025*u)];};
+ const p=(u,v)=>{const z=lerp(-.304,.304,v),y=u*.454-.022;return[.042+.022*(Math.abs(z)/.304)**6+.015*Math.sin(u*Math.PI),y,z*(1-.025*u)];};
  patch(g,leather,p,36,40);
  for(const side of [0,1])patch(g,leather,(u,v)=>{const[x,y,z]=p(u,side);return[lerp(x,-.035,v),y,z];},36,8);
  for(const end of [0,1])patch(g,leather,(u,v)=>{const[x,y,z]=p(end,u);return[lerp(x,-.035,v),y,z];},40,8);
- patch(g,leather,(u,v)=>[-.035,u*.432,lerp(-.304,.304,v)],24,30);
+ patch(g,leather,(u,v)=>[-.035,u*.454-.022,lerp(-.304,.304,v)],24,30);
  for(const z of [-.16,.16])bead(g,seam,u=>{const[x,y]=p(.04+.92*u,(z+.304)/.608);return[x+.0015,y,z];},.001,34);
  for(const h of [.35,.68])bead(g,seam,v=>{const[x,y,z]=p(h,lerp(.24,.76,v));return[x+.0015,y,z];},.0008,28);
 }
