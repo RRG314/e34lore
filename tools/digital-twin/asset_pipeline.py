@@ -3,8 +3,17 @@ Raw inputs stay outside public/. Geometry claims require separate review records
 """
 import argparse, hashlib, json, shutil, struct, subprocess, sys
 from pathlib import Path
-FORMATS={'.glb','.gltf','.obj','.fbx','.stl','.step','.stp','.ply','.xyz','.pcd'}
+FORMATS={'.glb','.gltf','.obj','.fbx','.stl','.step','.stp','.fcstd','.ply','.xyz','.pcd'}
 MAX_RUNTIME_BYTES=100*1024*1024
+
+def freecad_command():
+    for name in ['FreeCADCmd','freecadcmd']:
+        command=shutil.which(name)
+        if command:return command
+    for bundle in [Path('/Applications/FreeCAD.app'),Path.home()/'Applications/FreeCAD.app']:
+        command=bundle/'Contents/Resources/bin/freecadcmd'
+        if command.is_file():return str(command)
+    return None
 
 def inspect_glb(path):
     if Path(path).stat().st_size>MAX_RUNTIME_BYTES: raise ValueError("Runtime GLB exceeds 100 MB")
@@ -48,7 +57,9 @@ def run():
     sub.add_parser('preflight')
     args=p.parse_args()
     if args.command=='preflight':
-        print(json.dumps({x:shutil.which(x) for x in ['blender','FreeCADCmd','freecadcmd','colmap','meshroom_batch']},indent=2));return
+        found={x:shutil.which(x) for x in ['blender','FreeCADCmd','freecadcmd','colmap','meshroom_batch']}
+        found['FreeCADCmd']=found['FreeCADCmd'] or freecad_command()
+        print(json.dumps(found,indent=2));return
     if args.command=='validate':
         result=inspect_glb(args.glb)
         if args.canonical_index:
@@ -64,7 +75,7 @@ def run():
         result={**doc,'sourceSha256':hashlib.sha256(source.read_bytes()).hexdigest(),'inputBytes':source.stat().st_size,'status':'needs-review','runtimeApproved':False}
         Path(args.output).parent.mkdir(parents=True,exist_ok=True);Path(args.output).write_text(json.dumps(result,indent=2)+'\n');print('Registered source metadata; publication requires review.');return
     if doc['license']['redistribution']!='allowed': raise ValueError('Conversion for publication requires documented redistribution permission')
-    if source.suffix.lower() in ['.step','.stp','.xyz','.pcd']: raise ValueError('Convert STEP with FreeCAD and reconstruct point clouds with Open3D/COLMAP first; preserve calibration and semantic component IDs. See reconstruction documentation.')
+    if source.suffix.lower() in ['.fcstd','.step','.stp','.xyz','.pcd']: raise ValueError('Export named CAD components with FreeCAD and reconstruct point clouds with Open3D/COLMAP first; preserve calibration and semantic component IDs. See reconstruction documentation.')
     blender=shutil.which('blender')
     if not blender: raise ValueError('Blender is not installed. Registration and GLB validation are available; conversion was not executed.')
     subprocess.run([blender,'--background','--python',str(Path(__file__).with_name('blender_runtime.py')),'--',str(source.resolve()),str(Path(args.output).resolve()),doc['units']],check=True)
