@@ -16,11 +16,11 @@ export function CameraControls({renderer,ready,cabin}:Props){
     <button type="button" key={id} disabled={!ready} aria-pressed={mode===id} onClick={()=>setChoice(id)}>{label}</button>)}
    <button type="button" disabled={!ready} onClick={()=>renderer.current?.fit()}>Fit view</button>
   </div>
-  {mode!=='orbit'&&<div className="camera-navigation-moves" role="group" aria-label="Move camera">
+  {mode==='look'&&<div className="camera-navigation-moves" role="group" aria-label="Move camera">
    {moves.map(([direction,label])=><MoveButton key={direction} direction={direction} label={label} renderer={renderer} disabled={!ready}/>)}
   </div>}
-  <span className="camera-navigation-help">{mode==='orbit'?'Drag to orbit · right-drag or two fingers to move · scroll or pinch to zoom':mode==='pan'?'Drag to move · Forward and Back move through the car':
-   'Drag to look · scroll or pinch to move · hold a direction to travel'}</span>
+  <span className="camera-navigation-help">{mode==='orbit'?'Drag to rotate · scroll or pinch to zoom · Move shifts the centre point':mode==='pan'?'Drag to move the centre point · scroll or pinch to zoom':
+   'Drag to look around · scroll or pinch to zoom'}</span>
  </div>;
 }
 
