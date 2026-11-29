@@ -2,7 +2,9 @@ import {Group, MeshStandardMaterial} from 'three';
 import {STLLoader} from 'three/addons/loaders/STLLoader.js';
 import fs from 'node:fs/promises';
 import {box,cylinder,ring,tube,visualMaterials} from '../geometry/525i-visual-details.mjs';
-import {loft} from '../geometry/525i-fabrication.mjs';
+import {along,loft} from '../geometry/525i-fabrication.mjs';
+import {nativeSuspensionPart} from '../geometry/native-suspension-parts.mjs';
+import suspensionDefinition from '../../data/digital-twin/e36-325i-suspension.json' with {type:'json'};
 import {patch} from '../geometry/vehicle-surfaces.mjs';
 import {E36,bodyMaterials} from './e36-325i-body.mjs';
 import {buildE36ManualGearbox} from './e36-manual-gearbox.mjs';
@@ -173,9 +175,9 @@ export async function buildE36Mechanical(add,scope){
     box(g,[.045,.45,1.28],[.680,.662,0],M.plastic,.016);box(g,[.22,.104,.65],[.693,.855,0],M.plastic,.020);
     for(let i=0;i<27;i++)box(g,[.17,.003,.002],[.693,.911,-.30+i*.023],M.plastic,.001);
   },{page:'air_duct',direction:[-.2,.55,0]});
-  for(const [side,s]of [['left',-1],['right',1]])add('e36bay:strut-tower-'+side,side+' inner wheel housing and strut tower',cooling,['body','front-suspension','engine-bay'],g=>{
-    cylinder(g,.118,.174,[1.25,.680,s*.568],M.paint,'y',48);ring(g,.126,.067,.018,[1.25,.775,s*.568],M.paint,'y',48);
-    box(g,[.79,.204,.025],[1.30,.637,s*.703],M.paint,.015);
+  for(const [side,s]of [['left',-1],['right',1]])add('e36bay:strut-tower-'+side,side+' formed front strut tower',cooling,['body','front-suspension','engine-bay'],g=>{
+    const point=at=>at.map((n,i)=>n*.001*(i===2?s:1));
+    along(g,point(suspensionDefinition.frontStrutMounts.lower),point(suspensionDefinition.frontStrutMounts.upper),f=>nativeSuspensionPart(f,'front-tower',M.paint));
   },{page:'wheelhouse_front',direction:[.2,.3,s*.6]});
   add('e36fuel:tank','Saddle fuel tank',fuel,['fuel'],g=>{
     for(const s of [-1,1])box(g,[.47,.131,.429],[-1.23,.286,s*.277],M.plastic,.046);

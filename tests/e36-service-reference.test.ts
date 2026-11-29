@@ -115,6 +115,20 @@ describe.skipIf(!receipt||receipt.release.revision<43)('E36 generated model inte
   expect(trunk.offsets.get('e36luggage:side-trim-left:rivet')).toEqual(trunk.offsets.get('e36luggage:side-trim-left'));
   expect(model.nodes.filter(n=>/^e36gearbox:case-bolt-/.test(n.id))).toHaveLength(9);
  });
+ it.skipIf(!receipt||receipt.release.revision<51)('seats both rear springs between their pads and mirrors the native front arms',()=>{
+  const part=(id:string)=>model.nodes.find(node=>node.id===id)!;
+  for(const side of ['left','right']){
+   const root=`e36axle:rear-${side}`,spring=part(root+':spring').bounds!;
+   expect(Math.abs(spring.min[1]-part(root+':spring-pad-lower').bounds!.max[1])).toBeLessThan(.0001);
+   expect(part(root+':spring-pad-upper').bounds!.min[1]-spring.max[1]).toBeGreaterThan(0);
+   expect(part(root+':spring-pad-upper').bounds!.min[1]-spring.max[1]).toBeLessThan(.0003);
+  }
+  const left=part('e36axle:front-left:control-arm'),right=part('e36axle:front-right:control-arm');
+  expect(left.oem).toBe('31126758513');expect(right.oem).toBe('31126758514');
+  expect(Math.abs(left.bounds!.min[2]+right.bounds!.max[2])).toBeLessThan(.00005);
+  expect(Math.abs(left.bounds!.max[2]+right.bounds!.min[2])).toBeLessThan(.00005);
+  expect(model.catalog!.bindings[left.id].guideIds).toContain('e36-control-arm');
+ });
  it('connects and independently isolates E36 harness branches with removable sleeves',()=>{
   expect(wiringFor(model)).toBe(wiringReferences.e36);
   const wired=withWiring(model),view={...defaultView(),scope:wiringScope,shell:'hidden' as const};
