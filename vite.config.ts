@@ -4,7 +4,7 @@ import {e30ReleasePlugin} from "./scripts/vite/e30-release-plugin.mjs";
 import {e36PreviewPlugin} from "./scripts/vite/e36-preview-plugin.mjs";
 import {local525iFit} from "./scripts/vite/525i-fit-preview-plugin.mjs";
 import{buildReview}from"./scripts/vite/build-review-plugin.mjs";
-import { defineConfig, loadEnv } from "vite";
+import { defineConfig, loadEnv, type Plugin } from "vite";
 import { existsSync, readFileSync } from "node:fs";
 import { readExecutionProfile } from "./scripts/execution-profile.mjs";
 import { configureToolEnvironment } from "./scripts/tool-environment.mjs";
@@ -23,6 +23,25 @@ const { d1, r2 }: { d1?: string | null; r2?: string | null } =
 // macOS Seatbelt blocks FSEvents, so Codex previews need polling for HMR.
 const isCodexSeatbeltSandbox = process.env.CODEX_SANDBOX === "seatbelt";
 const managedLinux = readExecutionProfile() === "managed-linux";
+
+const localManagementOnly: Plugin = {
+  name: "local-management-only",
+  enforce: "pre",
+  configureServer(server) {
+    server.middlewares.use((request, response, next) => {
+      const address = request.socket.remoteAddress;
+      const loopback = address === "127.0.0.1" || address === "::1" || address === "::ffff:127.0.0.1";
+      let pathname: string;
+      try { pathname = decodeURIComponent(new URL(request.url || "/", "http://localhost").pathname); }
+      catch { response.writeHead(400).end(); return; }
+      if (!loopback && (pathname.startsWith("/cdn-cgi/local") || pathname.startsWith("/__open-in-editor") || pathname.startsWith("/__inspect"))) {
+        response.writeHead(403, { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" }).end("Local access only.");
+        return;
+      }
+      next();
+    });
+  },
+};
 
 const localBindingConfig = {
   main: "./worker/index.ts",
@@ -121,7 +140,7 @@ export default defineConfig(async ({ command, mode }) => {
         },
       ],
     },
-    plugins: [buildReview(command), content.release && local525iFit(command), content.release && e30ReleasePlugin(command, content.publicDir), e36PreviewPlugin(command),
+    plugins: [localManagementOnly, buildReview(command), content.release && local525iFit(command), content.release && e30ReleasePlugin(command, content.publicDir), e36PreviewPlugin(command),
       scannerRuntimeDev(content.publicDir, content.release),
       vinext(),
       sites({ mockAuth: !managedLinux && browserBackend.mode !== "demo" }),
