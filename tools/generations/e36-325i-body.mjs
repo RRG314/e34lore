@@ -30,3 +30,8 @@ export const sideWidth=(x,y)=>sample(fit.side,x,y);
 export const hoodPoint=(x,z)=>[x,sample(fit.hood,x,z),z];
 export const trunkPoint=(x,z)=>[x,sample(fit.trunk,x,z),z];
 export const roofPoint=(x,z)=>[x,sample(fit.roof,x,z),z];
+export function windshieldBase(z){
+ const edge=fit.windshieldBase,query=Math.max(edge[0][2],Math.min(edge.at(-1)[2],z));
+ const high=Math.max(1,edge.findIndex(p=>p[2]>=query)),a=edge[high-1],b=edge[high],t=(query-a[2])/(b[2]-a[2]);
+ return[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,z];
+}

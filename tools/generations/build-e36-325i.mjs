@@ -5,8 +5,9 @@ import {Group,Matrix4,Box3,Vector3,Mesh,Float32BufferAttribute} from 'three';
 import {GLTFExporter} from 'three/addons/exporters/GLTFExporter.js';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
-import {E36,bodyMaterials,hoodPoint,trunkPoint,sideWidth} from './e36-325i-body.mjs';
+import {bodyMaterials,hoodPoint,trunkPoint} from './e36-325i-body.mjs';
 import {buildE36Cabin} from './e36-325i-cabin.mjs';
+import {fit as cabinFit} from './e36-cabin-surfaces.mjs';
 import {buildE36Mechanical} from './e36-325i-mechanical.mjs';
 import {compactPart} from '../geometry/local-cabin-glb.mjs';
 import {compressGeometryGlb} from '../geometry/compress-glb.mjs';
@@ -31,7 +32,7 @@ const pages=new Map(facts.map(page=>[new URL(page.source_url).pathname.split('/'
 const sourceKeys={
   hood:['engine_mood_mounting_parts'],front_panel:['front_body_parts'],trunk_lid:['trunk_lid_closing_system'],glazing:['glazing'],
   floor_panel:['floor_panel_trunk_wheel_housing_rear'],floor_trim:['trim_panel_leg_room'],instrument_panel:['trim_panel_dashboard'],
-  center_console:['centre_console'],glove_box:['glove_box'],rear_seat:['rear_seat'],
+  center_console:['centre_console'],glove_box:['glove_box'],
   front_seat_rail:['front_seat_rail'],front_seat_seat_cushion:['seat_front_cushion_cover'],
   front_seat_backrest:['front_seat_backrest_frame'],front_seat_headrest:['seat_front_head_restraint'],
   rear_seat:['seat_rear_cushion_cover'],hydro_steering_box:['power_steering'],wheelhouse_front:['wheel_arch_front'],
@@ -39,12 +40,15 @@ const sourceKeys={
   rear_spring_strut_mounting_parts:['single_components_for_rear_spring_strut'],
   drive_shaft:['drive_shaft_swivel_joint'],output_shaft:['side_shaft_wheel_bearings'],
   drive_shaft_cen_bearing_const_vel_joint:['drive_shaft_center_bearing_universal_joint'],
-  door_trim_panels_lateral_trim_panels:['door_trim_panel'],covering_rear:['trim_panel_rear'],
+  door_trim_panels_lateral_trim_panels:['door_trim_panel'],covering_rear:['roller_sun_blind_storage_shelf'],
   light_alloy_rim_cross_spoke:['bmw_light_alloy_wheel_cross_spoke'],wiper_linkage:['single_components_for_wiper_arm'],
-  sliding_roof_mechanism:['slide_lifting_roof_cover_ceiling_frame'],roof_trim_panel:['ceiling_trim'],
-  covering_roof:['ceiling_trim'],grab_handle:['ceiling_trim'],safety_belt_front:['safety_belt_front'],
-  bumper_rear:['bumper_trim_panel_rear'],emblems_letters:['emblems_letterings'],clutch:['clutch_control'],fuel_tank:['plastic_fuel_tank'],
-  exhaust_system_rear:['rear_silencer'],air_duct:['air_ducts'],spare_wheel:['spare_wheel_mounting'],
+  sliding_roof_mechanism:['slide_lifting_roof_cover_ceiling_frame'],roof_trim_panel:['headlining_handle'],
+  covering_roof:['headlining_handle'],grab_handle:['headlining_handle'],safety_belt_front:['safety_belt_front'],
+  steering_column:['fixed_steering_column_tube'],radio:['single_components_stereo_system'],
+  bumper_rear:['trim_panel_rear'],emblems_letters:['emblems_letterings'],clutch:['clutch_control'],fuel_tank:['plastic_fuel_tank'],
+  fuel_tank_filler_pipe:['side_panel_tail_trim'],heat_insulation:['sound_insulating'],radiator:['radiator_expansion_tank_frame'],
+  power_steering_pump:['hydro_steering_vane_pump'],air_conditioning_compressor:['rp_air_conditioning_compressor'],starter_individual_parts:['starter_parts'],
+  exhaust_system_rear:['rear_silencer'],air_duct:['air_ducts'],spare_wheel:['tool_kit_lifting_jack'],
   protective_mouldings:['trim_panel'],covering_column_center:['lateral_trim_panel'],
 };
 const repairSources=await read('src/series/e36-repair-sources.json');
@@ -60,8 +64,23 @@ function manualLinks(page){
     [/glove_box/, 'Body and Frame/Interior Moulding / Trim/Glove Compartment/Service and Repair/Replacing Glove Box/', 'Glove box replacement'],
     [/slide_lifting_roof/, 'Body and Frame/Roof and Associated Components/Sunroof / Moonroof/Service and Repair/Removing and Installing Sun Roof Lid/', 'Sunroof lid removal and installation'],
     [/door_trim_panel/, 'Body and Frame/Doors, Hood and Trunk/Doors/Front Door/Front Door Panel/', 'Front door panel reference'],
-    [/bumper_trim_panel_rear/, 'Body and Frame/Bumper/Rear Bumper/Service and Repair/Replacing Complete Rear Bumper/', 'Rear bumper replacement'],
+    [/\/(?:m_)?trim_panel_rear\.html$/, 'Body and Frame/Bumper/Rear Bumper/Service and Repair/Replacing Complete Rear Bumper/', 'Rear bumper replacement'],
     [/bumper_trim_panel_front/, 'Body and Frame/Bumper/Front Bumper/Service and Repair/Replacing Complete Front Bumper (E36)/', 'Front bumper replacement'],
+    [/steering_wheel_airbag|dashboard_covering_passenger_s_airbag/, 'Restraints and Safety Systems/Air Bag Systems/Air Bag(s) Arming and Disarming/', 'Airbag system precautions'],
+    [/front_seat_(?:backrest|electrical_backrest)_frame/, 'Body and Frame/Seats/Seat Back/Service and Repair/Front/Replacing Backrest Shell on Front Seat (Electrical/Mechanical)/', 'Front seat backrest shell'],
+    [/seat_front_head_restraint|rear_seat_head_restraint/, 'Body and Frame/Seats/Head Rest/', 'Head restraints'],
+    [/front_seat_rail/, 'Body and Frame/Seats/Seat Track/', 'Seat runners and mounting'],
+    [/seat_front_cushion_cover|single_parts_of_front_seat_controls/, 'Body and Frame/Seats/Service and Repair/Front Seats/', 'Front seat removal and installation'],
+    [/seat_rear_cushion_cover/, 'Body and Frame/Seats/Service and Repair/Rear Seats/Load Through System/Cushion and Backrest/', 'Load-through rear seat cushion and backrest'],
+    [/safety_belt_front|safety_belt_rear/, 'Restraints and Safety Systems/Seat Belt Systems/Seat Belt/', 'Seat belts'],
+    [/fixed_steering_column_tube/, 'Steering and Suspension/Steering/Steering Column/Service and Repair/Removing and Installing Complete Steering Column/', 'Steering column removal and installation'],
+    [/floor_covering|floor_mats_lock/, 'Body and Frame/Interior Moulding / Trim/Carpet/', 'Interior carpet'],
+    [/headlining_handle/, 'Body and Frame/Interior Moulding / Trim/Headliner/', 'Headliner and roof trim'],
+    [/sun_visors/, 'Body and Frame/Interior Moulding / Trim/Sun Visor/', 'Sun visors'],
+    [/roller_sun_blind_storage_shelf/, 'Body and Frame/Interior Moulding / Trim/Rear Shelf/', 'Rear parcel shelf'],
+    [/centre_console|armrest_front/, 'Body and Frame/Interior Moulding / Trim/Console/', 'Centre console'],
+    [/gearshift_knobs_coverings_plaques/, 'Transmission and Drivetrain/Manual Transmission/Transaxle/Shifter M/T/', 'Manual gearshift'],
+    [/air_conditioning_control/, 'Heating and Air Conditioning/Control Assembly/', 'Heating and air-conditioning controls'],
   ];
   const target=bodyTargets.find(([pattern])=>pattern.test(page.source_url));
   const bodySource=target&&directory.find(row=>row.path===target[1]);
@@ -99,22 +118,11 @@ function bind(node,page,number){
   bindings[node.id]={nodeId:node.id,title:node.name,kind:matches.length?'component':'assembly',note:matches.length?'Catalog identity; check production and equipment conditions. Geometry includes reference-shaped surfaces.':'Assembly reference. No exact ordering number is inferred from appearance.',assemblyIds:[assemblyId],positions,manual:manualLinks(page),guideIds:[],visualSources:[{title:page.title,url:page.source_url}]};
 }
 function add(nodeId,name,parentId,systems,draw,options={}){
+  name=name.charAt(0).toUpperCase()+name.slice(1);
   if(seen.has(nodeId))throw Error('Duplicate model identity: '+nodeId);seen.add(nodeId);
   const group=new Group();group.name=nodeId.replaceAll(/[^a-zA-Z0-9_-]/g,'_');draw(group);
   if(!group.children.length)throw Error('Empty E36 part: '+nodeId);
   compactPart(group);
-  if(/^e36body:door-(left|right):/.test(nodeId)&&(options.cabin||options.behindTrim)){
-    const sign=nodeId.includes('door-left')?-1:1;
-    group.traverse(object=>{if(!object.isMesh)return;const positions=object.geometry.getAttribute('position');
-      for(let i=0;i<positions.count;i++){
-        const x=positions.getX(i),y=positions.getY(i),z=positions.getZ(i),inset=sideWidth(x,y)-Math.abs(z);
-        const nextY=.295+(y-.251)*.605/.657,front=.542+.113*nextY-.002,rear=-.556-.10*nextY+.002;
-        const nextX=rear+(x+.65)/1.4*(front-rear);
-        positions.setXYZ(i,nextX,nextY,sign*(sideWidth(nextX,nextY)-inset));
-      }
-      object.geometry.computeVertexNormals();object.geometry.computeBoundingBox();
-    });
-  }
   const bounds=new Box3().setFromObject(group,true);
   if(bounds.isEmpty()||!bounds.min.toArray().every(Number.isFinite)||!bounds.max.toArray().every(Number.isFinite))throw Error('Invalid E36 geometry: '+nodeId);
   const asset=options.exterior?'body':options.cabin||nodeId.startsWith('e36cabin:')?'cabin':'mechanical';scenes[asset].add(group);
@@ -159,7 +167,7 @@ for(const part of artist.parts){
     ...(part.cabinVisible?{cabinVisible:true}:{}),...(part.cabinGlazing?{cabinVisible:true,cabinGlazing:true}:{})};
   nodes.push(node);bind(node,sourcePage(part.page));
 }
-buildE36Cabin(add,scope,{headliner:false,pillarTrim:false});
+buildE36Cabin(add,scope);
 await buildE36Mechanical(add,scope);
 
 // Reuse the shared M50 component masters, with E36 source bindings and sump packaging.
@@ -212,10 +220,10 @@ for(const asset of donor.assets.filter(a=>engineNodes.some(n=>n.assetId===a.id))
       [/^(?:piston|piston-pin|piston-ring)(?::|$)/,'crankshaft_pistons'],
       [/^(?:crankshaft|main-cap|main-bolt|main-shell)(?::|$)/,'crankshaft_with_bearing_shells'],
       [/oil-filter/,'lubrication_system_oil_filter'],[/oil-pump/,'lubrication_system_oil_pump_with_drive'],
-      [/water-pump|thermostat/,'water_pump_thermostat'],[/exhaust/,'exhaust_manifold'],
+      [/water-pump|thermostat|pump-nut/,'water_pump_thermostat'],[/exhaust/,'exhaust_manifold'],
       [/intake|throttle|fuel-rail|injector/,'intake_manifold_system'],[/vanos/,'cylinder_head_vanos'],
       [/cam|valve|tappet|lifter|spring|retainer/,'valve_timing_gear_camshaft'],
-      [/rocker-cover|valve-cover|oil-filler/,'cylinder_head_cover'],[/head|spark-plug|ignition-coil/,'cylinder_head_attached_parts'],
+      [/front-cover-bolt/,'timing_case'],[/rocker-cover|valve-cover|coil-cover|cover-bolt|oil-filler/,'cylinder_head_cover'],[/head|spark-plug|ignition-coil/,'cylinder_head_attached_parts'],
       [/alternator/,'alternator_individual_parts'],[/starter/,'starter_individual_parts'],
       [/power-steering/,'power_steering_pump'],[/ac-compressor/,'air_conditioning_compressor'],
       [/pulley|belt/,'belt_drive_water_pump_alternator'],[/timing|sprocket|tensioner|guide/,'timing_gear_timing_chain_top'],
@@ -247,7 +255,7 @@ for(const [side,sign]of [['left',-1],['right',1]])for(const y of [.42,.76]){
 add('e36body:fuel-neck','Filler recess, cap and tether','e36assembly:body',['fuel','body'],g=>{
   cylinder(g,.064,.020,[-1.78,.798,.763],bodyMaterials.rubber,'z',40);cylinder(g,.039,.018,[-1.78,.798,.773],bodyMaterials.rubber,'z',32);
   tube(g,[[-1.81,.79,.773],[-1.83,.765,.774],[-1.78,.750,.775]],.002,bodyMaterials.rubber);
-},{page:'fuel_tank_filler_pipe',direction:[0,0,.5]});
+},{page:'plastic_fuel_tank',direction:[0,0,.5]});
 
 const installed=id=>{
   const bounds=nodes.find(node=>node.id===id)?.bounds;
@@ -255,6 +263,7 @@ const installed=id=>{
   return bounds;
 };
 if(installed('m50:block').min[0]<.65)throw Error('The M50 block is outside the front engine bay');
+if(installed('e36luggage:well').min[1]<.270)throw Error('The spare-wheel well projects below its rear body envelope');
 for(const [side,sign]of [['left',-1],['right',1]]){
   const tower=installed('e36bay:strut-tower-'+side);
   const hoodHeight=Math.min(...[1.13,1.25,1.37].map(x=>hoodPoint(x,sign*.50)[1]));
@@ -263,6 +272,28 @@ for(const [side,sign]of [['left',-1],['right',1]]){
     const node=nodes.find(node=>node.id==='e36body:door-'+side+':'+suffix);
     if(node?.parentId!=='e36body:door-'+side)throw Error('Door component has no opening attachment: '+side+' '+suffix);
   }
+  const rails=installed('e36cabin:seat-'+side+':rails');
+  if(rails.min[1]<.237||rails.min[1]>.246)throw Error('Seat mounting feet do not meet the carpet: '+side);
+  for(const suffix of ['headrest','back-cover','back-frame','release']){
+    const node=nodes.find(node=>node.id==='e36cabin:seat-'+side+':'+suffix);
+    if(node?.parentId!=='e36cabin:seat-'+side+':backrest')throw Error('Seat folding attachment is missing: '+side+' '+suffix);
+  }
+  for(let i=1;i<=10;i++){
+    const clip=nodes.find(node=>node.id==='e36body:door-'+side+':trim-clip-'+i);
+    if(clip?.parentId!=='e36body:door-'+side+':door-card')throw Error('Door clip is detached from its trim: '+side+' '+i);
+  }
+}
+
+// Hardware without an ordering identity belongs to its source assembly, never to an inferred OEM number.
+const nodesById=new Map(nodes.map(node=>[node.id,node]));
+for(const node of nodes.filter(node=>node.assetId&&!bindings[node.id])){
+  let parent=nodesById.get(node.parentId);
+  while(parent&&!parent.sourceContext)parent=nodesById.get(parent.parentId);
+  const page=parent?.sourceContext&&facts.find(page=>stable('catalog-assembly',page.source_url)===parent.sourceContext.assemblyId);
+  if(page)bind(node,page);
+}
+for(const node of nodes.filter(node=>node.assetId&&node.id.startsWith('e36cabin:'))){
+  if(!bindings[node.id])throw Error('Cabin component has no catalog source: '+node.id);
 }
 
 globalThis.FileReader=class{async readAsArrayBuffer(blob){this.result=await blob.arrayBuffer();this.onloadend?.();}async readAsDataURL(blob){this.result='data:'+blob.type+';base64,'+Buffer.from(await blob.arrayBuffer()).toString('base64');this.onloadend?.();}};
@@ -301,8 +332,12 @@ const openingPanels=[
   {id:'e36body:fuel-door',label:'Fuel flap',pivot:[-1.692,.800,.786],axis:[0,1,0],angle:85,slide:[0,0,0]},
   {id:'e36cabin:glovebox',label:'Glove box',pivot:[.333,.568,.428],axis:[0,0,1],angle:68,slide:[0,0,0],camera:{position:[-.20,.84,.25],target:[.34,.63,.43]}},
   {id:'e36luggage:floor-cover',label:'Spare-wheel cover',requires:'e36body:trunk',pivot:[-1.51,.578,0],axis:[0,0,1],angle:-58,slide:[0,.045,0]},
+  ...[['left',-1],['right',1]].flatMap(([side,s])=>[
+    {id:'e36cabin:seat-'+side+':backrest',label:side==='left'?'Driver seat back':'Passenger seat back',pivot:[...cabinFit.frontSeat.backPivot,s*cabinFit.frontSeat.lateral],axis:[0,0,1],angle:cabinFit.frontSeat.foldDegrees,slide:[0,0,0]},
+    {id:'e36cabin:rear-backrest-'+side,label:side==='left'?'Left rear seat back':'Right rear seat back',pivot:[cabinFit.rearSeat.pivotX,cabinFit.rearSeat.pivotY,s*cabinFit.rearSeat.lateral],axis:[0,0,1],angle:cabinFit.rearSeat.foldDegrees,slide:[0,0,0]},
+  ]),
 ];
-const manifest={schemaVersion:2,units:'m',id,revision,reference:'1995 BMW 325i Coupe · US 325is · M50TU · Getrag S5D 250G',mechanicalExplosion:true,studioLighting:true,vehicleReference:configuration,openingPanels,cabin:{driver:{position:[-.42,1.08,-.36],target:[.65,.90,-.20]},rear:{position:[-1.22,.96,0],target:[.20,.78,0]},movement:{min:[-1.40,.48,-.58],max:[.19,1.18,.58]}},assets,nodes,catalog,credit:{author:'E34 Lore contributors / Ricy / UVZZZ / Silbergrau',url:'https://github.com/RRG314/e34lore',license:'CC BY 4.0',licenseUrl:'https://creativecommons.org/licenses/by/4.0/'},credits:[artist.credit,donor.credit],limits:'Attributed Ricy coupe body, adapted to the published envelope and axle locations, with authored cabin and chassis details and shared M50 reference components. Published dimensions are recorded separately from photo-matched surfaces. Castings, interior contours, clearances and installed mounting coordinates remain reference geometry; this is not manufacturing CAD or a verified removal procedure.'};
+const manifest={schemaVersion:2,units:'m',id,revision,reference:'1995 BMW 325i Coupe · US 325is · M50TU · Getrag S5D 250G',mechanicalExplosion:true,studioLighting:true,vehicleReference:configuration,openingPanels,cabin:{driver:{position:[-.50,1.045,-.36],target:[.25,.79,-.11]},rear:{position:[-1.22,1.08,0],target:[.25,.77,0]},movement:{min:[-1.40,.48,-.58],max:[.19,1.18,.58]}},assets,nodes,catalog,credit:{author:'E34 Lore contributors / Ricy / UVZZZ / Silbergrau',url:'https://github.com/RRG314/e34lore',license:'CC BY 4.0',licenseUrl:'https://creativecommons.org/licenses/by/4.0/'},credits:[artist.credit,donor.credit],limits:'Attributed Ricy coupe body, adapted to the published envelope and axle locations, with authored cabin and chassis details and shared M50 reference components. Published dimensions are recorded separately from photo-matched surfaces. Castings, interior contours, clearances and installed mounting coordinates remain reference geometry; this is not manufacturing CAD or a verified removal procedure.'};
 parseReference(manifest);
 const bytes=Buffer.from(JSON.stringify(manifest)),sha256=hash(bytes),manifestUrl=folder+'manifest.'+sha256+'.json';await fs.writeFile(root+manifestUrl,bytes);
 const release={...configuration,revision,guidedRepairs:false,label:'325i Coupe · Manual · US 325is',contextId:context.id,manifestUrl,sha256,renderableCount:nodes.filter(n=>n.assetId).length,assetBytes:assets.reduce((sum,a)=>sum+a.bytes,0)};

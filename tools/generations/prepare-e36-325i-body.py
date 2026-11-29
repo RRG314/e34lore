@@ -9,6 +9,8 @@ from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 
 ROOT = Path(__file__).resolve().parents[2]
+CABIN = json.loads((ROOT / 'data/digital-twin/e36-325i-cabin.json').read_text())
+DOOR = CABIN['door']
 SOURCE = ROOT / 'private/site-content/sources/e36/ricy/source.glb'
 OUTPUT = ROOT / 'work/e36/donor'
 SOURCE_SHA = 'b04d950f80adb59d1826464b50d6ab04f3b6fb26b3ca97aa18cde7153d8d052d'
@@ -69,9 +71,10 @@ def partition(poly, planes):
 
 
 def door_planes(sign):
-    return [((0, sign, 0), .48, False), ((1, 0, -.113), .542, True),
-            ((1, 0, .10), -.556, False), ((0, 0, 1), .292, False),
-            ((0, 0, 1), .910, True)]
+    return [((0, sign, 0), DOOR['lateralThreshold'], False),
+            ((1, 0, -DOOR['frontSlope']), DOOR['frontIntercept'], True),
+            ((1, 0, -DOOR['rearSlope']), DOOR['rearIntercept'], False),
+            ((0, 0, 1), DOOR['minHeight'], False), ((0, 0, 1), DOOR['maxHeight'], True)]
 
 
 def rect_planes(xmin, xmax, ymin, ymax, lateral=None):
@@ -169,17 +172,21 @@ def route(o, poly, material):
                 body_remainder(remainder, material)
         return
     if name.startswith('body_Glass'):
-        n = sum((v[2] for v in poly), Vector()).normalized()
-        side_glass = abs(n.y) > max(abs(n.x) * 1.25, abs(n.z) * 1.1)
+        n = (poly[1][0] - poly[0][0]).cross(poly[2][0] - poly[0][0]).normalized()
+        side_glass = abs(n.y) > max(abs(n.x) * 1.05, abs(n.z) * 1.05)
         if not side_glass and center.x > .10:
             key = spec('e36body:windshield', 'Windshield', 'glazing', cabinGlazing=True)
         elif not side_glass:
             key = spec('e36body:rear-window', 'Rear window', 'glazing', cabinGlazing=True)
-        elif center.x > -.63:
-            key = spec('e36body:door-' + side + ':window', side.title() + ' frameless door glass',
-                       'glazing', 'e36body:door-' + side, cabinGlazing=True)
         else:
-            key = spec('e36body:quarter-window-' + side, side.title() + ' quarter glass', 'glazing', cabinGlazing=True)
+            moving, fixed = partition(poly, [((1, 0, -DOOR['rearSlope']), DOOR['rearIntercept'], False)])
+            if moving:
+                emit(spec('e36body:door-' + side + ':window', side.title() + ' frameless door glass',
+                          'glazing', 'e36body:door-' + side, cabinGlazing=True), moving, material)
+            for remainder in fixed:
+                emit(spec('e36body:quarter-window-' + side, side.title() + ' quarter glass',
+                          'glazing', cabinGlazing=True), remainder, material)
+            return
         emit(key, poly, material)
         return
     if name.startswith('body_PVC'):
@@ -202,7 +209,7 @@ def route(o, poly, material):
                                            ((0, 1, 0), .385, True), ((0, 1, 0), -.385, False)])
         if inside:
             emit(spec('e36body:sunroof', 'Sliding roof panel', 'sliding_roof_mechanism'), inside, material)
-            lining = [(p - n * .026, uv, -n) for p, uv, n in reversed(inside)]
+            lining = [(p - n * .050, uv, -n) for p, uv, n in reversed(inside)]
             emit(spec('e36body:sunroof:lining', 'Sliding roof interior lining', 'sliding_roof_mechanism',
                       'e36body:sunroof', ['interior'], exterior=False, cabinVisible=True), lining, headliner)
         for remainder in outside:
@@ -247,6 +254,19 @@ for o in original:
                 surface_faces[surface].append((first, first + 1, first + 2))
         route(o, poly, material)
 
+for side in ['left', 'right']:
+    door = faces['e36body:door-' + side]
+    if not door or max(vertex[0].z for triangle, _ in door for vertex in triangle) < DOOR['maxHeight'] - .003:
+        raise RuntimeError('Door belt edge was left on the fixed body: ' + side)
+    for kind, less in [('quarter-window-', True), ('door-', False)]:
+        key = 'e36body:' + kind + side + (':window' if kind == 'door-' else '')
+        for triangle, _ in faces[key]:
+            for vertex in triangle:
+                p = vertex[0]
+                distance = p.x - DOOR['rearSlope'] * p.z - DOOR['rearIntercept']
+                if (less and distance > 1e-6) or (not less and distance < -1e-6):
+                    raise RuntimeError('Door and quarter glass overlap their opening boundary: ' + key)
+
 trees = {name: BVHTree.FromPolygons(surface_vertices[name], surface_faces[name], all_triangles=True)
          for name in surface_faces}
 
@@ -267,8 +287,18 @@ shape = {
     'hood': grid('hood', [1.0, 1.2, 1.4, 1.6, 1.8, 1.95], [-.50, -.25, 0, .25, .50]),
     'roof': grid('roof', [.10, -.10, -.30, -.50, -.70, -.90, -1.10], [-.55, -.40, -.20, 0, .20, .40, .55]),
     'trunk': grid('trunk', [-1.65, -1.80, -1.95, -2.10, -2.20], [-.60, -.30, 0, .30, .60]),
-    'side': grid('sides', [-.65, -.40, 0, .30, .55, .70, 1., 1.35, 1.7], [.26, .35, .48, .62, .78, .90], True),
+    'side': grid('sides', [-.65, -.40, 0, .30, .55, .70, 1., 1.35, 1.7], [.26, .35, .48, .62, .78, .90, .916], True),
 }
+# The curved lower glass edge is also the dashboard's rear fitting boundary.
+glass_edge = {}
+for triangle, _ in faces['e36body:windshield']:
+    for p, _, _ in triangle:
+        if p.z < .95:
+            z = round(-p.y, 5)
+            point = [round(p.x, 7), round(p.z, 7), z]
+            if z not in glass_edge or point[0] > glass_edge[z][0]:
+                glass_edge[z] = point
+shape['windshieldBase'] = [glass_edge[z] for z in sorted(glass_edge)]
 
 for material in materials.values():
     if not material.use_nodes:
