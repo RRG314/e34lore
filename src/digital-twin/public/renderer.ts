@@ -15,6 +15,7 @@ import { isGearboxInspection, bodyTrimScope, brakeHydraulicsScope, engineCutaway
 import { installedBounds, offsets, referenceFrame, servicePivotTransforms, openingPose } from './layout';
 import { isWiringNode, isWiringScope, wiringAsset } from '../../data/wiring-routes';
 import { wiringGeometry } from './wiring-model';
+import {configureCameraControls,moveCamera as translateCamera,lookCamera,panCamera,lookTouchGesture,type CameraMode,type CameraMove} from '../../graphics/camera-navigation';
 const isE30RoadWheel=(id:string)=>/^e30assembly:(front|rear)-(left|right):wheel$/.test(id);
 const isRoadWheel=(id:string)=>id.startsWith('wheel:')||isE30RoadWheel(id);
 function coupeStudio(lowerReflectors: boolean) {
@@ -118,6 +119,9 @@ export class ReferenceRenderer {
     } | null = null;
     private activePointers=new Set<number>();
     private keys = new Set<string>();
+    private cameraMode:CameraMode='orbit';
+    private cameraMoves=new Set<CameraMove>();
+    private gestures=new Map<number,{x:number;y:number;button:number}>();
     private cleanup: (() => void)[] = [];
     private loaded = false;
     private wiringLoaded = false;
@@ -166,7 +170,7 @@ export class ReferenceRenderer {
         this.scene.background = new T.Color(coupeFinish ? '#e9eae6' : '#eeeee7');
         const canvas = this.renderer.domElement;
         canvas.tabIndex = 0;
-        canvas.setAttribute('aria-label', 'Interactive BMW model. Drag to rotate; scroll or pinch to zoom.');
+        canvas.setAttribute('aria-label', 'Interactive BMW model. Drag to orbit, right-drag to move, scroll or pinch to zoom. Use W A S D to travel and Q E to move down or up.');
         canvas.style.touchAction = 'none';
         this.host.appendChild(canvas);
         this.controls = new OrbitControls(this.camera, canvas);
@@ -175,6 +179,8 @@ export class ReferenceRenderer {
         this.controls.panSpeed = .85;
         this.controls.minDistance = .002;
         this.controls.maxDistance = 100;
+        configureCameraControls(this.controls,view.cabin?'look':'orbit');
+        this.cameraMode=view.cabin?'look':'orbit';
         this.controls.target.set(0, .7, 0);
         this.camera.position.set(7, 3.5, 7);
         const start = () => { this.destination = null; }, change = () => this.invalidate();
@@ -558,10 +564,6 @@ export class ReferenceRenderer {
         this.originLine.visible=!!selected&&visible.has(selected.id)&&!!delta&&delta.some(c=>Math.abs(c)>.00001);
         if(this.originLine.visible&&selected&&delta){const origin=installedBounds(selected).getCenter(new T.Vector3());this.originLine.geometry.dispose();this.originLine.geometry=new T.BufferGeometry().setFromPoints([origin,origin.clone().add(new T.Vector3(...delta))]);this.originLine.computeLineDistances();}
         this.floor.visible = !view.assemblyService && view.explosion === 0 && !view.cabin && !this.partsMoving;
-        this.controls.enableRotate = !view.cabin;
-        this.controls.enablePan = !view.cabin;
-        this.controls.enableZoom = !view.cabin;
-        this.keys.clear();
         this.invalidate();
     }
     viewpoint(preset: Viewpoint) { if (preset === 'driver' || preset === 'rear-seat') {
@@ -577,7 +579,6 @@ export class ReferenceRenderer {
         return;
     } this.camera.fov = 42; this.camera.updateProjectionMatrix(); this.fit(undefined, preset); }
     fit(focus?: string|readonly string[], preset?: Viewpoint) {
-        if (this.view.cabin) return;
         const directions: Partial<Record<Viewpoint,Vec>> = {overview:[1.2,.7,1.3],front:[1.8,.35,0],rear:[-1.8,.35,0],left:[0,.3,-1.8],right:[0,.3,1.8],top:[0,2,.001],underbody:[.2,-1.4,.2]};
         const direction = preset
             ? new T.Vector3(...directions[preset] || [1.2,.7,1.3]).normalize()
@@ -617,6 +618,20 @@ export class ReferenceRenderer {
         this.destination={position:new T.Vector3(...frame.position),target:new T.Vector3(...frame.target)};this.invalidate();
     }
     cameraPose(): ModelCamera { return { position: this.camera.position.toArray() as Vec, target: this.controls.target.toArray() as Vec, fov: this.camera.fov }; }
+    setCameraMode(mode:CameraMode){
+        if(this.cameraMode===mode)return;
+        this.cameraMode=mode;this.destination=null;this.keys.clear();this.cameraMoves.clear();this.gestures.clear();
+        configureCameraControls(this.controls,mode);this.invalidate();
+    }
+    moveCamera(direction:CameraMove,active:boolean){
+        if(active){this.cameraMoves.add(direction);this.destination=null;this.invalidate();}
+        else this.cameraMoves.delete(direction);
+    }
+    stepCamera(direction:CameraMove){
+        this.destination=null;
+        translateCamera(this.camera,this.controls.target,[direction],T.MathUtils.clamp(this.camera.position.distanceTo(this.controls.target)*.05,.002,.16));
+        this.controls.update();this.invalidate();
+    }
     restoreCamera(pose: ModelCamera) { this.destination = null; this.camera.position.fromArray(pose.position); this.controls.target.fromArray(pose.target); this.camera.fov = pose.fov; this.camera.updateProjectionMatrix(); this.controls.update(); this.invalidate(); }
     private resize() {
         if (this.disposed) return;
@@ -625,31 +640,44 @@ export class ReferenceRenderer {
         this.renderer.setSize(width, height, false);
         this.controls.rotateSpeed = T.MathUtils.clamp(height / width, .25, .85);
         const aspect = width / height;
-        const needsServiceFit = this.view.assemblyService && this.loaded && this.camera.aspect !== aspect;
+        const needsFit = this.loaded && this.camera.aspect !== aspect && (this.view.assemblyService || this.destination);
         this.camera.aspect = aspect;
         this.camera.updateProjectionMatrix();
-        if (needsServiceFit) this.fit(this.view.selected ?? undefined);
+        if (needsFit) this.fit(this.view.selected ?? undefined);
         this.invalidate();
     }
     private bindInput() {
         const canvas = this.renderer.domElement;
         const on = (target: EventTarget, event: string, handler: EventListener, options?: AddEventListenerOptions) => { target.addEventListener(event, handler, options); this.cleanup.push(() => target.removeEventListener(event, handler, options)); };
-        on(canvas, 'pointerdown', ((e: PointerEvent) => { this.activePointers.add(e.pointerId); if(this.activePointers.size>1){this.pointer=null;return;} canvas.focus({ preventScroll: true }); this.pointer = { id: e.pointerId, x: e.clientX, y: e.clientY, startX: e.clientX, startY: e.clientY, button: e.button }; if (this.view.cabin) {
+        on(canvas, 'pointerdown', ((e: PointerEvent) => { this.gestures.set(e.pointerId,{x:e.clientX,y:e.clientY,button:e.button});if(this.cameraMode==='look')canvas.setPointerCapture(e.pointerId); this.activePointers.add(e.pointerId); if(this.activePointers.size>1){this.pointer=null;return;} canvas.focus({ preventScroll: true }); this.pointer = { id: e.pointerId, x: e.clientX, y: e.clientY, startX: e.clientX, startY: e.clientY, button: e.button }; if (this.cameraMode==='look') {
             this.destination = null;
             canvas.setPointerCapture(e.pointerId);
         } }) as EventListener);
-        on(window, 'pointermove', ((e: PointerEvent) => { const p = this.pointer; if (!p || p.id !== e.pointerId || !this.view.cabin || p.button !== 0)
-            return; const direction = this.controls.target.clone().sub(this.camera.position), distance = Math.max(direction.length(), .01); direction.normalize(); const yaw = Math.atan2(direction.x, direction.z) - (e.clientX - p.x) * .003, pitch = T.MathUtils.clamp(Math.asin(direction.y) + (e.clientY - p.y) * .003, -Math.PI / 2 + .01, Math.PI / 2 - .01); direction.set(Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch)); this.controls.target.copy(this.camera.position).addScaledVector(direction, distance); this.camera.lookAt(this.controls.target); p.x = e.clientX; p.y = e.clientY; this.invalidate(); }) as EventListener);
-        on(window, 'pointerup', ((e: PointerEvent) => { this.activePointers.delete(e.pointerId); const p = this.pointer; if(p?.id===e.pointerId)this.pointer=null; if (!p || p.id !== e.pointerId || p.button !== 0 || Math.hypot(e.clientX - p.startX, e.clientY - p.startY) > 5)
+        on(window, 'pointermove', ((e: PointerEvent) => {
+            const p=this.gestures.get(e.pointerId);if(!p)return;
+            const before=[...this.gestures.values()].map(p=>({...p}));
+            const dx=e.clientX-p.x,dy=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;
+            if(this.cameraMode!=='look')return;
+            this.destination=null;
+            if(before.length>=2){
+                lookTouchGesture(this.camera,this.controls.target,before,[...this.gestures.values()],canvas.clientHeight);
+            }else if(p.button===0)lookCamera(this.camera,this.controls.target,dx,dy);
+            else panCamera(this.camera,this.controls.target,dx,dy,canvas.clientHeight);
+            this.controls.update();this.invalidate();
+        }) as EventListener);
+        on(window, 'pointerup', ((e: PointerEvent) => { this.gestures.delete(e.pointerId);this.activePointers.delete(e.pointerId); const p = this.pointer; if(p?.id===e.pointerId)this.pointer=null; if (!p || p.id !== e.pointerId || p.button !== 0 || Math.hypot(e.clientX - p.startX, e.clientY - p.startY) > 5)
             return; this.pick(e.clientX, e.clientY, false); }) as EventListener);
-        on(window, 'pointercancel', ((e: PointerEvent) => { this.activePointers.delete(e.pointerId); if(this.pointer?.id===e.pointerId)this.pointer=null; }) as EventListener);
+        on(window, 'pointercancel', ((e: PointerEvent) => { this.gestures.delete(e.pointerId);this.activePointers.delete(e.pointerId); if(this.pointer?.id===e.pointerId)this.pointer=null; }) as EventListener);
+        on(canvas,'contextmenu',event=>event.preventDefault());
         on(canvas, 'dblclick', ((e: MouseEvent) => this.pick(e.clientX, e.clientY, true)) as EventListener);
-        on(canvas, 'wheel', ((e: WheelEvent) => { if (!this.view.cabin)
-            return; e.preventDefault(); this.camera.fov = T.MathUtils.clamp(this.camera.fov + Math.sign(e.deltaY) * 2, 42, 75); this.camera.updateProjectionMatrix(); this.invalidate(); }) as EventListener, { passive: false });
-        on(window, 'keydown', ((e: KeyboardEvent) => { if (!this.view.cabin || document.activeElement !== canvas || !['w', 'a', 's', 'd', 'q', 'e'].includes(e.key.toLowerCase()))
+        on(canvas, 'wheel', ((e: WheelEvent) => { if (this.cameraMode!=='look')
+            return; e.preventDefault();this.destination=null;translateCamera(this.camera,this.controls.target,['forward'],-Math.sign(e.deltaY)*T.MathUtils.clamp(this.camera.position.distanceTo(this.controls.target)*.12,.001,.5));this.controls.update();this.invalidate(); }) as EventListener, { passive: false });
+        on(window, 'keydown', ((e: KeyboardEvent) => { if (document.activeElement !== canvas || !['w', 'a', 's', 'd', 'q', 'e','arrowup','arrowdown','arrowleft','arrowright','shift'].includes(e.key.toLowerCase()))
             return; e.preventDefault(); this.keys.add(e.key.toLowerCase()); this.invalidate(); }) as EventListener);
         on(window, 'keyup', ((e: KeyboardEvent) => { this.keys.delete(e.key.toLowerCase()); }) as EventListener);
-        on(window, 'blur', () => { this.keys.clear(); this.pointer = null; this.activePointers.clear(); });
+        on(canvas,'blur',()=>this.keys.clear());
+        on(window, 'blur', () => { this.keys.clear();this.cameraMoves.clear();this.gestures.clear(); this.pointer = null; this.activePointers.clear(); });
+        on(document,'visibilitychange',()=>{if(document.hidden){this.keys.clear();this.cameraMoves.clear();this.gestures.clear();this.pointer=null;this.activePointers.clear();}});
         on(canvas, 'webglcontextlost', ((e: Event) => { e.preventDefault(); this.status('The 3D view was interrupted. Reload the model to continue.', true); }) as EventListener);
     }
     private pick(x: number, y: number, isolate: boolean) {
@@ -773,28 +801,12 @@ export class ReferenceRenderer {
             else
                 moving = true;
         }
-        if (this.view.cabin && this.keys.size) {
-            const direction = this.controls.target.clone().sub(this.camera.position).normalize(), right = new T.Vector3().crossVectors(direction, this.camera.up).normalize(), move = new T.Vector3();
-            if (this.keys.has('w'))
-                move.add(direction);
-            if (this.keys.has('s'))
-                move.sub(direction);
-            if (this.keys.has('a'))
-                move.sub(right);
-            if (this.keys.has('d'))
-                move.add(right);
-            if (this.keys.has('q'))
-                move.y--;
-            if (this.keys.has('e'))
-                move.y++;
-            move.normalize().multiplyScalar(dt * .35);
-            const limits = this.model.cabin?.movement;
-            if (limits) {
-                const position = this.camera.position.clone().add(move).clamp(new T.Vector3(...limits.min), new T.Vector3(...limits.max));
-                move.copy(position.sub(this.camera.position));
-            }
-            this.camera.position.add(move);
-            this.controls.target.add(move);
+        if (this.keys.size||this.cameraMoves.size) {
+            this.destination=null;
+            const moves=new Set(this.cameraMoves);
+            for(const [key,direction]of [['w','forward'],['s','back'],['a','left'],['d','right'],['q','down'],['e','up'],['arrowup','forward'],['arrowdown','back'],['arrowleft','left'],['arrowright','right']] as const)if(this.keys.has(key))moves.add(direction);
+            const speed=T.MathUtils.clamp(this.camera.position.distanceTo(this.controls.target)*.4,.02,this.view.cabin?.35:2);
+            translateCamera(this.camera,this.controls.target,moves,dt*speed*(this.keys.has('shift')?3:1));
             this.controls.update();
             moving = true;
         }
@@ -804,12 +816,15 @@ export class ReferenceRenderer {
                 const points = this.originLine.geometry.getAttribute('position') as T.BufferAttribute;
                 points.setXYZ(1,origin.x+delta.x,origin.y+delta.y,origin.z+delta.z); points.needsUpdate=true; this.originLine.geometry.computeBoundingSphere(); this.originLine.computeLineDistances(); }
         }
+        const near=T.MathUtils.clamp(this.camera.position.distanceTo(this.controls.target)*.005,.0002,.003);
+        if(Math.abs(near-this.camera.near)>.00001){this.camera.near=near;this.camera.updateProjectionMatrix();}
         this.renderer.render(this.scene, this.camera);
         const d = this.renderer.domElement.dataset;
         d.visualDetail=this.detailedVisuals?'shaped-parts':'accepted-reference';d.contactShadows=String(this.renderer.shadowMap.enabled);d.gpuDrawCalls=String(this.renderer.info.render.calls);d.buildPaintNodes=this.paintNodes;
         d.buildWheelPackage=this.wheelPackage;d.buildWheelQuality=this.wheelQuality;d.gpuTriangles=String(this.renderer.info.render.triangles);d.buildWheelStatus=this.wheelStatus;d.buildPaint=this.buildAppearance?.paint.enabled?this.buildAppearance.paint.color:'reference';d.buildMaterials=String(this.materials.filter(m=>m.userData.buildRole).length);d.gpuGeometries=String(this.renderer.info.memory.geometries);d.gpuTextures=String(this.renderer.info.memory.textures);
         d.cameraPosition = this.camera.position.toArray().map(n => n.toFixed(5)).join(',');
         d.cameraTarget = this.controls.target.toArray().map(n => n.toFixed(5)).join(',');
+        d.cameraNavigation=this.cameraMode;
         d.explosion = String(this.view.explosion);
         if(this.view.highlights?.length) d.highlightedParts = this.view.highlights.filter(id=>this.objects.get(id)?.visible).join(',');
         else delete d.highlightedParts;

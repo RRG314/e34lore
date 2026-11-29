@@ -8,6 +8,7 @@ import { canOpenPanels, defaultView, toggleOpening, type OpeningPanel, type Refe
 import { loadReference } from '../digital-twin/public/load-reference';
 import { seriesDefinitions } from '../series/registry';
 import type { ReferenceRenderer } from '../digital-twin/public/renderer';
+import {CameraControls} from '../digital-twin/public/CameraControls';
 export function WorkshopDemo({ onInteraction }: {
     onInteraction: () => void;
 }) {
@@ -86,11 +87,11 @@ export function WorkshopDemo({ onInteraction }: {
                 setView(defaultView());
                 setRetry(r => r + 1);
             }}>Retry 3D preview</button>}</div>}
-            {!status && <p className="hero-demo-hint">{model?.openingPanels?.length && canOpenPanels(view) ? 'Drag to rotate · tap a panel to open it' : 'Drag to rotate · scroll or pinch to zoom'}</p>}
             {selected && <DocumentLink className="hero-demo-part" href={'/workshop?' + new URLSearchParams({ reference: referenceId, node: selected.id })}>
                 {selected.name.replace(/ reference$| envelope only$/g, '')} <ArrowUpRight size={13}/>
             </DocumentLink>}
         </div>
+        <CameraControls renderer={renderer} ready={!status} cabin={!!view.cabin}/>
         <div className="hero-demo-controls">
             <label htmlFor="hero-separation">Assembled</label>
             <input aria-label="Demo exploded view separation" id="hero-separation" type="range" min={0} max={4} step={.01} value={view.explosion} disabled={!!status}

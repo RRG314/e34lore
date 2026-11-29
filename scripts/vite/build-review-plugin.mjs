@@ -21,6 +21,7 @@ export function buildReview(command) {
   const e30ReleaseFile = path.resolve("work/e30/release.json");
   const e30ArchivesFile = path.resolve("work/e30/releases.json");
   const e30ReferenceModule = "\0local-e30-reference";
+  const releasedE30 = process.env.E34_E30_BUILD === '1';
   const fixtureUrl = new URL(JSON.parse(fs.readFileSync(filename, "utf8")).url),fixtureOrigin=fixtureUrl.origin;
   const lanHosts = new Set(Object.values(networkInterfaces()).flat()
     .filter(address => address.family === "IPv4" && !address.internal)
@@ -46,7 +47,7 @@ export function buildReview(command) {
         );
     },
     resolveId(id, importer) {
-      if (importer && id.endsWith('/local-e30-reference')) return e30ReferenceModule;
+      if (!releasedE30 && importer && id.endsWith('/local-e30-reference')) return e30ReferenceModule;
       if(importer&&id.endsWith('/local-wheel-packages'))return wheelModule;
       if(importer&&id.endsWith('/local-reference-candidate')&&candidateEnabled())return candidateModule;
 
@@ -85,7 +86,7 @@ export function buildReview(command) {
       // Source photos/manuals, editor files and arbitrary paths stay inaccessible.
       server.middlewares.use((req,res,next)=>{
         const url=new URL(req.url||'/', 'http://localhost').pathname;
-        if (/^\/catalog\/workshop\/e30-325i-(?:sedan-1989|coupe-1991)\/r[1-9]\d{3}\/[a-f0-9]{64}\.json$/.test(url) || /^\/models\/e30-lore\/(?:r[1-9]\d{3}|exterior-r1)\/(?:manifest\.)?[a-f0-9]{64}\.(?:json|glb)$/.test(url)) {
+        if (!releasedE30 && (/^\/catalog\/workshop\/e30-325i-(?:sedan-1989|coupe-1991)\/r[1-9]\d{3}\/[a-f0-9]{64}\.json$/.test(url) || /^\/models\/e30-lore\/(?:r[1-9]\d{3}|exterior-r1)\/(?:manifest\.)?[a-f0-9]{64}\.(?:json|glb)$/.test(url))) {
           if (!["GET","HEAD"].includes(req.method)) {res.writeHead(405).end();return;}
           try {
             const bytes=fs.readFileSync(e30Root+url);

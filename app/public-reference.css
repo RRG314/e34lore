@@ -34,3 +34,15 @@
 .community-navigation.page{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;padding-top:6px;padding-bottom:6px;scrollbar-width:thin}.community-navigation.page>a{flex-shrink:0}
 @media(max-width:600px){.community-navigation.page{flex-wrap:wrap;white-space:normal;overflow:visible;gap:3px 15px}.community-navigation.page>a{font-size:11px;padding:3px 0}}
 .post-body{overflow-wrap:anywhere}.post-body a{text-decoration:underline;text-underline-offset:3px}
+
+.camera-navigation{display:flex;align-items:center;gap:.55rem 1rem;flex-wrap:wrap;padding:.55rem .75rem;border-bottom:1px solid var(--line,#d8dbd2);background:var(--paper,#fafaf7)}
+.camera-navigation-modes,.camera-navigation-moves{display:flex;gap:.25rem;align-items:center}
+.camera-navigation button{min-height:2.5rem;padding:.4rem .7rem;border:1px solid var(--line,#d8dbd2);background:transparent;font:inherit;font-size:.875rem;touch-action:none;color:inherit}
+.camera-navigation button[aria-pressed=true]{background:#293b31;color:#fff;border-color:#293b31}
+.camera-navigation button:focus-visible{outline:2px solid #a34c30;outline-offset:2px}
+.camera-navigation button:disabled{opacity:.45}
+.camera-navigation-help{font-size:.8125rem;color:var(--muted,#656d64);line-height:1.4}
+.camera-navigation-moves{flex-wrap:wrap}
+.hero-workshop-demo .camera-navigation{padding:.5rem .65rem}
+@media(max-width:700px){.camera-navigation{display:block;padding:.5rem .6rem}.camera-navigation-modes{display:grid;grid-template-columns:repeat(4,1fr)}.camera-navigation button{min-height:2.75rem;padding:.4rem}.camera-navigation-moves{display:grid;grid-template-columns:repeat(3,1fr);margin-top:.4rem}.camera-navigation-help{display:block;margin-top:.4rem}}
+@media(max-width:700px){.reference-expanded .reference-mode-controls,.reference-expanded .reference-explosion-help,.reference-expanded .camera-navigation-help,.reference-expanded [aria-label="Related guided repairs"]{display:none}.reference-expanded .reference-viewport{height:auto;min-height:0;flex:1}.reference-expanded .reference-stage.has-details .reference-viewport{height:45svh;min-height:240px;flex:none}}
