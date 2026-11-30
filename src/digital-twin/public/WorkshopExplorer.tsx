@@ -3,8 +3,8 @@ import{DocumentLink}from"../../components/DocumentLink";
 import { lazy, Suspense } from 'react';
 import {seriesForModel} from '../../series/registry';
 import {useApp}from'../../components/context';
-import {resolveVehicleReference}from'../../vehicle/reference-context';
-import {referencesForSeries,referenceRelease} from './load-reference';
+import {useReferenceSelection}from'../../vehicle/use-reference-selection';
+import {referenceRelease} from './load-reference';
 import { VehicleReferenceSelector } from './VehicleReferenceSelector';
 import { BookOpen } from 'lucide-react';
 import { journeyHref } from '../../domain/repair-journey';
@@ -14,8 +14,8 @@ const Model = lazy(() => import('./ReferenceWorkshop').then(m => ({ default: m.R
 type Props = Parameters<typeof import('./ReferenceWorkshop').ReferenceWorkshop>[0] & { diagrams?: boolean;buildMode?:boolean;buildProject?:string;workshopMode?:string;quickReference?:boolean };
 
 export function WorkshopExplorer({ diagrams,buildMode,buildProject,workshopMode,quickReference, ...modelProps }: Props) {
-  const{vehicle,vehicleReady,series}=useApp();
-  const resolution=resolveVehicleReference(referencesForSeries(series),vehicle,modelProps.initialReference);
+  const{vehicleReady,series}=useApp();
+  const resolution=useReferenceSelection(modelProps.initialReference);
   const explicit=!!modelProps.initialReference||!!modelProps.initialModelRevision;
   const pinned=explicit?referenceRelease(modelProps.initialModelRevision,modelProps.initialReference):null;
   const chosen=explicit ? (pinned && seriesForModel(pinned.id)===series ? pinned : null) : resolution.selected;

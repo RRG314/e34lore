@@ -1,12 +1,32 @@
-import {describe,it,expect} from 'vitest';
+import {describe,it,expect,vi,afterEach} from 'vitest';
 import {emptyVehicle} from '../src/data/catalog';
 import {vehicleReferences} from '../src/digital-twin/public/load-reference';
 import {engineMatches,resolveVehicleReference,switchReferenceHref,referenceVehicle} from '../src/vehicle/reference-context';
 import {preferredCatalogContext,type CatalogContext} from '../src/domain/catalog';
 import {starterReferences} from '../src/references/context';
 import {externalReferenceUrl} from '../supabase/functions/_shared/external-reference.mjs';
+import {referenceSelectionKey,rememberReferenceChoice} from '../src/vehicle/use-reference-selection';
+afterEach(()=>vi.unstubAllGlobals());
 
 describe('vehicle-specific reference navigation',()=>{
+ it('shares an illustrated reference without changing the selected vehicle or leaking it into another configuration',()=>{
+  const storage=new Map<string,string>();const notify=vi.fn();
+  vi.stubGlobal('localStorage',{getItem:(key:string)=>storage.get(key)||null,setItem:(key:string,value:string)=>storage.set(key,value)});
+  vi.stubGlobal('window',{dispatchEvent:notify});
+  const vehicle={...emptyVehicle,model:'525i',body:'Sedan',transmission:'Automatic'};
+  const before={...vehicle};
+  rememberReferenceChoice('e34','e34-530i-sedan-automatic',vehicle);
+  expect(storage.get(referenceSelectionKey('e34',vehicle))).toBe('e34-530i-sedan-automatic');
+  expect(storage.get(referenceSelectionKey('e34',{...vehicle,transmission:'Manual'}))).toBeUndefined();
+  expect(storage.get(referenceSelectionKey('e30',vehicle))).toBeUndefined();
+  expect(vehicle).toEqual(before);expect(notify).toHaveBeenCalledOnce();
+ });
+ it('cannot remember a missing or foreign-chassis model as an available reference',()=>{
+  const save=vi.fn();vi.stubGlobal('localStorage',{setItem:save});
+  rememberReferenceChoice('e34','e36-325i-coupe-manual',emptyVehicle);
+  rememberReferenceChoice('e34','missing',emptyVehicle);
+  expect(save).not.toHaveBeenCalled();
+ });
  it('defaults to the 525i automatic only when no vehicle was selected',()=>{expect(resolveVehicleReference(vehicleReferences,emptyVehicle).selected?.id).toBe('e34-525i-sedan-automatic');expect(resolveVehicleReference(vehicleReferences,{...emptyVehicle,model:'M5',engine:'S38'}).selected).toBeUndefined();});
  it('orders model, body and transmission consistently',()=>{
   expect(vehicleReferences.map(r=>r.label)).toEqual(['525i Sedan · Automatic','525i Sedan · Manual','530i Sedan · Automatic','530i Sedan · Manual','530i Touring · Automatic','530i Touring · Manual','535i Sedan · Automatic','535i Sedan · Manual','540i Sedan · Automatic','540i Sedan · Manual']);
