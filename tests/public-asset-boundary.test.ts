@@ -7,10 +7,22 @@ import {createHash} from 'node:crypto';
 import {gzipSync} from 'node:zlib';
 import {assetFiles,privateAssetReason} from '../scripts/ip/asset-boundary.mjs';
 import {checkPublicAssets} from '../scripts/check-public-assets.mjs';
-import {prepareDeploymentAssets,archiveUnusedBrowserAssets} from '../scripts/ip/prepare-deployment-assets.mjs';
+import {prepareDeploymentAssets,archiveUnusedBrowserAssets,checkDeploymentBudget} from '../scripts/ip/prepare-deployment-assets.mjs';
 import {checkedE36Reference,e36ReleasePlugin} from '../scripts/vite/e36-release-plugin.mjs';
 
 describe('asset release boundaries',()=>{
+  it('counts archive headers for long paths and rejects an archive that exceeds its limit',async()=>{
+    const root=await fs.mkdtemp(path.join(os.tmpdir(),'e34-archive-budget-'));
+    try{
+      const directory=path.join(root,'dist'), nested=path.join(directory,'models','a'.repeat(120));
+      await fs.mkdir(nested,{recursive:true});
+      await fs.writeFile(path.join(nested,'part.glb'),Buffer.alloc(513));
+      const bytes=await checkDeploymentBudget(directory);
+      expect(bytes).toBeGreaterThan(513);
+      await expect(checkDeploymentBudget(directory,bytes+64*1024-1)).rejects.toThrow('including file headers');
+      expect(await checkDeploymentBudget(directory,bytes+64*1024)).toBe(bytes);
+    }finally{await fs.rm(root,{recursive:true,force:true});}
+  });
   it('archives an identical unused browser worker but keeps referenced server modules',async()=>{
     const root=await fs.mkdtemp(path.join(os.tmpdir(),'e34-browser-worker-'));
     const client=path.join(root,'client'),server=path.join(root,'server'),archive=path.join(root,'archive');
