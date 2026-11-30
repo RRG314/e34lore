@@ -57,7 +57,7 @@ export function HeroCarousel({ allSeries = false }: { allSeries?: boolean }) {
         stop();
         setIndex(0);
         const reference=models.find(model => model.id === seriesDefinitions[next].reference)||models.find(model => model.series === next);
-        if(reference){setChoice({key:resolution.key,id:reference.id});rememberReferenceChoice(next,reference.id,next===context.series?context.vehicle:undefined);}
+        if(reference){setChoice({key:resolution.key,id:reference.id});rememberReferenceChoice(next,reference.id,next===context.series?context.vehicle:undefined);context.selectSeries(next);}
     }
     function chooseModel(id: string) {
         if (!models.some(model => model.id === id)) return;
@@ -65,6 +65,7 @@ export function HeroCarousel({ allSeries = false }: { allSeries?: boolean }) {
         const next=models.find(model=>model.id===id)!;
         setChoice({key:resolution.key,id});
         rememberReferenceChoice(next.series,id,next.series===context.series?context.vehicle:undefined);
+        context.selectSeries(next.series);
         setIndex(0);
     }
     function advance(direction: number) {

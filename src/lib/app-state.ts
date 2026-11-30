@@ -9,6 +9,7 @@ export type AppState = {
   vehicle: Vehicle;
   vehicleReady: boolean;
   setVehicle: (vehicle: Vehicle) => void;
+  selectSeries: (series: Series) => void;
   user: User | null;
   authReady: boolean;
   authError: string;
