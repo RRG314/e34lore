@@ -184,12 +184,12 @@ export function OwnerDashboard() {
     <div className="page owner-dashboard">
       <PageIntro
         eyebrow="E34 LORE / SITE MANAGEMENT"
-        title="Owner dashboard."
-        description="Activity, car features and moderation in one place. Staff actions require your assigned permission and a verified authenticator session."
+        title="Site management."
+        description="Reports, member activity, contributions and website operations. Protected actions require your assigned permission and authenticator."
       >
         {state&&<DocumentLink className="button outline" href="/manage/support">Support inbox <ArrowUpRight size={15}/></DocumentLink>}
         {state&&<DocumentLink className="button outline" href="/community?q=BMW%20specialist">Specialist recommendations <ArrowUpRight size={15}/></DocumentLink>}
-        {state&&analyticsAccess?.scope===scope&&analyticsAccess.allowed&&<DocumentLink className="button outline" href="/manage/analytics">Website analytics <BarChart3 size={15}/></DocumentLink>}
+        {state&&analyticsAccess?.scope===scope&&analyticsAccess.allowed&&<DocumentLink className="button outline" href="/manage/analytics">Analytics & reports <BarChart3 size={15}/></DocumentLink>}
         <DocumentLink className="button outline" href="/manage/scanner">Scanner corrections</DocumentLink>
         {state&&analyticsAccess?.scope===scope&&analyticsAccess.allowed&&<DocumentLink className="button outline" href="/manage/security">Security status <Shield size={15}/></DocumentLink>}
         <DocumentLink className="button outline" href="/manage/partners">Affiliate & advertising <ArrowUpRight size={15}/></DocumentLink>

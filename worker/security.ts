@@ -1,4 +1,5 @@
 import backend, { demoBackend } from "../src/lib/backend";
+import { referencesForSeries } from "../src/digital-twin/public/load-reference";
 
 const backendUrl = new URL(backend.url);
 const backendSocket = new URL(backendUrl);
@@ -8,10 +9,14 @@ const trafficScript = "https://static.cloudflareinsights.com/beacon.min.js";
 const trafficEndpoint = "https://cloudflareinsights.com/cdn-cgi/rum";
 // This token identifies the public Web Analytics site. It grants no dashboard access.
 const trafficSettings = JSON.stringify({token: "84d22f9b794c4c66bc73866bdf077b4e", spa: false});
+const trafficReferences = new Map((['e30', 'e34', 'e36'] as const).flatMap(series =>
+  referencesForSeries(series).map(reference => [reference.id, {series, revision: reference.revision}] as const)));
 const publicTrafficPages = new Set([
   "/", "/workshop", "/parts", "/parts/catalog", "/repairs", "/electrical",
   "/quick-reference", "/manual", "/encyclopedia", "/resources", "/community",
-  "/app",
+  "/app", "/vehicles", "/library", "/roadmap",
+  "/community/topics", "/community/garages", "/community/specialists",
+  "/community/cars", "/community/issues", "/community/policies",
 ]);
 
 /** Applied at the response boundary, including errors and streamed RSC replies. */
@@ -26,10 +31,19 @@ export function secureResponse(request: Request, response: Response): Response {
   headers.set("Cross-Origin-Opener-Policy", "same-origin-allow-popups");
   const url = new URL(request.url);
   const pathname = url.pathname.replace(/^\/e[0-9]{2}(?=\/|$)/, "") || "/";
-  const publicPath = url.pathname.replace(/^\/e[0-9]{2}(?=\/|$)/, "").replace(/\/$/, "") || "/";
+  const publicPath = url.pathname.replace(/^\/e(?:30|34|36)(?=\/|$)/, "").replace(/\/$/, "") || "/";
+  const series = url.pathname.match(/^\/(e(?:30|34|36))(?=\/|$)/)?.[1] || 'e34';
+  const reference = trafficReferences.get(url.searchParams.get('reference') || '');
+  const publicReferenceQuery = publicPath === "/workshop" && url.searchParams.size > 0 &&
+    new Set(url.searchParams.keys()).size === url.searchParams.size &&
+    [...url.searchParams].every(([key,value]) =>
+      key === 'mode' ? /^(explore|repair)$/.test(value) :
+      key === 'reference' ? reference?.series === series :
+      key === 'revision' ? reference?.series === series && String(reference.revision) === value : false);
+  const publicLibraryQuery = publicPath === '/library' && url.searchParams.size === 1 && /^e(?:30|34|36)$/.test(url.searchParams.get('series') || '');
   const measureTraffic = !demoBackend && typeof HTMLRewriter !== "undefined" &&
     url.origin === "https://e34lore.com" && request.method === "GET" &&
-    (url.search === "" || (publicPath === "/" && url.search === "?source=app") ||
+    (url.search === "" || publicReferenceQuery || publicLibraryQuery || (publicPath === "/" && url.search === "?source=app") ||
       (publicPath === "/parts/catalog" && /^\?part=bmw-\d{11}$/.test(url.search))) &&
     (publicTrafficPages.has(publicPath) || /^\/(?:guides|manual|quick-reference|models|articles|repairs)\/[a-z0-9-]{1,100}$/.test(publicPath)) &&
     response.status === 200 &&

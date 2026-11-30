@@ -14,6 +14,11 @@ import {
   comparison,
   summaryText,
   opportunities,
+  businessMetrics,
+  activityBreakdown,
+  reportCsv,
+  type Report,
+  reportSchema,
 } from "../src/analytics/report";
 const uuid = (n: number) =>
   "e3400000-0000-4000-8000-" + String(n).padStart(12, "0");
@@ -220,6 +225,26 @@ describe("collector HTTP boundary", () => {
   });
 });
 describe("range and reporting semantics", () => {
+  it("normalizes database timestamps to UTC across daylight-saving boundaries", () => {
+    expect(reportSchema.shape.start.parse('2026-10-31T20:00:00-04:00')).toBe('2026-11-01T00:00:00.000Z');
+    expect(reportSchema.shape.end.parse('2026-11-30T12:46:33.447016-05:00')).toBe('2026-11-30T17:46:33.447Z');
+    expect(reportSchema.shape.end.safeParse('not a timestamp').success).toBe(false);
+  });
+  it("exports sourced aggregate observations, never treating action counts as visitors", () => {
+    const report = {
+      start:'2026-11-01T00:00:00Z', end:'2026-12-01T00:00:00Z', generated_at:'2026-11-30T17:00:00Z',
+      legacy:[{day:'2026-11-30',area:'e30:page_view',opens:4},{day:'2026-11-30',area:'e34:page_view',opens:5},{day:'2026-11-30',area:'e36:page_view',opens:6},{day:'2026-11-30',area:'e36:scanner_result',opens:2}],
+      community:{registrations:3,vehicles:2,discussions:1,replies:4,'=untrusted-label':1}, current:{daily:[]},
+    } as unknown as Report;
+    expect(businessMetrics(report).slice(0,3).map(metric=>metric.value)).toEqual([15,2,3]);
+    expect(businessMetrics(report).map(metric=>metric.label).join(' ')).not.toMatch(/visitors|unique|people/i);
+    expect(activityBreakdown(report).find(row=>row.label==='Reached scanner results')).toMatchObject({e30:0,e34:0,e36:2});
+    const csv = reportCsv(report);
+    expect(csv).toContain('period_end_exclusive_utc');
+    expect(csv).toContain('"e36","2026-11-30","2","Automatic daily counters"');
+    expect(csv).toContain('"\'=untrusted-label"');
+    expect(businessMetrics({...report,legacy:[]})[0].value).toBeNull();
+  });
   it("uses UTC calendar dates across month/year boundaries", () => {
     expect(rangeFor("Last 7 days", new Date("2026-01-03T01:00:00Z"))).toEqual({
       first: "2025-12-28",

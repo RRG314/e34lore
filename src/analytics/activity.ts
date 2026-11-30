@@ -1,6 +1,7 @@
 import backend, { demoBackend } from "../lib/backend";
 
 export const publicActivityLabels: Readonly<Record<string, string>> = {
+  page_view: "Opened a public page",
   scanner_open: "Opened Part Scanner",
   scanner_capture: "Added a scanner photo",
   scanner_result: "Reached scanner results",
@@ -21,13 +22,14 @@ export function countPublicActivity(action: string) {
   if (demoBackend || typeof window === "undefined" || location.hostname !== "e34lore.com" || !location.pathname ||
       navigator.webdriver || !Object.hasOwn(publicActivityLabels, action)) return;
   const path = location.pathname.replace(/\/$/, "") || "/";
-  const e30 = path === "/e30" || path.startsWith("/e30/");
-  const page = e30 ? path.slice(4) || "/" : path;
-  if (!/^(?:\/|\/(?:scanner|workshop|quick-reference|parts(?:\/catalog)?|search|diagnostics|guides\/[a-z0-9-]+))$/.test(page)) return;
+  const prefix = path.match(/^\/(e(?:30|34|36))(?=\/|$)/)?.[1];
+  const series = prefix || "e34";
+  const page = prefix ? path.slice(4) || "/" : path;
+  if (!/^(?:\/|\/(?:vehicles|library|roadmap|scanner|workshop|quick-reference(?:\/[a-z0-9-]+)?|parts(?:\/(?:catalog|reference|interchange))?|search|diagnostics|electrical|manual(?:\/[a-z0-9-]+)?|encyclopedia|resources|app|community(?:\/(?:topics|garages|specialists|threads|cars|issues|policies)\/?(?:[a-z0-9-]+)?)?|(?:guides|repairs|models|articles)(?:\/[a-z0-9-]+)?))$/.test(page)) return;
   const parameters = new URLSearchParams(location.search);
   if (["configuration_revision", "scan", "vehicle", "progress_vehicle"].some((key) => parameters.has(key)) || parameters.get("mode") === "build") return;
   if (action.startsWith("scanner_") && page !== "/scanner") return;
-  const key = (e30 ? "e30:" : "e34:") + action;
+  const key = series + ":" + action;
   if (counted.has(key)) return;
   counted.add(key);
   void fetch(backend.url + "/rest/v1/rpc/record_usage", {
