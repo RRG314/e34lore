@@ -9,6 +9,9 @@ import { createClient } from "@supabase/supabase-js";
 import codec from "jpeg-js";
 import { carMedia } from "../../supabase/functions/car-media/core.mjs";
 import { scannerMedia } from "../../supabase/functions/scanner-media/core.mjs";
+import {specialistService} from '../../supabase/functions/specialists/core.mjs';
+import {specialistStore} from '../../supabase/functions/specialists/store.mjs';
+import {geoapifyProvider,openStreetMapProvider} from '../../supabase/functions/specialists/providers.mjs';
 import {registerReviewWheels} from "./review-wheels.mjs";
 import { registerReviewReferences, registerE30ReviewReferences,registerE36ReviewReferences } from "./review-references.mjs";
 const socket = process.env.E34_REVIEW_SOCKET,
@@ -189,6 +192,8 @@ const base = "http://127.0.0.1:" + port,
       global: { headers: { Authorization: "Bearer " + token } },
     });
 const origins = [front, "http://127.0.0.1:3012", "http://localhost:3012"];
+const directoryConfig=await readFile(root+'/directory-provider.json','utf8').then(JSON.parse).catch(()=>null);
+const directoryStore=specialistStore(admin),directoryProvider=directoryConfig?.apiKey?geoapifyProvider(directoryConfig):openStreetMapProvider();
 const server = createServer(async (req, res) => {
   try {
     const path = new URL(req.url, base),
@@ -289,6 +294,11 @@ const server = createServer(async (req, res) => {
       res.writeHead(204);
       res.end();
       return;
+    }
+    if(path.pathname.startsWith('/functions/v1/specialists/')){
+      const request=new Request(base+path.pathname,{method:req.method,headers:req.headers,body:req.method==='POST'?body:undefined});
+      const result=await specialistService(request,{store:directoryStore,provider:directoryProvider,origins});
+      res.writeHead(result.status,Object.fromEntries(result.headers));res.end(Buffer.from(await result.arrayBuffer()));return;
     }
     if (["/functions/v1/car-media", "/functions/v1/scanner-media"].includes(path.pathname)) {
       const request = new Request(base + path.pathname, {

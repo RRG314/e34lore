@@ -8,6 +8,7 @@
 | Workshop models and OEM references | [Workshop](public-workshop.md), [Model notes](digital-twin-workshop.md), [Catalog](owned-catalog.md) |
 | Part Scanner | [Part Scanner](scanner/README.md) |
 | Community and My Garage | [Community](community-architecture.md), [Member records](member-cars-and-management.md) |
+| Specialist discovery and business contributions | [Specialist directory](specialist-directory.md) |
 | Build planning | [Build Studio](build-studio/architecture.md) |
 | Retailer integrations | [Retailer links and advertising](affiliate-architecture.md) |
 | Deployment and verification | [Development and releases](local-development-and-release.md) |

@@ -21,6 +21,8 @@ import { CommunityNavigation } from './CommunityNavigation';
 import { SitePolicies } from './SitePolicies';
 const PublicBuilds=lazy(()=>import('../build-studio/PublicBuilds').then(m=>({default:m.PublicBuilds})));
 const SpecialistDirectory=lazy(()=>import('./SpecialistDirectory').then(m=>({default:m.SpecialistDirectory})));
+const DirectoryManagement=lazy(()=>import('./SpecialistManagement').then(m=>({default:m.DirectoryManagement})));
+const MyDirectorySubmissions=lazy(()=>import('./SpecialistManagement').then(m=>({default:m.MyDirectorySubmissions})));
 const Roadmap=lazy(()=>import('./Roadmap').then(m=>({default:m.Roadmap})));
 const SupportPage=lazy(()=>import('./SupportPage').then(m=>({default:m.SupportPage})));
 const SupportInbox=lazy(()=>import('./SupportInbox').then(m=>({default:m.SupportInbox})));
@@ -73,7 +75,7 @@ function Site({
   const accountKey = user?.id || "signed-out";
   const staffSessionKey = accountKey + ":" + authRevision;
   const section = path[0] || "";
-  const globalSection = (platformHome && !section) || ["vehicles", "library", "roadmap", "support", "terms", "privacy", "copyright", "app", "manage", "account", "garage", "community", "builds", "garages"].includes(section);
+  const globalSection = (platformHome && !section) || ["vehicles", "library", "specialists", "roadmap", "support", "terms", "privacy", "copyright", "app", "manage", "account", "garage", "community", "builds", "garages"].includes(section);
   const publicPath=globalSection ? "/"+path.join("/") : seriesHref("/"+path.join("/"), series);
   const advertisements=usePublicAdvertising(publicPath);
   return (
@@ -100,7 +102,7 @@ function Site({
           <DocumentLink href="/workshop?mode=explore" className={section==='workshop'?'active':''} aria-current={section==='workshop'?'page':undefined}>Workshop</DocumentLink>
           <details className="nav-group"><summary className={['parts','scanner','diagnostics'].includes(section)?'active':''}>Parts &amp; tools <ChevronRight size={13}/></summary><div className="nav-group-links">{partsNavigation.map(item=><DocumentLink key={item.href} href={item.href}><strong>{item.title}</strong><span>{item.description}</span></DocumentLink>)}</div></details>
           <a href={'/library?series='+series} className={['library','manual','electrical','repairs','guides','quick-reference','encyclopedia','resources'].includes(section)?'active':''}>Technical library</a>
-          <DocumentLink href="/community" className={['community','garages','builds'].includes(section)?'active':''}>Community</DocumentLink>
+          <DocumentLink href="/community" className={['community','garages','builds','specialists'].includes(section)?'active':''}>Community</DocumentLink>
           <DocumentLink series="e34" href="/roadmap" className={section==='roadmap'?'active':''}>Roadmap</DocumentLink>
           <DocumentLink className="narrow-garage-link" href="/garage">
             My garage
@@ -204,10 +206,12 @@ function Site({
           <DiagnosticPage initialSymptom={query.symptom} />
         ) : section === "builds" ? (<Suspense fallback={<p className="page">Loading builds…</p>}><PublicBuilds key={accountKey} id={path[1]}/></Suspense>) : section === "garages" ? (
           <GaragesPage ownerId={path[1]} entryId={path[2]} />
+        ) : section === 'specialists' ? (
+          <Suspense fallback={<p className="page" role="status">Loading the specialist finder…</p>}>{path[1]==='submissions'?<MyDirectorySubmissions key={accountKey}/>:<SpecialistDirectory slug={path[1]} requestedSeries={query.series} service={query.service} engine={query.engine}/>}</Suspense>
         ) : section === "shop" || section === "marketplace" ? (
           <ShopComingSoon exchange={section === "marketplace"} />
         ) : section === "community" ? (
-          path[1] === 'specialists' ? (<Suspense fallback={<p className="page">Loading BMW specialists…</p>}><SpecialistDirectory/></Suspense>) : path[1] === "cars" ? (
+          path[1] === 'specialists' ? (<Suspense fallback={<p className="page">Loading specialists…</p>}>{path[2]==='submissions'?<MyDirectorySubmissions key={accountKey}/>:<SpecialistDirectory slug={path[2]} requestedSeries={query.series} service={query.service} engine={query.engine} initialPlace={query.place}/>}</Suspense>) : path[1] === "cars" ? (
             <FeaturedCars />
           ) : path[1] === "garages" ? (
             <GaragesPage />
@@ -240,7 +244,7 @@ function Site({
         ) : section === "support" ? (<Suspense fallback={<p className="page">Loading support…</p>}><SupportPage key={accountKey} category={query.category} reference={query.reference}/></Suspense>
         ) : section === "manage" ? (
           <Suspense fallback={<p className="page">Loading site management…</p>}>
-            {path[1]==="scanner"?<ScannerReview key={staffSessionKey}/>:path[1]==="analytics"?<AnalyticsDashboard key={staffSessionKey}/>:path[1]==="security"?<SecurityStatus key={staffSessionKey}/>:path[1]==="support"?<SupportInbox key={staffSessionKey} initialTicket={query.ticket}/>:path[1]==="partners"?<AffiliateDashboard key={staffSessionKey}/>:path[1]==="models"?<PrivateWorkshop key={staffSessionKey} assets/>:<OwnerDashboard key={staffSessionKey} />}
+            {path[1]==="specialists"?<DirectoryManagement key={staffSessionKey}/>:path[1]==="scanner"?<ScannerReview key={staffSessionKey}/>:path[1]==="analytics"?<AnalyticsDashboard key={staffSessionKey}/>:path[1]==="security"?<SecurityStatus key={staffSessionKey}/>:path[1]==="support"?<SupportInbox key={staffSessionKey} initialTicket={query.ticket}/>:path[1]==="partners"?<AffiliateDashboard key={staffSessionKey}/>:path[1]==="models"?<PrivateWorkshop key={staffSessionKey} assets/>:<OwnerDashboard key={staffSessionKey} />}
           </Suspense>
         ) : section === "admin" ? (
           <AdminPage key={staffSessionKey} />

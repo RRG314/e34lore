@@ -21,6 +21,12 @@ export const roadmap: readonly RoadmapItem[] = [
     href: '/workshop?mode=repair', link: 'Explore the current repairs',
   },
   {
+    id:'specialist-finder',phase:'Current focus',title:'Find the right people for the work',
+    intro:'Expand the existing workshop listings into a searchable specialist finder, connected to the cars and repairs.',
+    items:['Search by town, postal code or map area, with services and documented vehicle experience.','Let owners suggest businesses and describe work they have had done, with review before publication.','Add further authorized sources and international coverage, then business portfolios and availability.'],
+    href:'/community/specialists',link:'Explore the specialist finder',
+  },
+  {
     id: 'installed-configuration', phase: 'Next', title: 'Match the BMW you own',
     intro: 'Broaden E30, E34 and E36 coverage beyond the initial reference configurations.',
     items: [
