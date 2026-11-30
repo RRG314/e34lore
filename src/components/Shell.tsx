@@ -96,8 +96,8 @@ function Site({
           </DocumentLink>
         )}</nav>
         <nav id="main-navigation" aria-label="Main navigation" className={menu ? "main-nav open" : "main-nav"} onKeyDown={event=>{if(event.key==='Escape'){setMenu(false);event.currentTarget.querySelectorAll('details[open]').forEach(detail=>detail.removeAttribute('open'));if(menu)menuButton.current?.focus();}}}>
-          <DocumentLink series="e34" href="/vehicles" className={section==='vehicles'?'active':''} aria-current={section==='vehicles'?'page':undefined}>Vehicles</DocumentLink>
-          <DocumentLink href="/workshop" className={section==='workshop'?'active':''} aria-current={section==='workshop'?'page':undefined}>Workshop</DocumentLink>
+          <DocumentLink series="e34" href="/" className={platformHome&&!section?'active':''} aria-current={platformHome&&!section?'page':undefined}>Home</DocumentLink>
+          <DocumentLink href="/workshop?mode=explore" className={section==='workshop'?'active':''} aria-current={section==='workshop'?'page':undefined}>Workshop</DocumentLink>
           <details className="nav-group"><summary className={['parts','scanner','diagnostics'].includes(section)?'active':''}>Parts &amp; tools <ChevronRight size={13}/></summary><div className="nav-group-links">{partsNavigation.map(item=><DocumentLink key={item.href} href={item.href}><strong>{item.title}</strong><span>{item.description}</span></DocumentLink>)}</div></details>
           <a href={'/library?series='+series} className={['library','manual','electrical','repairs','guides','quick-reference','encyclopedia','resources'].includes(section)?'active':''}>Technical library</a>
           <DocumentLink href="/community" className={['community','garages','builds'].includes(section)?'active':''}>Community</DocumentLink>

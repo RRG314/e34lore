@@ -8,6 +8,7 @@ import { seriesDefinitions, seriesIds, type Series } from '../series/registry';
 import { seriesAvailable } from '../series/availability';
 import { modelChoices, photoReference, vehiclePhotos } from '../series/gallery';
 import { referencesForSeries } from '../digital-twin/public/load-reference';
+import {rememberReferenceChoice,useReferenceSelection} from '../vehicle/use-reference-selection';
 
 const WorkshopDemo = lazy(() => import('./WorkshopDemo').then(module => ({ default: module.WorkshopDemo })));
 const availableSeries = seriesIds.filter(seriesAvailable);
@@ -16,15 +17,15 @@ const availableModels = availableSeries.flatMap(series => referencesForSeries(se
 export function HeroCarousel({ allSeries = false }: { allSeries?: boolean }) {
     const context = useApp();
     const models = allSeries ? availableModels : availableModels.filter(model => model.series === context.series);
-    const initial = models.find(model => model.id === seriesDefinitions[context.series].reference) || models[0];
-    const [referenceId, setReferenceId] = useState<string | undefined>(initial?.id);
+    const resolution=useReferenceSelection();
+    const [choice, setChoice] = useState<{key:string;id:string}|null>(null);
     const [index, setIndex] = useState(0);
     const [paused, setPaused] = useState(false);
     const [hovered, setHovered] = useState(false);
     const [reduced, setReduced] = useState(true);
     const [hidden, setHidden] = useState(false);
     const stop = useCallback(() => setPaused(true), [setPaused]);
-    const selected = models.find(model => model.id === referenceId) || initial;
+    const selected = context.vehicleReady ? models.find(model=>model.id===(choice?.key===resolution.key?choice.id:resolution.selected?.id)) : undefined;
     const series = selected?.series || context.series;
     const photos = vehiclePhotos[series];
     const count = photos.length + 1;
@@ -55,12 +56,15 @@ export function HeroCarousel({ allSeries = false }: { allSeries?: boolean }) {
     function chooseSeries(next: Series) {
         stop();
         setIndex(0);
-        setReferenceId(models.find(model => model.id === seriesDefinitions[next].reference)?.id || models.find(model => model.series === next)?.id);
+        const reference=models.find(model => model.id === seriesDefinitions[next].reference)||models.find(model => model.series === next);
+        if(reference){setChoice({key:resolution.key,id:reference.id});rememberReferenceChoice(next,reference.id,next===context.series?context.vehicle:undefined);}
     }
     function chooseModel(id: string) {
         if (!models.some(model => model.id === id)) return;
         stop();
-        setReferenceId(id);
+        const next=models.find(model=>model.id===id)!;
+        setChoice({key:resolution.key,id});
+        rememberReferenceChoice(next.series,id,next.series===context.series?context.vehicle:undefined);
         setIndex(0);
     }
     function advance(direction: number) {
@@ -81,6 +85,7 @@ export function HeroCarousel({ allSeries = false }: { allSeries?: boolean }) {
             <div className="hero-gallery-choice">
                 <button aria-label="Previous interactive car" onClick={() => chooseModel(models[(modelIndex - 1 + models.length) % models.length].id)} disabled={models.length < 2}><ChevronLeft size={17}/></button>
                 <label><span>3D reference</span><select aria-label="Interactive car" value={selected?.id || ''} onChange={event => chooseModel(event.target.value)}>
+                    {!selected&&<option value="" disabled>{context.vehicleReady?'Choose a 3D reference':'Loading your vehicle…'}</option>}
                     {(allSeries ? availableSeries : [context.series]).map(id => <optgroup label={id.toUpperCase()} key={id}>
                         {modelChoices(id, referencesForSeries(id)).map(model => <option value={model.id} key={model.id} disabled={!model.available}>
                             {model.label}{!model.available ? ' · Coming soon' : ''}
@@ -96,7 +101,7 @@ export function HeroCarousel({ allSeries = false }: { allSeries?: boolean }) {
                 <div className="photo-top"><span>BMW {series.toUpperCase()}</span><span>{photo.bodyStyle.toUpperCase()}</span></div>
             </div> : selected ? <Suspense fallback={<div className="hero-demo-placeholder" role="status">Loading the interactive {series.toUpperCase()}…</div>}>
                 <WorkshopDemo key={selected.id} series={selected.series} referenceId={selected.id} onInteraction={stop}/>
-            </Suspense> : <div className="hero-demo-placeholder">3D model coming soon. Catalogs and manuals are available in the technical library.</div>}
+            </Suspense> : <div className="hero-demo-placeholder">{context.vehicleReady?'3D model coming soon for this configuration. Catalogs and manuals are available in the technical library.':'Loading your vehicle…'}</div>}
         </div>
         <div className="photo-bottom" aria-live={rotating ? 'off' : 'polite'}>
             {photo ? <>

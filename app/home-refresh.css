@@ -21,10 +21,10 @@
 @media(max-width:700px){.hero-demo-controls select{min-height:36px;max-width:6.25rem}}
 
 /* Shared platform navigation and entry pages. Vehicle tools retain their own layouts. */
-.site-header { display: grid; grid-template-columns: minmax(0,1fr) auto; height: auto; position: relative; gap: 0 28px; padding-block: 0; }
+.site-header { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); height: auto; position: relative; gap: 0 28px; padding-block: 0; }
 .generation-brands { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px 40px; padding: 14px 0; border-bottom: 1px solid var(--line); }
-.site-header > .main-nav { min-height: 62px; }
-.site-header > .header-actions { grid-column: 2; min-height: 62px; }
+.site-header > .main-nav { grid-column: 2; min-height: 62px; justify-content: center; }
+.site-header > .header-actions { grid-column: 3; min-height: 62px; justify-self: end; }
 .generation-brands a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px; min-height: 70px; padding: 6px 3px; font-size: 14px; font-weight: 650; white-space: nowrap; }
 .generation-brands a:hover, .generation-brands a[aria-current] { background: var(--paper); }
 .generation-brands a:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
@@ -191,7 +191,9 @@
 .chassis-identity { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; }
 .chassis-identity img { width: 100px; height: auto; }
 .chassis-identity strong { font-size: 18px; }
-@media(max-width:1000px) {
+@media(max-width:1100px) {
+  .site-header { grid-template-columns: minmax(0,1fr) auto; }
+  .site-header > .header-actions { grid-column: 2; }
   .main-nav { display: none; }
   .header-actions .mobile-menu { display: inline-flex; }
   .main-nav.open { display: flex; position: absolute; top: 100%; left: 0; right: 0; width: auto; height: auto; flex-direction: column; align-items: stretch; gap: 0; padding: 12px; z-index: 100; background: var(--white); border-bottom: 1px solid var(--line); }
