@@ -1,5 +1,5 @@
 import fs from 'node:fs/promises';
-import {statSync} from 'node:fs';
+import {spawn} from 'node:child_process';
 import path from 'node:path';
 import assert from 'node:assert/strict';
 import {pathToFileURL} from 'node:url';
@@ -58,13 +58,29 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(path.resolve(process.argv[1]
  console.log(`Moved ${count} private build indexes and ${maps} server source maps outside the upload tree; runtime bundles unchanged.`);
  console.log(`Archived ${browserAssets} unused server copies of browser workers; public worker URLs unchanged.`);
  if (e30ReleaseEnabled()) {
-   let bytes = statSync('.openai/hosting.json', {throwIfNoEntry: false})?.size ?? 0;
-   for (const directory of ['dist/client', 'dist/server']) {
-     for (const name of await assetFiles(directory)) bytes += (await fs.stat(path.join(directory, name))).size;
-   }
-   assert(bytes <= 244 * 1024 * 1024, 'Site assets exceed the deployment budget (12 MiB reserved for archive headers and metadata): ' + bytes + ' bytes.');
-   console.log('Site package expands to ' + bytes + ' bytes.');
+   const bytes = await checkDeploymentBudget(path.resolve('dist'));
+   console.log('Site archive expands to ' + bytes + ' bytes, including file headers; 64 KiB reserved for packaging metadata.');
  }
+}
+
+// Stream the same tar format used by Sites without writing another archive.
+// Long paths and filesystem metadata make a fixed per-file allowance unreliable.
+export async function checkDeploymentBudget(directory, limit = 256 * 1024 * 1024) {
+  const root = path.resolve(directory);
+  const bytes = await new Promise((resolve, reject) => {
+    const child = spawn(process.platform === 'win32' ? 'tar.exe' : 'tar',
+      ['-cf', '-', path.basename(root)], {
+        cwd: path.dirname(root), env: {...process.env, COPYFILE_DISABLE: '1'},
+        stdio: ['ignore', 'pipe', 'pipe'],
+      });
+    let size = 0, error = '';
+    child.stdout.on('data', chunk => { size += chunk.length; });
+    child.stderr.on('data', chunk => { error = (error + chunk.toString()).slice(-4000); });
+    child.on('error', reject);
+    child.on('close', code => code === 0 ? resolve(size) : reject(new Error('Cannot measure deployment archive: ' + error)));
+  });
+  assert(bytes + 64 * 1024 <= limit, 'Site archive exceeds the deployment limit including file headers and packaging metadata: ' + bytes + ' bytes.');
+  return bytes;
 }
 
 
