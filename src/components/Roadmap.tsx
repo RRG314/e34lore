@@ -1,12 +1,17 @@
-import { ArrowUpRight, ArrowDown, Wrench, BookOpen, Camera, CarFront, Users, Layers3, Compass, ShieldCheck } from 'lucide-react';
 import { DocumentLink } from './DocumentLink';
 import { PageIntro } from './common';
-import { roadmap } from '../data/roadmap';
-const icons:Record<string,typeof Wrench>={'e34-foundation':BookOpen,'your-vehicle':CarFront,'repair-workshop':Layers3,'owner-knowledge':Users,'component-identification':Camera,'e-generations':Compass,'support-email':ShieldCheck};
+import { roadmap, roadmapAreas } from '../data/roadmap';
 export function Roadmap(){
- return <div className="page roadmap-page"><PageIntro eyebrow="E34 LORE / THE ROAD AHEAD" title="Built around the cars. Kept by the community." description="A connected place to understand, maintain, repair, restore, modify and preserve BMW’s E-generation cars. We’re starting with the E34."/>
- <div className="roadmap-intro"><p>Good information should stay with the car. Our aim is to connect the reference, the part, the repair and the owner’s experience, so the next person has somewhere useful to start.</p><p>The E34 comes first. Wider coverage and new tools will grow from a reliable foundation, supported by source material and the people who know these cars.</p><a className="text-link" href="#e34-foundation">Follow the milestones <ArrowDown size={15}/></a></div>
- <nav className="roadmap-key" aria-label="Roadmap status meanings"><span><b>Available</b> — use the current feature</span><span><b>Coming soon</b> — not open for public use</span><span><b>Long-term goal</b> — a broader direction</span></nav>
- <ol className="roadmap-timeline">{roadmap.map((phase)=>{const Icon=icons[phase.id]||Wrench;return <li id={phase.id} key={phase.id}><div className="roadmap-marker" aria-hidden="true">{phase.phase}</div><article><div className="roadmap-phase-heading"><Icon size={22} aria-hidden="true"/><span className="eyebrow">PHASE {phase.phase}</span><span className={'roadmap-status status-'+phase.status.toLowerCase().replaceAll(' ','-')}>{phase.status}</span></div><h2>{phase.title}</h2><p className="roadmap-description">{phase.intro}</p><ul>{phase.items.map(item=><li key={item}>{item}</li>)}</ul>{'note' in phase&&<p className="roadmap-note">{phase.note}</p>}{'href' in phase&&<DocumentLink className="text-link" href={phase.href}>{phase.link}<ArrowUpRight size={15}/></DocumentLink>}</article></li>;})}</ol>
- <section className="roadmap-ongoing" aria-labelledby="ongoing-roadmap"><ShieldCheck size={24} aria-hidden="true"/><div><span className="eyebrow">ONGOING</span><h2 id="ongoing-roadmap">Preservation takes care.</h2><p>Technical accuracy, security, accessibility, mobile access and historical references need continuing attention. We’ll keep improving them as the collection grows.</p></div></section><div className="roadmap-closing"><p>Available links open the current feature. Coming-soon tools stay off the public site until they have been tested. Scope and priorities can change; no release dates are promised.</p><DocumentLink href="/support">Suggest an improvement <ArrowUpRight size={14}/></DocumentLink><DocumentLink href="/resources#evidence">See current sources and coverage <ArrowUpRight size={14}/></DocumentLink></div></div>;
+  return <div className="page roadmap-page platform-roadmap">
+    <PageIntro eyebrow="E34 LORE / DEVELOPMENT" title="Development & coverage." description="What you can use today, what is being improved and where information is still missing."/>
+    <nav className="roadmap-sections" aria-label="Development sections">{roadmapAreas.map(area=><a key={area.id} href={'#'+area.id}>{area.title}</a>)}</nav>
+    {roadmapAreas.map(area=><section key={area.id} id={area.id} className="roadmap-area" aria-labelledby={'roadmap-'+area.id}>
+      <div className="section-heading"><div><h2 id={'roadmap-'+area.id}>{area.title}</h2><p>{area.description}</p></div></div>
+      <div className="roadmap-entries">{roadmap.filter(item=>item.area===area.id).map(item=><article key={item.id} id={item.id}>
+        <div><span className="roadmap-state">{item.status}</span><h3>{item.title}</h3><p>{item.intro}</p></div>
+        <div><ul>{item.items.map(text=><li key={text}>{text}</li>)}</ul>{'note' in item&&<p className="roadmap-note">{item.note}</p>}{'href' in item&&<DocumentLink className="text-link" href={item.href}>{item.link}</DocumentLink>}</div>
+      </article>)}</div>
+    </section>)}
+    <p className="roadmap-closing">Priorities can change. Planned features have no release dates. <DocumentLink href="/support">Suggest an improvement</DocumentLink>.</p>
+  </div>;
 }

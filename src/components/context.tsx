@@ -12,30 +12,46 @@ import {
   initialAccountSnapshot,
   observeAccountSession,
 } from "../lib/auth-session";
-import { defaultSeries, seriesDefaultVehicle, type Series } from "../series/registry";
-export function AppProvider({ children, series = defaultSeries, seriesEnabled = false }: { children: ReactNode; series?: Series; seriesEnabled?: boolean }) {
-  const [vehicle, setV] = useState<Vehicle>(() => seriesDefaultVehicle(series)),
+import { defaultSeries, isSeries, seriesDefaultVehicle, seriesDefinitions, type Series } from "../series/registry";
+import { seriesAvailable } from '../series/availability';
+export function AppProvider({ children, series: routeSeries, seriesEnabled = false }: { children: ReactNode; series?: Series; seriesEnabled?: boolean }) {
+  const [rememberedSeries, setRememberedSeries] = useState<Series>(defaultSeries);
+  const series = routeSeries ?? rememberedSeries;
+  const [selection, setSelection] = useState(() => ({series, vehicle: seriesDefaultVehicle(series)})),
     [account, setAccount] = useState(initialAccountSnapshot),
     [message, setMessage] = useState(""),
-    [vehicleReady,setVehicleReady]=useState(false);
+    [restoredSeries,setRestoredSeries]=useState<Series | null>(null);
+  const vehicle = selection.series === series ? selection.vehicle : seriesDefaultVehicle(series);
+  const vehicleReady = restoredSeries === series;
   const { user, authReady, authError, authRevision } = account;
   useEffect(() => {
     return observeAccountSession(db.auth, setAccount);
   }, []);
+  useEffect(() => {
+    try {
+      if (routeSeries) localStorage.setItem('e34lore.series.v1', routeSeries);
+      else {
+        const saved = localStorage.getItem('e34lore.series.v1');
+        // eslint-disable-next-line react-hooks/set-state-in-effect -- Restore the device preference after SSR.
+        if (isSeries(saved) && seriesAvailable(saved)) setRememberedSeries(saved);
+      }
+    } catch { /* Browsing still works when device storage is unavailable. */ }
+  }, [routeSeries]);
   // Restore the existing device preference after SSR.
   useEffect(() => {
     try {
       const saved = JSON.parse(
         localStorage.getItem(series + ".vehicle.v1") || "null",
       );
-      if (saved && typeof saved.model === "string")
-        // eslint-disable-next-line react-hooks/set-state-in-effect -- Hydrate the sanitized external localStorage preference.
-        setV(sanitizeVehicle(saved));
-    } catch {} finally {setVehicleReady(true);}
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- Restore this chassis' own preference after SSR.
+      setSelection({series, vehicle: saved && typeof saved.model === 'string' &&
+        (!saved.model || seriesDefinitions[series].models.some(model => model.id === saved.model))
+        ? sanitizeVehicle(saved) : seriesDefaultVehicle(series)});
+    } catch {setSelection({series, vehicle: seriesDefaultVehicle(series)});} finally {setRestoredSeries(series);}
   }, [series]);
   const setVehicle = useCallback((v: Vehicle) => {
     const clean = sanitizeVehicle(v);
-    setV(clean);
+    setSelection({series, vehicle: clean});
     rememberVehicle(series, clean);
   }, [series]);
   const toast = useCallback((s: string) => setMessage(s), []);

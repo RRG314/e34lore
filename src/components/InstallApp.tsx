@@ -49,7 +49,7 @@ export function InstallApp(){
       <PageIntro
         eyebrow="E34 LORE / ON YOUR PHONE"
         title="E34 Lore on your phone."
-        description="Open E34 Lore and E30 Lore from your home screen. Your account, private vehicle records and community are the same across the app and website."
+        description="Open the Workshop and references from your home screen. Your account, private vehicle records and community are the same across all supported vehicles in the app and website."
       />
       <div className="install-app-layout">
         <section>

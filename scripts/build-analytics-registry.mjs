@@ -26,6 +26,9 @@ const rows = [];
 const add = (id, path, title, kind) => rows.push({ id, path, title, kind });
 for (const [path, title] of [
   ["/", "Home"],
+  ["/e34", "E34 home"],
+  ["/vehicles", "Vehicle directory"],
+  ["/library", "Technical library"],
   ["/search", "Site search"],
   ["/repairs", "Walkthroughs"],
   ["/parts/catalog", "OEM catalog"],
@@ -64,8 +67,10 @@ for (const [section, title] of [
   ["/resources", "Resources"],
   ["/search", "Site search"],
 ]) {
-  const path = "/e30" + section;
-  add(path, path, "E30 " + title, "page");
+  for (const chassis of ['e30','e36']) {
+    const path = '/' + chassis + section;
+    add(path, path, chassis.toUpperCase() + ' ' + title, 'page');
+  }
 }
 for (const x of manualGuides)
   add("/guides/" + x.slug, "/guides/" + x.slug, x.title, "guide");

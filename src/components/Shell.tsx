@@ -1,10 +1,10 @@
 "use client";
-import { lazy, Suspense, useState } from "react";
+import { lazy, Suspense, useRef, useState } from "react";
 import { Search, ArrowUpRight, Menu, X, UserRound, ChevronRight, ScanLine } from "lucide-react";
 import { previewFeatures } from "../release/features";
 import { demoAssets, demoBackend } from "../lib/backend";
-import { defaultSeries, seriesDefinitions, seriesHref, seriesIds, type Series } from "../series/registry";
-import { vehicleSeriesEnabled, e36Enabled } from "../series/availability";
+import { seriesHref, type Series } from "../series/registry";
+import { vehicleSeriesEnabled } from "../series/availability";
 import { OemNavigation } from "./OemNavigation";
 import { AppProvider, useApp } from "./context";
 import { useOwnedCars } from "../vehicle/use-owned-cars";
@@ -41,6 +41,8 @@ const VehicleConfiguration=lazy(()=>import('../vehicle/VehicleConfiguration').th
 const VinRegistry=lazy(()=>import('../vehicle/VinRegistry').then(m=>({default:m.VinRegistry})));
 import { UsageAnalytics } from "./UsageAnalytics";
 import { Home } from "./Home";
+import { PlatformHome, VehicleDirectory, TechnicalLibrary } from "./PlatformPages";
+import { partsNavigation } from "../domain/navigation";
 import { ReferencePage, RepairPage, GuidePage, ResourcesPage, ArticlePage, ModelPage, SearchPage } from "./Reference";
 import { PartsPage } from "./Parts";
 const CatalogBrowser=lazy(()=>import("./CatalogBrowser").then(m=>({default:m.CatalogBrowser})));
@@ -55,31 +57,25 @@ import { CommunityPolicies, CommunitySettings, CommunityAdministration } from ".
 import { GaragePage, AccountPage, AdminPage } from "./Owner";
 import { DiagnosticPage } from "./Diagnostics";
 
-const links = [
-  ["Workshop", "/workshop"],
-  ["Quick reference", "/quick-reference"],
-  ...(previewFeatures.scanner ? [["Part Scanner", "/scanner"]] : []),
-  ["OEM reference", "/parts/catalog"],
-  ["Wiring & Electrical", "/electrical"],
-  ["Community", "/community"],
-];
 function Site({
   path,
   query,
+  platformHome,
 }: {
+  platformHome: boolean;
   path: string[];
   query: Record<string, string | undefined>;
 }) {
   const [menu, setMenu] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
   const { user, authRevision, series } = useApp();
-  const brand = seriesDefinitions[series];
   const owned = useOwnedCars();
   const accountKey = user?.id || "signed-out";
   const staffSessionKey = accountKey + ":" + authRevision;
   const section = path[0] || "";
-  const publicPath=section === "garage" ? "/"+path.join("/") : seriesHref("/"+path.join("/"), series);
+  const globalSection = (platformHome && !section) || ["vehicles", "library", "roadmap", "support", "terms", "privacy", "copyright", "app", "manage", "account", "garage", "community", "builds", "garages"].includes(section);
+  const publicPath=globalSection ? "/"+path.join("/") : seriesHref("/"+path.join("/"), series);
   const advertisements=usePublicAdvertising(publicPath);
-  const sharedSection = ["community", "garages", "builds", "garage", "account"].includes(section);
   return (
     <>
       <AppRegistration />
@@ -87,41 +83,21 @@ function Site({
         Skip to content
       </DocumentLink>
       <div className="masthead">
-        <span>{sharedSection && vehicleSeriesEnabled ? "BMW TECHNICAL COMMUNITY" : "BMW " + series.toUpperCase() + " TECHNICAL REFERENCE"}</span>
+        <span>{globalSection ? "BMW WORKSHOP & TECHNICAL REFERENCE" : "BMW " + series.toUpperCase() + " TECHNICAL REFERENCE"}</span>
         <DocumentLink href="/manual">
           Service manual
           <ArrowUpRight size={12} />
         </DocumentLink>
       </div>
       <header className="site-header">
-        {vehicleSeriesEnabled ? <nav className="generation-brands" aria-label="BMW series">
-          {seriesIds.filter(id => id !== 'e36' || e36Enabled).map(id => <a key={id} href={seriesHref("/", id)} aria-current={series === id ? "location" : undefined}>
-            <img src={seriesDefinitions[id].grille} alt="" width={96} height={22}/>{seriesDefinitions[id].name}
-          </a>)}
-        </nav> : <DocumentLink className="brand" href="/" aria-label="E34 Lore home">
-          <img className="grille-brand-mark" src="/brand/e34-grille.svg" alt="" width={96} height={28}/>
-          <span className="brand-type">
-            E34 LORE<small>REFERENCE · COMMUNITY</small>
-          </span>
-        </DocumentLink>}
-        <nav
-          aria-label="Main navigation"
-          className={menu ? "main-nav open" : "main-nav"}
-        >
-          {links.map(([text, href]) => {
-            const active=(href==="/parts/catalog"?section==="parts":section===href.split("/")[1]) ||
-              (href==="/community"&&["garages","builds"].includes(section));
-            return (
-            <DocumentLink
-              key={href}
-              className={active ? "active" : ""}
-              aria-current={active ? "page" : undefined}
-              href={href}
-            >
-              {text}
-            </DocumentLink>
-            );
-          })}
+        <DocumentLink series="e34" className="brand" href="/" aria-label="E34 Lore home"><img className="grille-brand-mark" src="/brand/e34-grille.svg" alt="" width={96} height={28}/><span className="brand-type">E34 LORE<small>BMW WORKSHOP &amp; REFERENCE</small></span></DocumentLink>
+        <nav id="main-navigation" aria-label="Main navigation" className={menu ? "main-nav open" : "main-nav"} onKeyDown={event=>{if(event.key==='Escape'){setMenu(false);event.currentTarget.querySelectorAll('details[open]').forEach(detail=>detail.removeAttribute('open'));if(menu)menuButton.current?.focus();}}}>
+          <DocumentLink series="e34" href="/vehicles" className={section==='vehicles'?'active':''} aria-current={section==='vehicles'?'page':undefined}>Vehicles</DocumentLink>
+          <DocumentLink href="/workshop" className={section==='workshop'?'active':''} aria-current={section==='workshop'?'page':undefined}>Workshop</DocumentLink>
+          <details className="nav-group"><summary className={['parts','scanner','diagnostics'].includes(section)?'active':''}>Parts &amp; tools <ChevronRight size={13}/></summary><div className="nav-group-links">{partsNavigation.map(item=><DocumentLink key={item.href} href={item.href}><strong>{item.title}</strong><span>{item.description}</span></DocumentLink>)}</div></details>
+          <a href={'/library?series='+series} className={['library','manual','electrical','repairs','guides','quick-reference','encyclopedia','resources'].includes(section)?'active':''}>Technical library</a>
+          <DocumentLink href="/community" className={['community','garages','builds'].includes(section)?'active':''}>Community</DocumentLink>
+          <DocumentLink series="e34" href="/roadmap" className={section==='roadmap'?'active':''}>Development</DocumentLink>
           <DocumentLink className="narrow-garage-link" href="/garage">
             My garage
           </DocumentLink>
@@ -130,8 +106,9 @@ function Site({
           {previewFeatures.scanner&&<DocumentLink className="icon-button mobile-scanner" aria-label="Part Scanner" title="Part Scanner" href="/scanner"><ScanLine size={21}/></DocumentLink>}
           <DocumentLink
             className="icon-button global-search"
+            series={globalSection?'e34':series}
             aria-label="Search the site"
-            href="/search"
+            href={globalSection ? "/search?scope=all" : "/search"}
           >
             <Search size={20} />
           </DocumentLink>
@@ -149,7 +126,9 @@ function Site({
           <button
             className="icon-button mobile-menu"
             aria-label="Toggle navigation"
+            ref={menuButton}
             aria-expanded={menu}
+            aria-controls="main-navigation"
             onClick={() => setMenu(!menu)}
           >
             {menu ? <X /> : <Menu />}
@@ -159,10 +138,10 @@ function Site({
       {demoAssets && <p className="context-bar demo-notice">
         Demo · Sample models and parts. {demoBackend && "Sign-in and saving require a local database."}
       </p>}
-      {!sharedSection&&<div className="context-bar">
+      {<div className="context-bar platform-context">
         <VehiclePicker />
         <DocumentLink href="/resources">
-          Source library
+          Sources &amp; coverage
           <ArrowUpRight size={14} />
         </DocumentLink>
       </div>}
@@ -171,7 +150,11 @@ function Site({
         {section === "parts" && <OemNavigation section={path[1]} series={series}/>}
         <AdvertisingSlot ads={advertisements} placement="public_top" path={publicPath}/>
         {section === "" ? (
-          <Home />
+          platformHome ? <PlatformHome /> : <Home />
+        ) : section === "vehicles" ? (
+          <VehicleDirectory />
+        ) : section === "library" ? (
+          <TechnicalLibrary />
         ) : section === "scanner" && previewFeatures.scanner ? (<Suspense fallback={<p className="page">Loading component identification…</p>}>{path[1]==="credits"?<ScannerCredits/>:<Scanner key={accountKey} initialComponent={requestedComponent(query)}/>}</Suspense>
         ) : section === "garage" && path[1]==="vins" ? (<Suspense fallback={<p className="page">Loading your VIN registry…</p>}><VinRegistry key={accountKey} initialCar={query.vehicle}/></Suspense>
         ) : section === "garage" && path[1]==="configuration" && previewFeatures.vehicleConfiguration ? (<Suspense fallback={<p className="page">Loading your vehicle configuration…</p>}><VehicleConfiguration key={accountKey + ":" + owned.activeId}/></Suspense>
@@ -264,7 +247,7 @@ function Site({
         ) : section === "partnerships" ? (
           <PartnershipPolicy/>
         ) : section === "search" ? (
-          <SearchPage initialQuery={query.q} />
+          <SearchPage initialQuery={query.q} universal={query.scope==='all'} />
         ) : (
           <div className="page">
             <h1>Page not found.</h1>
@@ -279,13 +262,13 @@ function Site({
       <Analytics path={publicPath} privateView={!!query.configuration_revision||path[1]==="repair"}/>
       <footer>
         <div className="footer-main">
-          <DocumentLink className="footer-brand" href="/">
-            <img src={brand.grille} alt="" width={104} height={30}/><span>{brand.name.toUpperCase()}</span>
+          <DocumentLink series="e34" className="footer-brand" href="/">
+            <img src="/brand/e34-grille.svg" alt="" width={104} height={30}/><span>E34 LORE</span>
           </DocumentLink>
           <p>
-            Independent service reference.
+            Independent BMW reference.
             <br />
-            {brand.designation} {series.toUpperCase()}.
+            Workshop, parts and owner records.
           </p>
           <DocumentLink href={series === "e30" ? "/community/new?series=e30" : "/community/new"}>
             Add your experience
@@ -297,8 +280,8 @@ function Site({
             An independent enthusiast project. Not affiliated with BMW AG.
           </span>
           <nav className="footer-links" aria-label="Site information">
-            <div><span>Reference</span><DocumentLink href="/manual">Mobile manual</DocumentLink><DocumentLink href="/quick-reference">Quick reference</DocumentLink><DocumentLink href="/resources#evidence">Evidence & coverage</DocumentLink><DocumentLink href="/resources#credits">Credits</DocumentLink></div>
-            <div><span>Community & help</span><DocumentLink href="/community/specialists">BMW specialists</DocumentLink><DocumentLink href="/community/policies">Community guidelines</DocumentLink><DocumentLink href="/support">Contact & account help</DocumentLink><DocumentLink href="/app">Install E34 Lore</DocumentLink><DocumentLink href="/roadmap">Roadmap & coming soon</DocumentLink></div>
+            <div><span>Reference</span><DocumentLink href="/manual">Mobile manual</DocumentLink><DocumentLink href="/quick-reference">Quick reference</DocumentLink><DocumentLink href="/resources#evidence">Evidence & coverage</DocumentLink><DocumentLink href={series==='e34'?'/resources#credits':'/copyright'}>Credits</DocumentLink></div>
+            <div><span>Community & help</span><DocumentLink href="/community/specialists">BMW specialists</DocumentLink><DocumentLink href="/community/policies">Community guidelines</DocumentLink><DocumentLink href="/support">Contact & account help</DocumentLink><DocumentLink href="/app">Install E34 Lore</DocumentLink><DocumentLink href="/roadmap">Development & coverage</DocumentLink></div>
             <div><span>Site policies</span><DocumentLink href="/terms">Terms of use</DocumentLink><DocumentLink href="/privacy">Privacy & choices</DocumentLink><DocumentLink href="/copyright">Copyright & permissions</DocumentLink><DocumentLink href="/partnerships">Retailer links & ads</DocumentLink></div>
           </nav>
           <span className="footer-copyright">© 2026 E34 Lore, operating as E34 Lore. Eligible original work; contributor and third-party rights remain with their owners.</span>
@@ -310,15 +293,17 @@ function Site({
 export function Shell({
   path = [],
   query = {},
-  series = defaultSeries,
+  series,
+  platformHome = false,
 }: {
+  platformHome?: boolean;
   series?: Series;
   path?: string[];
   query?: Record<string, string | undefined>;
 }) {
   return (
     <AppProvider series={series} seriesEnabled={vehicleSeriesEnabled}>
-      <Site path={path} query={query} />
+      <Site path={path} query={query} platformHome={platformHome} />
     </AppProvider>
   );
 }

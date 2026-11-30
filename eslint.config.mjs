@@ -13,6 +13,7 @@ const eslintConfig = defineConfig([
     "outputs/**",
     "public/scanner-runtime/**", // Reproduced, checksum-verified third-party runtime assets.
     "work/**",
+    "private/**", // Untracked asset packs and review artifacts, checked by the asset boundary tools.
   ]),
 ]);
 

@@ -362,7 +362,7 @@ export function AccountPage() {
         </div>
         <p className="small muted">
           <DocumentLink href="/support?category=account">Trouble signing in? Contact support</DocumentLink>
-          <br/><DocumentLink href="/resources#privacy">How your information is handled</DocumentLink>.
+          <br/><DocumentLink href="/privacy">How your information is handled</DocumentLink>.
         </p>
       </div>
     </div>
@@ -563,6 +563,7 @@ function AccountGarage() {
       <PageIntro
         eyebrow="YOUR ACCOUNT"
         title="My Garage"
+        share={false}
         description="Your cars, service records and saved references."
       >
         <div className="inline-tags">

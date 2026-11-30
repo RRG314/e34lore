@@ -15,7 +15,8 @@ import { catalogSearchQuery } from "../domain/catalog";
 import { ShareControls } from "./ShareControls";
 import { e30ManualSources, e30CatalogArchive } from "../series/e30-manual";
 import e30Evidence from "../../data/series/e30-evidence.json";
-import { modelKey, seriesDefinitions, seriesHref } from "../series/registry";
+import { modelKey, seriesDefinitions, seriesHref, seriesHomeHref, seriesIds } from "../series/registry";
+import { seriesAvailable } from "../series/availability";
 import { ServiceSourceIndex } from "./ServiceSourceIndex";
 import {e36Sources} from "../series/e36-manual";
 import { guidesForSeries, repairTopicsFor } from "../repair/library";
@@ -956,34 +957,49 @@ const referenceSearchRecords: SearchRecord[] = [
     href: "/models/" + m.id,
   })),
 ];
-export function SearchPage({ initialQuery = "" }: { initialQuery?: string }) {
+export function SearchPage({ initialQuery = "", universal = false }: { initialQuery?: string; universal?: boolean }) {
   const [q,setQ]=useState(initialQuery),[type,setType]=useState('All');
   const {vehicle,user,authRevision,series}=useApp(),vehicleCatalog=useVehicleCatalog(),observation=useRef<{key:string;id:string}|null>(null);
   const safe=q.trim().slice(0,200),communityQuery=q.replace(/[^a-zA-Z0-9 ]/g,'').slice(0,80).trim(),scope=user?.id+':'+authRevision;
-  const sourceError=series==="e34"&&vehicle.model&&vehicleCatalog.ready&&!vehicleCatalog.context?(vehicleCatalog.error||(vehicleCatalog.ambiguous?'More than one source catalog could apply. Choose a source in the parts catalog.':'No source catalog matches this vehicle yet. Choose a source in the parts catalog.')):'';
-  const threadResource=useKeyedResource<SearchRecord[]>(JSON.stringify([scope,communityQuery]),async signal=>{
-    const r=await db.rpc('browse_community',{search_query:getSearchTerms(communityQuery).join(' OR '),page_size:30}).select('id,title,body').abortSignal(signal);
+  const sourceError=!universal&&series==="e34"&&vehicle.model&&vehicleCatalog.ready&&!vehicleCatalog.context?(vehicleCatalog.error||(vehicleCatalog.ambiguous?'More than one source catalog could apply. Choose a source in the parts catalog.':'No source catalog matches this vehicle yet. Choose a source in the parts catalog.')):'';
+  const threadResource=useKeyedResource<SearchRecord[]>(JSON.stringify([scope,universal,series,communityQuery]),async signal=>{
+    const r=await db.rpc('browse_series_community',{search_query:getSearchTerms(communityQuery).join(' OR '),series_filter:universal?null:series,page_size:30}).select('id,title,body').abortSignal(signal);
     if(r.error)throw r.error;return (Array.isArray(r.data)?r.data:[]).map((t:{id:string;title:string;body:string})=>({id:t.id,title:t.title,summary:t.body.slice(0,200),kind:'Discussion' as const,href:'/community/'+t.id}));
   },{enabled:communityQuery.length>=2,delayMs:250,failureMessage:'Discussion search could not load.'});
-  const catalogResource=useKeyedResource<SearchRecord[]>(JSON.stringify([series,safe,vehicle.model,vehicleCatalog.context?.id]),async signal=>{
+  const catalogResource=useKeyedResource<SearchRecord[]>(JSON.stringify([universal,series,safe,vehicle.model,vehicleCatalog.context?.id]),async signal=>{
+    if(universal){
+      const groups=await Promise.all(seriesIds.filter(seriesAvailable).map(async chassis=>{
+        const result=await db.rpc('catalog_find_series_parts',{search_query:catalogSearchQuery(safe),series_filter:chassis,context_preference:null,max_results:20}).abortSignal(signal);
+        if(result.error)throw result.error;
+        const seen=new Set<string>();
+        return catalogOrderingRows((result.data||[]) as CatalogIdentityHit[]).filter(hit=>{if(seen.has(hit.part_id))return false;seen.add(hit.part_id);return true;}).map(hit=>({id:chassis+':'+hit.part_id,title:hit.name,number:hit.number_normalized,summary:chassis.toUpperCase()+' · '+(hit.position_id?hit.context_name+' · '+hit.assembly_title+' · position '+hit.reference:'Source-listed number; check ordering evidence'),kind:'Part' as const,href:seriesHref(catalogIdentityHref(hit),chassis)}));
+      }));
+      return groups.flat();
+    }
     const request=series!=="e34"?db.rpc("catalog_find_series_parts",{search_query:catalogSearchQuery(safe),series_filter:series,context_preference:vehicleCatalog.context?.id||null,max_results:60}):vehicle.model?db.rpc('catalog_find_parts',{search_query:catalogSearchQuery(safe),context_filter:vehicleCatalog.context!.id,max_results:60}):db.rpc('catalog_search_parts',{search_query:catalogSearchQuery(safe),max_results:60});
     const r=await request.abortSignal(signal);if(r.error)throw r.error;const seen=new Set<string>();
     return catalogOrderingRows((r.data||[])as CatalogIdentityHit[]).filter(p=>{if(seen.has(p.part_id))return false;seen.add(p.part_id);return true;}).map(p=>({id:p.part_id,title:p.name,number:p.number_normalized,summary:p.position_id?p.context_name+' · '+p.assembly_title+' · position '+p.reference:series!=='e34'?'Source-listed replacement number':'BMW number recorded · ordering position under review',kind:'Part' as const,href:catalogIdentityHref(p)}));
-  },{enabled:safe.length>=2&&vehicleCatalog.ready&&!sourceError,delayMs:250,failureMessage:'Catalog search is unavailable. You can still browse the parts catalog.'});
+  },{enabled:safe.length>=2&&(universal||vehicleCatalog.ready&&!sourceError),delayMs:250,failureMessage:'Catalog search is unavailable. You can still browse the parts catalog.'});
   const garageResource=useKeyedResource<SearchRecord[]>(JSON.stringify([scope,safe]),async signal=>{
     const r=await db.rpc('browse_garage_entries',{search_query:safe.slice(0,300),page_size:12}).abortSignal(signal);
     if(r.error)throw r.error;return (r.data||[]).map((g:{id:string;user_id:string;title:string;story:string})=>({id:'garage:'+g.id,title:g.title,summary:g.story.slice(0,200),kind:'Garage' as const,href:'/garages/'+g.user_id+'/'+g.id}));
   },{enabled:safe.length>=2,delayMs:250,failureMessage:'Garage search could not load.'});
   const threads=threadResource.data||[],catalogResults=catalogResource.data||[],garageResults=garageResource.data||[],remoteError=sourceError||catalogResource.error||threadResource.error||garageResource.error;
   const catalogDone=catalogResource.data?q+'|'+(vehicleCatalog.context?.id||''):'',communityDone=threadResource.data?q:'',garageDone=garageResource.data?q:'';
+  const platformRecords: SearchRecord[] = seriesIds.filter(seriesAvailable).flatMap(chassis=>[
+    {id:'chassis:'+chassis,title:seriesDefinitions[chassis].designation+' '+chassis.toUpperCase(),summary:seriesDefinitions[chassis].summary,kind:'Model',href:seriesHomeHref(chassis)},
+    ...repairTopicsFor(chassis).map(job=>({id:chassis+':job:'+job.id,title:job.title,summary:chassis.toUpperCase()+' · '+job.engines.join(' / '),kind:'Manual job',href:seriesHref('/repairs/'+job.id,chassis)})),
+    ...guidesForSeries(chassis).map(guide=>({id:chassis+':guide:'+guide.slug,title:guide.title,summary:chassis.toUpperCase()+' · '+guide.summary,kind:'Guide',href:seriesHref('/guides/'+guide.slug,chassis)})),
+    ...seriesDefinitions[chassis].models.map(model=>({id:chassis+':model:'+model.id,title:chassis.toUpperCase()+' '+model.label,summary:model.engines.join(' / '),kind:'Model',href:seriesHref('/models/'+encodeURIComponent(model.id),chassis)})),
+  ]);
   const otherResults = [
-    ...(series !== "e34" ? catalogResults : []),
+    ...(universal || series !== "e34" ? catalogResults : []),
     ...searchRecords(
       [
-        ...(series !== "e34" ? repairTopicsFor(series).map(job => ({id:job.id,title:job.title,summary:job.engines.join(" / "),kind:"Manual job" as const,href:"/repairs/"+job.id})) : referenceSearchRecords).filter(
+        ...(universal ? [...referenceSearchRecords.filter(item=>!['Part','Model','Guide','Manual job'].includes(item.kind)),...platformRecords] : series !== "e34" ? repairTopicsFor(series).map(job => ({id:job.id,title:job.title,summary:job.engines.join(" / "),kind:"Manual job" as const,href:"/repairs/"+job.id})) : referenceSearchRecords).filter(
           (r) => !(vehicle.model&&r.kind==="Part")&&!catalogResults.some((p) => p.id === r.id),
         ),
-        ...(series === "e34" ? catalogResults : []),
+        ...(!universal && series === "e34" ? catalogResults : []),
         ...threads,
         ...garageResults,
         ...editorials.map((e) => ({
@@ -995,10 +1011,10 @@ export function SearchPage({ initialQuery = "" }: { initialQuery?: string }) {
         })),
       ],
       q,
-      vehicle.engine,
+      universal?"":vehicle.engine,
     ),
   ];
-  const repairMatches = series === "e34" ? searchRepairReferences(q, vehicle.engine) : [];
+  const repairMatches = universal || series === "e34" ? searchRepairReferences(q, universal?"":vehicle.engine) : [];
   const diagnosticResults = repairMatches.filter((r) => r.kind === "Diagnostic");
   const guides = repairMatches.filter((r) => r.kind === "Guide");
   const sources = repairMatches.filter((r) => r.kind === "Source");
@@ -1007,11 +1023,13 @@ export function SearchPage({ initialQuery = "" }: { initialQuery?: string }) {
   const wiringResults:SearchRecord[] = /\b(?:wiring|electrical|schematic(?:s)?|pinout(?:s)?)\b/i.test(safe)
     ? [{id:'wiring-reference',title:'Wiring & Electrical',summary:'BMW circuit diagrams, connector views and wiring manuals.',kind:'Source',href:'/electrical'}]
     : [];
+  const seenResults = new Set<string>();
+  const searching=catalogResource.loading||threadResource.loading||garageResource.loading;
   const results = (
     q.trim() && !exactOemQuery
-      ? [...wiringResults, ...(series==="e36"?[]:quickReferenceSearch(q, series === "e30" ? e30FuseReference(vehicle) : e34FuseReference(vehicle.year,vehicle.model))), ...diagnosticResults, ...guides, ...manualJobResults, ...sources, ...otherResults]
+      ? [...wiringResults, ...(universal||series==="e36"?[]:quickReferenceSearch(q, series === "e30" ? e30FuseReference(vehicle) : e34FuseReference(vehicle.year,vehicle.model))), ...diagnosticResults, ...guides, ...manualJobResults, ...sources, ...otherResults]
       : [...otherResults, ...guides, ...sources]
-  ).filter((r) => type === "All" || r.kind === type);
+  ).filter(r=>{const key=r.kind+':'+r.href;if(seenResults.has(key))return false;seenResults.add(key);return type==='All'||r.kind===type;});
   const outcomeKey=q+'|'+(vehicleCatalog.context?.id||'')+'|'+type;
   useEffect(()=>{if(q.trim().length<2||remoteError||catalogDone!==q+'|'+(vehicleCatalog.context?.id||'')||communityDone!==q||garageDone!==q||observation.current?.key===outcomeKey)return;
     const id=crypto.randomUUID();observation.current={key:outcomeKey,id};track('search','/search',{search_id:id,topic:normalizeSearch(q),results:Math.min(10000,results.length),...(vehicle.model?{model:vehicle.model}:{})});
@@ -1019,21 +1037,21 @@ export function SearchPage({ initialQuery = "" }: { initialQuery?: string }) {
   return (
     <div className="page search-page">
       <PageIntro
-        eyebrow={series.toUpperCase() + " SEARCH"}
-        title={"Search " + series.toUpperCase() + " reference."}
+        eyebrow={universal ? "E34 LORE / SEARCH" : series.toUpperCase() + " SEARCH"}
+        title={universal ? "Search all references." : "Search " + series.toUpperCase() + " reference."}
         description="Search symptoms, OEM numbers, fluid capacities, fuses and community discussions."
       />
       <form
         className="search-form"
         onSubmit={(e) => {
           e.preventDefault();
-          history.replaceState(null, "", seriesHref("/search?q=" + encodeURIComponent(q), series));
+          history.replaceState(null, "", universal?"/search?scope=all&q="+encodeURIComponent(q):seriesHref("/search?q=" + encodeURIComponent(q), series));
         }}
       >
         <Search size={23} />
         <input
           autoFocus
-          aria-label={"Search " + series.toUpperCase() + " knowledge"}
+          aria-label={universal?"Search all vehicles and references":"Search " + series.toUpperCase() + " knowledge"}
           placeholder="Part number, component, symptom or model"
           value={q}
           onChange={(e) => setQ(e.target.value)}
@@ -1043,7 +1061,8 @@ export function SearchPage({ initialQuery = "" }: { initialQuery?: string }) {
           <ArrowRight size={17} />
         </button>
       </form>
-      {series==="e34"&&vehicle.model&&<p className="search-vehicle-scope">Parts search: {vehicleCatalog.context?.name||'your selected '+vehicle.model}. Production and equipment conditions still apply. <DocumentLink href="/parts/interchange">Interchange & replacements ↗</DocumentLink></p>}
+      <nav className="search-scopes" aria-label="Search vehicle scope"><a href={'/search?scope=all&q='+encodeURIComponent(q)} aria-current={universal?'page':undefined}>All vehicles</a>{seriesIds.filter(seriesAvailable).map(id=><a key={id} href={seriesHref('/search?q='+encodeURIComponent(q),id)} aria-current={!universal&&series===id?'page':undefined}>{id.toUpperCase()}</a>)}</nav>
+      {!universal&&series==="e34"&&vehicle.model&&<p className="search-vehicle-scope">Parts search: {vehicleCatalog.context?.name||'your selected '+vehicle.model}. Production and equipment conditions still apply. <DocumentLink href="/parts/interchange">Interchange & replacements ↗</DocumentLink></p>}
       <div className="tabs search-tabs">
         {[
           "All",
@@ -1066,12 +1085,12 @@ export function SearchPage({ initialQuery = "" }: { initialQuery?: string }) {
           </button>
         ))}
       </div>
-      <div className="results-meta">
-        {results.length} results{" "}
-        {vehicle.engine &&
+      <div className="results-meta" role="status">
+        {searching?'Searching…':results.length+' results'}{" "}
+        {!universal && vehicle.engine &&
           " · relevance includes " + vehicle.engine + " context"}
       </div>
-      {!!q.trim() && !exactOemQuery && (type === "All" || type === "Guide") && !guides.length && (
+      {!!q.trim() && !searching && !exactOemQuery && (type === "All" || type === "Guide") && !results.some(result=>result.kind==='Guide') && (
         <Notice>
           No walkthrough matches this search.{" "}
           {sources.length ? (
@@ -1089,15 +1108,15 @@ export function SearchPage({ initialQuery = "" }: { initialQuery?: string }) {
       {catalogResults.length > 0 && (
         <DocumentLink
           className="text-link"
-          href={"/parts/catalog?q=" + encodeURIComponent(q)}
+          href={universal?"/vehicles":"/parts/catalog?q=" + encodeURIComponent(q)}
         >
-          Browse matching assembly positions in the catalog
+          {universal?"Choose a vehicle catalog":"Browse matching assembly positions in the catalog"}
           <ArrowUpRight size={15} />
         </DocumentLink>
       )}
       <div className="search-results">
         {results.map((r) => (
-          <DocumentLink href={r.href} key={r.kind + r.id} onClick={()=>{const target=resourceTarget(r.href);if(target&&observation.current?.key===outcomeKey)track("search_result","/search",{search_id:observation.current.id,target});}}>
+          <DocumentLink series={universal?'e34':series} href={r.href} key={r.kind + r.id} onClick={()=>{const target=resourceTarget(r.href);if(target&&observation.current?.key===outcomeKey)track("search_result","/search",{search_id:observation.current.id,target});}}>
             <Tag>{r.kind === "Guide" && "scope" in r ? String(r.scope) : r.kind}</Tag>
             <div>
               <h2>{r.title}</h2>
@@ -1108,7 +1127,7 @@ export function SearchPage({ initialQuery = "" }: { initialQuery?: string }) {
           </DocumentLink>
         ))}
       </div>
-      {!results.length && (
+      {!searching && !results.length && (
         <Empty title="No matching records">
           Try a component name, fewer words or an OEM part number.
           <DocumentLink

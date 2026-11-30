@@ -42,7 +42,7 @@
     "icons/e34-grille-192.png": "9648c61b4e7d278c3037bb491184a521307033519f2a0e1f1ebca59212bcb165",
     "icons/e34-grille-512.png": "3c3ba856874a12e3ce537e07641fab686ab76e5e5ab8fa28255817db419a9876",
     "icons/e34-grille-maskable-512.png": "3c3ba856874a12e3ce537e07641fab686ab76e5e5ab8fa28255817db419a9876",
-    "manifest.webmanifest": "5a7025ebcc9a87607a56542b97d774aa9e8f9c39fdc706fc14762f49c7efb338",
+    "manifest.webmanifest": "9b5113d428b35092fd08d8cadfde3113c5964f3818cf257c00b77561538fd724",
     "models/e30-lore/r9002/dfc32dabdbc444a36a4465415a1a20341ba46bd0ce1806a85d0ad8ed37983687.glb": "dfc32dabdbc444a36a4465415a1a20341ba46bd0ce1806a85d0ad8ed37983687",
     "models/e30-lore/r9002/manifest.99be084c5feb480ab3aea1ed8c36995ab5adde94380552bdc807401b24a1cdd6.json": "99be084c5feb480ab3aea1ed8c36995ab5adde94380552bdc807401b24a1cdd6",
     "models/e34-lore/r9001/c5d7d89a7b9411f492672d2bd5fd6d55997924a2f725c63a19a2eaebc3755c9b.glb": "c5d7d89a7b9411f492672d2bd5fd6d55997924a2f725c63a19a2eaebc3755c9b",
@@ -91,6 +91,7 @@
     "scanner/references/vemo-housing-front.jpg": "1d7f31b1d41d26eb320df8e8218831ebd58ca4626c84ac81184645f168989ed4",
     "scanner/references/vemo-housing-rear.jpg": "8715ea3b5699493304eca325a5dc7f937f4e85d7aeb66bb6c901d145be458c94",
     "scanner/references/water-pump-reference.jpg": "861fa3e66d0839d61d8970f02903eee2613297d193d3be0136ce3d466e349344",
-    "sw.js": "f8db2aaf91ac1486c27e6735318b728776953e94ff6dd951ef89e8153fd601bf"
+    "sw.js": "f8db2aaf91ac1486c27e6735318b728776953e94ff6dd951ef89e8153fd601bf",
+    "assets/vehicles/e36-325i-reference.jpg": "df1962f4e101f720d31ae7b30866cee583de6c4cb8aca7c8057a155472f8c04f"
   }
 }

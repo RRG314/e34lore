@@ -22,7 +22,7 @@ export function Analytics({
 }) {
   const { authReady } = useApp();
   useEffect(() => {
-    if (!privateView && /^\/(?:e30\/)?scanner$/.test(path)) countPublicActivity("scanner_open");
+    if (!privateView && /^\/(?:e(?:30|36)\/)?scanner$/.test(path)) countPublicActivity("scanner_open");
   }, [path, privateView]);
   useEffect(() => {
     let live = true,
