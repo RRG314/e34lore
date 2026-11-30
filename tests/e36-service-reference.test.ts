@@ -16,8 +16,9 @@ import e36Release from '../data/digital-twin/e36-reference.json';
 
 describe('E36 service navigation and source separation',()=>{
  it('pins the production model used by authenticated Build Studio saves',()=>{
-  const sql=readFileSync('supabase/migrations/20261129040545_e36_platform_workflows.sql','utf8');
+  const sql=readFileSync('supabase/migrations/20261130030700_e36_platform_workflows.sql','utf8');
   expect(sql).toContain("('"+e36Release.id+"',"+e36Release.revision+",'"+e36Release.sha256+"')");
+  expect(sql).toContain("and revision="+e36Release.revision+" and sha256='"+e36Release.sha256+"'");
   expect(sql).toContain('on conflict(id,revision) do nothing');
   expect(sql).toContain('E36 reference pin differs from the release manifest');
  });
@@ -111,6 +112,13 @@ describe.skipIf(!receipt||receipt.release.revision<43)('E36 generated model inte
    expect(node(`e36axle:front-${side}:abs-sensor`).oem).toBe('34521163027');
    expect(node(`e36axle:rear-${side}:abs-sensor`).oem).toBe('34521163028');
   }
+ });
+ it.skipIf(!receipt||receipt.release.revision<54)('keeps the rear exhaust outlets behind the bumper envelope',()=>{
+  const silencer=installedBounds(model.nodes.find(node=>node.id==='e36exhaust:rear-silencer')!)!;
+  const bumper=installedBounds(model.nodes.find(node=>node.id==='e36body:rear-bumper')!)!;
+  expect(silencer.min.x-bumper.min.x).toBeGreaterThan(.020);
+  expect(silencer.min.x-bumper.min.x).toBeLessThan(.040);
+  expect(model.catalog!.bindings['e36exhaust:rear-silencer'].assemblyIds.length).toBeGreaterThan(0);
  });
  it('keeps the fan hardware and trunk-trim retainers with their removed assemblies',()=>{
   const fan=assemblyScene({id:'e36-water-pump',completed:2});

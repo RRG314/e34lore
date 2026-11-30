@@ -7,11 +7,11 @@ values('e36-325i','325i',array['M50TU'],'1995 US 325is coupe; check production a
 on conflict(id) do nothing;
 
 insert into e34_private.build_references(id,revision,sha256) values
-('e36-325i-coupe-manual',53,'df541d225a8245ab8a0e99e329d9967beaa34e83f4c80080036ff8c883ea6ddc')
+('e36-325i-coupe-manual',54,'314367e9ddae2e414ba5d3fb32b2471309fa6b9e06e3715f2a8fb730e3e665dd')
 on conflict(id,revision) do nothing;
 do $$ begin
  if not exists(select 1 from e34_private.build_references where id='e36-325i-coupe-manual'
-  and revision=53 and sha256='df541d225a8245ab8a0e99e329d9967beaa34e83f4c80080036ff8c883ea6ddc')
+  and revision=54 and sha256='314367e9ddae2e414ba5d3fb32b2471309fa6b9e06e3715f2a8fb730e3e665dd')
  then raise exception 'E36 reference pin differs from the release manifest';end if;
 end $$;
 

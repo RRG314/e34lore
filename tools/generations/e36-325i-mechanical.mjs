@@ -191,6 +191,7 @@ export async function buildE36Mechanical(add,scope){
   },{page:'catalytic_converter_front_silencer',direction:[0,-.65,.3]});
   add('e36exhaust:rear-silencer','Rear silencer and twin outlets',exhaust,['exhaust'],g=>{
     box(g,[.57,.156,.276],[-1.90,.324,-.575],M.alloy,.065);
-    for(const z of [-.62,-.53]){tube(g,[[-1.29,.177,-.39],[-1.62,.225,z],[-2.17,.290,z],[-2.37,.271,z]],.024,M.iron);ring(g,.025,.021,.14,[-2.30,.278,z],M.machined,'x',32);}
+    const outletEnd=E36.rear+.030,outletLength=.120;
+    for(const z of [-.62,-.53]){tube(g,[[-1.29,.177,-.39],[-1.62,.225,z],[-2.17,.290,z],[outletEnd+.004,.271,z]],.024,M.iron);ring(g,.025,.021,outletLength,[outletEnd+outletLength/2,.278,z],M.machined,'x',32);}
   },{page:'exhaust_system_rear',direction:[-.4,-.6,-.2]});
 }
