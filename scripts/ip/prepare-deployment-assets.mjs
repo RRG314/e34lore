@@ -31,26 +31,11 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(path.resolve(process.argv[1]
  const content=siteContent();
  if(content.release && e30ReleaseEnabled()) {
    const aliases=immutableAssetAliases(content.publicDir);
-   for(const [duplicate,canonical] of Object.entries(aliases)){
-     const target=await fs.stat('dist/client'+canonical);
-     assert.ok(target.isFile(),'Expected a packaged asset for '+duplicate);
-     await fs.unlink('dist/client'+duplicate);
-   }
-   console.log('Reused '+Object.keys(aliases).length+' byte-identical archived assets.');
    const {compressed, omitted} = modelAssetPackage(aliases);
-   for (const url of omitted) {
-     if (!aliases[url]) await fs.unlink('dist/client' + url);
-   }
-   let saved = 0;
-   for (const url of [...releaseManifestPaths(), ...compressed]) {
-     if (aliases[url]) continue;
-     const filename = 'dist/client' + url;
-     const raw = await fs.readFile(filename);
-     const packed = compressModelAsset(raw);
-     await fs.writeFile(filename, packed);
-     saved += raw.length - packed.length;
-   }
-   console.log('Omitted '+omitted.size+' preview files and compressed packaged model assets, saving '+saved+' bytes before upload.');
+   const result=await copyPublicAssetPackage(content.publicDir,'dist/client',{
+     aliases,omitted,compressed:new Set([...releaseManifestPaths(),...compressed]),
+   });
+   console.log('Packaged '+result.files+' public assets once; omitted '+result.skipped+' duplicate or preview assets and saved '+result.saved+' bytes by compression.');
  }
  const count=await prepareDeploymentAssets('dist/client','dist/server');
  const maps=await archiveServerMaps(path.resolve('dist/server'),path.resolve('work/server-source-maps'));
@@ -61,6 +46,23 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(path.resolve(process.argv[1]
    const bytes = await checkDeploymentBudget(path.resolve('dist'));
    console.log('Site archive expands to ' + bytes + ' bytes, including file headers; 64 KiB reserved for packaging metadata.');
  }
+}
+
+// Apply the release plan before copying, so archived and duplicate raw models
+// never occupy temporary output. Source files remain byte-for-byte unchanged.
+export async function copyPublicAssetPackage(sourceDir,destinationDir,{aliases={},omitted=new Set(),compressed=new Set()}={}){
+ let files=0,skipped=0,saved=0;
+ for(const name of await assetFiles(sourceDir)){
+  const url='/'+name;if(aliases[url]||omitted.has(url)){skipped++;continue;}
+  const source=path.join(sourceDir,name),destination=path.join(destinationDir,name);
+  await fs.mkdir(path.dirname(destination),{recursive:true});
+  if(compressed.has(url)){
+   const raw=await fs.readFile(source),packed=compressModelAsset(raw);
+   await fs.writeFile(destination,packed);saved+=raw.length-packed.length;
+  }else await fs.copyFile(source,destination);
+  files++;
+ }
+ return {files,skipped,saved};
 }
 
 // Stream the same tar format used by Sites without writing another archive.

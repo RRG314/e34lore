@@ -4,13 +4,25 @@ import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
-import {gzipSync} from 'node:zlib';
+import {gzipSync,gunzipSync} from 'node:zlib';
 import {assetFiles,privateAssetReason} from '../scripts/ip/asset-boundary.mjs';
 import {checkPublicAssets} from '../scripts/check-public-assets.mjs';
-import {prepareDeploymentAssets,archiveUnusedBrowserAssets,checkDeploymentBudget} from '../scripts/ip/prepare-deployment-assets.mjs';
+import {copyPublicAssetPackage,prepareDeploymentAssets,archiveUnusedBrowserAssets,checkDeploymentBudget} from '../scripts/ip/prepare-deployment-assets.mjs';
 import {checkedE36Reference,e36ReleasePlugin} from '../scripts/vite/e36-release-plugin.mjs';
 
 describe('asset release boundaries',()=>{
+  it('applies the public asset plan before copying without modifying source bytes',async()=>{
+    const root=await fs.mkdtemp(path.join(os.tmpdir(),'e34-public-package-')),source=path.join(root,'source'),dest=path.join(root,'client');
+    try{
+      await fs.mkdir(source);for(const name of ['mesh.glb','alias.glb','preview.glb','photo.jpg'])await fs.writeFile(path.join(source,name),'original '+name);
+      const result=await copyPublicAssetPackage(source,dest,{aliases:{'/alias.glb':'/mesh.glb'},omitted:new Set(['/preview.glb']),compressed:new Set(['/mesh.glb'])});
+      expect(result.files).toBe(2);expect(result.skipped).toBe(2);
+      expect(gunzipSync(await fs.readFile(path.join(dest,'mesh.glb'))).toString()).toBe('original mesh.glb');
+      expect(await fs.readFile(path.join(source,'mesh.glb'),'utf8')).toBe('original mesh.glb');
+      expect(await fs.readFile(path.join(dest,'photo.jpg'),'utf8')).toBe('original photo.jpg');
+      expect((await fs.readdir(dest)).sort()).toEqual(['mesh.glb','photo.jpg']);
+    }finally{await fs.rm(root,{recursive:true,force:true});}
+  });
   it('counts archive headers for long paths and rejects an archive that exceeds its limit',async()=>{
     const root=await fs.mkdtemp(path.join(os.tmpdir(),'e34-archive-budget-'));
     try{
