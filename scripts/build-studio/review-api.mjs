@@ -10,7 +10,7 @@ import codec from "jpeg-js";
 import { carMedia } from "../../supabase/functions/car-media/core.mjs";
 import { scannerMedia } from "../../supabase/functions/scanner-media/core.mjs";
 import {registerReviewWheels} from "./review-wheels.mjs";
-import { registerReviewReferences, registerE30ReviewReferences } from "./review-references.mjs";
+import { registerReviewReferences, registerE30ReviewReferences,registerE36ReviewReferences } from "./review-references.mjs";
 const socket = process.env.E34_REVIEW_SOCKET,
   pg = process.env.E34_REVIEW_PG;
 if (
@@ -57,6 +57,7 @@ function sql(query) {
 }
 await registerReviewReferences(sql);
 await registerE30ReviewReferences(sql);
+await registerE36ReviewReferences(sql);
 registerReviewWheels(sql);
 for (const u of users) {
   sql(

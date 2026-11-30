@@ -3,7 +3,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 
 // Only content-addressed public model and catalog files can share storage.
-const roots = ['models/e34-lore', 'models/e30-lore', 'catalog/workshop'];
+const roots = ['models/e34-lore', 'models/e30-lore', 'models/e36-lore', 'catalog/workshop'];
 const immutable = /^[a-f0-9]{64}\.(?:glb|json|png)$/;
 
 export function immutableAssetAliases(publicDir) {

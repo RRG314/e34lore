@@ -1,7 +1,7 @@
 import vinext from "vinext";
 import {scannerRuntimeDev} from "./scripts/vite/scanner-runtime-plugin";
 import {e30ReleasePlugin} from "./scripts/vite/e30-release-plugin.mjs";
-import {e36PreviewPlugin} from "./scripts/vite/e36-preview-plugin.mjs";
+import {e36ReleasePlugin,e36ReleaseEnabled} from "./scripts/vite/e36-release-plugin.mjs";
 import {local525iFit} from "./scripts/vite/525i-fit-preview-plugin.mjs";
 import{buildReview}from"./scripts/vite/build-review-plugin.mjs";
 import { defineConfig, loadEnv, type Plugin } from "vite";
@@ -81,7 +81,7 @@ export default defineConfig(async ({ command, mode }) => {
     define: {
       __E34_BROWSER_BACKEND__: JSON.stringify(browserBackend),
       __E34_DEMO_ASSETS__: JSON.stringify(!content.release),
-      "import.meta.env.E34_E36_BUILD": JSON.stringify(command === "serve" && process.env.E34_E36_BUILD === "1"),
+      "import.meta.env.E34_E36_BUILD": JSON.stringify(e36ReleaseEnabled()),
       ...(!content.release ? {"import.meta.env.E34_E30_BUILD": "true"} : {}),
       __IMMUTABLE_ASSET_ALIASES__: JSON.stringify(command === "build" && content.release && process.env.E34_E30_BUILD === "1"
         ? immutableAssetAliases(content.publicDir) : {}),
@@ -140,7 +140,7 @@ export default defineConfig(async ({ command, mode }) => {
         },
       ],
     },
-    plugins: [localManagementOnly, buildReview(command), content.release && local525iFit(command), content.release && e30ReleasePlugin(command, content.publicDir), e36PreviewPlugin(command),
+    plugins: [localManagementOnly, buildReview(command), content.release && local525iFit(command), content.release && e30ReleasePlugin(command, content.publicDir), e36ReleasePlugin(command,content),
       scannerRuntimeDev(content.publicDir, content.release),
       vinext(),
       sites({ mockAuth: !managedLinux && browserBackend.mode !== "demo" }),

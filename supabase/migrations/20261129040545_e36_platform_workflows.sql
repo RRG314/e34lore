@@ -6,6 +6,15 @@ insert into public.vehicle_models(id,name,engines,coverage,series)
 values('e36-325i','325i',array['M50TU'],'1995 US 325is coupe; check production and equipment conditions.','e36')
 on conflict(id) do nothing;
 
+insert into e34_private.build_references(id,revision,sha256) values
+('e36-325i-coupe-manual',53,'df541d225a8245ab8a0e99e329d9967beaa34e83f4c80080036ff8c883ea6ddc')
+on conflict(id,revision) do nothing;
+do $$ begin
+ if not exists(select 1 from e34_private.build_references where id='e36-325i-coupe-manual'
+  and revision=53 and sha256='df541d225a8245ab8a0e99e329d9967beaa34e83f4c80080036ff8c883ea6ddc')
+ then raise exception 'E36 reference pin differs from the release manifest';end if;
+end $$;
+
 create function public.browse_series_community(
  search_query text default '',category_filter text default '',tag_filter text default '',
  series_filter text default null,page_size integer default 21,

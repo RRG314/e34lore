@@ -54,7 +54,9 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(path.resolve(process.argv[1]
  }
  const count=await prepareDeploymentAssets('dist/client','dist/server');
  const maps=await archiveServerMaps(path.resolve('dist/server'),path.resolve('work/server-source-maps'));
+ const browserAssets=await archiveUnusedBrowserAssets(path.resolve('dist/client'),path.resolve('dist/server'),path.resolve('work/server-browser-assets'));
  console.log(`Moved ${count} private build indexes and ${maps} server source maps outside the upload tree; runtime bundles unchanged.`);
+ console.log(`Archived ${browserAssets} unused server copies of browser workers; public worker URLs unchanged.`);
  if (e30ReleaseEnabled()) {
    let bytes = statSync('.openai/hosting.json', {throwIfNoEntry: false})?.size ?? 0;
    for (const directory of ['dist/client', 'dist/server']) {
@@ -82,4 +84,23 @@ export async function archiveServerMaps(serverDir, destinationDir) {
     }
   }
   await visit(serverDir);return count;
+}
+
+// Vite can emit a browser worker into both builds even when SSR no longer
+// references it. Keep its public copy and archive only byte-identical,
+// unreferenced server output. Executable SSR modules are never removed.
+export async function archiveUnusedBrowserAssets(clientDir,serverDir,destinationDir){
+ const names=await assetFiles(serverDir),scripts=names.filter(name=>name.endsWith('.js'));
+ const text=new Map(await Promise.all(scripts.map(async name=>[name,await fs.readFile(path.join(serverDir,name),'utf8')])));
+ let count=0;
+ for(const name of scripts.filter(name=>name.includes('/_next/static/workers/'))){
+  const publicName=name.slice(name.indexOf('_next/')),filename=path.basename(name);
+  if([...text].some(([other,source])=>other!==name&&source.includes(filename)))continue;
+  const serverFile=path.join(serverDir,name),clientFile=path.join(clientDir,publicName);
+  let client;try{client=await fs.readFile(clientFile);}catch(error){if(error.code==='ENOENT')continue;throw error;}
+  if(!client.equals(await fs.readFile(serverFile)))continue;
+  const target=path.join(destinationDir,name);await fs.mkdir(path.dirname(target),{recursive:true});
+  await fs.rename(serverFile,target);count++;
+ }
+ return count;
 }

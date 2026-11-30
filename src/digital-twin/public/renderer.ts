@@ -15,7 +15,7 @@ import { isGearboxInspection, bodyTrimScope, brakeHydraulicsScope, engineCutaway
 import { installedBounds, offsets, referenceFrame, servicePivotTransforms, openingPose } from './layout';
 import { isWiringNode, isWiringScope, wiringAsset } from '../../data/wiring-routes';
 import { wiringGeometry } from './wiring-model';
-import {configureCameraControls,setCameraTouchCount,moveCamera as translateCamera,lookCamera,type CameraMode,type CameraMove} from '../../graphics/camera-navigation';
+import {configureCameraControls,setCameraTouchCount,cabinFieldOfView,moveCamera as translateCamera,lookCamera,type CameraMode,type CameraMove} from '../../graphics/camera-navigation';
 const isE30RoadWheel=(id:string)=>/^e30assembly:(front|rear)-(left|right):wheel$/.test(id);
 const isRoadWheel=(id:string)=>id.startsWith('wheel:')||isE30RoadWheel(id);
 function coupeStudio(lowerReflectors: boolean) {
@@ -79,6 +79,7 @@ export class ReferenceRenderer {
     private scene = new T.Scene();
     private cabinFill = new T.AmbientLight('#eeeae3', .48);
     private camera = new T.PerspectiveCamera(42, 1, .003, 150);
+    private cabinFov: number | undefined;
     private controls: OrbitControls;
     private objects = new Map<string, T.Group>();
     private partTargets = new Map<string, T.Vector3>();
@@ -441,6 +442,7 @@ export class ReferenceRenderer {
         const animate = this.loaded && previous.scope === view.scope && !view.cabin && !previous.cabin && !reducedMotion && (this.partsMoving || previous.explosion !== view.explosion || (serviceChanged && !!service));
         if (serviceChanged || !animate) this.partWaypoints.clear();
         this.view = view;
+        if(previous.cabin&&!view.cabin){this.cabinFov=undefined;this.camera.fov=42;this.camera.updateProjectionMatrix();}
         this.cabinFill.visible = !!view.cabin && this.model.id.startsWith('e36-');
         if (isWiringScope(view.scope)) this.loadWiring();
         const containers=view.internals?enclosingParts(this.model,view.selected):new Set<string>();
@@ -572,12 +574,13 @@ export class ReferenceRenderer {
         this.destination = null;
         this.camera.position.fromArray(pose.position);
         this.controls.target.fromArray(pose.target);
-        this.camera.fov = this.model.cabin ? 64 : 55;
+        this.cabinFov = this.model.cabin ? 64 : 55;
+        this.camera.fov = cabinFieldOfView(this.cabinFov,this.camera.aspect);
         this.camera.updateProjectionMatrix();
         this.controls.update();
         this.invalidate();
         return;
-    } this.camera.fov = 42; this.camera.updateProjectionMatrix(); this.fit(undefined, preset); }
+    } this.cabinFov=undefined;this.camera.fov = 42; this.camera.updateProjectionMatrix(); this.fit(undefined, preset); }
     fit(focus?: string|readonly string[], preset?: Viewpoint) {
         const directions: Partial<Record<Viewpoint,Vec>> = {overview:[1.2,.7,1.3],front:[1.8,.35,0],rear:[-1.8,.35,0],left:[0,.3,-1.8],right:[0,.3,1.8],top:[0,2,.001],underbody:[.2,-1.4,.2]};
         const direction = preset
@@ -617,7 +620,7 @@ export class ReferenceRenderer {
         if(!frame)return;
         this.destination={position:new T.Vector3(...frame.position),target:new T.Vector3(...frame.target)};this.invalidate();
     }
-    cameraPose(): ModelCamera { return { position: this.camera.position.toArray() as Vec, target: this.controls.target.toArray() as Vec, fov: this.camera.fov }; }
+    cameraPose(): ModelCamera { return { position: this.camera.position.toArray() as Vec, target: this.controls.target.toArray() as Vec, fov: this.cabinFov??this.camera.fov }; }
     setCameraMode(mode:CameraMode){
         if(this.cameraMode===mode)return;
         this.cameraMode=mode;this.destination=null;this.keys.clear();this.cameraMoves.clear();this.gestures.clear();this.activePointers.clear();
@@ -632,7 +635,7 @@ export class ReferenceRenderer {
         translateCamera(this.camera,this.controls.target,[direction],T.MathUtils.clamp(this.camera.position.distanceTo(this.controls.target)*.05,.002,.16));
         this.controls.update();this.invalidate();
     }
-    restoreCamera(pose: ModelCamera) { this.destination = null; this.camera.position.fromArray(pose.position); this.controls.target.fromArray(pose.target); this.camera.fov = pose.fov; this.camera.updateProjectionMatrix(); this.controls.update(); this.invalidate(); }
+    restoreCamera(pose: ModelCamera) { this.destination = null; this.camera.position.fromArray(pose.position); this.controls.target.fromArray(pose.target); this.cabinFov=this.view.cabin?pose.fov:undefined;this.camera.fov = this.cabinFov?cabinFieldOfView(this.cabinFov,this.camera.aspect):pose.fov; this.camera.updateProjectionMatrix(); this.controls.update(); this.invalidate(); }
     private resize() {
         if (this.disposed) return;
         const { width, height } = this.host.getBoundingClientRect();
@@ -642,6 +645,7 @@ export class ReferenceRenderer {
         const aspect = width / height;
         const needsFit = this.loaded && this.camera.aspect !== aspect && (this.view.assemblyService || this.destination);
         this.camera.aspect = aspect;
+        if(this.cabinFov)this.camera.fov=cabinFieldOfView(this.cabinFov,aspect);
         this.camera.updateProjectionMatrix();
         if (needsFit) this.fit(this.view.selected ?? undefined);
         this.invalidate();

@@ -1,0 +1,16 @@
+{
+  "id": "e36-325i-coupe-manual",
+  "model": "325i",
+  "year": 1995,
+  "body": "Coupe",
+  "engine": "M50TU",
+  "transmission": "Manual",
+  "revision": 53,
+  "guidedRepairs": true,
+  "label": "325i Coupe \u00b7 Manual \u00b7 US 325is",
+  "contextId": "e36-context-fb40ef3b486452dc06c15049",
+  "manifestUrl": "/models/e36-lore/r53/manifest.df541d225a8245ab8a0e99e329d9967beaa34e83f4c80080036ff8c883ea6ddc.json",
+  "sha256": "df541d225a8245ab8a0e99e329d9967beaa34e83f4c80080036ff8c883ea6ddc",
+  "renderableCount": 1090,
+  "assetBytes": 23854468
+}

@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import e30 from '../data/digital-twin/e30-candidate.json' with {type:'json'};
+import e36 from '../data/digital-twin/e36-reference.json' with {type:'json'};
 import {unpackModelManifest} from '../scripts/ip/compressed-model-manifests.mjs';
 const origin = process.env.E34_TEST_ORIGIN || 'http://127.0.0.1:3006';
 let checks = 0;
@@ -77,6 +78,24 @@ if (process.env.E34_E30_BUILD === '1') {
     const assetResponse = await fetch(new URL(asset.url, origin), {method:'HEAD', signal: AbortSignal.timeout(20000)});
     assert.equal(assetResponse.status, 200, asset.url);
     checks++;
+  }
+  checks++;
+}
+if(process.env.E34_E36_BUILD==='1'){
+  for(const path of ['/e36','/e36/workshop','/e36/workshop?mode=repair','/e36/scanner','/e36/parts/catalog','/e36/electrical','/e36/manual','/e36/repairs']){
+    const {r,html}=await get(path);assert.equal(r.status,200,path);
+    assert(!html.includes('studio-review@example.invalid')&&!html.includes('__build-review'),path+' excludes local review infrastructure');checks++;
+  }
+  const response=await fetch(new URL(e36.manifestUrl,origin));assert.equal(response.status,200);
+  let bytes=Buffer.from(await response.arrayBuffer());if(bytes[0]===0x1f&&bytes[1]===0x8b)bytes=unpackModelManifest(bytes);
+  assert.equal(createHash('sha256').update(bytes).digest('hex'),e36.sha256);
+  const model=JSON.parse(bytes);assert.equal(model.id,e36.id);assert.equal(model.revision,e36.revision);
+  for(const asset of model.assets){assert.equal((await fetch(new URL(asset.url,origin),{method:'HEAD'})).status,200,asset.url);checks++;}
+  const {gunzipSync}=await import('node:zlib');
+  for(const asset of [Object.values(model.catalog.assemblies)[0],model.catalog.search]){
+    const r=await fetch(new URL(asset.url,origin));assert.equal(r.status,200);
+    let data=Buffer.from(await r.arrayBuffer());if(data[0]===0x1f&&data[1]===0x8b)data=gunzipSync(data,{maxOutputLength:4*1024*1024});
+    assert.equal(data.length,asset.bytes);assert.equal(createHash('sha256').update(data).digest('hex'),asset.sha256);checks++;
   }
   checks++;
 }

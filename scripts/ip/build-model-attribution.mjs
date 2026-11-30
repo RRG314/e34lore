@@ -13,6 +13,7 @@ const panelArchives = await readPin('workshop-panel-archives');
 const active = await Promise.all([
  'public-reference', '525i-service-release', '525i-automatic-reference',
  'e30-candidate', 'e30-vehicle-references',
+ ...(process.env.E34_E36_BUILD==='1'?['e36-reference']:[]),
 ].map(readPin));
 const releases = [...new Set([...archives, ...panelArchives, ...registry, ...active.flat()].map(pin => pin.manifestUrl))];
 for (const manifest of releases) {

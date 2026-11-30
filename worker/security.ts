@@ -26,7 +26,7 @@ export function secureResponse(request: Request, response: Response): Response {
   headers.set("Cross-Origin-Opener-Policy", "same-origin-allow-popups");
   const url = new URL(request.url);
   const pathname = url.pathname.replace(/^\/e[0-9]{2}(?=\/|$)/, "") || "/";
-  const publicPath = url.pathname.replace(/^\/e30(?=\/|$)/, "").replace(/\/$/, "") || "/";
+  const publicPath = url.pathname.replace(/^\/e[0-9]{2}(?=\/|$)/, "").replace(/\/$/, "") || "/";
   const measureTraffic = !demoBackend && typeof HTMLRewriter !== "undefined" &&
     url.origin === "https://e34lore.com" && request.method === "GET" &&
     (url.search === "" || (publicPath === "/" && url.search === "?source=app") ||
@@ -38,7 +38,7 @@ export function secureResponse(request: Request, response: Response): Response {
   // Vinext streams inline bootstrap/RSC scripts; a nonce migration is separate.
   // WASM supports the existing model decoders without enabling JS string eval.
   // Only scanner documents and their own bundled inference worker download model data.
-  // Captured pixels never leave the browser. No cross-origin executable scripts are allowed.
+  // Inference stays in the browser; optional photo saves use authenticated media routes.
   const inferenceSources=/^\/scanner(?:\/|$)|^\/_next\/static\/workers\//.test(pathname)?" https://huggingface.co https://*.hf.co":"";
   const vinSource=/^\/garage\/(?:configuration|vins)\/?$/.test(pathname)?" https://vpic.nhtsa.dot.gov":"";
   headers.set("Content-Security-Policy", [

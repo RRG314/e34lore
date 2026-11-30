@@ -39,13 +39,13 @@ describe("response security", () => {
     vi.stubGlobal("HTMLRewriter", TestHTMLRewriter);
     const response = () => new Response("<head></head>", {headers: {"Content-Type":"text/html; charset=utf-8"}});
     try {
-      for (const path of ["/", "/?source=app", "/workshop", "/e30/workshop"]) {
+      for (const path of ["/", "/?source=app", "/workshop", "/e30/workshop", "/e36", "/e36/workshop"]) {
         const result = secureResponse(new Request("https://e34lore.com" + path), response());
         expect(result.headers.get("Content-Security-Policy")).toContain("https://cloudflareinsights.com/cdn-cgi/rum");
         expect(append).toHaveBeenLastCalledWith(expect.stringContaining('"spa":false'), {html: true});
       }
       append.mockClear();
-      for (const path of ["/scanner", "/e30/scanner", "/garage", "/account", "/manage/analytics", "/community/private-thread", "/workshop?configuration_revision=private"]) {
+      for (const path of ["/scanner", "/e30/scanner", "/e36/scanner", "/e36/workshop?scan=private", "/garage", "/account", "/manage/analytics", "/community/private-thread", "/workshop?configuration_revision=private"]) {
         const result = secureResponse(new Request("https://e34lore.com" + path), response());
         expect(result.headers.get("Content-Security-Policy")).not.toContain("cloudflareinsights.com");
       }
