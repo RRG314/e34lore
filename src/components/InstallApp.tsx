@@ -9,10 +9,18 @@ type InstallPrompt = Event & {
 };
 export function AppRegistration() {
   useEffect(() => {
-    if ("serviceWorker" in navigator)
-      navigator.serviceWorker
-        .register("/sw.js", { scope: "/", updateViaCache: "none" })
-        .catch(() => {});
+    if (!("serviceWorker" in navigator)) return;
+    // Development assets change between requests and must not use the offline shell.
+    if (import.meta.env.DEV) {
+      void navigator.serviceWorker.getRegistration("/").then(registration => {
+        const worker = registration?.active || registration?.waiting || registration?.installing;
+        if (worker && new URL(worker.scriptURL).pathname === "/sw.js") return registration?.unregister();
+      }).catch(() => {});
+      return;
+    }
+    void navigator.serviceWorker
+      .register("/sw.js", { scope: "/", updateViaCache: "none" })
+      .catch(() => {});
   }, []);
   return null;
 }
