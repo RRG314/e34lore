@@ -1,6 +1,8 @@
 import { z } from "zod";
+import { publicActivityLabels } from "./activity";
 const count = z.number().int().nonnegative(),
   row = z.record(z.string(), z.union([z.string(), z.number(), z.null()]));
+const instant = z.iso.datetime({offset: true}).transform(value => new Date(value).toISOString());
 const slice = z.object({
   available: z.boolean(),
   complete: z.boolean(),
@@ -41,13 +43,13 @@ const slice = z.object({
 export const reportSchema = z.object({
   revision: z.literal(2),
   enabled: z.boolean(),
-  approved_at: z.string().nullable(),
+  approved_at: instant.nullable(),
   retention_days: z.literal(90),
-  generated_at: z.string(),
-  start: z.string(),
-  end: z.string(),
-  previous_start: z.string(),
-  previous_end: z.string(),
+  generated_at: instant,
+  start: instant,
+  end: instant,
+  previous_start: instant,
+  previous_end: instant,
   current: slice,
   previous: slice,
   limited: count,
@@ -208,8 +210,12 @@ export function summaryText(r: Report) {
     `${r.start} to ${r.end} (UTC, end exclusive)`,
     `Generated ${r.generated_at}`,
     "",
+    ...businessMetrics(r).map(metric => `${metric.label}: ${metric.value ?? "not recorded"}. Source: ${metric.source}.`),
+    "",
+    "TRAFFIC SOURCES",
+    "Cloudflare Web Analytics is the primary visitor-traffic report. Its totals are separate from this application report; backend requests are not visitors.",
     c.available
-      ? `Measured public-page views: ${c.views}; sessions: ${c.sessions}; distinct browsers: ${c.browsers}.`
+      ? `Opt-in sample — public-page views: ${c.views}; sessions: ${c.sessions}; distinct browsers: ${c.browsers}.`
       : "Expanded collection unavailable in this period.",
     c.available
       ? comparison(
@@ -217,8 +223,8 @@ export function summaryText(r: Report) {
           r.previous.views,
           c.complete && r.previous.complete && !r.limited,
         )
-      : "No fabricated historical visitor counts.",
-    `Public activity: ${r.legacy.filter((x) => x.area.includes(":")).reduce((n, x) => n + x.opens, 0)} counted actions. See Activity for the E34 and E30 breakdown.`,
+      : "Visitor history is unavailable before collection began.",
+    `Public activity: ${r.legacy.filter((x) => x.area.includes(":")).reduce((n, x) => n + x.opens, 0)} counted actions. See Activity for the E30, E34 and E36 breakdown.`,
     `Historical section opens: ${r.legacy.filter((x) => !x.area.includes(":")).reduce((n, x) => n + x.opens, 0)}.`,
     `Technical searches: ${c.search_pages ? c.searches : "unavailable"}; zero results: ${c.search_pages ? c.zero_results : "unavailable"}.`,
     `Returning browser IDs: ${c.available ? c.returning_browsers : "unavailable"}; IDs rotate after 30 days.`,
@@ -269,4 +275,48 @@ export function compareMetricCells(
     return left === right ? 0 : left < right ? -1 : 1;
   }
   return String(x).localeCompare(String(y));
+}
+
+export function activityBreakdown(r: Report) {
+  const totals = new Map<string, number>();
+  for (const row of r.legacy) totals.set(row.area, (totals.get(row.area) || 0) + row.opens);
+  return Object.entries(publicActivityLabels).map(([action, label]) => ({
+    label,
+    e30: totals.get('e30:' + action) || 0,
+    e34: totals.get('e34:' + action) || 0,
+    e36: totals.get('e36:' + action) || 0,
+  }));
+}
+
+export function businessMetrics(r: Report) {
+  const activity = (action?: string) => r.legacy.filter(row => /^e(?:30|34|36):/.test(row.area) && (action ? row.area.endsWith(':' + action) : !row.area.endsWith(':page_view'))).reduce((sum, row) => sum + row.opens, 0);
+  return [
+    { label: 'Recorded public page opens', value: r.legacy.some(row => row.area.endsWith(':page_view')) ? activity('page_view') : null, source: 'Automatic daily counters' },
+    { label: 'Recorded feature actions', value: activity(), source: 'Automatic daily counters' },
+    { label: 'Accounts created', value: r.community.registrations ?? null, source: 'Retained account records' },
+    { label: 'Garage cars added', value: r.community.vehicles ?? null, source: 'Retained Garage records' },
+    { label: 'Maintenance records added', value: r.community.maintenance ?? null, source: 'Retained Garage records' },
+    { label: 'Discussions started', value: r.community.discussions ?? null, source: 'Visible community records' },
+    { label: 'Replies posted', value: r.community.replies ?? null, source: 'Visible community records' },
+  ];
+}
+
+/** Aggregate observations only; spreadsheet formulas cannot be introduced by a label. */
+export function reportCsv(r: Report) {
+  const rows: (string | number | null)[][] = [
+    ['period_start_utc', 'period_end_exclusive_utc', 'generated_at', 'section', 'metric', 'chassis', 'day_utc', 'value', 'source'],
+  ];
+  const add = (section: string, metric: string, chassis: string, day: string, value: string | number | null, source: string) => rows.push([r.start, r.end, r.generated_at, section, metric, chassis, day, value, source]);
+  for (const metric of businessMetrics(r)) add('summary', metric.label, '', '', metric.value, metric.source);
+  for (const row of r.legacy) {
+    const [chassis, action] = row.area.split(':');
+    add(action ? 'automatic_activity' : 'optional_section_opens', publicActivityLabels[action] || row.area, action ? chassis : '', row.day, row.opens, action ? 'Automatic daily counters' : 'Optional section counters');
+  }
+  for (const [metric, value] of Object.entries(r.community)) add('community', metric, '', '', value, 'Retained operational records');
+  for (const row of r.current.daily) for (const metric of ['views', 'sessions', 'browsers'] as const) add('optional_browser_sample', metric, '', row.day, row[metric], 'Opt-in sample; not total visitors');
+  return rows.map(row => row.map(value => {
+    let text = value === null ? '' : String(value);
+    if (/^\s*[=+@]/.test(text) || /^\s*-(?!\d)/.test(text) || /^[\t\r]/.test(text)) text = "'" + text;
+    return '"' + text.replaceAll('"', '""') + '"';
+  }).join(',')).join('\r\n') + '\r\n';
 }
