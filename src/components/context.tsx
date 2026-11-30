@@ -54,6 +54,15 @@ export function AppProvider({ children, series: routeSeries, seriesEnabled = fal
     setSelection({series, vehicle: clean});
     rememberVehicle(series, clean);
   }, [series]);
+  const selectSeries = useCallback((target: Series) => {
+    if (!seriesAvailable(target)) return;
+    if (routeSeries && routeSeries !== target) {
+      window.location.assign(new URL('/' + target, window.location.origin).href);
+      return;
+    }
+    try { localStorage.setItem('e34lore.series.v1', target); } catch { /* Selection remains usable without browser storage. */ }
+    setRememberedSeries(target);
+  }, [routeSeries]);
   const toast = useCallback((s: string) => setMessage(s), []);
   useEffect(() => {
     if (!message) return;
@@ -78,6 +87,7 @@ export function AppProvider({ children, series: routeSeries, seriesEnabled = fal
         series, seriesEnabled, vehicle,
         vehicleReady,
         setVehicle,
+        selectSeries,
         user,
         authReady,
         authError,
