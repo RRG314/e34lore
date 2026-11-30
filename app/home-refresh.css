@@ -22,22 +22,22 @@
 
 /* Shared platform navigation and entry pages. Vehicle tools retain their own layouts. */
 .site-header { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); height: auto; position: relative; gap: 0 28px; padding-block: 0; }
-.generation-brands { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px 40px; padding: 14px 0; border-bottom: 1px solid var(--line); }
-.site-header > .main-nav { grid-column: 2; min-height: 62px; justify-content: center; }
-.site-header > .header-actions { grid-column: 3; min-height: 62px; justify-self: end; }
-.generation-brands a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px; min-height: 70px; padding: 6px 3px; font-size: 14px; font-weight: 650; white-space: nowrap; }
+.generation-brands { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 40px; padding: 6px 0; border-bottom: 1px solid var(--line); }
+.site-header > .main-nav { grid-column: 2; min-height: 52px; justify-content: center; }
+.site-header > .header-actions { grid-column: 3; min-height: 52px; justify-self: end; }
+.generation-brands a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 58px; padding: 4px 3px; font-size: 14px; font-weight: 650; white-space: nowrap; }
 .generation-brands a:hover, .generation-brands a[aria-current] { background: var(--paper); }
 .generation-brands a:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 .generation-brands img { display: block; width: 96px; height: auto; }
 .masthead > a:first-child { display: inline-flex; }
-.hero-gallery-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px; background: var(--paper); color: var(--ink); }
+.hero-gallery-toolbar { display: flex; align-items: center; gap: 8px; padding: 8px; background: var(--paper); color: var(--ink); }
 .hero-chassis-tabs { display: flex; gap: 3px; }
 .hero-gallery-toolbar button { min-height: 40px; padding: 8px 12px; border: 1px solid var(--line); font-size: 13px; }
 .hero-gallery-toolbar button[aria-pressed=true] { background: var(--ink); border-color: var(--ink); color: var(--white); }
-.hero-chassis-tabs { margin-left: auto; }
-.hero-gallery-choice { display: flex; flex-direction: row; align-items: center; gap: 12px; width: 100%; min-width: 0; margin: 0; font-size: 13px; }
+.hero-chassis-tabs { order: 2; flex-shrink: 0; }
+.hero-gallery-choice { display: flex; flex: 1; flex-direction: row; align-items: center; gap: 8px; min-width: 0; margin: 0; font-size: 13px; }
 .hero-gallery-choice label { display: flex; flex-direction: row; align-items: center; flex: 1; min-width: 0; gap: 10px; margin: 0; font-size: 13px; }
-.hero-gallery-choice span { flex-shrink: 0; }
+.hero-gallery-choice label > span { display: none; }
 .hero-gallery-choice > button { display: inline-flex; align-items: center; justify-content: center; min-width: 40px; flex-shrink: 0; }
 .hero-show-model[aria-current=true] { background: var(--white); color: var(--ink); }
 .hero-gallery-choice select { width: 100%; min-width: 0; min-height: 44px; font-size: 14px; }
@@ -65,11 +65,15 @@
 .nav-group-links strong, .nav-group-links span { display: block; }
 .nav-group-links strong { font-size: 14px; margin-bottom: 5px; }
 .nav-group-links span { font-size: 12px; line-height: 1.5; color: var(--muted); }
-.platform-context { min-height: 58px; }
-.platform-context .vehicle-picker { min-height: 48px; }
+.platform-context { min-height: 50px; }
+.platform-context .vehicle-picker { min-height: 44px; }
 .vehicle-reference-scope { font-size: 14px; line-height: 1.65; color: var(--muted); }
-.platform-home { max-width: 1500px; margin: 0 auto; padding: 32px 4.4% 0; }
-.platform-hero { display: grid; grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr); align-items: center; gap: 42px; padding: 12px 0 48px; }
+.page { padding-top: 28px; }
+.page-intro { margin-bottom: 26px; }
+.home { padding-top: 20px; }
+.home-hero { align-items: start; }
+.platform-home { max-width: 1500px; margin: 0 auto; padding: 20px 4.4% 0; }
+.platform-hero { display: grid; grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr); align-items: start; gap: 42px; padding: 0 0 40px; }
 .platform-hero h1 { font: 600 clamp(42px,4.6vw,62px)/1.04 var(--heading); letter-spacing: -.015em; margin: 22px 0; }
 .platform-hero-copy > p { font-size: 16px; line-height: 1.8; max-width: 520px; }
 .platform-search { display: flex; align-items: center; gap: 10px; margin: 28px 0 20px; padding-left: 14px; min-height: 54px; border: 1px solid var(--ink); background: var(--white); }
@@ -174,10 +178,13 @@
 .roadmap-contribute p { font-size: 16px; line-height: 1.7; }
 @media(max-width:900px) { .roadmap-sequence { grid-template-columns: 1fr 1fr; } .roadmap-sequence a:nth-child(2) { border-right: 0; } .roadmap-sequence a:nth-child(-n+2) { border-bottom: 1px solid var(--line); } .roadmap-milestone { grid-template-columns: 125px minmax(0,1fr); gap: 16px; } }
 @media(max-width:700px) {
-  .site-header { gap: 4px; padding-block: 10px; }
+  .site-header { gap: 4px; padding-block: 4px; }
   .generation-brands { justify-content: center; width: 100%; gap: 18px; }
   .generation-brands img { width: 82px; }
   .site-header .header-actions { display: flex; justify-content: flex-end; width: 100%; gap: 4px; }
+  .hero-gallery-toolbar { flex-wrap: wrap; }
+  .hero-gallery-choice { flex-basis: 100%; order: 2; }
+  .hero-chassis-tabs { order: 1; margin-left: auto; }
   .roadmap-today, .roadmap-contribute { display: block; }
   .roadmap-today > a { display: inline-flex; margin-top: 18px; }
   .roadmap-milestone { display: block; padding-bottom: 32px; }
@@ -221,7 +228,7 @@
 }
 @media(max-width:540px) {
   .site-header { height: auto; min-height: 90px; padding: 6px 14px; gap: 8px; }
-  .generation-brands a { min-height: 64px; gap: 7px; font-size: 14px; padding-inline: 3px; }
+  .generation-brands a { min-height: 58px; gap: 4px; font-size: 14px; padding-inline: 3px; }
   .generation-brands img { width: 76px; }
   .hero-gallery-toolbar { gap: 8px 4px; padding: 10px; }
   .hero-gallery-toolbar button { padding-inline: 8px; font-size: 12px; }
@@ -237,7 +244,6 @@
   .platform-hero-model .hero-slide-media { height: 400px; }
   .hero-photo .hero-slide-media { height: 400px; aspect-ratio: auto; }
   .hero-gallery-choice label { display: block; }
-  .hero-gallery-choice label > span { display: block; margin-bottom: 6px; }
   .platform-home .section-heading { display: block; }
   .platform-home .section-heading > a { display: inline-flex; margin-top: 16px; }
   .platform-vehicle { display: block; }
