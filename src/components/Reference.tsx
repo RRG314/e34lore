@@ -927,7 +927,7 @@ function IndexedResourcesPage({initialChapter}:{initialChapter:string}) {
   );
 }
 const referenceSearchRecords: SearchRecord[] = [
-  ...roadmap.filter(item=>item.status!=='Available').map(item=>({id:'roadmap:'+item.id,title:item.title+' · '+item.status,summary:[item.intro,...item.items,...('note' in item?[item.note]:[])].join(' '),kind:'Reference' as const,href:'/roadmap#'+item.id})),
+  ...roadmap.map(item=>({id:'roadmap:'+item.id,title:item.title+' · '+item.phase,summary:[item.intro,...item.items].join(' '),kind:'Reference' as const,href:'/roadmap#'+item.id})),
   {id:'account-data-controls',title:'Account data, export and deletion',summary:'Change your username, manage sign-in security, sign out devices, export garage records or delete your account.',kind:'Reference',href:'/privacy#control'},
   {id:'bmw-specialists',title:'BMW specialists and owner recommendations',summary:'Find a BMW mechanic, workshop, restoration business or recommend a specialist in your area.',kind:'Reference',href:'/community/specialists'},
   {id:'site-policies',title:'Terms, privacy and copyright',summary:'Site terms, contribution permissions, account privacy, contact and copyright concerns.',kind:'Reference',href:'/terms'},

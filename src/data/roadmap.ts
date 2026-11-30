@@ -1,24 +1,53 @@
-export type RoadmapStatus = 'Available' | 'In development' | 'Planned';
-export type RoadmapArea = 'released' | 'development' | 'coverage' | 'vehicles' | 'community';
-export type RoadmapItem = { id: string; area: RoadmapArea; title: string; status: RoadmapStatus; intro: string; items: string[]; note?: string; href?: string; link?: string };
+export type RoadmapItem = {
+  id: string;
+  phase: 'Current focus' | 'Next' | 'After that' | 'Long term';
+  title: string;
+  intro: string;
+  items: string[];
+  href: string;
+  link: string;
+};
 
-export const roadmap: RoadmapItem[] = [
-  {id:'repair-workshop',area:'development',title:'Explore the car, down to the fasteners',status:'In development',intro:'Build a detailed interactive reference for the whole vehicle, inside and out.',items:['Inspect individual trim pieces, clips, brackets and mechanical components in their assembled positions.','Open panels, isolate an assembly and take it apart in the order used for the repair.'],href:'/workshop?mode=explore',link:'Explore the current models'},
-  {id:'guided-repairs',area:'development',title:'Follow the repair through the car',status:'In development',intro:'Bring more service jobs into the 3D model, from access work to final refitting.',items:['Show the parts that must come off first, with the tools, replacement hardware and tightening specifications for that configuration.','Keep each job connected to its catalog drawings and factory manual pages.'],href:'/workshop?mode=repair',link:'Try a guided repair'},
-  {id:'service-coverage',area:'development',title:'Trace the wiring',status:'In development',intro:'Make electrical systems easier to follow between the car and the diagram.',items:['Explore harness routes, connectors, grounds and mounting clips in 3D.','Open the matching wiring diagrams and follow circuits for the selected model and equipment.'],href:'/electrical',link:'Open electrical references'},
-  {id:'scanner-evidence',area:'development',title:'Recognise more parts from a photo',status:'In development',intro:'Expand photo identification with a larger collection of reviewed reference images.',items:['Compare loose and installed parts, including parts with no readable number.','Connect the result to the right catalog, location, repair and saved car.'],href:'/scanner',link:'Use Part Scanner'},
-  {id:'installed-configuration',area:'coverage',title:'See your car’s equipment',status:'Planned',intro:'Explore the differences between engines, gearboxes, body styles and factory options without starting from a different model every time.',items:['Choose equipment packages and accessories, then see the affected parts in the car.','Use documented VIN and production information to narrow the reference, with support for recorded changes made by an owner.'],href:'/workshop?mode=build',link:'Open Build Studio'},
-  {id:'e-generations',area:'vehicles',title:'More BMWs, one reference site',status:'Planned',intro:'E34 is where this started. The long-term goal is an interactive reference for every BMW model.',items:['Expand the E30, E34 and E36 ranges with more body styles, engines, transmissions and M variants.','Extend the same connected Workshop, catalog, repair, electrical and Garage tools to further chassis, including E28, E32, E39 and E46.'],href:'/vehicles',link:'Browse the vehicles available now'},
-  {id:'community-contributions',area:'community',title:'A reference built with owners',status:'In development',intro:'Make first-hand repair knowledge useful to the next person working on the same car.',items:['Connect owner walkthroughs, corrections and reference photos to the parts and jobs they describe.','Give model makers and technical contributors a clear way to improve the shared reference.'],href:'/community',link:'Join the discussions'},
-  {id:'e34-foundation',area:'released',title:'E34, E30 and E36',status:'Available',intro:'Explore the current vehicle models, catalogs and service libraries.',items:['Choose an available interactive model or browse the wider catalog and manual coverage.','Each vehicle page lists the configurations it covers.'],href:'/vehicles',link:'Choose a BMW'},
-  {id:'your-vehicle',area:'released',title:'One My Garage',status:'Available',intro:'Keep your cars and their work together across chassis.',items:['Save parts, scans, photos, maintenance and build plans to the same account.','Keep your records private and choose which projects or stories to share.'],href:'/garage',link:'Open My Garage'},
-  {id:'component-identification',area:'released',title:'Parts, service information and owner experience',status:'Available',intro:'Move from a part or symptom to the reference you need.',items:['Compare scanner suggestions with OEM drawings and part numbers.','Read service information, follow supported 3D repairs and ask other owners.'],href:'/library',link:'Browse the technical library'},
-];
-
-export const roadmapAreas: {id: RoadmapArea; title: string; description: string}[] = [
-  {id:'development',title:'A closer look at every part',description:'Deeper vehicle models, connected repairs and easier part identification.'},
-  {id:'coverage',title:'The car you actually own',description:'Factory equipment, production differences and the changes made along the way.'},
-  {id:'vehicles',title:'The wider BMW family',description:'More models and generations, with the same connected reference tools.'},
-  {id:'community',title:'Owner knowledge',description:'Better ways to share and find experience from working on these cars.'},
-  {id:'released',title:'Explore today',description:'Start with the vehicles and tools already available.'},
+export const roadmap: readonly RoadmapItem[] = [
+  {
+    id: 'repair-workshop', phase: 'Current focus', title: 'Complete the three reference cars',
+    intro: 'Bring the E30 325i, E34 525i and E36 325i to a consistent level of detail and usefulness before expanding the range.',
+    items: [
+      'Refine the body, interior and mechanical assemblies, including the trim, clips and fasteners that connect them.',
+      'Connect more removal and refitting sequences to the correct tools, torque specifications, catalog drawings and manual pages.',
+      'Extend the wiring routes and connector references, and improve identification of parts from real photographs.',
+      'Keep the path from a selected part to its repair and saved Garage record straightforward on phone and desktop.',
+    ],
+    href: '/workshop?mode=repair', link: 'Explore the current repairs',
+  },
+  {
+    id: 'installed-configuration', phase: 'Next', title: 'Match the BMW you own',
+    intro: 'Broaden E30, E34 and E36 coverage beyond the initial reference configurations.',
+    items: [
+      'Add more body styles, engines, gearboxes and M variants using shared assemblies where the real cars share parts.',
+      'Show factory options, equipment packages and accessories in the model.',
+      'Use VIN and production information to narrow the reference, alongside changes recorded by the owner.',
+    ],
+    href: '/workshop?mode=build', link: 'Explore Build Studio',
+  },
+  {
+    id: 'e-generations', phase: 'After that', title: 'Bring in more BMW generations',
+    intro: 'Expand to further chassis with the same connected vehicle, parts and service tools.',
+    items: [
+      'Build references for further favourites, including E28, E32, E39 and E46.',
+      'Give each chassis its own models, catalog coverage, service procedures and electrical references.',
+      'Keep every car in the same account and My Garage as the collection grows.',
+    ],
+    href: '/vehicles', link: 'See the vehicles available today',
+  },
+  {
+    id: 'complete-reference', phase: 'Long term', title: 'A complete interactive BMW reference',
+    intro: 'The goal is to make every BMW model explorable, from the assembled car to its individual parts.',
+    items: [
+      'Inspect, isolate and disassemble complete vehicle systems across the BMW range.',
+      'Find the applicable parts, wiring and service information from the same component workspace.',
+      'Grow the reference with reviewed models, photographs, corrections and repair experience contributed by owners and specialists.',
+    ],
+    href: '/community', link: 'Join the owner community',
+  },
 ];
