@@ -1,17 +1,20 @@
 import { DocumentLink } from './DocumentLink';
 import { PageIntro } from './common';
-import { roadmap, roadmapAreas } from '../data/roadmap';
-export function Roadmap(){
+import { roadmap } from '../data/roadmap';
+
+export function Roadmap() {
   return <div className="page roadmap-page platform-roadmap">
-    <PageIntro eyebrow="E34 LORE / ROADMAP" title="A reference for every BMW." description="Starting with a favourite, the E34. Growing into a place to explore how BMWs are built, find their parts and work through their repairs."/>
-    <nav className="roadmap-sections" aria-label="Roadmap sections">{roadmapAreas.map(area=><a key={area.id} href={'#'+area.id}>{area.title}</a>)}</nav>
-    {roadmapAreas.map(area=><section key={area.id} id={area.id} className="roadmap-area" aria-labelledby={'roadmap-'+area.id}>
-      <div className="section-heading"><div><h2 id={'roadmap-'+area.id}>{area.title}</h2><p>{area.description}</p></div></div>
-      <div className="roadmap-entries">{roadmap.filter(item=>item.area===area.id).map(item=><article key={item.id} id={item.id}>
-        <div><span className="roadmap-state">{item.status}</span><h3>{item.title}</h3><p>{item.intro}</p></div>
-        <div><ul>{item.items.map(text=><li key={text}>{text}</li>)}</ul>{'note' in item&&<p className="roadmap-note">{item.note}</p>}{'href' in item&&<DocumentLink className="text-link" href={item.href}>{item.link}</DocumentLink>}</div>
-      </article>)}</div>
-    </section>)}
-    <p className="roadmap-closing">These are the goals for the site. Further models and features will become available as they are ready. <DocumentLink href="/support">Suggest an improvement</DocumentLink>.</p>
+    <PageIntro eyebrow="E34 LORE / ROADMAP" title="A reference for every BMW." description="It started with a favourite, the E34. The goal is a complete interactive vehicle reference for BMWs: how they fit together, which parts they use and how to work on them."/>
+    <aside className="roadmap-today"><div><span className="eyebrow">AVAILABLE TODAY</span><p>E30, E34 and E36 models, parts catalogs, service references and one My Garage.</p></div><DocumentLink series="e34" href="/vehicles" className="text-link">Browse the current vehicles</DocumentLink></aside>
+    <nav className="roadmap-sequence" aria-label="Roadmap stages">{roadmap.map(stage => <a key={stage.id} href={'#' + stage.id}><span>{stage.phase}</span><strong>{stage.title}</strong></a>)}</nav>
+    <ol className="roadmap-milestones">{roadmap.map(stage => <li key={stage.id} id={stage.id} className={stage.phase === 'Current focus' ? 'roadmap-milestone current' : 'roadmap-milestone'}>
+      <div className="roadmap-phase"><span>{stage.phase}</span></div>
+      <section aria-labelledby={'roadmap-' + stage.id}>
+        <h2 id={'roadmap-' + stage.id}>{stage.title}</h2><p className="roadmap-intro">{stage.intro}</p>
+        <ul>{stage.items.map(item => <li key={item}>{item}</li>)}</ul>
+        <DocumentLink className="text-link" href={stage.href}>{stage.link}</DocumentLink>
+      </section>
+    </li>)}</ol>
+    <section className="roadmap-contribute"><div><h2>Help shape what comes next.</h2><p>Share a repair, a source or a detail that would make working on your BMW easier.</p></div><DocumentLink href="/community/new" className="button outline">Share an idea</DocumentLink></section>
   </div>;
 }

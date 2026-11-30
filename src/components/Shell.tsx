@@ -3,7 +3,7 @@ import { lazy, Suspense, useRef, useState } from "react";
 import { Search, ArrowUpRight, Menu, X, UserRound, ChevronRight, ScanLine } from "lucide-react";
 import { previewFeatures } from "../release/features";
 import { demoAssets, demoBackend } from "../lib/backend";
-import { seriesDefinitions, seriesIds, seriesHomeHref, seriesHref, type Series } from "../series/registry";
+import { seriesDefinitions, seriesHomeHref, seriesHref, type Series } from "../series/registry";
 import { seriesAvailable, vehicleSeriesEnabled } from "../series/availability";
 import { OemNavigation } from "./OemNavigation";
 import { AppProvider, useApp } from "./context";
@@ -90,9 +90,9 @@ function Site({
         </DocumentLink>
       </div>
       <header className="site-header">
-        <nav className="generation-brands" aria-label="BMW series">{seriesIds.filter(seriesAvailable).map(id =>
+        <nav className="generation-brands" aria-label="BMW series">{(['e30', 'e34', 'e36'] as const).filter(seriesAvailable).map(id =>
           <DocumentLink series="e34" href={seriesHomeHref(id)} key={id} aria-current={!globalSection && series === id ? 'location' : undefined}>
-            <img src={seriesDefinitions[id].grille} alt="" width={96} height={28}/><span>{seriesDefinitions[id].name}</span>
+            <img src={seriesDefinitions[id].grille} alt="" width={96} height={28}/><span>{seriesDefinitions[id].chassis}</span>
           </DocumentLink>
         )}</nav>
         <nav id="main-navigation" aria-label="Main navigation" className={menu ? "main-nav open" : "main-nav"} onKeyDown={event=>{if(event.key==='Escape'){setMenu(false);event.currentTarget.querySelectorAll('details[open]').forEach(detail=>detail.removeAttribute('open'));if(menu)menuButton.current?.focus();}}}>
