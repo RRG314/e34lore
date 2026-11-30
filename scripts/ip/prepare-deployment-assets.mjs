@@ -62,7 +62,7 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(path.resolve(process.argv[1]
    for (const directory of ['dist/client', 'dist/server']) {
      for (const name of await assetFiles(directory)) bytes += (await fs.stat(path.join(directory, name))).size;
    }
-   assert(bytes <= 256 * 1024 * 1024, 'Site assets exceed the 256 MiB upload limit: ' + bytes + ' bytes.');
+   assert(bytes <= 248 * 1024 * 1024, 'Site assets exceed the deployment budget (8 MiB reserved for archive headers and metadata): ' + bytes + ' bytes.');
    console.log('Site package expands to ' + bytes + ' bytes.');
  }
 }

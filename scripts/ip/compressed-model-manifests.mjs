@@ -48,7 +48,7 @@ export function modelAssetPackage(aliases) {
       const guidedRepairAsset = revision && Number(revision[2]) >= firstGuidedRepairGeometry[revision[1]];
       // Keep the archived reference available within the Site package limit.
       // The Workshop loader accepts both raw and gzip geometry at these URLs.
-      const archivedServiceAsset = /^\/models\/(?:e34-lore\/r1021|e30-lore\/r1144)$/.test(directory);
+      const archivedServiceAsset = /^\/models\/(?:e34-lore\/r(?:24|1021)|e30-lore\/r(?:1144|1159))$/.test(directory);
       if (guidedRepairAsset || archivedServiceAsset || previewDirectories.has(directory) || (pin.id.startsWith('e30-') && pin.revision >= 1177 && directory === path.posix.dirname(pin.manifestUrl))) {
         compressed.add(url);
       }

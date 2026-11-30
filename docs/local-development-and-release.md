@@ -19,3 +19,5 @@ The first E36 release needs the `e36_platform_workflows` and `e36_chassis_guides
 E36 model and catalog files are losslessly compressed for delivery. Their pinned lengths and hashes describe decoded bytes; the browser verifies both after bounded decompression. Existing E30 and E34 catalog URLs retain their original delivery format. The packaging check enforces the hosting size limit and excludes editable CAD, source photographs, database dumps and private configuration.
 
 GitHub Actions verifies the demo source. A production release is a separate maintainer action. Record the exact source commit, migration versions and released model revisions.
+
+On macOS, run the Sites packaging helper with `COPYFILE_DISABLE=1` to exclude AppleDouble filesystem metadata. The build reserves 8 MiB below the hosting limit for archive headers. Check the generated archive's expanded byte size against the 256 MiB limit before uploading; the sum of its source files alone is insufficient.
