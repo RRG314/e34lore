@@ -16,7 +16,7 @@ const titles: Record<string, string> = {
   terms: 'Terms of use', privacy: 'Privacy & your information', copyright: 'Copyright & permissions',
   scanner: "Part Scanner",
   vehicles: "Vehicle directory", library: "Technical library",
-  roadmap: "Development & coverage",
+  roadmap: "Roadmap",
   support: "Contact E34 Lore support",
   partnerships: "Retailer links & advertising",
   encyclopedia: "Technical encyclopedia",

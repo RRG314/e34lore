@@ -19,8 +19,16 @@ function photo(file, p) {
     permittedUses: /public domain|^CC0/i.test(p.license) ? 'Source declares public domain; preserve provenance, no endorsement or trademark license.' : `Share/adapt under ${p.license}; retain credit, source, license and changes. ${p.license.includes('BY-SA') ? 'Adaptations must use the same or a compatible license; no extra restrictions on licensed rights.' : 'No additional restrictions on licensed rights.'}`,
     ownership: 'Third-party work; no E34 Lore ownership claim', aiStatus: 'Source-declared photograph, not project-generated', review: 'Source declaration recorded; upstream rights not independently warranted' });
 }
-for (const filename of ['src/data/hero-photos.json', 'src/data/e30-hero-photos.json', 'data/engine-photo-sources.json']) {
+for (const filename of ['src/data/hero-photos.json', 'src/data/e30-hero-photos.json', 'src/data/e36-hero-photos.json', 'data/engine-photo-sources.json']) {
   for (const p of await json(filename)) photo(`public${p.localPath}`, { ...p, sourceRecord: filename });
+}
+for (const image of Object.values(await json('src/data/vehicle-images.json'))) {
+  overrides.set('public'+image.src, { family:'model-derivative', creator:image.credit,
+    source:image.creditUrl, license:image.license, licenseUrl:image.licenseUrl,
+    sourceRecord:'src/data/vehicle-images.json', attribution:`${image.credit}; ${image.creditUrl}; ${image.licenseUrl}`,
+    changes:'Rendered from the assembled interactive model, using its existing geometry and materials.',
+    permittedUses:'Preserve the model notices and applicable source licenses; this image does not grant additional rights over unrelated components.',
+    ownership:'Model creators retain their applicable rights; no new ownership claim over manufacturer designs.' });
 }
 for (const p of (await json(assetPath('public/scanner/reference-index.json'))).records.filter(p => !p.synthetic)) {
   photo(`public${p.thumbnail}`, { ...p.provenance, sourceRecord: 'public/scanner/reference-index.json' });

@@ -1,0 +1,29 @@
+{
+  "e34": {
+    "src": "/assets/vehicles/e34-525i-reference.jpg",
+    "alt": "White BMW E34 525i Sedan automatic interactive model",
+    "caption": "525i Sedan · Automatic · 3D reference",
+    "credit": "Model: UVZZZ / E34 Lore contributors",
+    "creditUrl": "https://sketchfab.com/3d-models/bmw-525i-e34-project-zomboid-c65aa3b7687d4f5dbbabdfad0b7816bb",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "e30": {
+    "src": "/assets/vehicles/e30-325i-reference.jpg",
+    "alt": "Red BMW E30 325i Coupe manual interactive model",
+    "caption": "325i Coupe · Manual · 3D reference",
+    "credit": "E34 Lore",
+    "creditUrl": "/e30/resources",
+    "license": "Model credits",
+    "licenseUrl": "/models/ATTRIBUTION.json"
+  },
+  "e36": {
+    "src": "/assets/vehicles/e36-325i-workshop.jpg",
+    "alt": "Black BMW E36 325i Coupe interactive model",
+    "caption": "325i Coupe · 3D reference",
+    "credit": "Model: Ricy / E34 Lore contributors",
+    "creditUrl": "https://sketchfab.com/3d-models/bmw-e36-coupe-d637326e3fb24c5d910825e714e30f8d",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  }
+}

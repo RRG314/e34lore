@@ -6,15 +6,18 @@ import { ArrowUpRight, RotateCcw } from 'lucide-react';
 import { useApp } from './context';
 import { canOpenPanels, defaultView, toggleOpening, type OpeningPanel, type ReferenceModel } from '../digital-twin/public/model';
 import { loadReference } from '../digital-twin/public/load-reference';
-import { seriesDefinitions } from '../series/registry';
+import { seriesDefinitions, type Series } from '../series/registry';
 import type { ReferenceRenderer } from '../digital-twin/public/renderer';
 import {CameraControls} from '../digital-twin/public/CameraControls';
-export function WorkshopDemo({ onInteraction }: {
+export function WorkshopDemo({ onInteraction, series: requestedSeries, referenceId: requestedReference }: {
     onInteraction: () => void;
+    series?: Series;
+    referenceId?: string;
 }) {
     const host = useRef<HTMLDivElement>(null), renderer = useRef<ReferenceRenderer | null>(null);
-    const {series}=useApp();
-    const referenceId = seriesDefinitions[series].reference;
+    const context=useApp();
+    const series = requestedSeries || context.series;
+    const referenceId = requestedReference || seriesDefinitions[series].reference;
     const seriesCode = series.toUpperCase();
     const [model, setModel] = useState<ReferenceModel | null>(null);
     const [view, setView] = useState(defaultView), [status, setStatus] = useState('Loading the 3D ' + seriesCode + '…'), [failed, setFailed] = useState(false), [retry, setRetry] = useState(0);
@@ -79,7 +82,7 @@ export function WorkshopDemo({ onInteraction }: {
     return <div className="hero-workshop-demo" onPointerDown={onInteraction} onWheel={onInteraction} onKeyDown={onInteraction}>
         <div className="hero-demo-stage">
             <div className="hero-demo-canvas" ref={host}/>
-            <div className="hero-demo-label"><span className="eyebrow">EXPLORE THE {seriesCode}</span><strong>Take it apart. Put it together.</strong></div>
+            <div className="hero-demo-label"><span className="eyebrow">EXPLORE THE {seriesCode}</span></div>
             {status && <div className="hero-demo-loading" role="status"><span>{status}</span>{failed && <button className="button outline" onClick={() => {
                 setStatus('Loading the 3D ' + seriesCode + '…');
                 setFailed(false);
@@ -87,7 +90,7 @@ export function WorkshopDemo({ onInteraction }: {
                 setView(defaultView());
                 setRetry(r => r + 1);
             }}>Retry 3D preview</button>}</div>}
-            {selected && <DocumentLink className="hero-demo-part" href={'/workshop?' + new URLSearchParams({ reference: referenceId, node: selected.id })}>
+            {selected && <DocumentLink series={series} className="hero-demo-part" href={'/workshop?' + new URLSearchParams({ reference: referenceId, node: selected.id })}>
                 {selected.name.replace(/ reference$| envelope only$/g, '')} <ArrowUpRight size={13}/>
             </DocumentLink>}
         </div>

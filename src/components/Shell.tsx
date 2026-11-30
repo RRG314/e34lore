@@ -3,8 +3,8 @@ import { lazy, Suspense, useRef, useState } from "react";
 import { Search, ArrowUpRight, Menu, X, UserRound, ChevronRight, ScanLine } from "lucide-react";
 import { previewFeatures } from "../release/features";
 import { demoAssets, demoBackend } from "../lib/backend";
-import { seriesHref, type Series } from "../series/registry";
-import { vehicleSeriesEnabled } from "../series/availability";
+import { seriesDefinitions, seriesIds, seriesHomeHref, seriesHref, type Series } from "../series/registry";
+import { seriesAvailable, vehicleSeriesEnabled } from "../series/availability";
 import { OemNavigation } from "./OemNavigation";
 import { AppProvider, useApp } from "./context";
 import { useOwnedCars } from "../vehicle/use-owned-cars";
@@ -83,21 +83,25 @@ function Site({
         Skip to content
       </DocumentLink>
       <div className="masthead">
-        <span>{globalSection ? "BMW WORKSHOP & TECHNICAL REFERENCE" : "BMW " + series.toUpperCase() + " TECHNICAL REFERENCE"}</span>
+        <DocumentLink series="e34" href="/" aria-label="E34 Lore home">{globalSection ? "E34 LORE / BMW TECHNICAL REFERENCE" : "E34 LORE / BMW " + series.toUpperCase() + " REFERENCE"}</DocumentLink>
         <DocumentLink href="/manual">
           Service manual
           <ArrowUpRight size={12} />
         </DocumentLink>
       </div>
       <header className="site-header">
-        <DocumentLink series="e34" className="brand" href="/" aria-label="E34 Lore home"><img className="grille-brand-mark" src="/brand/e34-grille.svg" alt="" width={96} height={28}/><span className="brand-type">E34 LORE<small>BMW WORKSHOP &amp; REFERENCE</small></span></DocumentLink>
+        <nav className="generation-brands" aria-label="BMW series">{seriesIds.filter(seriesAvailable).map(id =>
+          <DocumentLink series="e34" href={seriesHomeHref(id)} key={id} aria-current={!globalSection && series === id ? 'location' : undefined}>
+            <img src={seriesDefinitions[id].grille} alt="" width={96} height={28}/><span>{seriesDefinitions[id].name}</span>
+          </DocumentLink>
+        )}</nav>
         <nav id="main-navigation" aria-label="Main navigation" className={menu ? "main-nav open" : "main-nav"} onKeyDown={event=>{if(event.key==='Escape'){setMenu(false);event.currentTarget.querySelectorAll('details[open]').forEach(detail=>detail.removeAttribute('open'));if(menu)menuButton.current?.focus();}}}>
           <DocumentLink series="e34" href="/vehicles" className={section==='vehicles'?'active':''} aria-current={section==='vehicles'?'page':undefined}>Vehicles</DocumentLink>
           <DocumentLink href="/workshop" className={section==='workshop'?'active':''} aria-current={section==='workshop'?'page':undefined}>Workshop</DocumentLink>
           <details className="nav-group"><summary className={['parts','scanner','diagnostics'].includes(section)?'active':''}>Parts &amp; tools <ChevronRight size={13}/></summary><div className="nav-group-links">{partsNavigation.map(item=><DocumentLink key={item.href} href={item.href}><strong>{item.title}</strong><span>{item.description}</span></DocumentLink>)}</div></details>
           <a href={'/library?series='+series} className={['library','manual','electrical','repairs','guides','quick-reference','encyclopedia','resources'].includes(section)?'active':''}>Technical library</a>
           <DocumentLink href="/community" className={['community','garages','builds'].includes(section)?'active':''}>Community</DocumentLink>
-          <DocumentLink series="e34" href="/roadmap" className={section==='roadmap'?'active':''}>Development</DocumentLink>
+          <DocumentLink series="e34" href="/roadmap" className={section==='roadmap'?'active':''}>Roadmap</DocumentLink>
           <DocumentLink className="narrow-garage-link" href="/garage">
             My garage
           </DocumentLink>
@@ -281,7 +285,7 @@ function Site({
           </span>
           <nav className="footer-links" aria-label="Site information">
             <div><span>Reference</span><DocumentLink href="/manual">Mobile manual</DocumentLink><DocumentLink href="/quick-reference">Quick reference</DocumentLink><DocumentLink href="/resources#evidence">Evidence & coverage</DocumentLink><DocumentLink href={series==='e34'?'/resources#credits':'/copyright'}>Credits</DocumentLink></div>
-            <div><span>Community & help</span><DocumentLink href="/community/specialists">BMW specialists</DocumentLink><DocumentLink href="/community/policies">Community guidelines</DocumentLink><DocumentLink href="/support">Contact & account help</DocumentLink><DocumentLink href="/app">Install E34 Lore</DocumentLink><DocumentLink href="/roadmap">Development & coverage</DocumentLink></div>
+            <div><span>Community & help</span><DocumentLink href="/community/specialists">BMW specialists</DocumentLink><DocumentLink href="/community/policies">Community guidelines</DocumentLink><DocumentLink href="/support">Contact & account help</DocumentLink><DocumentLink href="/app">Install E34 Lore</DocumentLink><DocumentLink href="/roadmap">Roadmap</DocumentLink></div>
             <div><span>Site policies</span><DocumentLink href="/terms">Terms of use</DocumentLink><DocumentLink href="/privacy">Privacy & choices</DocumentLink><DocumentLink href="/copyright">Copyright & permissions</DocumentLink><DocumentLink href="/partnerships">Retailer links & ads</DocumentLink></div>
           </nav>
           <span className="footer-copyright">© 2026 E34 Lore, operating as E34 Lore. Eligible original work; contributor and third-party rights remain with their owners.</span>
