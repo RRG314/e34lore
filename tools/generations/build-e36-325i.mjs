@@ -315,7 +315,7 @@ const serviceParts=Object.values(assemblyProcedures).filter(job=>job.modelId===i
 for(const node of nodes.filter(node=>node.assetId)){
   if(node.systemIds.includes('system:interior')||node.id==='e36cabin:floor'||/^e36body:door-(?:left|right)(?::(?:inner-shell|regulator))?$/.test(node.id)){
     const targets=[
-      [/^e36cabin:(?:dashboard|instruments|knee-panel|steering|column-|glovebox|pedal|toe-trim|duct-|demister)/,'dashboard-trim'],
+      [/^e36cabin:(?:dashboard|instruments|knee-panel|undertray-right|steering|column-|glovebox|pedal|toe-trim|duct-|demister)/,'dashboard-trim'],
       [/^e36cabin:(?:center-|console|rear-console|armrest|shifter-|shift-|radio|climate-|onboard-)/,'center-console'],
       [/^e36cabin:seat-left:/,'front-seat-left'],[/^e36cabin:seat-right:/,'front-seat-right'],
       [/^e36cabin:(?:carpet|floor|mat-|rear-mat-|sill-)/,'carpet-trim'],
@@ -324,7 +324,7 @@ for(const node of nodes.filter(node=>node.assetId)){
       [/^e36body:door-left(?::|$)/,'door-trim-front-left'],[/^e36body:door-right(?::|$)/,'door-trim-front-right'],
     ];
     node.systemIds.push('system:body-trim',...targets.filter(([pattern])=>pattern.test(node.id)).map(([,key])=>'system:'+key));
-    if(!node.behindTrim&&(/^e36cabin:(?:carpet|dashboard$|knee-panel$|column-trim-(?:upper|lower)$|console(?::(?:rear-shell|shift-surround|front-ashtray|cup-holder))?$|center-stack$|armrest$|shifter-boot$|glovebox$|toe-trim-|b-pillar-.*:trim$)|^e36cabin:seat-(?:left|right):(?:cushion|thigh-extension|backrest|back-cover|side-trim)$|^e36cabin:(?:pillar-lining-|headliner$|grab-handle-.*:cap-)|^e36body:sunroof:lining$|^e36body:door-(?:left|right):(?:door-card|pull|pocket|latch-handle|speakers)$/.test(node.id)))node.trimCover=true;
+    if(!node.behindTrim&&(/^e36cabin:(?:carpet|dashboard$|knee-panel$|undertray-right$|column-trim-(?:upper|lower)$|console(?::(?:rear-shell|shift-surround|front-ashtray|cup-holder))?$|center-stack$|armrest$|shifter-boot$|glovebox$|toe-trim-|b-pillar-.*:trim$)|^e36cabin:seat-(?:left|right):(?:cushion|thigh-extension|backrest|back-cover|side-trim)$|^e36cabin:(?:pillar-lining-|headliner$|grab-handle-.*:cap-)|^e36body:sunroof:lining$|^e36body:door-(?:left|right):(?:door-card|pull|pocket|latch-handle|speakers)$/.test(node.id)))node.trimCover=true;
   }
   const guideIds=serviceParts.filter(job=>job.parts.has(node.id)&&job.guide).map(job=>job.guide);
   node.guideIds=guideIds;if(bindings[node.id])bindings[node.id].guideIds=guideIds;

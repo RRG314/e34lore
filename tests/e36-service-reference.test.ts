@@ -11,7 +11,7 @@ import {communityTagsForSeries} from '../src/community/content';
 import {e36Guides} from '../src/series/e36-repairs';
 import {wiringAsset,wiringScope,wiringReferences,wiringFor} from '../src/data/wiring-routes';
 import {withWiring,wiringGeometry} from '../src/digital-twin/public/wiring-model';
-import {offsets} from '../src/digital-twin/public/layout';
+import {offsets,installedBounds} from '../src/digital-twin/public/layout';
 
 describe('E36 service navigation and source separation',()=>{
  it('offers E36 model and engine tags without E34-only choices',()=>{
@@ -240,5 +240,38 @@ describe.skipIf(!receipt||receipt.release.revision<43)('E36 generated model inte
    expect(node.assetId).toBeTruthy();
    expect(model.catalog!.bindings[node.id].assemblyIds.length).toBeGreaterThan(0);
   }
+ });
+ it.skipIf(!receipt||receipt.release.revision<53)('retains cockpit component identities, fitted covers and source links when separating and reassembling',()=>{
+  const part=(id:string)=>model.nodes.find(node=>node.id===id)!;
+  const children=[
+   ['e36cabin:instruments:dial-face','e36cabin:instruments'],
+   ['e36cabin:instruments:lens','e36cabin:instruments'],
+   ['e36cabin:steering-wheel:frame','e36cabin:steering-wheel'],
+   ['e36cabin:steering-airbag','e36cabin:steering-wheel'],
+   ['e36cabin:pedal-brake:pad','e36cabin:pedal-brake'],
+   ['e36cabin:pedal-clutch:pad','e36cabin:pedal-clutch'],
+   ['e36cabin:pedal-accelerator:hinge','e36cabin:pedal-accelerator'],
+   ['e36cabin:pedal-accelerator:lever','e36cabin:pedal-accelerator'],
+   ['e36cabin:console:storage-pocket','e36cabin:console'],
+  ];
+  const spread=offsets(model,{...defaultView(),explosion:1});
+  const closed=offsets(model,defaultView());
+  for(const [id,parent]of children){
+   const node=part(id);expect(node?.assetId,id).toBeTruthy();expect(node.parentId).toBe(parent);
+   expect(model.catalog!.bindings[id].assemblyIds.length,id).toBeGreaterThan(0);
+   expect(model.catalog!.bindings[id].manual[0].href,id).toContain('/1995/325is');
+   expect(spread.get(id)?.some(value=>Math.abs(value)>.001),id).toBe(true);
+   expect(closed.get(id)?.every(value=>value===0),id).toBe(true);
+  }
+  const housing=installedBounds(part('e36cabin:instruments'));
+  expect(housing.containsBox(installedBounds(part('e36cabin:instruments:lens')))).toBe(true);
+  for(const side of ['clutch','brake']){
+   const pad=installedBounds(part('e36cabin:pedal-'+side+':pad'));
+   expect(pad.intersectsBox(installedBounds(part('e36cabin:pedal-'+side)))).toBe(true);
+   expect(pad.min.y).toBeGreaterThan(.34);
+  }
+  const surround=installedBounds(part('e36cabin:console:shift-surround'));
+  const boot=installedBounds(part('e36cabin:shifter-boot'));
+  expect(Math.abs(surround.max.y-boot.min.y)).toBeLessThan(.002);
  });
 });
