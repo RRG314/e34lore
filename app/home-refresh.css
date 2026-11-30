@@ -21,8 +21,10 @@
 @media(max-width:700px){.hero-demo-controls select{min-height:36px;max-width:6.25rem}}
 
 /* Shared platform navigation and entry pages. Vehicle tools retain their own layouts. */
-.site-header { height: auto; min-height: 90px; position: relative; gap: 20px; padding-block: 6px; }
-.generation-brands { display: flex; flex-shrink: 0; gap: 14px; }
+.site-header { display: grid; grid-template-columns: minmax(0,1fr) auto; height: auto; position: relative; gap: 0 28px; padding-block: 0; }
+.generation-brands { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px 40px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.site-header > .main-nav { min-height: 62px; }
+.site-header > .header-actions { grid-column: 2; min-height: 62px; }
 .generation-brands a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px; min-height: 70px; padding: 6px 3px; font-size: 14px; font-weight: 650; white-space: nowrap; }
 .generation-brands a:hover, .generation-brands a[aria-current] { background: var(--paper); }
 .generation-brands a:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
@@ -172,7 +174,7 @@
 .roadmap-contribute p { font-size: 16px; line-height: 1.7; }
 @media(max-width:900px) { .roadmap-sequence { grid-template-columns: 1fr 1fr; } .roadmap-sequence a:nth-child(2) { border-right: 0; } .roadmap-sequence a:nth-child(-n+2) { border-bottom: 1px solid var(--line); } .roadmap-milestone { grid-template-columns: 125px minmax(0,1fr); gap: 16px; } }
 @media(max-width:700px) {
-  .site-header { flex-wrap: wrap; justify-content: center; gap: 4px; padding-block: 10px; }
+  .site-header { gap: 4px; padding-block: 10px; }
   .generation-brands { justify-content: center; width: 100%; gap: 18px; }
   .generation-brands img { width: 82px; }
   .site-header .header-actions { display: flex; justify-content: flex-end; width: 100%; gap: 4px; }
@@ -189,7 +191,7 @@
 .chassis-identity { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; }
 .chassis-identity img { width: 100px; height: auto; }
 .chassis-identity strong { font-size: 18px; }
-@media(max-width:1180px) {
+@media(max-width:1000px) {
   .main-nav { display: none; }
   .header-actions .mobile-menu { display: inline-flex; }
   .main-nav.open { display: flex; position: absolute; top: 100%; left: 0; right: 0; width: auto; height: auto; flex-direction: column; align-items: stretch; gap: 0; padding: 12px; z-index: 100; background: var(--white); border-bottom: 1px solid var(--line); }
