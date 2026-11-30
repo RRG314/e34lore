@@ -4,6 +4,13 @@ import type {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 export type CameraMode='orbit'|'pan'|'look';
 export type CameraMove='forward'|'back'|'left'|'right'|'up'|'down';
 
+/** Keep a short, wide cabin viewport from becoming a fisheye view. */
+export function cabinFieldOfView(vertical:number,aspect:number){
+ const ratio=Number.isFinite(aspect)&&aspect>0?aspect:1;
+ const horizontalLimit=MathUtils.degToRad(110);
+ return Math.min(vertical,MathUtils.radToDeg(2*Math.atan(Math.tan(horizontalLimit/2)/ratio)));
+}
+
 export function configureCameraControls(controls:OrbitControls,mode:CameraMode){
  controls.enabled=true;
  controls.enablePan=true;

@@ -2,7 +2,7 @@ import { releasePublic, catalogSnapshot } from './release-content';
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import fs from 'node:fs';
 import { createHash } from 'node:crypto';
-import { gunzipSync } from 'node:zlib';
+import { gunzipSync,gzipSync } from 'node:zlib';
 import { componentCatalog as c, bindingFor, catalogPageSchema, catalogHref, initialCatalogChoice, catalogProcedures, findCatalogNode, loadCatalogPage, loadCatalogSearch } from '../src/digital-twin/public/catalog';
 import { parseReference } from '../src/digital-twin/public/model';
 import { publicShareUrl } from '../src/domain/identity';
@@ -75,4 +75,20 @@ describe('source-bound whole-car catalog', () => {
     it('requires a choice when different part numbers are listed, and refuses unrelated supplied positions', () => { const b = bindingFor('m50:thermostat'), rows = choices(b.nodeId); expect(new Set(rows.map(r => r.number)).size).toBeGreaterThan(1); expect(initialCatalogChoice(b, rows)).toBe(''); expect(initialCatalogChoice(b, rows, 'unrelated-position')).toBe(''); expect(initialCatalogChoice(b, rows, rows[1].id)).toBe(rows[1].id); expect(initialCatalogChoice(b, rows, undefined, rows[0].number)).toBe(rows[0].id); });
     it('round-trips exact catalog positions, model links, manual references and safe public sharing', () => { const b = bindingFor('m50:water-pump'), p = b.positions[0], u = new URL(catalogHref(p.assemblyId, p.id), 'https://e34lore.com'); expect(u.searchParams.get('context')).toBe(c.context.id); expect(u.searchParams.get('position')).toBe(p.id); expect(findCatalogNode(m, p.partId, p.id)?.id).toBe(b.nodeId); const related = catalogProcedures(p.partId, p.id, p.assemblyId); expect(related.nodes).toContain(b.nodeId); expect(related.manual.length).toBeGreaterThan(0); expect(related.guides).toContain('m50-water-pump-job-planning'); const shared = publicShareUrl('/workshop?node=m50%3Awater-pump&catalog_position=' + p.id + '&access_token=private'); expect(shared).toContain('catalog_position=' + p.id); expect(shared).not.toContain('access_token'); });
     it('verifies fetched bytes and refuses altered, incomplete or cross-context catalog data', async () => { const a = Object.values(c.assemblies)[0], valid = fs.readFileSync(releasePublic + a.url); vi.stubGlobal('fetch', vi.fn(async () => new Response(valid))); expect((await loadCatalogPage(a.id)).assemblyId).toBe(a.id); const other = Object.values(c.assemblies)[1]; vi.stubGlobal('fetch', vi.fn(async () => new Response('{}'))); await expect(loadCatalogPage(other.id)).rejects.toThrow('Incomplete'); vi.stubGlobal('fetch', vi.fn(async () => new Response(fs.readFileSync(releasePublic + c.search.url)))); expect((await loadCatalogSearch()).length).toBeGreaterThan(8233); });
+});
+
+describe('compressed catalog delivery',()=>{
+ it('verifies the decoded catalog hash and bounds instead of trusting compressed size',async()=>{
+  const original=Object.values(c.assemblies)[2],document=JSON.parse(fs.readFileSync(releasePublic+original.url,'utf8'));
+  const bytes=Buffer.from(JSON.stringify({...document,deliveryFixture:true})),sha256=createHash('sha256').update(bytes).digest('hex');
+  const source={...original,sha256,bytes:bytes.length,url:original.url.replace(original.sha256,sha256)};
+  const index={...c,assemblies:{[source.id]:source}};
+  vi.stubGlobal('fetch',vi.fn(async()=>new Response(gzipSync(bytes))));
+  try{expect((await loadCatalogPage(source.id,undefined,index)).assemblyId).toBe(source.id);}
+  finally{vi.unstubAllGlobals();}
+  const invalid={...index,context:{...index.context,id:index.context.id+'-invalid'},assemblies:{[source.id]:{...source,bytes:bytes.length-1}}};
+  vi.stubGlobal('fetch',vi.fn(async()=>new Response(gzipSync(bytes))));
+  try{await expect(loadCatalogPage(source.id,undefined,invalid)).rejects.toThrow('too large');}
+  finally{vi.unstubAllGlobals();}
+ });
 });

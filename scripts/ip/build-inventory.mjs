@@ -66,6 +66,7 @@ function familyFor(p) {
   if (p === 'public/models/ATTRIBUTION.json') return 'model-derivative';
   if (p.startsWith('public/models/e34-lore/')) return 'model-derivative';
   if (p.startsWith('public/models/e30-lore/')) return 'generated-geometry';
+  if (p.startsWith('public/models/e36-lore/')) return 'model-derivative';
   if (p.startsWith('public/models/nominal-seals/')) return 'generated-geometry';
   if (/^(public\/(brand|icons)\/|public\/favicon.svg)/.test(p)) return 'brand-art';
   if (p.startsWith('android/') && p.endsWith('.png')) return 'brand-art';

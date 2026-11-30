@@ -1,4 +1,5 @@
 import {sha256Hex} from "../../graphics/sha256";
+import {boundedModelBytes} from "../../graphics/bounded-model-bytes";
 import {catalogPositionAllowed} from "../../lib/catalog-integrity";
 import { z } from 'zod';
 import data from '../../../data/digital-twin/component-catalog.json';
@@ -104,11 +105,11 @@ async function checkedJSON(asset: {
     bytes: number;
 }, signal?: AbortSignal) { if (!/^\/catalog\/workshop\/[a-z0-9-]{1,80}\/r[1-9]\d*\/[a-f0-9]{64}\.json$/.test(asset.url) || asset.bytes > 4 * 1024 * 1024)
     throw Error('Invalid catalog reference'); const response = await fetch(asset.url, { signal }); if (!response.ok)
-    throw Error('Catalog reference could not load.'); const bytes = await response.arrayBuffer(); if (bytes.byteLength !== asset.bytes)
+    throw Error('Catalog reference could not load.'); const bytes = await boundedModelBytes(response,asset.bytes); if (bytes.byteLength !== asset.bytes)
     throw Error('Incomplete catalog reference'); const digest = await sha256Hex(bytes); if (digest !== asset.sha256)
     throw Error('Catalog reference version mismatch'); return JSON.parse(new TextDecoder().decode(bytes)); }
 export async function loadCatalogPage(id: string, signal?: AbortSignal, index: CatalogIndex = componentCatalog) { const asset = index.assemblies[id]; if (!asset)
-    throw Error('Unknown catalog assembly'); const key=asset.sha256; if (cache.has(key))
+    throw Error('Unknown catalog assembly'); const key=[index.context.id,id,asset.sha256,asset.bytes].join(':'); if (cache.has(key))
     return cache.get(key)!; const p = catalogPageSchema.parse(await checkedJSON(asset, signal)); if (p.contextId !== index.context.id || p.assemblyId !== id || p.sourceSha256 !== asset.sourceSha256 || p.items.some(i => !i.id.startsWith(id + '-')))
     throw Error('Mismatched source reference'); if (cache.size >= 24)
     cache.delete(cache.keys().next().value!); const visible={...p,items:p.items.filter(item=>catalogPositionAllowed(item.id))}; cache.set(key, visible); return visible; }
@@ -116,7 +117,7 @@ const searchItem = z.object({ number: z.string().regex(/^\d{11}$/), name: z.stri
 export type CatalogSearchItem = z.infer<typeof searchItem>;
 const searchCache=new Map<string,CatalogSearchItem[]>();
 export async function loadCatalogSearch(signal?:AbortSignal,index:CatalogIndex=componentCatalog){
- const key=index.search.sha256;if(searchCache.has(key))return searchCache.get(key)!;
+ const key=[index.context.id,index.search.sha256,index.search.bytes].join(':');if(searchCache.has(key))return searchCache.get(key)!;
  const parsed=z.object({schemaVersion:z.literal(1),contextId:z.string(),items:z.array(searchItem).max(20000)}).parse(await checkedJSON(index.search,signal));
  if(parsed.contextId!==index.context.id||parsed.items.some(i=>!index.assemblies[i.assemblyId]||!i.positionId.startsWith(i.assemblyId+'-')))throw Error('Invalid catalog search identities');
  if(searchCache.size>=6)searchCache.delete(searchCache.keys().next().value!);const visible=parsed.items.filter(item=>catalogPositionAllowed(item.positionId));searchCache.set(key,visible);return visible;

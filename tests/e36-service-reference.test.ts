@@ -12,8 +12,15 @@ import {e36Guides} from '../src/series/e36-repairs';
 import {wiringAsset,wiringScope,wiringReferences,wiringFor} from '../src/data/wiring-routes';
 import {withWiring,wiringGeometry} from '../src/digital-twin/public/wiring-model';
 import {offsets,installedBounds} from '../src/digital-twin/public/layout';
+import e36Release from '../data/digital-twin/e36-reference.json';
 
 describe('E36 service navigation and source separation',()=>{
+ it('pins the production model used by authenticated Build Studio saves',()=>{
+  const sql=readFileSync('supabase/migrations/20261129040545_e36_platform_workflows.sql','utf8');
+  expect(sql).toContain("('"+e36Release.id+"',"+e36Release.revision+",'"+e36Release.sha256+"')");
+  expect(sql).toContain('on conflict(id,revision) do nothing');
+  expect(sql).toContain('E36 reference pin differs from the release manifest');
+ });
  it('offers E36 model and engine tags without E34-only choices',()=>{
   const tags=communityTagsForSeries('e36');
   expect(tags.find(tag=>tag.family==='Model')?.id).toBe('model:e36-325i');

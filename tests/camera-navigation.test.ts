@@ -1,13 +1,21 @@
 import {describe,it,expect,afterEach} from 'vitest';
 import {PerspectiveCamera,Vector3} from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
-import {configureCameraControls,setCameraTouchCount,moveCamera,lookCamera,type CameraMode} from '../src/graphics/camera-navigation';
+import {configureCameraControls,setCameraTouchCount,cabinFieldOfView,moveCamera,lookCamera,type CameraMode} from '../src/graphics/camera-navigation';
 
 const cameraAt=(position:number[],target:number[])=>{
  const camera=new PerspectiveCamera(60,1,.003,150),aim=new Vector3(...target);
  camera.position.fromArray(position);camera.lookAt(aim);return {camera,aim};
 };
 describe('Inspection camera movement',()=>{
+ it('keeps cabin perspective bounded in short windows while preserving portrait and square views',()=>{
+  for(const aspect of [390/396,1])expect(cabinFieldOfView(64,aspect)).toBe(64);
+  for(const aspect of [1280/414,1280/146,844/180]){
+   const vertical=cabinFieldOfView(64,aspect)*Math.PI/180;
+   expect(2*Math.atan(Math.tan(vertical/2)*aspect)*180/Math.PI).toBeCloseTo(110,8);
+  }
+  expect(cabinFieldOfView(64,0)).toBe(64);
+ });
  it.each([
   ['E30',[-.45,1.05,-.36],[.25,.8,0]],
   ['E34',[-.43,1.10,-.41],[.26,.98,-.13]],

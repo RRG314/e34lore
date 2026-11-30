@@ -8,11 +8,11 @@ const current = ['public-reference', 'vehicle-references', '525i-service-release
 const previous = ['workshop-panel-archives', 'reference-archives', '525i-automatic-reference'];
 // Earlier readers may still be using an older manifest. Compress only new
 // service meshes and compatible archived paths.
-const firstGuidedRepairGeometry = {e30:1191,e34:1047};
-const manifestPath = /^\/models\/(?:e34|e30)-lore\/r\d+\/manifest\.[a-f0-9]{64}\.json$/;
+const firstGuidedRepairGeometry = {e30:1191,e34:1047,e36:53};
+const manifestPath = /^\/models\/(?:e34|e30|e36)-lore\/r\d+\/manifest\.[a-f0-9]{64}\.json$/;
 
 function modelPins() {
-  return [...current, ...previous].flatMap(name => {
+  return [...current, ...previous, ...(process.env.E34_E36_BUILD==='1'?['e36-reference']:[])].flatMap(name => {
     const value = JSON.parse(fs.readFileSync(registry + name + '.json', 'utf8'));
     if (name === 'reference-archives') return Object.values(value);
     return value;
@@ -33,12 +33,18 @@ export function modelAssetPackage(aliases) {
   const kept = new Set();
   const compressed = new Set();
   for (const pin of pins.filter(pin => !pin.previewOnly)) {
-    const { assets } = JSON.parse(fs.readFileSync(publicDir + pin.manifestUrl, 'utf8'));
+    const { assets,catalog } = JSON.parse(fs.readFileSync(publicDir + pin.manifestUrl, 'utf8'));
+    // E36 first ships with the bounded catalog reader. Earlier E30/E34 readers
+    // keep their existing catalog bytes at their immutable URLs.
+    if(pin.id.startsWith('e36-'))for(const asset of [...Object.values(catalog.assemblies),catalog.search]){
+      const url=aliases[asset.url]??asset.url;
+      kept.add(url);compressed.add(url);
+    }
     for (const asset of assets) {
       const url = aliases[asset.url] ?? asset.url;
       kept.add(url);
       const directory = path.posix.dirname(url);
-      const revision = /^\/models\/(e30|e34)-lore\/r(\d+)$/.exec(directory);
+      const revision = /^\/models\/(e30|e34|e36)-lore\/r(\d+)$/.exec(directory);
       const guidedRepairAsset = revision && Number(revision[2]) >= firstGuidedRepairGeometry[revision[1]];
       // Keep the archived reference available within the Site package limit.
       // The Workshop loader accepts both raw and gzip geometry at these URLs.
