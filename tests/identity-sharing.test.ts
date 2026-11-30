@@ -94,3 +94,11 @@ it("shares the support and roadmap pages without private context",()=>{
  expect(publicShareUrl('/roadmap?access_token=private')).toBe('https://e34lore.com/roadmap');
  expect(publicShareUrl('/manage/support?ticket=private')).toBeNull();
 });
+it('shares the platform directory and selected library without private vehicle records',()=>{
+ expect(publicShareUrl('/vehicles?vehicle=private-car&access_token=secret')).toBe('https://e34lore.com/vehicles');
+ expect(publicShareUrl('/library?series=e36&scan=private-scan')).toBe('https://e34lore.com/library?series=e36');
+ expect(publicShareUrl('/e34?vehicle=private-car')).toBe('https://e34lore.com/e34');
+ expect(publicShareUrl('/e30/electrical?vehicle=private-car')).toBe('https://e34lore.com/e30/electrical');
+ expect(publicShareUrl('/app?scan=private-scan')).toBe('https://e34lore.com/app');
+ expect(publicShareUrl('/e36/workshop?mode=repair&service=e36-clutch&vehicle=private-car')).toContain('mode=repair&service=e36-clutch');
+});

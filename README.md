@@ -1,8 +1,8 @@
-# E34 Lore & E30 Lore
+# E34 Lore
 
-Interactive BMW workshop models, parts diagrams, and repair references for the E34 5 Series and E30 3 Series.
+Interactive BMW workshop models, parts diagrams, and repair references for the E34 5 Series, E30 3 Series and a focused 1995 E36 325i Coupe / US 325is reference.
 
-[Live E34 site](https://e34lore.com/) · [Live E30 site](https://e34lore.com/e30)
+[Live website](https://e34lore.com/) · [E30](https://e34lore.com/e30) · [E36](https://e34lore.com/e36)
 
 ## Workshop and catalog
 
@@ -14,13 +14,15 @@ Open panels, separate assemblies, and select a part to find its catalog and serv
 | **Exploded view** | **Catalog drawing** |
 | ![E30 demonstration model with parts separated](docs/screenshots/e30-exploded.webp) | ![Numbered coolant-pump diagram with selected position](docs/screenshots/demo-catalog.webp) |
 
+The E36 reference includes selected catalog, manual, electrical and guided service coverage. It does not yet cover the whole E36 model range.
+
 The live [E34 catalog](https://e34lore.com/parts/catalog) and [E30 catalog](https://e34lore.com/e30/parts/catalog) provide BMW part numbers, numbered drawings and source fitment notes.
 
 ## In the garage
 
 - **Identify a part.** Compare photos in the [Part Scanner](https://e34lore.com/scanner), then check the BMW number and fitment in the [E34 catalog](https://e34lore.com/parts/catalog) or [E30 catalog](https://e34lore.com/e30/parts/catalog).
 - **Plan a repair.** Look up fluids, fuses, and service points in [Quick Reference](https://e34lore.com/quick-reference), or follow the [repair walkthroughs](https://e34lore.com/repairs) and [wiring references](https://e34lore.com/electrical).
-- **Keep a record.** [My Garage](https://e34lore.com/garage) holds vehicles, maintenance records, builds, and private photos for both series. [Install the browser app](https://e34lore.com/app) for home-screen access.
+- **Keep a record.** [My Garage](https://e34lore.com/garage) holds vehicles, maintenance records, builds, and private photos across the supported chassis. [Install the browser app](https://e34lore.com/app) for home-screen access.
 
 ## Contributing
 

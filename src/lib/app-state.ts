@@ -21,6 +21,7 @@ export const useApp = () => useContext(AppContext);
 
 export function rememberVehicle(series: Series, vehicle: Vehicle) {
   try {
+    localStorage.setItem('e34lore.series.v1', series);
     localStorage.setItem(series + ".vehicle.v1", JSON.stringify(sanitizeVehicle(vehicle)));
   } catch {
     // Browser storage may be unavailable.

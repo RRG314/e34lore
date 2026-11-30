@@ -1,6 +1,7 @@
 "use client";
 import { DocumentLink } from "./DocumentLink";
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import { useKeyedResource } from '../hooks/use-keyed-resource';
 import { Search, ArrowUpRight, ArrowRight, ScanLine } from "lucide-react";
 import { systems, quickSymptoms } from "../data/catalog";
 import { manualGuides, manualChapters } from "../data/manual";
@@ -17,22 +18,23 @@ import {e36Sources} from "../series/e36-manual";
 import { useVehicleCatalog } from "../lib/use-vehicle-catalog";
 import catalogInventory from "../../data/catalog-snapshots/inventory.json";
 export function Home() {
-  const [query, setQuery] = useState(""),
-    [threads, setThreads] = useState<{ id: string; title: string; category: string; model_id: string | null; created_at: string }[]>([]);
+  const [query, setQuery] = useState("");
   const { user, authRevision, series } = useApp();
   const brand = seriesDefinitions[series];
   const isE30 = series === "e30";
   const seriesCode = series.toUpperCase();
-  const guides = guidesForSeries(series).filter(g=>series!=="e34"||["identify-your-engine", "m50-engine-oil-and-filter", "front-strut-component-identification"].includes(g.slug));
+  const guides = guidesForSeries(series).filter(g=>series!=="e34"||["identify-your-engine", "m50-engine-oil-and-filter", "front-strut-component-identification"].includes(g.slug)).slice(0,3);
   const communityCompose = seriesHref("/community/new",series);
   const catalog = useVehicleCatalog();
-  useEffect(() => {
-    db.rpc("browse_community", { page_size: 3 })
+  const discussions = useKeyedResource<{id:string;title:string;category:string;model_id:string|null}[]>(series+':'+user?.id+':'+authRevision, async signal => {
+    const {data,error}=await db.rpc("browse_series_community", { series_filter: series, page_size: 3 })
       .select("id,title,category,model_id,created_at")
       .order("created_at", { ascending: false })
-      .limit(3)
-      .then(({ data }) => setThreads(Array.isArray(data)?data:[]));
-  }, [user?.id]);
+      .limit(3).abortSignal(signal);
+    if(error) throw error;
+    return Array.isArray(data)?data:[];
+  },{failureMessage:'Recent discussions could not load.'});
+  const threads=discussions.data||[];
   return (
     <div className="home">
       <form className="universal-search" action={seriesHref("/search", series)}>
@@ -51,6 +53,7 @@ export function Home() {
       </form>
       <section className="home-hero">
         <div className="hero-copy">
+          <div className="chassis-identity"><img src={brand.grille} alt="" width={100} height={28}/><strong>{brand.name}</strong></div>
           <div className="eyebrow">
             <span className="small-rule" />
             {brand.designation.toUpperCase()} / {seriesCode}
@@ -67,7 +70,8 @@ export function Home() {
             BMW {seriesCode}.
           </p>
           <div className="hero-part-actions">
-            <DocumentLink className="button primary" href="/scanner">
+            <DocumentLink className="button primary" href="/workshop">Open Workshop</DocumentLink>
+            <DocumentLink className="button outline" href="/scanner">
               <ScanLine size={18} aria-hidden="true" /> Scan a part
             </DocumentLink>
             <DocumentLink className="button outline" href="/parts/catalog">
@@ -199,10 +203,10 @@ export function Home() {
           <LinkArrow href="/repairs">All repair & inspection guides</LinkArrow>
         </div>
         <div className="guide-card-grid">
-          {series==="e36"&&repairTopicsFor(series).slice(0,3).map(topic=><DocumentLink className="guide-card" key={topic.id} href={"/repairs/"+topic.id}><div className="guide-card-body"><span className="source-line">BMW FACTORY SERVICE INFORMATION</span><h3>{topic.title}<ArrowUpRight size={18}/></h3><p>Open the matching manual procedure and component references.</p></div></DocumentLink>)}
+
           {guides.map((g) => (
               <DocumentLink className="guide-card" key={g.slug} href={"/guides/" + g.slug}>
-                {!isE30 && <GuidePreview slug={g.slug} />}
+                {series==='e34' && <GuidePreview slug={g.slug} />}
                 <div className="guide-card-body">
                   <div>
                     <Tag>{g.level}</Tag>
@@ -214,7 +218,7 @@ export function Home() {
                   </h3>
                   <p>{g.summary}</p>
                   <span className="source-line">
-                    {isE30 ? g.source.title : "BENTLEY " + g.source.section + " · SOURCE-BASED GUIDE"}
+                    {g.source.title}
                   </span>
                 </div>
               </DocumentLink>
@@ -262,7 +266,7 @@ export function Home() {
             <h3>Recent discussions</h3>
             <LinkArrow href="/community">View discussions</LinkArrow>
           </div>
-          {threads.length ? (
+          {discussions.error ? <p role="status">{discussions.error} <button className="text-link" onClick={discussions.retry}>Retry</button></p> : discussions.loading ? <p role="status">Loading discussions…</p> : threads.length ? (
             threads.map((t) => (
               <DocumentLink
                 key={t.id}

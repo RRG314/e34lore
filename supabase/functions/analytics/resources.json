@@ -144,6 +144,84 @@
     "kind": "page"
   },
   {
+    "id": "/e34",
+    "path": "/e34",
+    "title": "E34 home",
+    "kind": "page"
+  },
+  {
+    "id": "/e36",
+    "path": "/e36",
+    "title": "E36 Home",
+    "kind": "page"
+  },
+  {
+    "id": "/e36/diagnostics",
+    "path": "/e36/diagnostics",
+    "title": "E36 Diagnostics",
+    "kind": "page"
+  },
+  {
+    "id": "/e36/electrical",
+    "path": "/e36/electrical",
+    "title": "E36 Wiring & electrical",
+    "kind": "page"
+  },
+  {
+    "id": "/e36/encyclopedia",
+    "path": "/e36/encyclopedia",
+    "title": "E36 Encyclopedia",
+    "kind": "page"
+  },
+  {
+    "id": "/e36/manual",
+    "path": "/e36/manual",
+    "title": "E36 Service manual",
+    "kind": "page"
+  },
+  {
+    "id": "/e36/parts/catalog",
+    "path": "/e36/parts/catalog",
+    "title": "E36 OEM catalog",
+    "kind": "page"
+  },
+  {
+    "id": "/e36/quick-reference",
+    "path": "/e36/quick-reference",
+    "title": "E36 Quick reference",
+    "kind": "page"
+  },
+  {
+    "id": "/e36/repairs",
+    "path": "/e36/repairs",
+    "title": "E36 Repair walkthroughs",
+    "kind": "page"
+  },
+  {
+    "id": "/e36/resources",
+    "path": "/e36/resources",
+    "title": "E36 Resources",
+    "kind": "page"
+  },
+  {
+    "id": "/e36/scanner",
+    "path": "/e36/scanner",
+    "title": "E36 Part Scanner",
+    "kind": "page"
+  },
+  {
+    "id": "/e36/search",
+    "path": "/e36/search",
+    "title": "E36 Site search",
+    "kind": "page"
+  },
+  {
+    "id": "/e36/workshop",
+    "path": "/e36/workshop",
+    "title": "E36 Workshop",
+    "kind": "page"
+  },
+  {
     "id": "/electrical",
     "path": "/electrical",
     "title": "Wiring & electrical",
@@ -400,6 +478,12 @@
     "path": "/guides/windshield-wiper-blade-replacement",
     "title": "Replace the front windshield wiper blades",
     "kind": "guide"
+  },
+  {
+    "id": "/library",
+    "path": "/library",
+    "title": "Technical library",
+    "kind": "page"
   },
   {
     "id": "/manual",
@@ -843,6 +927,12 @@
     "id": "/shop",
     "path": "/shop",
     "title": "Merchandise",
+    "kind": "page"
+  },
+  {
+    "id": "/vehicles",
+    "path": "/vehicles",
+    "title": "Vehicle directory",
     "kind": "page"
   },
   {

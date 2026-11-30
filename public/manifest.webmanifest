@@ -2,7 +2,7 @@
   "id": "/",
   "name": "E34 Lore",
   "short_name": "E34 Lore",
-  "description": "BMW E34 and E30 parts, repairs, interactive Workshop and your private garage.",
+  "description": "BMW E30, E34 and E36 parts, repair references, interactive Workshop and your private Garage.",
   "lang": "en",
   "start_url": "/?source=app",
   "scope": "/",
@@ -49,7 +49,7 @@
     {
       "name": "Build Studio",
       "url": "/workshop?mode=build",
-      "description": "Plan and save an E34 build"
+      "description": "Plan and save a vehicle build"
     },
     {
       "name": "My Garage",
@@ -69,7 +69,7 @@
     {
       "name": "Workshop",
       "url": "/workshop",
-      "description": "Explore the interactive E34 reference"
+      "description": "Explore the interactive vehicle reference"
     },
     {
       "name": "Quick reference",

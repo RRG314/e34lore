@@ -59,7 +59,7 @@ export function publicResource(href: string): string | null {
     )
       return null;
     const path = url.pathname.replace(/\/$/, "") || "/";
-    if (path === "/parts" || path === "/e30/parts") return path + "/catalog";
+    if (["/parts", "/e30/parts", "/e36/parts"].includes(path)) return path + "/catalog";
     if (registry.has(path)) return path;
     if (/^\/builds\/[0-9a-f-]{36}$/.test(path)) return "/builds";
     if (/^\/community\/[0-9a-f-]{36}$/.test(path)) return "/community";

@@ -1,13 +1,12 @@
 import { defaultSeries, isSeries, isTechnicalSection, displayModel, seriesDefinitions, seriesRoute } from "../../src/series/registry";
-import { e30Guides } from "../../src/series/e30-repairs";
 import { vehicleSeriesEnabled, e36Enabled } from "../../src/series/availability";
 import { repairTopic, guidesForSeries } from '../../src/repair/library';
 import { heldRoute } from "../../src/release/features";
 import { notFound, redirect } from "next/navigation";
 import type { Metadata } from "next";
 import { Shell } from "../../src/components/Shell";
-import { manualGuides, manualChapters } from "../../src/data/manual";
-import { articles, parts, models } from "../../src/data/catalog";
+import { manualChapters } from "../../src/data/manual";
+import { articles, parts } from "../../src/data/catalog";
 import { editorials } from "../../src/community/content";
 import { formatPartNumber } from "../../src/domain/fitment";
 import { referenceSections } from "../../src/data/quick-reference";
@@ -16,7 +15,8 @@ import { socialImage } from "../../src/lib/site-metadata";
 const titles: Record<string, string> = {
   terms: 'Terms of use', privacy: 'Privacy & your information', copyright: 'Copyright & permissions',
   scanner: "Part Scanner",
-  roadmap: "The road ahead",
+  vehicles: "Vehicle directory", library: "Technical library",
+  roadmap: "Development & coverage",
   support: "Contact E34 Lore support",
   partnerships: "Retailer links & advertising",
   encyclopedia: "Technical encyclopedia",
@@ -26,7 +26,7 @@ const titles: Record<string, string> = {
   workshop: "Interactive E34 workshop",
   community: "BMW community",
   garages: "Owner garages",
-  builds: "E34 builds",
+  builds: "Owner builds",
   shop: "E34 Lore merchandise · Coming soon",
   marketplace: "Parts exchange · Coming soon",
   diagnostics: "Diagnostic workbench",
@@ -49,11 +49,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const [{ path: requested }, query] = await Promise.all([params, searchParams]);
   const { series, path } = seriesRoute(requested);
-  if (series !== defaultSeries) return {
-    title: (guidesForSeries(series).find(guide => path[0] === "guides" && guide.slug === path[1])?.title || titles[path[0]]?.replaceAll("E34", series.toUpperCase()) || seriesDefinitions[series].designation) + " · " + seriesDefinitions[series].name,
-    robots: {index: false, follow: false},
-  };
-  const guide = manualGuides.find(
+  const guide = guidesForSeries(series).find(
     (g) => path[0] === "guides" && g.slug === path[1],
   );
   const article = articles.find(
@@ -63,39 +59,41 @@ export async function generateMetadata({
     (e) =>
       path[0] === "community" && path[1] === "topics" && e.slug === path[2],
   );
-  const canonicalPath = "/" + path.map(encodeURIComponent).join("/");
+  const canonicalPath = !path.length && isSeries(requested[0]) ? "/"+series : (series===defaultSeries?"":"/"+series) + "/" + path.map(encodeURIComponent).join("/");
   const partId = typeof query.part === "string" ? query.part : "";
   const bmwNumber = path[0] === "parts" && path[1] === "catalog"
     ? /^bmw-(\d{11})$/.exec(partId)?.[1] || parts.find((part) => part.id === partId)?.number
     : undefined;
-  const partLink = bmwNumber ? "/parts/catalog?part=" + encodeURIComponent(partId) : undefined;
+  const partLink = bmwNumber ? (series===defaultSeries?"":"/"+series)+"/parts/catalog?part=" + encodeURIComponent(partId) : undefined;
   const reference = path[0] === "quick-reference" ? referenceSections.find((item) => item.id === path[1]) : undefined;
   const title = bmwNumber
     ? "BMW " + formatPartNumber(bmwNumber) + " · E34 Lore"
     : (guide?.title ||
-        (path[0] === "repairs" ? repairTopic(path[1])?.title : undefined) ||
+        (path[0] === "repairs" ? repairTopic(path[1],series)?.title : undefined) ||
         article?.title ||
         editorial?.title ||
         (path[0] === "community" && path[1] === "cars" ? "Cars and projects" : undefined) ||
         (path[0] === "community" && path[1] === "garages" ? "Member garages" : undefined) ||
         (path[0] === 'community' && path[1] === 'specialists' ? 'BMW specialists & owner recommendations' : undefined) ||
-        (path[0] === "workshop" && query.tab === "diagrams" ? "E34 exploded diagrams · Manual & automatic" : undefined) ||
-        (path[0] === "manual" ? manualChapters.find((c) => c.id === path[1])?.title : undefined) ||
+        (path[0] === "workshop" && query.tab === "diagrams" ? series.toUpperCase()+" catalog diagrams" : undefined) ||
+        (path[0] === "manual" ? (series==='e34' ? manualChapters.find(c=>c.id===path[1])?.title : series==='e30' ? e30ManualGroups.find(c=>c.id===path[1])?.title : undefined) : undefined) ||
         (path[0] === "garage" && path[1] === "vins" ? "Private VIN registry" : undefined) ||
         reference?.title ||
         (path[0] === "manage" && path[1] === "support" ? "Private support inbox" : undefined) ||
         (path[0] === "manage" && path[1] === "analytics" ? "Website analytics" : undefined) ||
         (path[0] === "manage" && path[1] === "security" ? "Security status" : undefined) ||
         (path[0] === "manage" && path[1] === "partners" ? "Affiliates & advertising" : undefined) ||
-        titles[path[0]] ||
-        "E34 reference") + " · E34 Lore";
+        (!path.length ? seriesDefinitions[series].designation + " " + series.toUpperCase() : undefined) ||
+        (query.scope==='all' && path[0]==='search' ? "Search all references" : undefined) ||
+        (titles[path[0]] && (["workshop","search","quick-reference"].includes(path[0]) ? titles[path[0]].replaceAll("E34",series.toUpperCase()) : titles[path[0]])) ||
+        series.toUpperCase()+" reference") + " · E34 Lore";
   const policyDescriptions:Record<string,string>={terms:'E34 Lore terms of use, contribution permissions, reference limitations and community responsibilities.',privacy:'How E34 Lore uses account and garage information, publication choices, optional measurements and deletion controls.',copyright:'Copyright, third-party credits, contribution rights and permission or removal requests for E34 Lore.'};
   const description = bmwNumber
-    ? "BMW E34 catalog record for part " + formatPartNumber(bmwNumber) + ". Check source positions and application notes."
+    ? "BMW "+series.toUpperCase()+" catalog record for part " + formatPartNumber(bmwNumber) + ". Check source positions and application notes."
     : guide?.summary || article?.summary || editorial?.summary || reference?.detail || policyDescriptions[path[0]] ||
       (path[0]==='community'&&path[1]==='specialists'?'Find sourced BMW workshop listings, owner recommendations and ways to suggest a specialist or listing correction.':undefined) ||
       (path[0]==="roadmap"?"The direction of E34 Lore: connected BMW references, owner knowledge, component identification and interactive repair tools.":path[0]==="support"?"Contact E34 Lore privately about your account, reference information or a website problem.":undefined) ||
-      "BMW E34 repair guides, OEM diagrams and owner projects.";
+      (["vehicles","library","roadmap"].includes(path[0]) ? "BMW E30, E34 and E36 workshops, service references, catalog coverage and development." : "BMW "+series.toUpperCase()+" repair references, OEM catalogs and owner projects.");
   return {
     alternates: { canonical: partLink || canonicalPath },
     title,
@@ -103,7 +101,7 @@ export async function generateMetadata({
     openGraph: { title, description, url: partLink || canonicalPath, siteName: "E34 Lore", images: [socialImage] },
     twitter: { card: "summary_large_image", title, description, images: [socialImage.url] },
     robots:
-      ["scanner", "garage", "account", "admin", "manage", "shop", "marketplace"].includes(path[0]) ||
+      ["search", "scanner", "garage", "account", "admin", "manage", "shop", "marketplace"].includes(path[0]) ||
 (path[0] === "workshop" && (["assets", "inspections", "repair"].includes(path[1])||query.mode==='build')) ||
       (path[0] === "community" &&
         ["settings", "admin", "new"].includes(path[1]))
@@ -125,9 +123,9 @@ export default async function Route({
   const query = Object.fromEntries(
     Object.entries(raw || {}).map(([k, v]) => [k, Array.isArray(v) ? v[0] : v]),
   );
-  if (isSeries(requested[0]) && (series === defaultSeries || (path[0] && !isTechnicalSection(path[0])))) {
+  if (isSeries(requested[0]) && ((series === defaultSeries && path.length > 0) || (path[0] && !isTechnicalSection(path[0])))) {
     const params = new URLSearchParams(Object.entries(query).flatMap(([key,value])=>value === undefined ? [] : [[key,value]]));
-    if (path[0] === "community" && path[1] === "new" && series !== defaultSeries) params.set("series",series);
+    if (series !== defaultSeries) params.set("series",series);
     redirect("/" + path.map(encodeURIComponent).join("/") + (params.size ? "?" + params : ""));
   }
   if (series === 'e36' && !e36Enabled) notFound();
@@ -138,6 +136,7 @@ export default async function Route({
   if (path[0] === "garages" && path.length === 1) redirect("/community/garages");
   if (
     ![
+      "vehicles", "library",
       "scanner",
       "terms", "privacy", "copyright",
       "roadmap",
@@ -173,7 +172,7 @@ export default async function Route({
   if(path[0]==="builds"&&(path.length>2||(path[1]&&!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(path[1]))))notFound();
   if(path[0]==="models"&&(path.length>2||(path[1]&&!seriesDefinitions[series].models.some(model=>model.id===path[1]))))notFound();
   if(path[0]==="scanner"&&(path.length>2||(path[1]&&path[1]!=="credits")))notFound();
-  if (["roadmap","support","terms","privacy","copyright"].includes(path[0]) && path.length !== 1) notFound();
+  if (["vehicles","library","roadmap","support","terms","privacy","copyright"].includes(path[0]) && path.length !== 1) notFound();
   if(path[0]==='community'&&path[1]==='specialists'&&path.length!==2)notFound();
   if(path[0]==='community'&&path[1]==='garages'&&path.length!==2)notFound();
   if(path[0]==='electrical'&&path.length!==1)notFound();
@@ -199,7 +198,7 @@ export default async function Route({
   if (path[0] === "quick-reference" &&
     (path.length > 2 || (path[1] && !referenceSections.some((item) => item.id === path[1]))))
     notFound();
-  const acceptsSeries = (path.length === 1 && path[0] === "garage") || path[0] === "community";
-  const pageSeries = vehicleSeriesEnabled && acceptsSeries && isSeries(query.series) ? query.series : series;
+  const acceptsSeries = !isTechnicalSection(path[0]) || (path[0]==='search'&&query.scope==='all');
+  const pageSeries = acceptsSeries ? (vehicleSeriesEnabled && isSeries(query.series) && (query.series!=='e36'||e36Enabled) ? query.series : undefined) : series;
   return <Shell series={pageSeries} path={path} query={query} />;
 }
