@@ -162,13 +162,14 @@ def build():
                     points = [(width*math.cos(j*math.pi/6),row[2]*math.sin(j*math.pi/6)) for j in range(12)]
                 elif kind == 'console':
                     top,bottom = row[2:4]
+                    left_bottom,right_bottom=part.get('sideBottoms',[[bottom,bottom]]*len(part['sections']))[i]
                     lateral_offset = row[4] if len(row)>4 else 0
-                    points = [(width,bottom),(width,top-9),(width-8,top),
+                    points = [(width,left_bottom),(width,top-9),(width-8,top),
                               (width*.50,top+1),(0,top+2),(-width*.50,top+1),
-                              (-width+8,top),(-width,top-9),(-width,bottom),
-                              (-width+3,bottom),(-width+3,top-10),(-width+9,top-3),
+                              (-width+8,top),(-width,top-9),(-width,right_bottom),
+                              (-width+3,right_bottom),(-width+3,top-10),(-width+9,top-3),
                               (-width*.50,top-2),(0,top-1),(width*.50,top-2),
-                              (width-9,top-3),(width-3,top-10),(width-3,bottom)]
+                              (width-9,top-3),(width-3,top-10),(width-3,left_bottom)]
                     points=[(u-lateral_offset,v) for u,v in points]
                     # Tight wall sections use straight native segments; no spline overshoot.
                     sketch = body.newObject('Sketcher::SketchObject',body.Name+'Section'+str(i+1))
@@ -202,6 +203,18 @@ def build():
                 witnesses.append({'x':hole['x'],'z':hole['z'],'deckRemoved':True})
             profile.Visibility=False
             old.Visibility=False
+        for i,mount in enumerate(part.get('mounts',[])):
+            old=feature
+            profile=top_sketch(body,body.Name+'Mount'+str(i+1),[
+                {'x':mount['x'],'z':mount['z'],'radius':6},
+                {'x':mount['x'],'z':mount['z'],'radius':1.8}],mount['y']+1)
+            feature=body.newObject('PartDesign::Pad',body.Name+'Boss'+str(i+1))
+            feature.Profile=profile
+            feature.Length=16
+            doc.recompute()
+            require_solid(feature)
+            old.Visibility=False
+            profile.Visibility=False
         doc.recompute()
         require_solid(body)
         vertices,faces=body.Shape.tessellate(1.2)

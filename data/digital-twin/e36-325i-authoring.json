@@ -608,7 +608,7 @@
       "generator": "tools/generations/build-e36-325i-seat-console.py",
       "authoredBoundsMm": [
         307.00000000000006,
-        79.0,
+        146.11,
         298.0
       ],
       "dimensionToleranceMm": 0.001,
@@ -626,8 +626,8 @@
       "generator": "tools/generations/build-e36-325i-seat-console.py",
       "authoredBoundsMm": [
         581.0,
-        124.0,
-        250.0
+        75.0,
+        250.00000000000006
       ],
       "dimensionToleranceMm": 0.001,
       "shapeBasis": "Photo-matched upholstery and console contours within the cabin datums. Section coordinates are authoring dimensions, not BMW manufacturing measurements.",
@@ -780,6 +780,349 @@
       ],
       "dimensionToleranceMm": 0.001,
       "shapeBasis": "Catalog-shaped reference components fitted to the current coupe's assembly datums. Contours, thicknesses and mounting coordinates are authoring dimensions, not BMW manufacturing measurements.",
+      "envelopeBasis": "Native B-rep envelope; display tessellation can have smaller sampled bounds."
+    },
+    {
+      "id": "e36:cockpit:dashboard",
+      "document": "work/e36/cad/cockpit.FCStd",
+      "object": "DashboardShell",
+      "runtimeIds": [
+        "e36cabin:dashboard"
+      ],
+      "definition": "data/digital-twin/e36-325i-cockpit.json",
+      "generator": "tools/generations/build-e36-325i-cockpit.py",
+      "authoredBoundsMm": [
+        620.7232833149169,
+        365.740199755783,
+        1494.0
+      ],
+      "dimensionToleranceMm": 0.001,
+      "shapeBasis": "Photo- and catalog-matched cockpit parts fitted to the coupe reference. Unpublished contours, wall thicknesses and mounting coordinates are authoring dimensions, not factory manufacturing measurements.",
+      "envelopeBasis": "Native B-rep envelope; display tessellation can have smaller sampled bounds."
+    },
+    {
+      "id": "e36:cockpit:cluster-case",
+      "document": "work/e36/cad/cockpit.FCStd",
+      "object": "InstrumentCase",
+      "runtimeIds": [
+        "e36cabin:instruments"
+      ],
+      "definition": "data/digital-twin/e36-325i-cockpit.json",
+      "generator": "tools/generations/build-e36-325i-cockpit.py",
+      "authoredBoundsMm": [
+        82.00000000000014,
+        162.0,
+        420.0
+      ],
+      "dimensionToleranceMm": 0.001,
+      "shapeBasis": "Photo- and catalog-matched cockpit parts fitted to the coupe reference. Unpublished contours, wall thicknesses and mounting coordinates are authoring dimensions, not factory manufacturing measurements.",
+      "envelopeBasis": "Native B-rep envelope; display tessellation can have smaller sampled bounds."
+    },
+    {
+      "id": "e36:cockpit:cluster-face",
+      "document": "work/e36/cad/cockpit.FCStd",
+      "object": "InstrumentFace",
+      "runtimeIds": [
+        "e36cabin:instruments:dial-face"
+      ],
+      "definition": "data/digital-twin/e36-325i-cockpit.json",
+      "generator": "tools/generations/build-e36-325i-cockpit.py",
+      "authoredBoundsMm": [
+        2.0000000000001297,
+        153.08999999999997,
+        398.78999999999996
+      ],
+      "dimensionToleranceMm": 0.001,
+      "shapeBasis": "Photo- and catalog-matched cockpit parts fitted to the coupe reference. Unpublished contours, wall thicknesses and mounting coordinates are authoring dimensions, not factory manufacturing measurements.",
+      "envelopeBasis": "Native B-rep envelope; display tessellation can have smaller sampled bounds."
+    },
+    {
+      "id": "e36:cockpit:cluster-lens",
+      "document": "work/e36/cad/cockpit.FCStd",
+      "object": "InstrumentLens",
+      "runtimeIds": [
+        "e36cabin:instruments:lens"
+      ],
+      "definition": "data/digital-twin/e36-325i-cockpit.json",
+      "generator": "tools/generations/build-e36-325i-cockpit.py",
+      "authoredBoundsMm": [
+        1.200000000000132,
+        154.70999999999998,
+        403.01
+      ],
+      "dimensionToleranceMm": 0.001,
+      "shapeBasis": "Photo- and catalog-matched cockpit parts fitted to the coupe reference. Unpublished contours, wall thicknesses and mounting coordinates are authoring dimensions, not factory manufacturing measurements.",
+      "envelopeBasis": "Native B-rep envelope; display tessellation can have smaller sampled bounds."
+    },
+    {
+      "id": "e36:cockpit:driver-knee",
+      "document": "work/e36/cad/cockpit.FCStd",
+      "object": "DriverKneePanel",
+      "runtimeIds": [
+        "e36cabin:knee-panel"
+      ],
+      "definition": "data/digital-twin/e36-325i-cockpit.json",
+      "generator": "tools/generations/build-e36-325i-cockpit.py",
+      "authoredBoundsMm": [
+        381.00000000000017,
+        214.0,
+        592.0000000000002
+      ],
+      "dimensionToleranceMm": 0.001,
+      "shapeBasis": "Photo- and catalog-matched cockpit parts fitted to the coupe reference. Unpublished contours, wall thicknesses and mounting coordinates are authoring dimensions, not factory manufacturing measurements.",
+      "envelopeBasis": "Native B-rep envelope; display tessellation can have smaller sampled bounds."
+    },
+    {
+      "id": "e36:cockpit:passenger-undertray",
+      "document": "work/e36/cad/cockpit.FCStd",
+      "object": "PassengerClosingPanel",
+      "runtimeIds": [
+        "e36cabin:undertray-right"
+      ],
+      "definition": "data/digital-twin/e36-325i-cockpit.json",
+      "generator": "tools/generations/build-e36-325i-cockpit.py",
+      "authoredBoundsMm": [
+        228.0,
+        40.0,
+        471.0
+      ],
+      "dimensionToleranceMm": 0.001,
+      "shapeBasis": "Photo- and catalog-matched cockpit parts fitted to the coupe reference. Unpublished contours, wall thicknesses and mounting coordinates are authoring dimensions, not factory manufacturing measurements.",
+      "envelopeBasis": "Native B-rep envelope; display tessellation can have smaller sampled bounds."
+    },
+    {
+      "id": "e36:cockpit:column-upper",
+      "document": "work/e36/cad/cockpit.FCStd",
+      "object": "ColumnUpperCover",
+      "runtimeIds": [
+        "e36cabin:column-trim-upper"
+      ],
+      "definition": "data/digital-twin/e36-325i-cockpit.json",
+      "generator": "tools/generations/build-e36-325i-cockpit.py",
+      "authoredBoundsMm": [
+        244.0,
+        53.0362315018866,
+        121.62765452854734
+      ],
+      "dimensionToleranceMm": 0.001,
+      "shapeBasis": "Photo- and catalog-matched cockpit parts fitted to the coupe reference. Unpublished contours, wall thicknesses and mounting coordinates are authoring dimensions, not factory manufacturing measurements.",
+      "envelopeBasis": "Native B-rep envelope; display tessellation can have smaller sampled bounds."
+    },
+    {
+      "id": "e36:cockpit:column-lower",
+      "document": "work/e36/cad/cockpit.FCStd",
+      "object": "ColumnLowerCover",
+      "runtimeIds": [
+        "e36cabin:column-trim-lower"
+      ],
+      "definition": "data/digital-twin/e36-325i-cockpit.json",
+      "generator": "tools/generations/build-e36-325i-cockpit.py",
+      "authoredBoundsMm": [
+        244.0,
+        53.0362315018866,
+        121.62765452854734
+      ],
+      "dimensionToleranceMm": 0.001,
+      "shapeBasis": "Photo- and catalog-matched cockpit parts fitted to the coupe reference. Unpublished contours, wall thicknesses and mounting coordinates are authoring dimensions, not factory manufacturing measurements.",
+      "envelopeBasis": "Native B-rep envelope; display tessellation can have smaller sampled bounds."
+    },
+    {
+      "id": "e36:cockpit:wheel-rim",
+      "document": "work/e36/cad/cockpit.FCStd",
+      "object": "SteeringWheelRim",
+      "runtimeIds": [
+        "e36cabin:steering-wheel"
+      ],
+      "definition": "data/digital-twin/e36-325i-cockpit.json",
+      "generator": "tools/generations/build-e36-325i-cockpit.py",
+      "authoredBoundsMm": [
+        39.46073413485068,
+        375.5416240146231,
+        375.5416240146231
+      ],
+      "dimensionToleranceMm": 0.001,
+      "shapeBasis": "Photo- and catalog-matched cockpit parts fitted to the coupe reference. Unpublished contours, wall thicknesses and mounting coordinates are authoring dimensions, not factory manufacturing measurements.",
+      "envelopeBasis": "Native B-rep envelope; display tessellation can have smaller sampled bounds."
+    },
+    {
+      "id": "e36:cockpit:wheel-frame",
+      "document": "work/e36/cad/cockpit.FCStd",
+      "object": "SteeringWheelSpokes",
+      "runtimeIds": [
+        "e36cabin:steering-wheel:frame"
+      ],
+      "definition": "data/digital-twin/e36-325i-cockpit.json",
+      "generator": "tools/generations/build-e36-325i-cockpit.py",
+      "authoredBoundsMm": [
+        43.00000000000007,
+        232.00000000000003,
+        320.0
+      ],
+      "dimensionToleranceMm": 0.001,
+      "shapeBasis": "Photo- and catalog-matched cockpit parts fitted to the coupe reference. Unpublished contours, wall thicknesses and mounting coordinates are authoring dimensions, not factory manufacturing measurements.",
+      "envelopeBasis": "Native B-rep envelope; display tessellation can have smaller sampled bounds."
+    },
+    {
+      "id": "e36:cockpit:airbag-pad",
+      "document": "work/e36/cad/cockpit.FCStd",
+      "object": "DriverAirbagModule",
+      "runtimeIds": [
+        "e36cabin:steering-airbag"
+      ],
+      "definition": "data/digital-twin/e36-325i-cockpit.json",
+      "generator": "tools/generations/build-e36-325i-cockpit.py",
+      "authoredBoundsMm": [
+        91.00000000000006,
+        178.07020028889164,
+        226.43494604636834
+      ],
+      "dimensionToleranceMm": 0.001,
+      "shapeBasis": "Photo- and catalog-matched cockpit parts fitted to the coupe reference. Unpublished contours, wall thicknesses and mounting coordinates are authoring dimensions, not factory manufacturing measurements.",
+      "envelopeBasis": "Native B-rep envelope; display tessellation can have smaller sampled bounds."
+    },
+    {
+      "id": "e36:cockpit:clutch-arm",
+      "document": "work/e36/cad/cockpit.FCStd",
+      "object": "ClutchPedalArm",
+      "runtimeIds": [
+        "e36cabin:pedal-clutch"
+      ],
+      "definition": "data/digital-twin/e36-325i-cockpit.json",
+      "generator": "tools/generations/build-e36-325i-cockpit.py",
+      "authoredBoundsMm": [
+        136.57656401311874,
+        202.33745381198247,
+        48.000000000000114
+      ],
+      "dimensionToleranceMm": 0.001,
+      "shapeBasis": "Photo- and catalog-matched cockpit parts fitted to the coupe reference. Unpublished contours, wall thicknesses and mounting coordinates are authoring dimensions, not factory manufacturing measurements.",
+      "envelopeBasis": "Native B-rep envelope; display tessellation can have smaller sampled bounds."
+    },
+    {
+      "id": "e36:cockpit:brake-arm",
+      "document": "work/e36/cad/cockpit.FCStd",
+      "object": "BrakePedalArm",
+      "runtimeIds": [
+        "e36cabin:pedal-brake"
+      ],
+      "definition": "data/digital-twin/e36-325i-cockpit.json",
+      "generator": "tools/generations/build-e36-325i-cockpit.py",
+      "authoredBoundsMm": [
+        136.57656401311874,
+        202.33745381198247,
+        48.00000000000006
+      ],
+      "dimensionToleranceMm": 0.001,
+      "shapeBasis": "Photo- and catalog-matched cockpit parts fitted to the coupe reference. Unpublished contours, wall thicknesses and mounting coordinates are authoring dimensions, not factory manufacturing measurements.",
+      "envelopeBasis": "Native B-rep envelope; display tessellation can have smaller sampled bounds."
+    },
+    {
+      "id": "e36:cockpit:pedal-pad",
+      "document": "work/e36/cad/cockpit.FCStd",
+      "object": "PedalRubberCover",
+      "runtimeIds": [
+        "e36cabin:pedal-clutch:pad",
+        "e36cabin:pedal-brake:pad"
+      ],
+      "definition": "data/digital-twin/e36-325i-cockpit.json",
+      "generator": "tools/generations/build-e36-325i-cockpit.py",
+      "authoredBoundsMm": [
+        9.000000000000018,
+        64.0,
+        56.0
+      ],
+      "dimensionToleranceMm": 0.001,
+      "shapeBasis": "Photo- and catalog-matched cockpit parts fitted to the coupe reference. Unpublished contours, wall thicknesses and mounting coordinates are authoring dimensions, not factory manufacturing measurements.",
+      "envelopeBasis": "Native B-rep envelope; display tessellation can have smaller sampled bounds."
+    },
+    {
+      "id": "e36:cockpit:accelerator-pad",
+      "document": "work/e36/cad/cockpit.FCStd",
+      "object": "AcceleratorPedal",
+      "runtimeIds": [
+        "e36cabin:pedal-accelerator"
+      ],
+      "definition": "data/digital-twin/e36-325i-cockpit.json",
+      "generator": "tools/generations/build-e36-325i-cockpit.py",
+      "authoredBoundsMm": [
+        12.000000000000016,
+        154.0,
+        44.0
+      ],
+      "dimensionToleranceMm": 0.001,
+      "shapeBasis": "Photo- and catalog-matched cockpit parts fitted to the coupe reference. Unpublished contours, wall thicknesses and mounting coordinates are authoring dimensions, not factory manufacturing measurements.",
+      "envelopeBasis": "Native B-rep envelope; display tessellation can have smaller sampled bounds."
+    },
+    {
+      "id": "e36:cockpit:pedal-carrier",
+      "document": "work/e36/cad/cockpit.FCStd",
+      "object": "PedalCarrier",
+      "runtimeIds": [
+        "e36cabin:pedal-carrier"
+      ],
+      "definition": "data/digital-twin/e36-325i-cockpit.json",
+      "generator": "tools/generations/build-e36-325i-cockpit.py",
+      "authoredBoundsMm": [
+        120.00000000000023,
+        96.0,
+        263.0000000000001
+      ],
+      "dimensionToleranceMm": 0.001,
+      "shapeBasis": "Photo- and catalog-matched cockpit parts fitted to the coupe reference. Unpublished contours, wall thicknesses and mounting coordinates are authoring dimensions, not factory manufacturing measurements.",
+      "envelopeBasis": "Native B-rep envelope; display tessellation can have smaller sampled bounds."
+    },
+    {
+      "id": "e36:cockpit:stack-carrier",
+      "document": "work/e36/cad/cockpit.FCStd",
+      "object": "CentreStackCarrier",
+      "runtimeIds": [
+        "e36cabin:center-stack"
+      ],
+      "definition": "data/digital-twin/e36-325i-cockpit.json",
+      "generator": "tools/generations/build-e36-325i-cockpit.py",
+      "authoredBoundsMm": [
+        78.00000000000011,
+        312.0,
+        316.0
+      ],
+      "dimensionToleranceMm": 0.001,
+      "shapeBasis": "Photo- and catalog-matched cockpit parts fitted to the coupe reference. Unpublished contours, wall thicknesses and mounting coordinates are authoring dimensions, not factory manufacturing measurements.",
+      "envelopeBasis": "Native B-rep envelope; display tessellation can have smaller sampled bounds."
+    },
+    {
+      "id": "e36:cockpit:storage-pocket",
+      "document": "work/e36/cad/cockpit.FCStd",
+      "object": "ConsoleStoragePocket",
+      "runtimeIds": [
+        "e36cabin:console:storage-pocket"
+      ],
+      "definition": "data/digital-twin/e36-325i-cockpit.json",
+      "generator": "tools/generations/build-e36-325i-cockpit.py",
+      "authoredBoundsMm": [
+        53.00000000000011,
+        116.97418315352449,
+        280.0
+      ],
+      "dimensionToleranceMm": 0.001,
+      "shapeBasis": "Photo- and catalog-matched cockpit parts fitted to the coupe reference. Unpublished contours, wall thicknesses and mounting coordinates are authoring dimensions, not factory manufacturing measurements.",
+      "envelopeBasis": "Native B-rep envelope; display tessellation can have smaller sampled bounds."
+    },
+    {
+      "id": "e36:cockpit:passenger-fascia",
+      "document": "work/e36/cad/cockpit.FCStd",
+      "object": "PassengerFascia",
+      "runtimeIds": [
+        "e36cabin:dashboard-vent-right"
+      ],
+      "definition": "data/digital-twin/e36-325i-cockpit.json",
+      "generator": "tools/generations/build-e36-325i-cockpit.py",
+      "authoredBoundsMm": [
+        32.00000000000017,
+        105.0,
+        474.0
+      ],
+      "dimensionToleranceMm": 0.001,
+      "shapeBasis": "Photo- and catalog-matched cockpit parts fitted to the coupe reference. Unpublished contours, wall thicknesses and mounting coordinates are authoring dimensions, not factory manufacturing measurements.",
       "envelopeBasis": "Native B-rep envelope; display tessellation can have smaller sampled bounds."
     }
   ],
