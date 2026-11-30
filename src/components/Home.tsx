@@ -1,4 +1,5 @@
 "use client";
+import {SpecialistQuickSearch} from './SpecialistQuickSearch';
 import { DocumentLink } from "./DocumentLink";
 import { useState } from "react";
 import { useKeyedResource } from '../hooks/use-keyed-resource';
@@ -98,7 +99,7 @@ export function Home() {
           Meet the cars & owners <ArrowUpRight size={17} />
         </DocumentLink>
       </section>
-      <section className="lore-owner-callout directory-home-callout"><div><span className="eyebrow">PEOPLE & PLACES</span><h2>Find the people who know these cars.</h2><p>Explore BMW workshops and restoration businesses. Recommend a specialist and share what they worked on.</p></div><DocumentLink className="button outline" href="/community/specialists">Find a BMW specialist <ArrowUpRight size={17}/></DocumentLink></section>
+      <SpecialistQuickSearch/>
       <section className="entry-lanes" aria-label={"Explore " + brand.name}>
         {[
           {

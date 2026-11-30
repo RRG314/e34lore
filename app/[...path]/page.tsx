@@ -15,7 +15,7 @@ import { socialImage } from "../../src/lib/site-metadata";
 const titles: Record<string, string> = {
   terms: 'Terms of use', privacy: 'Privacy & your information', copyright: 'Copyright & permissions',
   scanner: "Part Scanner",
-  vehicles: "Vehicle directory", library: "Technical library",
+  vehicles: "Vehicle directory", library: "Technical library", specialists: "Find an automotive specialist",
   roadmap: "Roadmap",
   support: "Contact E34 Lore support",
   partnerships: "Retailer links & advertising",
@@ -101,7 +101,7 @@ export async function generateMetadata({
     openGraph: { title, description, url: partLink || canonicalPath, siteName: "E34 Lore", images: [socialImage] },
     twitter: { card: "summary_large_image", title, description, images: [socialImage.url] },
     robots:
-      ["search", "scanner", "garage", "account", "admin", "manage", "shop", "marketplace"].includes(path[0]) ||
+      ["search", "scanner", "garage", "account", "admin", "manage", "shop", "marketplace"].includes(path[0]) || (path[0]==="specialists"&&path[1]==="submissions") || (path[0]==="community"&&path[1]==="specialists"&&path[2]==="submissions") ||
 (path[0] === "workshop" && (["assets", "inspections", "repair"].includes(path[1])||query.mode==='build')) ||
       (path[0] === "community" &&
         ["settings", "admin", "new"].includes(path[1]))
@@ -136,7 +136,7 @@ export default async function Route({
   if (path[0] === "garages" && path.length === 1) redirect("/community/garages");
   if (
     ![
-      "vehicles", "library",
+      "vehicles", "library", "specialists",
       "scanner",
       "terms", "privacy", "copyright",
       "roadmap",
@@ -173,7 +173,9 @@ export default async function Route({
   if(path[0]==="models"&&(path.length>2||(path[1]&&!seriesDefinitions[series].models.some(model=>model.id===path[1]))))notFound();
   if(path[0]==="scanner"&&(path.length>2||(path[1]&&path[1]!=="credits")))notFound();
   if (["vehicles","library","roadmap","support","terms","privacy","copyright"].includes(path[0]) && path.length !== 1) notFound();
-  if(path[0]==='community'&&path[1]==='specialists'&&path.length!==2)notFound();
+  if(path[0]==='community'&&path[1]==='specialists'&&(path.length>3||(path[2]&&!/^[a-z0-9][a-z0-9-]{1,119}$/.test(path[2]))))notFound();
+  if(path[0]==='specialists'&&(path.length>2||(path[1]&&!/^[a-z0-9][a-z0-9-]{1,119}$/.test(path[1]))))notFound();
+  if(path[0]==='specialists'){const params=new URLSearchParams(Object.entries(query).flatMap(([k,v])=>v===undefined?[]:[[k,v]]));redirect('/community/specialists'+(path[1]?'/'+encodeURIComponent(path[1]):'')+(params.size?'?'+params:''));}
   if(path[0]==='community'&&path[1]==='garages'&&path.length!==2)notFound();
   if(path[0]==='electrical'&&path.length!==1)notFound();
   if (path[0] === "partnerships" && path.length !== 1) notFound();

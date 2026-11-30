@@ -44,6 +44,7 @@ import { quickReferenceSearch } from "../data/quick-reference";
 import { e34FuseReference } from "../data/fuse-panel-layouts";
 import { searchRepairReferences } from "../domain/repair-search";
 import { db, useApp } from "./context";
+import { specialistFinderHref, specialistServiceForSystem } from "../domain/specialist-directory";
 import { GuideRetailerReferences } from "./Commercial";
 import { catalogIdentityHref, type CatalogIdentityHit } from "../domain/catalog";
 import { PageIntro, Tag, Icon, Notice, LinkArrow, SaveButton, Empty, Modal } from "./common";
@@ -618,6 +619,7 @@ export function GuidePage({
               <ArrowUpRight size={16} />
             </button>
           </div>}
+          <p className="guide-specialist-link"><DocumentLink href={specialistFinderHref(series,specialistServiceForSystem(g.system),vehicle.engine)}>Find a workshop for this repair ↗</DocumentLink></p>
           <div className="source-box" id="source">
             <BookOpen size={22} />
             <div>

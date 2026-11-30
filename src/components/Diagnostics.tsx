@@ -1,4 +1,5 @@
 "use client";
+import {specialistFinderHref,specialistServiceForSystem} from "../domain/specialist-directory";
 import { track } from "../analytics/client";
 import { useState } from "react";
 import { ArrowRight, ArrowLeft, RotateCcw, ClipboardList, ArrowUpRight } from "lucide-react";
@@ -117,7 +118,7 @@ function ExistingDiagnosticPage({
           ) : (
             <div className="diagnostic-outcome">
               <span className="eyebrow">YOUR NEXT STEP</span>
-              <p>{current.outcome}</p>
+              <p>{current.outcome}</p><DocumentLink className="button outline" href={specialistFinderHref(series,specialistServiceForSystem(symptom),vehicle.engine)}>Find local diagnostic help</DocumentLink>
               {current.assembly && (
                 <DocumentLink
                   className="button outline"
