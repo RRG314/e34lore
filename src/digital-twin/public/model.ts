@@ -3,6 +3,7 @@ import {companionIds} from './explosion';
 import { z } from 'zod';
 import {catalogIndexSchema} from './catalog';
 import {isWiringScope, wiringAsset} from '../../data/wiring-routes';
+import { isModelAssetPath, minimumModelSchemaVersion } from '../../graphics/model-asset-path';
 const vec = z.tuple([z.number().finite(), z.number().finite(), z.number().finite()]);
 export const automaticGearboxScope = 'system:automatic-gearbox';
 export const manualGearboxScope = 'system:manual-gearbox';
@@ -18,7 +19,7 @@ export const isHvacInspection = (scope: string) => scope==='system:hvac' || isHv
 export const isCabinTrimInspection = (scope: string) => isHvacInspection(scope) || /^system:(?:luggage-trim|rear-seat-trim|front-seat-(?:left|right)|dashboard-trim|door-trim-(?:front|rear)-(?:left|right)|headliner-trim|pillar-trim|sunroof-trim|carpet-trim|center-console|(?:front|rear)-seat-belts)$/.test(scope);
 export const engineInspectionScopes = ['system:m50-engine','system:m50-short-block','system:m50-head','system:m50-timing','system:m50-oil'];
 export const isEngineInspection = (scope:string) => engineInspectionScopes.includes(scope);
-const nodeSchema = z.object({ id: z.string().min(1).max(240), previousIds: z.array(z.string().min(1).max(240)).max(10).optional(), name: z.string().max(300), parentId: z.string().nullable(), kind: z.string(), systemIds: z.array(z.string()), assetId: z.string().nullable(), meshNames: z.array(z.string()), matrix: z.array(z.number().finite()).length(16), bounds: z.object({ min: vec, max: vec }).nullable(), internal: z.boolean(), canonicalId: z.string().nullable(), oem: z.string().nullable(), guideIds: z.array(z.string()), thumbnail: z.string().nullable(), displayDirection:vec.optional(),paintSurface:z.literal(true).optional(), sourceContext:z.object({contextId:z.string(),assemblyId:z.string(),positionId:z.string().optional()}).optional(),gearbox:z.object({section:z.boolean(),spread:vec,hideInCutaway:z.literal(true).optional()}).optional(), engine:z.enum(['section','cover']).optional(),trimCover:z.literal(true).optional(), behindTrim:z.literal(true).optional(), cabinVisible:z.literal(true).optional(), cabinGlazing:z.literal(true).optional() });
+const nodeSchema = z.object({ id: z.string().min(1).max(240), previousIds: z.array(z.string().min(1).max(240)).max(10).optional(), name: z.string().max(300), parentId: z.string().nullable(), kind: z.string(), systemIds: z.array(z.string()), assetId: z.string().nullable(), meshNames: z.array(z.string()), matrix: z.array(z.number().finite()).length(16), bounds: z.object({ min: vec, max: vec }).nullable(), internal: z.boolean(), canonicalId: z.string().nullable(), oem: z.string().nullable(), guideIds: z.array(z.string()), thumbnail: z.string().nullable(), displayDirection:vec.optional(),exterior:z.boolean().optional(),paintSurface:z.boolean().optional(), sourceContext:z.object({contextId:z.string(),assemblyId:z.string(),positionId:z.string().optional()}).optional(),gearbox:z.object({section:z.boolean(),spread:vec,hideInCutaway:z.literal(true).optional()}).optional(), engine:z.enum(['section','cover']).optional(),trimCover:z.literal(true).optional(), behindTrim:z.literal(true).optional(), cabinVisible:z.literal(true).optional(), cabinGlazing:z.literal(true).optional() });
 const cabinPose = z.object({position:vec,target:vec});
 const cabinSchema = z.object({
     driver:cabinPose, rear:cabinPose, movement:z.object({min:vec,max:vec}),
@@ -28,7 +29,7 @@ const panelSchema = z.object({
     pivot:vec, axis:vec, dropBeforeSlide:z.literal(true).optional(), angle:z.number().finite().min(-180).max(180), slide:vec,
     camera:cabinPose.optional(),
 });
-export const referenceSchema = z.object({ schemaVersion: z.literal(1), id: z.string(), revision: z.number().int().positive(), reference: z.string(), mechanicalExplosion:z.boolean().optional(), exteriorOnly:z.literal(true).optional(), studioLighting:z.literal(true).optional(), cabin:cabinSchema.optional(), openingPanels: z.array(panelSchema).max(14).optional(), assets: z.array(z.object({ id: z.string(), url: z.string().regex(/^\/models\/(?:e34-lore\/r\d+|e30-lore\/(?:r\d+|exterior-r1))\/[a-f0-9]{64}\.glb$/), bytes: z.number().int().positive().max(8 * 1024 * 1024), sha256: z.string().regex(/^[a-f0-9]{64}$/) })).max(10), catalog:catalogIndexSchema.optional(), vehicleReference:z.object({id:z.string(),year:z.number(),model:z.string(),body:z.string(),engine:z.string(),transmission:z.string()}).optional(), credits:z.array(z.object({author:z.string(),url:z.string().url(),license:z.string(),licenseUrl:z.string().url()})).max(3).optional(), nodes: z.array(nodeSchema).max(1500), credit: z.object({ author: z.string(), url: z.string().url(), license: z.string(), licenseUrl: z.string().url() }), limits: z.string() });
+export const referenceSchema = z.object({ schemaVersion: z.union([z.literal(1),z.literal(2)]), units:z.literal('m').optional(), id: z.string(), revision: z.number().int().positive(), reference: z.string(), mechanicalExplosion:z.boolean().optional(), exteriorOnly:z.literal(true).optional(), studioLighting:z.literal(true).optional(), cabin:cabinSchema.optional(), openingPanels: z.array(panelSchema).max(14).optional(), assets: z.array(z.object({ id: z.string(), url: z.string().refine(value => isModelAssetPath(value, 'glb'), 'Invalid model asset path'), bytes: z.number().int().positive().max(8 * 1024 * 1024), sha256: z.string().regex(/^[a-f0-9]{64}$/) })).max(10), catalog:catalogIndexSchema.optional(), vehicleReference:z.object({id:z.string(),year:z.number(),model:z.string(),body:z.string(),engine:z.string(),transmission:z.string()}).optional(), credits:z.array(z.object({author:z.string(),url:z.string().url(),license:z.string(),licenseUrl:z.string().url()})).max(3).optional(), nodes: z.array(nodeSchema).max(1500), credit: z.object({ author: z.string(), url: z.string().url(), license: z.string(), licenseUrl: z.string().url() }), limits: z.string() });
 export type ReferenceModel = z.infer<typeof referenceSchema>;
 export type OpeningPanel = z.infer<typeof panelSchema>;
 export type ReferenceNode = ReferenceModel['nodes'][number];
@@ -80,7 +81,11 @@ export function members(m: ReferenceModel, id: string) { const found = new Set([
             changed = true;
         }
 } return found; }
-export function isExteriorNode(n:ReferenceNode){return n.id.startsWith('e34body:')||(n.id.startsWith('e30body:')&&!n.systemIds.includes('system:interior'))||(!!n.assetId?.startsWith('assembled:body-')&&!n.systemIds.includes('system:interior'));}
+export function hasCabinOpening(model:ReferenceModel,id:string) {
+    const attached=members(model,id);
+    return model.nodes.some(node=>attached.has(node.id)&&node.cabinVisible);
+}
+export function isExteriorNode(n:ReferenceNode){return n.exterior ?? (n.id.startsWith('e34body:')||(n.id.startsWith('e30body:')&&!n.systemIds.includes('system:interior'))||(!!n.assetId?.startsWith('assembled:body-')&&!n.systemIds.includes('system:interior')));}
 /** Reveal the containing assembly when inspecting a selected internal part. */
 export function enclosingParts(model:ReferenceModel,selected:string|null){
  const node=model.nodes.find(n=>n.id===selected),ids=new Set<string>();
@@ -97,7 +102,7 @@ function visibleInCabin(model:ReferenceModel,node:ReferenceNode) {
         || (node.assetId?.startsWith('authored:') && node.systemIds.includes('system:interior'));
 }
 export function visibleNodes(m: ReferenceModel, v: ReaderView) { const scope = members(m, v.scope), hidden = new Set(v.hidden.flatMap(id => [...members(m, id)])), focusedComponent=!!m.nodes.find(s=>s.id===v.scope)?.assetId,
-    section=engineCutaway(v), sectionGearbox=gearboxCutaway(v), exposedTrim=v.scope===bodyTrimScope&&v.internals&&!v.explosion;
+    section=engineCutaway(v), sectionGearbox=gearboxCutaway(v), exposedTrim=(v.scope===bodyTrimScope||isCabinTrimInspection(v.scope))&&v.internals&&!v.explosion;
     if (v.assemblyService) {
         const { parts } = assemblyScene(v.assemblyService);
         return m.nodes.filter(node => node.assetId && parts.has(node.id));
@@ -114,7 +119,7 @@ export function visibleNodes(m: ReferenceModel, v: ReaderView) { const scope = m
             if(parent)task.add(parent);
         }
     }
-    const trimExposed = isCabinTrimInspection(v.scope) || focusedComponent || v.internals || v.explosion>0;
+    const trimExposed = focusedComponent || v.internals || v.explosion>0;
     return m.nodes.filter(n => n.assetId && n.assetId!==wiringAsset && scope.has(n.id) && !hidden.has(n.id) && (!task||task.has(n.id)||isExteriorNode(n)) && !(section&&n.engine==='cover') && !(sectionGearbox&&n.gearbox?.hideInCutaway) && !(exposedTrim&&n.trimCover) && (!n.internal || v.internals || focusedComponent || (m.revision >= 14 && v.explosion > 0)) && (!n.behindTrim || trimExposed || v.selected===n.id || v.highlights?.includes(n.id)) && !(v.shell === 'hidden' && isExteriorNode(n)) && (!v.cabin || visibleInCabin(m,n))); }
 export function findNode(m: ReferenceModel, value?: string) { if (!value)
     return null; const normalized = value.replaceAll(/[^a-z0-9]/gi, '').toLowerCase(); return m.nodes.find(n => n.id === value) || m.nodes.find(n => n.previousIds?.includes(value)) || m.nodes.find(n => n.canonicalId === value) || m.nodes.find(n => n.oem && n.oem.replaceAll(/\D/g, '') === (normalized.startsWith('bmw') ? normalized.slice(3) : normalized)) || m.nodes.find(n => n.canonicalId && n.canonicalId.replaceAll(/[^a-z0-9]/gi, '').toLowerCase() === normalized) || null; }
@@ -127,7 +132,7 @@ export function partHref(n: ReferenceNode) {
       ...(n.canonicalId ? {part:n.canonicalId} : {}),
     });
     return n.canonicalId ? '/parts/catalog?part=' + encodeURIComponent(n.canonicalId) : n.oem ? '/parts/catalog?part=' + encodeURIComponent('bmw-' + n.oem) : '/parts/catalog?q='+encodeURIComponent(n.name.replace(/\breference\b|\benvelope only\b|[—]/gi,'').trim()); }
-export function parseReference(value: unknown) { const m = referenceSchema.parse(value); if(m.assets.reduce((sum,a)=>sum+a.bytes,0)>24*1024*1024)throw Error('Vehicle reference exceeds viewer budget'); if(m.catalog&&(m.catalog.modelId!==m.id||m.catalog.modelRevision!==m.revision))throw Error('Catalog does not match reference'); const ids = new Set(m.nodes.map(n => n.id)), assets = new Set(m.assets.map(a => a.id)); if (ids.size !== m.nodes.length || !ids.has('vehicle'))
+export function parseReference(value: unknown) { const m = referenceSchema.parse(value); if(m.schemaVersion<minimumModelSchemaVersion(m.id))throw Error('New vehicle namespaces require model version 2'); if(m.schemaVersion===2&&m.units!=='m')throw Error('Version 2 model coordinates must use metres'); if(m.assets.reduce((sum,a)=>sum+a.bytes,0)>24*1024*1024)throw Error('Vehicle reference exceeds viewer budget'); if(m.catalog&&(m.catalog.modelId!==m.id||m.catalog.modelRevision!==m.revision))throw Error('Catalog does not match reference'); const ids = new Set(m.nodes.map(n => n.id)), assets = new Set(m.assets.map(a => a.id)); if (ids.size !== m.nodes.length || !ids.has('vehicle'))
     throw Error('Invalid model identities'); const previousIds = new Set<string>(); for (const n of m.nodes) {
     for (const previous of n.previousIds ?? []) {
         if (ids.has(previous) || previousIds.has(previous)) throw Error('Conflicting earlier model identity');
@@ -135,6 +140,10 @@ export function parseReference(value: unknown) { const m = referenceSchema.parse
     }
     if (n.parentId && !ids.has(n.parentId) || n.assetId && !assets.has(n.assetId) || n.systemIds.some(id => !ids.has(id)))
         throw Error('Invalid model relationship');
+    if (m.schemaVersion===2 && n.assetId && (n.exterior===undefined || n.paintSurface===undefined))
+        throw Error('Version 2 geometry requires explicit exterior and paint surface roles');
+    if (m.schemaVersion===2 && n.bounds && n.bounds.min.some((min,axis)=>min>n.bounds!.max[axis] || Math.abs(min)>100 || Math.abs(n.bounds!.max[axis])>100 || n.bounds!.max[axis]-min>20))
+        throw Error('Model bounds must use installed vehicle coordinates in metres');
     const seen = new Set([n.id]);
     let parent = n.parentId;
     while (parent) {
@@ -143,7 +152,7 @@ export function parseReference(value: unknown) { const m = referenceSchema.parse
         seen.add(parent);
         parent = m.nodes.find(n => n.id === parent)?.parentId || null;
     }
-    if (n.thumbnail && !/^\/models\/e34-lore\/r\d+\/[a-f0-9]{64}\.png$/.test(n.thumbnail))
+    if (n.thumbnail && !isModelAssetPath(n.thumbnail, 'png'))
         throw Error('Invalid component image');
 }
     const panelIds = new Set(m.openingPanels?.map(panel=>panel.id));

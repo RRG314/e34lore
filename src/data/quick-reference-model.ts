@@ -8,25 +8,26 @@ type Topic = {
   label: string;
   e30?: readonly string[];
   e34?: readonly string[];
+  e36?: readonly string[];
   viewpoint?: Viewpoint;
   e34Only?: boolean;
 };
 
 const topics = {
-  oil: { label: "Engine oil filler", e30: [engine+"rocker-cover"], viewpoint: "top" },
-  "oil-change": { label: "Engine oil change", e30: [engine+"rocker-cover", engine+"oil-filter", engine+"sump"] },
-  coolant: { label: "Coolant expansion tank", e30: [bay+"expansion-tank"], e34: ["e34sys:expansion-tank"], viewpoint: "top" },
-  brake: { label: "Brake fluid reservoir", e30: [bay+"brake-master"], e34: ["e34bay:brake-reservoir"], viewpoint: "top" },
-  steering: { label: "Power steering reservoir", e30: [bay+"power-steering"], e34: ["e34bay:steering-reservoir"], viewpoint: "top" },
-  washer: { label: "Windshield washer reservoir", e30: [bay+"washer-reservoir"], e34: ["e34bay:washer-tank"], viewpoint: "top" },
+  oil: { e36: ["m50:oil-filler-cap"], label: "Engine oil filler", e30: [engine+"rocker-cover"], viewpoint: "top" },
+  "oil-change": { e36: ["m50:oil-filler-cap", "m50:oil-filter-housing", "m50:oil-filter-cap", "e36engine:rear-sump"], label: "Engine oil change", e30: [engine+"rocker-cover", engine+"oil-filter", engine+"sump"] },
+  coolant: { e36: ["e36bay:expansion-tank"], label: "Coolant expansion tank", e30: [bay+"expansion-tank"], e34: ["e34sys:expansion-tank"], viewpoint: "top" },
+  brake: { e36: ["e36bay:brake-servo"], label: "Brake fluid reservoir", e30: [bay+"brake-master"], e34: ["e34bay:brake-reservoir"], viewpoint: "top" },
+  steering: { e36: ["e36bay:steering-reservoir"], label: "Power steering reservoir", e30: [bay+"power-steering"], e34: ["e34bay:steering-reservoir"], viewpoint: "top" },
+  washer: { e36: ["e36bay:washer-tank"], label: "Windshield washer reservoir", e30: [bay+"washer-reservoir"], e34: ["e34bay:washer-tank"], viewpoint: "top" },
   "washer-rear": { label: "Rear washer reservoir", e34Only: true },
   "battery-front": { label: "Engine-bay battery", e34Only: true },
-  "battery-rear": { label: "Battery", e34: ["e34sys:rear-seat-battery"], viewpoint: "top" },
-  tires: { label: "Tire pressure check", e30: ["front-left","front-right","rear-left","rear-right"].map(corner=>"e30assembly:"+corner+":wheel"), e34: ["front-left","front-right","rear-left","rear-right"].map(corner=>"wheel:"+corner) },
-  gearbox: { label: "Transmission fluid service", e30: ["e30assembly:gearbox:main-case","e30assembly:gearbox:filler-plug","e30assembly:gearbox:drain-plug"], e34: ["e34auto:case","e34auto:pan-main"], viewpoint: "underbody" },
-  differential: { label: "Rear differential", e30: ["e30assembly:rear-final-drive:case"], e34: ["e34sys:differential-case"], viewpoint: "underbody" },
-  "center-support": { label: "Driveshaft center support", e30: ["e30assembly:propeller:center-mount"], viewpoint: "underbody" },
-  front: { label: "Front fuse and relay box", e30: [bay+"fuse-box"], e34: ["e34sys:front-fuse-relay-box"], viewpoint: "top" },
+  "battery-rear": { e36: ["e36luggage:battery"], label: "Battery", e34: ["e34sys:rear-seat-battery"], viewpoint: "top" },
+  tires: { e36: ["wheel:front-left", "wheel:front-right", "wheel:rear-left", "wheel:rear-right"], label: "Tire pressure check", e30: ["front-left","front-right","rear-left","rear-right"].map(corner=>"e30assembly:"+corner+":wheel"), e34: ["front-left","front-right","rear-left","rear-right"].map(corner=>"wheel:"+corner) },
+  gearbox: { e36: ["e36gearbox:case"], label: "Transmission fluid service", e30: ["e30assembly:gearbox:main-case","e30assembly:gearbox:filler-plug","e30assembly:gearbox:drain-plug"], e34: ["e34auto:case","e34auto:pan-main"], viewpoint: "underbody" },
+  differential: { e36: ["e36axle:differential"], label: "Rear differential", e30: ["e30assembly:rear-final-drive:case"], e34: ["e34sys:differential-case"], viewpoint: "underbody" },
+  "center-support": { e36: ["e36driveshaft:center-support"], label: "Driveshaft center support", e30: ["e30assembly:propeller:center-mount"], viewpoint: "underbody" },
+  front: { e36: ["e36bay:fuse-box"], label: "Front fuse and relay box", e30: [bay+"fuse-box"], e34: ["e34sys:front-fuse-relay-box"], viewpoint: "top" },
   rear: { label: "Rear fuse panel", e34Only: true, viewpoint: "top" },
   auxiliary: { label: "Auxiliary relay box", e34Only: true, viewpoint: "top" },
   electronics: { label: "Electronics box", e34: ["e34sys:electronics-box"], e34Only: true, viewpoint: "top" },
@@ -35,7 +36,7 @@ const topics = {
 type TopicId = keyof typeof topics;
 export function quickReferenceModelTopics(series: Series) {
   return (Object.entries(topics) as [TopicId, Topic][])
-    .filter(([,topic])=>series==="e34"||!topic.e34Only)
+    .filter(([,topic])=>series==="e36"?!!topic.e36:series==="e34"||!topic.e34Only)
     .map(([id,topic])=>({id,label:topic.label}));
 }
 
@@ -44,7 +45,7 @@ export function quickReferenceModelTopic(value: string, series: Series) {
   const id = (match?.[1] ?? value) as TopicId;
   if (!Object.hasOwn(topics,id)) return null;
   const topic: Topic = topics[id];
-  if (topic.e34Only && series==="e30") return null;
+  if ((topic.e34Only && series!=="e34")||(series==="e36"&&!topic.e36)) return null;
   const fuse = match ? Number(match[2]) : undefined;
   const fluidSections:Partial<Record<TopicId,string>> = {
     "oil-change":"engine-oil",coolant:"cooling-system",brake:"brake-fluid",steering:"steering-fluid",
@@ -64,7 +65,7 @@ export function quickReferenceModelHref(focus: string) {
 }
 
 export function quickReferenceHighlights(model: ReferenceModel, value: string) {
-  const series = model.id.startsWith("e30-") ? "e30" : "e34";
+  const series = model.id.startsWith("e30-") ? "e30" : model.id.startsWith("e36-") ? "e36" : "e34";
   const selection = quickReferenceModelTopic(value,series);
   if (!selection) return null;
   const {id,topic,fuse,label}=selection;

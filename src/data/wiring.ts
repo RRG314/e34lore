@@ -1,6 +1,7 @@
 import {e30ElectricalManual,e30ElectricalSupplement} from '../series/e30-manual';
 import {e34ElectricalManual} from './fuse-panel-layouts';
 import type {Series} from '../series/registry';
+import {e36ElectricalManual} from '../series/e36-manual';
 
 type CircuitRow = [group:string,title:string,section:string,page:number,keywords?:string];
 export type WiringCircuit = {
@@ -21,6 +22,7 @@ const e30Standard=[
   edition('e30',1992,'','1992 E30','Read the model list on the cover.'),
 ];
 export const wiringEditions:Record<Series,WiringEdition[]> = {
+  e36:[{year:1995,label:'1995 E36 · BMW of North America',href:e36ElectricalManual.url,scope:e36ElectricalManual.scope}],
   e30:[
     ...e30Standard,
     ...[1988,1989,1990,1992].map(year=>edition('e30',year,'co',year+' Convertible','Convertible wiring.')),
@@ -38,6 +40,49 @@ function sheets(url:string,edition:string,rows:CircuitRow[]):WiringCircuit[] {
   return rows.map(([group,title,section,page,keywords=''])=>({group,title,section,page,keywords,edition,href:url+'#page='+page}));
 }
 export const wiringCircuits:Record<Series,WiringCircuit[]> = {
+  e36:[{group:'Factory electrical manual',title:e36ElectricalManual.title,section:'Complete manual',page:1,keywords:'fuse power ground starter charging lights wiper connectors pin wiring schematic engine ABS window',edition:'BMW of North America · 1995',href:e36ElectricalManual.url},
+    ...sheets(e36ElectricalManual.url,'1995 E36 · BMW of North America',[
+      ['Power supply','Power distribution chart','0670.0',21,'fuse relay panel'],
+      ['Power supply','Fuse chart','0670.1',25,'fuse ratings amps'],
+      ['Power supply','Power distribution','0670.2',31,'battery positive B+ cable junction'],
+      ['Power supply','Ground distribution','0670.4',59,'earth battery negative ground strap'],
+      ['Power supply','Charging circuit','1230.0-00',153,'alternator generator battery'],
+      ['Power supply','Starting circuit','1240.0-00',155,'starter crank interlock'],
+      ['Engine and brakes','M50 DME power and fuel injection','1210.13-00',128,'main relay engine harness'],
+      ['Engine and brakes','M50 injector valves','1210.13-01',129,'injection fuel injector wiring'],
+      ['Engine and brakes','M50 fuel pump and ignition','1210.13-02',130,'DME relay'],
+      ['Engine and brakes','M50 ignition coils','1210.13-03',131,'coil spark plugs'],
+      ['Engine and brakes','ABS circuit and four wheel-speed sensors','3450.0-00',178,'anti lock brake hydraulic pump wheel speed sensor'],
+      ['Connector and component views','ABS control connector X11 · pins 1–30','3450.0a-a',179,'ABS connector pin assignments'],
+      ['Connector and component views','ABS control connector X11 · pins 31–55','3450.0a-b',180,'ABS wheel speed sensor pins'],
+      ['Cabin and body','Airbags, contact ring and seat-belt switches','3234.0-00',177,'SRS restraint steering wheel occupancy'],
+      ['Cabin and body','Central locking','5126.0-00',204,'door trunk locks'],
+      ['Cabin and body','Window inputs and door-jamb switches','5133.1-00',210,'door harness'],
+      ['Cabin and body','Driver and passenger window switches','5133.1-01',211,'console switches'],
+      ['Cabin and body','Front window motors','5133.1-04',214,'door loom regulator'],
+      ['Cabin and body','EWS II immobilizer','EWS II',247,'production date starting security'],
+      ['Lighting','Tail lamps','6314.0-01',285,'rear loom lights'],
+      ['Lighting','License plate lamps','6320.0-00',286,'trunk lid loom'],
+      ['Lighting','Luggage compartment lamp','6320.0-01',287,'boot trunk'],
+      ['Lighting','Brake lights without Check Control','6325.0-00',290,'stop pedal switch'],
+      ['Lighting','Brake lights with Check Control','6325.0-01',291,'stop CCM'],
+      ['Cabin and body','IHKR power and blower controls','6450.4-00',313,'heater fan HVAC'],
+      ['Cabin and body','IHKR blower switch and resistors','6450.4-01',314,'blower motor speed'],
+      ['Cabin and body','IHKR module and water valves','6450.4-02',315,'heater valve'],
+      ['Cabin and body','IHKR temperature control','6450.4-03',316,'heater cooling'],
+      ['Cabin and body','IHKR flap motors','6450.4-04',317,'air distribution actuators'],
+      ['Cabin and body','IHKR compressor','6450.4-05',318,'air conditioning clutch'],
+      ['Cabin and body','IHKR auxiliary fan','6450.4-06',319,'cooling electric fan'],
+      ['Connector and component views','Component location chart','7000.0',341,'module connector locations'],
+      ['Connector and component views','Component location views','7100.0',379,'installed positions'],
+      ['Harness routing','Splice location index','8000.0-00',415,'junction splice loom'],
+      ['Harness routing','Splice location index continued','8000.0-01',416,'junction splice loom'],
+      ['Harness routing','Front harness routing','8000.0-02',417,'front body loom dashboard sill'],
+      ['Harness routing','Rear harness routing','8000.0-03',418,'rear body loom sill trunk floor'],
+      ['Harness routing','M50 engine harness routing','8000.0-07',422,'engine DME injectors coils'],
+      ['Connector and component views','Connector views','8500.0',423,'pins pinout plugs'],
+    ]),
+  ],
   e30:[
     {group:'Harness routing',title:'Main wire harness layout',section:'61-0/1',page:1132,keywords:'loom physical routing front left sill rear lights',edition:'BMW E30 factory workshop manual',href:'/manual/61?pdf=1132'},
     {group:'Harness routing',title:'Main harness access and connections',section:'61-0/2',page:1133,keywords:'loom removal trim rear lamp carrier defogger',edition:'BMW E30 factory workshop manual',href:'/manual/61?pdf=1133'},

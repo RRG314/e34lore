@@ -1,4 +1,5 @@
 "use client";
+import {specialistFinderHref,specialistServiceForSystem} from "../domain/specialist-directory";
 import { track } from "../analytics/client";
 import { useState } from "react";
 import { ArrowRight, ArrowLeft, RotateCcw, ClipboardList, ArrowUpRight } from "lucide-react";
@@ -10,7 +11,7 @@ import { quickSymptoms } from "../data/catalog";
 import { useApp } from "./context";
 import { PageIntro, Tag, Notice, Icon } from "./common";
 import { RelatedDiscussions } from "./RelatedDiscussions";
-export function DiagnosticPage({
+function ExistingDiagnosticPage({
   initialSymptom,
 }: {
   initialSymptom?: string;
@@ -53,7 +54,7 @@ export function DiagnosticPage({
         description="Select a symptom, record test observations and attach the results to a technical discussion."
       />
       <div className="diagnostic-layout">
-        <aside className="filter-sidebar">
+        <aside data-guide="diagnostic-symptoms" className="filter-sidebar">
           <span className="eyebrow">CHOOSE A SYMPTOM</span>
           {quickSymptoms.map((s) => (
             <button
@@ -82,7 +83,7 @@ export function DiagnosticPage({
             {series === "e30" ? "Record the symptoms and check the manual for your configuration." : "Cooling is a sourced triage flow. Other branches help record observations for further assessment."}
           </p>
         </aside>
-        <section className="diagnostic-main">
+        <section data-guide="diagnostic-answers" className="diagnostic-main">
           <div className="diagnostic-heading">
             <Tag>
               {vehicle.model
@@ -117,7 +118,7 @@ export function DiagnosticPage({
           ) : (
             <div className="diagnostic-outcome">
               <span className="eyebrow">YOUR NEXT STEP</span>
-              <p>{current.outcome}</p>
+              <p>{current.outcome}</p><DocumentLink className="button outline" href={specialistFinderHref(series,specialistServiceForSystem(symptom),vehicle.engine)}>Find local diagnostic help</DocumentLink>
               {current.assembly && (
                 <DocumentLink
                   className="button outline"
@@ -217,4 +218,19 @@ export function DiagnosticPage({
       <RelatedDiscussions kind="diagnostic" id={symptom} />
     </div>
   );
+}
+
+export function DiagnosticPage(props:{initialSymptom?:string}){
+  const {series}=useApp();
+  return series==='e36'?<E36DiagnosticPage initialSymptom={props.initialSymptom}/>:<ExistingDiagnosticPage {...props}/>;
+}
+function E36DiagnosticPage({initialSymptom}:{initialSymptom?:string}){
+  const [symptom,setSymptom]=useState(quickSymptoms.some(item=>item.id===initialSymptom)?initialSymptom!:'overheating');
+  const [note,setNote]=useState('');
+  const selected=quickSymptoms.find(item=>item.id===symptom)!;
+  return <div className="page"><PageIntro eyebrow="BMW E36 / DIAGNOSIS" title="Record a symptom." description="Start with what happened, then use the matching BMW test procedure."/>
+    <div className="diagnostic-layout"><aside className="filter-sidebar">{quickSymptoms.map(item=><button key={item.id} className={symptom===item.id?'selected':''} onClick={()=>setSymptom(item.id)}>{item.title}</button>)}</aside>
+    <section className="diagnostic-main"><h2>{selected.title}</h2><Notice tone="warning">Keep the car parked if it overheated, lost braking, has damaged wiring or fuel leaks, or developed severe vibration. Let the engine cool before inspecting the cooling system.</Notice>
+    <label>What happened?<textarea rows={6} maxLength={6000} value={note} onChange={event=>setNote(event.target.value)} placeholder="When it happens, warning lights, sounds and recent work"/></label>
+    <div className="form-actions"><DocumentLink className="button primary" href={'/manual?q='+encodeURIComponent(selected.system)}>Open BMW service information <ArrowUpRight size={16}/></DocumentLink><DocumentLink className="button outline" href={'/workshop?mode=explore&system='+encodeURIComponent('system:'+selected.system)}>Locate the system in 3D</DocumentLink><DocumentLink className="button outline" href={'/community/new?title='+encodeURIComponent(selected.title)+'&body='+encodeURIComponent(note)}>Ask the community</DocumentLink></div></section></div></div>;
 }

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fetch observed public E34 source pages, with bounded concurrency and one shared rate limit."""
+"""Fetch observed public BMW source pages, with bounded concurrency and one shared rate limit."""
 import argparse,concurrent.futures,gzip,hashlib,json,threading,time,urllib.request,urllib.robotparser
 from pathlib import Path
 from import_public_catalog import HOST,UA,allowed_url,parse_page,source_prefix
@@ -13,7 +13,7 @@ def main():
  with urllib.request.urlopen(urllib.request.Request(robots.url,headers={'User-Agent':UA}),timeout=25) as response:robots.parse(response.read().decode().splitlines())
  def fetch(route):
   url=route['url'];key=hashlib.sha256(url.encode()).hexdigest();cache=a.cache_dir/(key+'.html.gz')
-  if not allowed_url(url,context,prefix) or not robots.can_fetch(UA,url):raise ValueError('Source route is outside the allowed E34 context')
+  if not allowed_url(url,context,prefix) or not robots.can_fetch(UA,url):raise ValueError('Source route is outside the allowed vehicle context')
   if cache.exists():return 'cached'
   with lock:
    if stopped.is_set():return 'stopped'
@@ -21,7 +21,7 @@ def main():
    if pause>0:time.sleep(pause)
    last[0]=time.monotonic()
   with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':UA}),timeout=25) as response:
-   if not allowed_url(response.url,context,prefix):raise ValueError('Source redirected outside the observed E34 context')
+   if not allowed_url(response.url,context,prefix):raise ValueError('Source redirected outside the observed vehicle context')
    raw=response.read(4000000)
    if len(raw)>=4000000:raise ValueError('Oversized source page')
   parse_page(raw.decode('utf-8'),url,context)

@@ -1,6 +1,23 @@
 import backend, { demoBackend } from "../lib/backend";
 
 export const publicActivityLabels: Readonly<Record<string, string>> = {
+  guidance_first_action: "First useful action after opening a guide",
+  guidance_first_15s: "First guided action within 15 seconds",
+  guidance_first_60s: "First guided action within one minute",
+  guidance_first_180s: "First guided action within three minutes",
+  guidance_first_slow: "First guided action after three minutes",
+  guidance_start: "Started a task guide",
+  guidance_action: "Performed a guided feature action",
+  guidance_review: "Reviewed a guide instruction",
+  guidance_skip: "Skipped a guide step",
+  guidance_close: "Closed a guide",
+  guidance_end: "Ended a guide with skipped steps",
+  guidance_finish: "Finished a guide without skipping",
+  driving_open: "Opened miniature driving",
+  driving_guest: "Drove as a guest",
+  driving_member: "Drove as a member",
+  driving_tune: "Changed a miniature setup",
+  page_view: "Opened a public page",
   scanner_open: "Opened Part Scanner",
   scanner_capture: "Added a scanner photo",
   scanner_result: "Reached scanner results",
@@ -17,17 +34,19 @@ export const publicActivityLabels: Readonly<Record<string, string>> = {
 const counted = new Set<string>();
 
 /** One increment per action and document, without sending an identity or page URL. */
-export function countPublicActivity(action: string) {
+export function countPublicActivity(action: string, selectedSeries?: string) {
   if (demoBackend || typeof window === "undefined" || location.hostname !== "e34lore.com" || !location.pathname ||
       navigator.webdriver || !Object.hasOwn(publicActivityLabels, action)) return;
   const path = location.pathname.replace(/\/$/, "") || "/";
-  const e30 = path === "/e30" || path.startsWith("/e30/");
-  const page = e30 ? path.slice(4) || "/" : path;
-  if (!/^(?:\/|\/(?:scanner|workshop|quick-reference|parts(?:\/catalog)?|search|diagnostics|guides\/[a-z0-9-]+))$/.test(page)) return;
+  const prefix = path.match(/^\/(e(?:30|34|36))(?=\/|$)/)?.[1];
+  const series = selectedSeries && ["e30", "e34", "e36"].includes(selectedSeries) ? selectedSeries : prefix || "e34";
+  const page = prefix ? path.slice(4) || "/" : path;
+  const guidance = action.startsWith("guidance_");
+  if (!guidance && !/^(?:\/|\/(?:vehicles|library|roadmap|help|scanner|workshop|quick-reference(?:\/[a-z0-9-]+)?|parts(?:\/(?:catalog|reference|interchange))?|search|diagnostics|electrical|manual(?:\/[a-z0-9-]+)?|encyclopedia|resources|app|community(?:\/(?:topics|garages|specialists|threads|cars|issues|policies)\/?(?:[a-z0-9-]+)?)?|(?:guides|repairs|models|articles)(?:\/[a-z0-9-]+)?))$/.test(page)) return;
   const parameters = new URLSearchParams(location.search);
-  if (["configuration_revision", "scan", "vehicle", "progress_vehicle"].some((key) => parameters.has(key)) || parameters.get("mode") === "build") return;
+  if (!guidance && (["configuration_revision", "scan", "vehicle", "progress_vehicle"].some((key) => parameters.has(key)) || parameters.get("mode") === "build")) return;
   if (action.startsWith("scanner_") && page !== "/scanner") return;
-  const key = (e30 ? "e30:" : "e34:") + action;
+  const key = series + ":" + action;
   if (counted.has(key)) return;
   counted.add(key);
   void fetch(backend.url + "/rest/v1/rpc/record_usage", {

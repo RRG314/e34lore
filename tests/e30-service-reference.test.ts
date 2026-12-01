@@ -23,10 +23,16 @@ describe("E30 VIN and service references", () => {
   });
 
   it("preserves E34 lookup and rejects another BMW chassis from the same period", () => {
-    expect(decodeVinVehicle({...coupe,Trim:"E36",ModelYear:"1992"})).toBeNull();
+    expect(decodeVinVehicle({...coupe,Trim:"E46",ModelYear:"1992"})).toBeNull();
     expect(decodeVinVehicle({...coupe,Series:"5-Series",Trim:"",Model:"525i",ModelYear:"1994",Doors:"4"}))
       .toMatchObject({series:"e34",vehicle:{model:"525i",year:"1994",body:"Sedan"}});
     expect(maskedVinPattern("WBAAA2310ME000001")).toBe("WBAAA231*ME******");
+  });
+
+  it("requires explicit E36 chassis evidence and retains unknown engine fields",()=>{
+    expect(decodeVinVehicle({...coupe,Trim:"E36",ModelYear:"1995",TransmissionStyle:"Manual"}))
+      .toMatchObject({series:"e36",vehicle:{model:"325i",year:"1995",body:"Coupe",engine:"",transmission:"Manual"}});
+    expect(decodeVinVehicle({...coupe,Trim:"",ModelYear:"1995"})).toBeNull();
   });
 
   it("keeps the disputed E30 fuel-pump fuse rating unresolved", () => {

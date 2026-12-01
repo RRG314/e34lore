@@ -12,6 +12,11 @@ const json = async p => JSON.parse(await fs.readFile(p, 'utf8'));
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const registry = await json('data/ip/rights-families.json');
 const overrides = new Map();
+for (const p of await json('data/driving/props.json')) overrides.set('public'+p.file, {
+  family:'model-derivative',creator:p.creator,source:p.source,license:p.license,licenseUrl:p.licenseUrl,
+  sourceRecord:'data/driving/props.json',attribution:`${p.title} by ${p.creator}; ${p.source}; ${p.licenseUrl}`,
+  changes:p.changes,permittedUses:'Share and adapt with attribution under CC BY 4.0.',ownership:'Third-party model; creator retains rights.',review:'Source page and download license checked 2026-11-30.'
+});
 function photo(file, p) {
   overrides.set(file, { family: 'licensed-photo', creator: p.creator, source: p.filePageUrl ?? p.source,
     license: p.license, licenseUrl: p.licenseUrl, attribution: p.attribution ?? `${p.creator}; ${p.filePageUrl ?? p.source}; ${p.license}`,
@@ -19,8 +24,16 @@ function photo(file, p) {
     permittedUses: /public domain|^CC0/i.test(p.license) ? 'Source declares public domain; preserve provenance, no endorsement or trademark license.' : `Share/adapt under ${p.license}; retain credit, source, license and changes. ${p.license.includes('BY-SA') ? 'Adaptations must use the same or a compatible license; no extra restrictions on licensed rights.' : 'No additional restrictions on licensed rights.'}`,
     ownership: 'Third-party work; no E34 Lore ownership claim', aiStatus: 'Source-declared photograph, not project-generated', review: 'Source declaration recorded; upstream rights not independently warranted' });
 }
-for (const filename of ['src/data/hero-photos.json', 'src/data/e30-hero-photos.json', 'data/engine-photo-sources.json']) {
+for (const filename of ['src/data/hero-photos.json', 'src/data/e30-hero-photos.json', 'src/data/e36-hero-photos.json', 'data/engine-photo-sources.json']) {
   for (const p of await json(filename)) photo(`public${p.localPath}`, { ...p, sourceRecord: filename });
+}
+for (const image of Object.values(await json('src/data/vehicle-images.json'))) {
+  overrides.set('public'+image.src, { family:'model-derivative', creator:image.credit,
+    source:image.creditUrl, license:image.license, licenseUrl:image.licenseUrl,
+    sourceRecord:'src/data/vehicle-images.json', attribution:`${image.credit}; ${image.creditUrl}; ${image.licenseUrl}`,
+    changes:'Rendered from the assembled interactive model, using its existing geometry and materials.',
+    permittedUses:'Preserve the model notices and applicable source licenses; this image does not grant additional rights over unrelated components.',
+    ownership:'Model creators retain their applicable rights; no new ownership claim over manufacturer designs.' });
 }
 for (const p of (await json(assetPath('public/scanner/reference-index.json'))).records.filter(p => !p.synthetic)) {
   photo(`public${p.thumbnail}`, { ...p.provenance, sourceRecord: 'public/scanner/reference-index.json' });
@@ -66,6 +79,7 @@ function familyFor(p) {
   if (p === 'public/models/ATTRIBUTION.json') return 'model-derivative';
   if (p.startsWith('public/models/e34-lore/')) return 'model-derivative';
   if (p.startsWith('public/models/e30-lore/')) return 'generated-geometry';
+  if (p.startsWith('public/models/e36-lore/')) return 'model-derivative';
   if (p.startsWith('public/models/nominal-seals/')) return 'generated-geometry';
   if (/^(public\/(brand|icons)\/|public\/favicon.svg)/.test(p)) return 'brand-art';
   if (p.startsWith('android/') && p.endsWith('.png')) return 'brand-art';

@@ -1,7 +1,7 @@
 "use client";
 import { DocumentLink, navigateDocument } from "../components/DocumentLink";
 import { lazy, Suspense, useEffect, useState, useRef, useMemo } from "react";
-import { seriesForModel } from "../series/registry";
+import { seriesDefinitions, seriesForModel } from "../series/registry";
 import { db, useApp } from "../components/context";
 import { useOwnedCars } from "../vehicle/use-owned-cars";
 import { PhotoImage, invokeMedia } from "../components/CarPhotos";
@@ -13,6 +13,8 @@ import {
   type BuildProject,
   type BuildState,
   type BuildAppearance,
+  appearanceSchema,
+  newBuild,
 } from "./schema";
 import { buildRpc, createProject, duplicateState } from "./service";
 import { useBuildProject } from "./use-project";
@@ -41,10 +43,12 @@ export function BuildStudio({
   project,
   reference,
   controls,
+  preview = false,
 }: {
   project?: string;
   reference?: string;
   controls?: import("react").ReactNode;
+  preview?: boolean;
 }) {
   const { user } = useApp();
   useEffect(() => {
@@ -54,7 +58,12 @@ export function BuildStudio({
   return (
     <div className="page build-studio">
       {!project && controls}
-      {!project ? (
+      {preview && !project ? (
+        <AppearancePreview
+          key={(user?.id || "guest") + reference}
+          reference={reference}
+        />
+      ) : !project ? (
         <BuildsPanel reference={reference} />
       ) : !user || user.is_anonymous ? (
         <section>
@@ -70,8 +79,159 @@ export function BuildStudio({
     </div>
   );
 }
+function AppearancePreview({ reference }: { reference?: string }) {
+  const { user, series } = useApp();
+  const id = reference || seriesDefinitions[series].reference;
+  const key = "e34lore.build-preview.v1." + (user?.id || "guest") + "." + id;
+  const handoffKey = "e34lore.build-preview.signin";
+  const [state, setState] = useState(() => {
+    const initial = newBuild(id);
+    if (user && !user.is_anonymous)
+      try {
+        const handoff = JSON.parse(
+          sessionStorage.getItem(handoffKey) || "null",
+        );
+        if (
+          handoff?.reference === id &&
+          Number.isFinite(handoff.at) &&
+          Date.now() - handoff.at < 900000
+        ) {
+          const parsed = appearanceSchema.safeParse(handoff.appearance);
+          if (parsed.success) {
+            initial.appearance = parsed.data;
+            sessionStorage.setItem(key, JSON.stringify(parsed.data));
+          }
+        }
+        sessionStorage.removeItem(handoffKey);
+      } catch {}
+    try {
+      const parsed = appearanceSchema.safeParse(
+        JSON.parse(sessionStorage.getItem(key) || "null"),
+      );
+      if (parsed.success) initial.appearance = parsed.data;
+    } catch {}
+    return initial;
+  });
+  const [saving, setSaving] = useState(false),
+    [error, setError] = useState("");
+  const edit = (
+    appearance: BuildAppearance,
+    category:
+      | "appearance"
+      | "paint"
+      | "interior"
+      | "wheels"
+      | "stance"
+      | "engine",
+  ) => {
+    setState((s) => ({ ...s, appearance }));
+    try {
+      sessionStorage.setItem(key, JSON.stringify(appearance));
+    } catch {}
+    track("build_customize", "/workshop", { topic: category });
+  };
+  return (
+    <section className="build-preview">
+      <h1>Try an appearance</h1>
+      <p>
+        Preview changes before saving a private build. This does not edit an
+        installed car.
+      </p>
+      <div className="build-layout">
+        <div className="build-viewport">
+          <Suspense fallback={<p role="status">Loading the car preview…</p>}>
+            <Viewer
+              embedded
+              initialReference={state.reference.id}
+              initialModelRevision={String(state.reference.revision)}
+              buildAppearance={state.appearance}
+            />
+          </Suspense>
+        </div>
+        <div className="build-editor" data-guide="build-appearance">
+          <AppearancePanel
+            series={series}
+            exteriorOnly={
+              referencesForSeries(series).find((r) => r.id === id)?.exteriorOnly
+            }
+            value={state.appearance}
+            onChange={edit}
+          />
+        </div>
+      </div>
+      <div className="build-top-actions" data-guide="build-save">
+        {user && !user.is_anonymous ? (
+          <button
+            className="button primary"
+            disabled={saving}
+            onClick={async () => {
+              setSaving(true);
+              setError("");
+              try {
+                const p = await createProject(state, null);
+                navigateDocument(
+                  "/" +
+                    (series === "e34" ? "" : series + "/") +
+                    "workshop?mode=build&project=" +
+                    p.id,
+                );
+              } catch (e) {
+                setError(
+                  e instanceof Error
+                    ? e.message
+                    : "The build could not be saved. Try again.",
+                );
+              } finally {
+                setSaving(false);
+              }
+            }}
+          >
+            {saving ? "Saving…" : "Save as a build"}
+          </button>
+        ) : (
+          <DocumentLink
+            className="button primary"
+            href={
+              "/account?next=" +
+              encodeURIComponent(
+                (series === "e34" ? "" : "/" + series) +
+                  "/workshop?mode=build&preview=1&reference=" +
+                  id,
+              )
+            }
+            onClick={() => {
+              try {
+                sessionStorage.setItem(
+                  handoffKey,
+                  JSON.stringify({
+                    reference: id,
+                    appearance: state.appearance,
+                    at: Date.now(),
+                  }),
+                );
+              } catch {}
+            }}
+          >
+            Sign in to save this build
+          </DocumentLink>
+        )}
+        <button
+          className="button outline"
+          onClick={() => edit(newBuild(id).appearance, "appearance")}
+        >
+          Reset appearance
+        </button>
+        <DocumentLink href="/workshop?mode=build">My builds</DocumentLink>
+      </div>
+      {error && <p role="alert">{error}</p>}
+    </section>
+  );
+}
 function ProjectEditor({ user, id }: { user: string; id: string }) {
-  const [publicIdentity,setPublicIdentity]=useState<{display_name:string;username:string|null}|null>(null);
+  const [publicIdentity, setPublicIdentity] = useState<{
+    display_name: string;
+    username: string | null;
+  } | null>(null);
   const [compactPreview, setCompactPreview] = useState(true),
     [previewPhotos, setPreviewPhotos] = useState<string[] | null>(null);
   const model = useBuildProject(user, id),
@@ -123,7 +283,13 @@ function ProjectEditor({ user, id }: { user: string; id: string }) {
     [reminderReady, setReminderReady] = useState(false);
   useEffect(() => {
     let live = true;
-    db.from("profiles").select("display_name,username").eq("id",user).maybeSingle().then(({data})=>{if(live)setPublicIdentity(data)});
+    db.from("profiles")
+      .select("display_name,username")
+      .eq("id", user)
+      .maybeSingle()
+      .then(({ data }) => {
+        if (live) setPublicIdentity(data);
+      });
     db.rpc("my_build_publication", { project: id }).then(({ data }) => {
       if (live) setPublication(data?.[0] || null);
     });
@@ -194,7 +360,10 @@ function ProjectEditor({ user, id }: { user: string; id: string }) {
     <>
       <nav className="reference-mode-controls" aria-label="Workshop modes">
         <DocumentLink
-          href={"/workshop?mode=explore&reference=" + encodeURIComponent(state.reference.id)}
+          href={
+            "/workshop?mode=explore&reference=" +
+            encodeURIComponent(state.reference.id)
+          }
         >
           Explore
         </DocumentLink>
@@ -348,7 +517,11 @@ function ProjectEditor({ user, id }: { user: string; id: string }) {
             {panel === "Appearance" ? (
               <AppearancePanel
                 series={series}
-                exteriorOnly={vehicleReferences.find(reference=>reference.id===state.reference.id)?.exteriorOnly}
+                exteriorOnly={
+                  vehicleReferences.find(
+                    (reference) => reference.id === state.reference.id,
+                  )?.exteriorOnly
+                }
                 value={state.appearance}
                 onChange={(a, category) => {
                   edit((s) => {
@@ -729,7 +902,13 @@ function ProjectEditor({ user, id }: { user: string; id: string }) {
           <p className="small">
             Choose verified tasks to create actual service, modification and
             journal records. Planning and autosave never do this.
-            {!project.vehicle_id?" Link a car in Project to record completed work.":!state.tasks.some(t=>t.status==="verified"&&!t.transferred)?" Mark completed tasks as verified in Work plan first.":""}
+            {!project.vehicle_id
+              ? " Link a car in Project to record completed work."
+              : !state.tasks.some(
+                    (t) => t.status === "verified" && !t.transferred,
+                  )
+                ? " Mark completed tasks as verified in Work plan first."
+                : ""}
           </p>
         </div>
         <button
@@ -807,7 +986,22 @@ function ProjectEditor({ user, id }: { user: string; id: string }) {
             your garage/project identifiers and unapproved photos are excluded.
             Already downloaded copies cannot be recalled.
           </p>
-          {publicIdentity?.username?<p>Published by <strong>{publicIdentity.display_name||publicIdentity.username}</strong> · @{publicIdentity.username}</p>:<p role="status"><DocumentLink href="/account">Choose your public username in Account</DocumentLink> before publishing.</p>}
+          {publicIdentity?.username ? (
+            <p>
+              Published by{" "}
+              <strong>
+                {publicIdentity.display_name || publicIdentity.username}
+              </strong>{" "}
+              · @{publicIdentity.username}
+            </p>
+          ) : (
+            <p role="status">
+              <DocumentLink href="/account">
+                Choose your public username in Account
+              </DocumentLink>{" "}
+              before publishing.
+            </p>
+          )}
           <BuildSummary build={preview} />
           <ApprovedPhotoPreview
             project={id}
@@ -823,7 +1017,10 @@ function ProjectEditor({ user, id }: { user: string; id: string }) {
           <button
             className="button primary"
             disabled={
-              busy || !publicIdentity?.username || previewPhotos === null || publicTextContainsVin(preview)
+              busy ||
+              !publicIdentity?.username ||
+              previewPhotos === null ||
+              publicTextContainsVin(preview)
             }
             onClick={() =>
               void run(async () => {

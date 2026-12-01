@@ -1,7 +1,36 @@
 import { assemblyScene, type AssemblyPivot } from './assembly-service';
 import {planFor,separationOffset} from './explosion';
 import { Box3, Matrix4, Quaternion, Vector3 } from 'three';
-import { members, visibleNodes, type ReferenceModel, type ReaderView, type ReferenceNode, type Vec } from './model';
+import { canOpenPanels, members, visibleNodes, type OpeningPanel, type ReferenceModel, type ReaderView, type ReferenceNode, type Vec } from './model';
+export function openingPose(panel:OpeningPanel,progress:number,pivotShiftY=0){
+    const slideProgress=panel.angle===0?progress:Math.min(progress*2.4,1);
+    const turnProgress=panel.slide.some(Boolean)?Math.max(0,(progress-.22)/.78):progress;
+    const rotation=new Quaternion().setFromAxisAngle(new Vector3(...panel.axis).normalize(),panel.angle*Math.PI/180*turnProgress);
+    const pivot=new Vector3(...panel.pivot);pivot.y+=pivotShiftY;
+    const shift=new Vector3(...panel.slide).multiplyScalar(slideProgress);
+    if(panel.dropBeforeSlide){shift.x=panel.slide[0]*Math.max(0,(progress-.27)/.73);shift.y=panel.slide[1]*Math.min(1,progress/.27);}
+    const transform=new Matrix4().makeRotationFromQuaternion(rotation);
+    transform.setPosition(shift.add(pivot).sub(pivot.clone().applyQuaternion(rotation)));
+    return {rotation,transform};
+}
+/** Compose child hinges before their parents in installed model coordinates. */
+export function openingTransformForNode(node:Pick<ReferenceNode,'id'|'parentId'>,nodes:ReadonlyMap<string,Pick<ReferenceNode,'id'|'parentId'>>,poses:ReadonlyMap<string,Matrix4>){
+    let part:Pick<ReferenceNode,'id'|'parentId'>|undefined=node,transform:Matrix4|null=null;
+    const seen=new Set<string>();
+    while(part&&!seen.has(part.id)){seen.add(part.id);const pose=poses.get(part.id);if(pose){transform??=new Matrix4();transform.premultiply(pose);}part=part.parentId?nodes.get(part.parentId):undefined;}
+    return transform;
+}
+function openingBoundsTransforms(model:ReferenceModel,view:ReaderView){
+    const result=new Map<string,Matrix4>();
+    if(!canOpenPanels(view)||!view.openPanels?.length)return result;
+    const nodes=new Map(model.nodes.map(node=>[node.id,node]));
+    const poses=new Map((model.openingPanels??[]).filter(panel=>view.openPanels!.includes(panel.id)&&(!panel.requires||view.openPanels!.includes(panel.requires))).map(panel=>[panel.id,openingPose(panel,1).transform]));
+    for(const node of model.nodes){
+        const transform=openingTransformForNode(node,nodes,poses);
+        if(transform)result.set(node.id,transform);
+    }
+    return result;
+}
 export function installedBounds(n: ReferenceNode) { return n.bounds ? new Box3(new Vector3(...n.bounds.min), new Vector3(...n.bounds.max)).applyMatrix4(new Matrix4().fromArray(n.matrix)) : new Box3().setFromCenterAndSize(new Vector3(n.matrix[12], n.matrix[13], n.matrix[14]), new Vector3(.1, .1, .1)); }
 /** Source-anchored, held component separation; source transforms stay immutable. */
 export function servicePivotTransforms(model: ReferenceModel, pivots: ReadonlyMap<string, AssemblyPivot>) {
@@ -49,21 +78,25 @@ function partBounds(n: ReferenceNode, translation?: Vec, angleZ?: number, scaleY
     return translation ? bounds.translate(new Vector3(...translation)) : bounds;
 }
 export function viewBounds(m: ReferenceModel, v: ReaderView, focus?: string) { const result = new Box3(), keep = focus ? members(m, focus) : null, spread = offsets(m, v);
+    const openings=openingBoundsTransforms(m,v);
     const scene = v.assemblyService ? assemblyScene(v.assemblyService) : null;
     const pivots = scene && servicePivotTransforms(m,scene.pivots);
     for (const n of visibleNodes(m, v)) {
     if (keep && !keep.has(n.id))
         continue;
-    result.union(partBounds(n, spread.get(n.id), scene?.rotations.get(n.id), scene?.scaleY.get(n.id), scene?.rotationsX.get(n.id), pivots?.get(n.id)?.rotation));
+    const bounds=partBounds(n, spread.get(n.id), scene?.rotations.get(n.id), scene?.scaleY.get(n.id), scene?.rotationsX.get(n.id), pivots?.get(n.id)?.rotation);
+    const opening=openings.get(n.id);if(opening)bounds.applyMatrix4(opening);
+    result.union(bounds);
 } return result; }
 /** Fit the occupied component boxes, rather than empty corners of one giant
  * union box. Sparse exploded views otherwise waste much of the viewport. */
 export function referenceFrame(m:ReferenceModel,v:ReaderView,direction:Vec,aspect:number,fov:number,focus?:string|readonly string[]){
     const keep=typeof focus==="string"?members(m,focus):focus?new Set(focus):null,spread=offsets(m,v);
+    const openings=openingBoundsTransforms(m,v);
     const scene = v.assemblyService ? assemblyScene(v.assemblyService) : null;
     const pivots = scene && servicePivotTransforms(m,scene.pivots);
     const boxes=visibleNodes(m,v).filter(n=>!keep||keep.has(n.id))
-        .map(n=>partBounds(n,spread.get(n.id),scene?.rotations.get(n.id), scene?.scaleY.get(n.id), scene?.rotationsX.get(n.id), pivots?.get(n.id)?.rotation));
+        .map(n=>{const bounds=partBounds(n,spread.get(n.id),scene?.rotations.get(n.id), scene?.scaleY.get(n.id), scene?.rotationsX.get(n.id), pivots?.get(n.id)?.rotation);const opening=openings.get(n.id);return opening?bounds.applyMatrix4(opening):bounds;});
     if(!boxes.length)return null;
     const union=new Box3();for(const box of boxes)union.union(box);
     const origin=union.getCenter(new Vector3()),axis=new Vector3(...direction).normalize(),right=new Vector3().crossVectors(new Vector3(0,1,0),axis).normalize();

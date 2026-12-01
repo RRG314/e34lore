@@ -19,6 +19,11 @@ function Controls({title,href,copyLabel}:{title:string;href?:string;copyLabel?:s
   const [copied, setCopied] = useState(false);
   const [manual, setManual] = useState(false);
   const [message, setMessage] = useState("");
+  const [documentHref,setDocumentHref]=useState<string|null>(null);
+  useEffect(()=>{
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- Resolve the browser URL after server rendering.
+    setDocumentHref(location.href);
+  },[]);
   const link = () => publicShareUrl(href||location.href,import.meta.env.DEV?location.origin:undefined);
   useEffect(() => {
     if (!copied) return;
@@ -35,6 +40,8 @@ function Controls({title,href,copyLabel}:{title:string;href?:string;copyLabel?:s
       setMessage("Select and copy the link below.");
     }
   }
+  const destination=href||documentHref;
+  if(!destination||!publicShareUrl(destination)) return null;
   return (
     <div className="share-controls" aria-label="Share public content">
       <div className="share-actions">

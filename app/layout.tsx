@@ -12,12 +12,12 @@ import { socialImage } from "../src/lib/site-metadata";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://e34lore.com"),
-  title: "E34 Lore — BMW E34 Technical Reference",
+  title: "E34 Lore — BMW Workshop, Parts & Repair Reference",
   description:
-    "BMW E34 parts diagrams, service references, diagnostic discussions and owner maintenance records.",
+    "BMW E30, E34 and E36 workshop models, OEM parts catalogs, service information, wiring references and owner records.",
   openGraph: {
     title: "E34 Lore",
-    description: "BMW E34 repairs, OEM drawings and owner projects.",
+    description: "BMW workshop models, parts, repair references and owner projects.",
     siteName: "E34 Lore",
     type: "website",
     url: "/",

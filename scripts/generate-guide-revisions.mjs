@@ -1,8 +1,8 @@
 import { createHash } from "node:crypto";
 import { writeFileSync } from "node:fs";
-import { manualGuides } from "../src/data/manual.ts";
-import { e30Guides } from "../src/series/e30-repairs.ts";
-const guides = [...manualGuides, ...e30Guides];
+import {build} from 'esbuild';
+const bundle=await build({stdin:{contents:"import {manualGuides} from './src/data/manual.ts'; import {e30Guides} from './src/series/e30-repairs.ts'; import {e36Guides} from './src/series/e36-repairs.ts'; export const guides=[...manualGuides,...e30Guides,...e36Guides];",resolveDir:new URL('..',import.meta.url).pathname},bundle:true,platform:'node',format:'esm',write:false,logLevel:'silent'});
+const {guides}=await import('data:text/javascript;base64,'+Buffer.from(bundle.outputFiles[0].contents).toString('base64'));
 const revisions = guides.map((g) => ({
   guide: g.slug,
   revision: createHash("sha256")

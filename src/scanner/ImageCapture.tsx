@@ -400,7 +400,7 @@ export function ImageCapture({
       {!secure && <p className="small muted">Take photo opens your phone’s camera. A live camera preview requires HTTPS; photo capture and local comparison are still available here.</p>}
       <p className="small muted">
         Photos stay on this device until you save them. You can resume this scan after reloading.
-        Comparison and optional markings recognition run on this device. First comparison downloads about 90 MB of recognition files.
+        Comparison and markings recognition run on this device. First comparison downloads about 90 MB of recognition files.
       </p>
     </section>
   );

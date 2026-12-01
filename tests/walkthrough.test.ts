@@ -6,6 +6,7 @@ import {
   stepDiscussionHref,
 } from "../src/domain/walkthrough";
 import { e30Guides } from "../src/series/e30-repairs";
+import { e36Guides } from "../src/series/e36-repairs";
 import { manualGuides } from "../src/data/manual";
 import revisions from "../src/data/guide-revisions.json";
 import { createHash } from "node:crypto";
@@ -13,7 +14,7 @@ import fs from "node:fs";
 import vm from "node:vm";
 describe("walkthrough identities and progress", () => {
   it("pins every canonical guide to its actual content and step order", () => {
-    const guides = [...manualGuides, ...e30Guides];
+    const guides = [...manualGuides, ...e30Guides, ...e36Guides];
     for (const g of guides) {
       const r = guideRevision(g.slug)!;
       expect(r.revision).toBe(
@@ -45,6 +46,12 @@ describe("walkthrough identities and progress", () => {
   });
 });
 describe("installed app cache boundary", () => {
+  it('activates an update without reinstalling and removes only obsolete public shell caches',async()=>{
+    const events:Record<string,(event:{waitUntil:(p:Promise<unknown>)=>void})=>void>={},writes:string[]=[],deleted:string[]=[];let activated=0,claimed=0;
+    vm.runInNewContext(fs.readFileSync(new URL('../public/sw.js',import.meta.url),'utf8'),{URL,Response,fetch:async(path:string)=>new Response('public',{headers:{'content-type':path.endsWith('.png')?'image/png':'text/html'}}),caches:{open:async()=>({put:async(path:string)=>writes.push(path)}),keys:async()=>['e34-public-shell-v7','e34-public-shell-v8','e34-public-shell-v9','e34-public-shell-v10','e34-public-shell-v11','unrelated-cache'],delete:async(name:string)=>deleted.push(name)},self:{skipWaiting:async()=>{activated++;},clients:{claim:async()=>{claimed++;}},addEventListener:(name:string,handler:(event:{waitUntil:(p:Promise<unknown>)=>void})=>void)=>{events[name]=handler;}}});
+    let pending=Promise.resolve() as Promise<unknown>;const event={waitUntil:(p:Promise<unknown>)=>{pending=p;}};events.install(event);await pending;events.activate(event);await pending;
+    expect(activated).toBe(1);expect(claimed).toBe(1);expect(deleted).toEqual(['e34-public-shell-v7','e34-public-shell-v8','e34-public-shell-v9','e34-public-shell-v10']);expect(writes).toEqual(['/offline','/icons/e34-grille-192.png','/icons/e34-grille-512.png','/icons/e34-grille-maskable-512.png']);
+  });
   it("never caches account, garage or API responses and returns only the reconnect fallback", async () => {
     type CacheEvent={request:Pick<Request,"method"|"mode"|"url">;respondWith:(response:Promise<Response>)=>void;waitUntil?:(work:Promise<unknown>)=>void};
     const listeners: Record<string, (e: CacheEvent) => void> = {},
@@ -104,7 +111,7 @@ describe("installed app cache boundary", () => {
     expect(intercepted).toBe(false);
     expect(writes).toEqual([]);
   });
-  it("ships one install manifest with icons and shortcuts for both series", () => {
+  it("ships one install manifest with icons and shortcuts for all three series", () => {
     const m = JSON.parse(
       fs.readFileSync(
         new URL("../public/manifest.webmanifest", import.meta.url),
@@ -124,6 +131,8 @@ describe("installed app cache boundary", () => {
       "/quick-reference",
       "/e30/workshop",
       "/parts/interchange",
+      "/e36/workshop",
+      "/garage/maintenance",
     ]);
     for (const i of m.icons)
       expect(fs.existsSync(new URL("../public" + i.src, import.meta.url))).toBe(

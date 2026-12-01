@@ -8,9 +8,44 @@ import { boundedModelBytes } from '../src/graphics/bounded-model-bytes';
 import release from '../data/digital-twin/public-reference.json';
 import photos from '../src/data/hero-photos.json';
 import e30Photos from '../src/data/e30-hero-photos.json';
+import { modelChoices, photoReference, vehiclePhotos } from '../src/series/gallery';
 import { seriesDefinitions } from '../src/series/registry';
 afterEach(() => vi.unstubAllGlobals());
 describe('shared homepage workshop reference', () => {
+    it('has twelve independently credited photos for every chassis', () => {
+        for (const [series, reel] of Object.entries(vehiclePhotos)) {
+            expect(reel).toHaveLength(12);
+            expect(new Set(reel.map(photo => photo.id)).size).toBe(12);
+            expect(new Set(reel.map(photo => photo.filePageUrl)).size).toBe(12);
+            for (const photo of reel) {
+                expect(photo.id.startsWith(series + '-')).toBe(true);
+                expect(fs.statSync(releasePublic + photo.localPath).size).toBeGreaterThan(10000);
+                expect(photo.filePageUrl).toMatch(/^https:\/\/commons.wikimedia.org\/wiki\/File/);
+                expect(photo.creator).toBeTruthy();
+                expect(photo.changes).toBeTruthy();
+                expect(photo.licenseUrl).toMatch(photo.license === 'Public domain' ? /^https:\/\/commons.wikimedia.org\// : /^https:\/\/creativecommons.org\//);
+            }
+        }
+    });
+    it('only enables supplied 3D references and keeps other models as coming soon', () => {
+        const reference = { id:'e30-325i-coupe-manual', label:'325i Coupe · Manual', model:'325i', body:'Coupe', year:1991, engine:'M20', transmission:'Manual' };
+        const choices = modelChoices('e30', [reference]);
+        expect(choices.filter(choice => choice.available).map(choice => choice.id)).toEqual([reference.id]);
+        expect(choices.find(choice => choice.label === 'M3 Coupe')?.available).toBe(false);
+        expect(choices.find(choice => choice.label === '325i Touring')?.available).toBe(false);
+        expect(choices.some(choice => choice.label === 'M3 Touring')).toBe(false);
+        expect(photoReference(e30Photos.find(photo => photo.id === 'e30-325i-sport')!, [reference])).toBe(reference);
+        expect(photoReference(e30Photos.find(photo => photo.bodyStyle === 'Touring')!, [reference])).toBeUndefined();
+        expect(modelChoices('e30', []).every(choice => !choice.available)).toBe(true);
+    });
+    it('uses matching 3D renders for all three vehicle cards', () => {
+        for (const car of Object.values(seriesDefinitions)) {
+            expect(car.image.src).toMatch(/^\/assets\/vehicles\//);
+            expect(car.image.alt).toContain(car.chassis);
+            expect(car.image.alt).toContain('interactive model');
+            expect(fs.statSync('public' + car.image.src).size).toBeGreaterThan(10000);
+        }
+    });
     it('reads packed geometry and rejects data that expands past its declared length', async () => {
         const payload = Buffer.alloc(4096, 7);
         const packed = Uint8Array.from(gzipSync(payload));

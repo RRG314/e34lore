@@ -1,6 +1,14 @@
 import { describe, it, expect } from "vitest";
-import { restoreCommunityDraft } from "../src/community/drafts";
+import { communityDraftStorageKey, restoreCommunityDraft } from "../src/community/drafts";
 describe("discussion draft recovery", () => {
+  it('isolates member drafts from other members and the guest editor',()=>{
+    const base='e36.question.draft.v1';
+    expect(new Set([communityDraftStorageKey(base),communityDraftStorageKey(base,'first'),communityDraftStorageKey(base,'second')]).size).toBe(3);
+  });
+  it('retains an E36 model and guide while rejecting another generation’s repair',()=>{
+    expect(restoreCommunityDraft({model:'e36-325i',guide:'e36-clutch',body:'Keep my E36 question'},'e36')).toMatchObject({model:'e36-325i',guide:'e36-clutch',body:'Keep my E36 question'});
+    expect(restoreCommunityDraft({model:'525i',guide:'e30-m20-clutch'},'e36')).toMatchObject({model:'',guide:''});
+  });
   it("preserves the member's work from the previous four-category release", () => {
     const result = restoreCommunityDraft({
       title: "My observation",

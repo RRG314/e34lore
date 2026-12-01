@@ -18,6 +18,13 @@ keywords = ["sb_secret_"]
 id = "generic-api-key"
 
 [[rules.allowlists]]
+description = "Exact Vault entry names in maintenance migrations; stored values are not exempt"
+condition = "AND"
+paths = ['''^supabase/migrations/20261201(?:041937_vehicle_maintenance|132607_maintenance_delivery_activation)\.sql$''']
+regexTarget = "secret"
+regexes = ['''^e34_maintenance_(?:url|worker|vapid_public|vapid_private)$''']
+
+[[rules.allowlists]]
 description = "Catalog source SHA-256 fields in generated position exclusions"
 condition = "AND"
 paths = ['''^supabase/migrations/20261110020155_catalog_position_quarantine\.sql$''']

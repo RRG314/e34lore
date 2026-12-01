@@ -36,7 +36,7 @@ function releaseManifest(assetRoot, release) {
 }
 
 export function e30ReleasePlugin(command, assetRoot) {
-  const localDevelopment = command === 'serve' && process.env.E34_BUILD_REVIEW !== '1';
+  const localDevelopment = command === 'serve' && (process.env.E34_BUILD_REVIEW !== '1' || e30ReleaseEnabled());
   if (!localDevelopment && (command !== 'build' || !e30ReleaseEnabled())) return null;
   const release = JSON.parse(fs.readFileSync(pinFile,'utf8'));
   const variants = JSON.parse(fs.readFileSync(variantsFile,'utf8'));

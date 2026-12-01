@@ -24,6 +24,7 @@ export function normalizeSearch(raw) {
   return [...new Set(tokens)].slice(0, 8).join(" ") || "other technical search";
 }
 export const EVENT_NAMES = new Set([
+  "guidance_first_action", "guidance_start", "guidance_action", "guidance_review", "guidance_skip", "guidance_close", "guidance_end", "guidance_finish",
   "build_open",
   "build_create",
   "build_save",
@@ -100,6 +101,7 @@ export function validEvent(e) {
     !optionalString(e, "target", 160)
   )
     return false;
+  if(e.name.startsWith('guidance_') && (e.resource!=='/help' || !/^guide:(?:workshop|catalog|repair|scanner|build|maintenance|diagnostics|community|first-drive|drive-explore)$/.test(e.target||'') || e.results===undefined || e.results>16 || Object.keys(e).some(k=>!['v','id','page','name','resource','at','seq','target','results','value'].includes(k))))return false;
   if(e.name.startsWith('build_')&&( !['/workshop','/builds'].includes(e.resource)||Object.keys(e).some(k=>!['v','id','page','name','resource','at','seq','topic'].includes(k))||(e.topic!==undefined&&(e.name!=='build_customize'||!['appearance','paint','interior','wheels','stance','engine'].includes(e.topic)))))return false;
   if (e.name.startsWith("scanner_") && e.resource !== "/scanner") return false;
   if (e.name === "scanner_result" && e.results === undefined) return false;

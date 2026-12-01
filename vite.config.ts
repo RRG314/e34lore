@@ -1,10 +1,12 @@
 import vinext from "vinext";
 import {scannerRuntimeDev} from "./scripts/vite/scanner-runtime-plugin";
 import {e30ReleasePlugin} from "./scripts/vite/e30-release-plugin.mjs";
+import {e36ReleasePlugin,e36ReleaseEnabled} from "./scripts/vite/e36-release-plugin.mjs";
 import {local525iFit} from "./scripts/vite/525i-fit-preview-plugin.mjs";
 import{buildReview}from"./scripts/vite/build-review-plugin.mjs";
-import { defineConfig, loadEnv } from "vite";
-import { existsSync, readFileSync } from "node:fs";
+import { defineConfig, loadEnv, type Plugin } from "vite";
+import { existsSync, readFileSync, realpathSync } from "node:fs";
+import { resolve } from "node:path";
 import { readExecutionProfile } from "./scripts/execution-profile.mjs";
 import { configureToolEnvironment } from "./scripts/tool-environment.mjs";
 import { sites } from "./scripts/vite/sites-vite-plugin";
@@ -22,6 +24,33 @@ const { d1, r2 }: { d1?: string | null; r2?: string | null } =
 // macOS Seatbelt blocks FSEvents, so Codex previews need polling for HMR.
 const isCodexSeatbeltSandbox = process.env.CODEX_SANDBOX === "seatbelt";
 const managedLinux = readExecutionProfile() === "managed-linux";
+
+const localManagementOnly: Plugin = {
+  name: "local-management-only",
+  enforce: "pre",
+  configureServer(server) {
+    server.middlewares.use((request, response, next) => {
+      const address = request.socket.remoteAddress;
+      const loopback = address === "127.0.0.1" || address === "::1" || address === "::ffff:127.0.0.1";
+      let pathname: string;
+      try { pathname = decodeURIComponent(new URL(request.url || "/", "http://localhost").pathname); }
+      catch { response.writeHead(400).end(); return; }
+      const clientCache = /^\/work\/vite-cache\/deps\/[a-zA-Z0-9_@.-]+\.(?:js|js\.map)$/.test(pathname);
+      const filePath = pathname.startsWith('/@fs/') ? resolve(pathname.slice(4)) : '';
+      const dependency = filePath.startsWith(realpathSync('node_modules')+'/') || filePath.startsWith(resolve('work/vite-cache/deps')+'/');
+      if (!loopback && ((!clientCache && /^\/(?:private|work|\.git|\.codex)(?:\/|$)/.test(pathname)) ||
+        (filePath && !dependency))) {
+        response.writeHead(403, { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" }).end("Local source access only.");
+        return;
+      }
+      if (!loopback && (pathname.startsWith("/cdn-cgi/local") || pathname.startsWith("/__open-in-editor") || pathname.startsWith("/__inspect"))) {
+        response.writeHead(403, { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" }).end("Local access only.");
+        return;
+      }
+      next();
+    });
+  },
+};
 
 const localBindingConfig = {
   main: "./worker/index.ts",
@@ -57,10 +86,14 @@ export default defineConfig(async ({ command, mode }) => {
 
   return {
     publicDir: content.publicDir,
+    // Package released public assets once, after Vite has built all environments.
+    // Copying this tree into every server build multiplies temporary disk use.
+    build: {copyPublicDir: !(content.release && process.env.E34_E30_BUILD === '1')},
     cacheDir: "work/vite-cache",
     define: {
       __E34_BROWSER_BACKEND__: JSON.stringify(browserBackend),
       __E34_DEMO_ASSETS__: JSON.stringify(!content.release),
+      "import.meta.env.E34_E36_BUILD": JSON.stringify(e36ReleaseEnabled()),
       ...(!content.release ? {"import.meta.env.E34_E30_BUILD": "true"} : {}),
       __IMMUTABLE_ASSET_ALIASES__: JSON.stringify(command === "build" && content.release && process.env.E34_E30_BUILD === "1"
         ? immutableAssetAliases(content.publicDir) : {}),
@@ -119,7 +152,7 @@ export default defineConfig(async ({ command, mode }) => {
         },
       ],
     },
-    plugins: [buildReview(command), content.release && local525iFit(command), content.release && e30ReleasePlugin(command, content.publicDir),
+    plugins: [localManagementOnly, buildReview(command), content.release && local525iFit(command), content.release && e30ReleasePlugin(command, content.publicDir), e36ReleasePlugin(command,content),
       scannerRuntimeDev(content.publicDir, content.release),
       vinext(),
       sites({ mockAuth: !managedLinux && browserBackend.mode !== "demo" }),

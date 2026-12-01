@@ -5,6 +5,9 @@ import { manualChapters, manualGuides } from '../data/manual';
 import { manualJobs } from '../data/manual-jobs';
 import { chapterSystems } from '../data/manual-navigation';
 import { searchRepairReferences } from '../domain/repair-search';
+import e36Sources from '../series/e36-repair-sources.json';
+import e36FactoryJobs from '../series/e36-factory-jobs.json';
+import {e36Guides} from '../series/e36-repairs';
 
 export type RepairTopic = {
   id: string;
@@ -15,6 +18,7 @@ export type RepairTopic = {
   series?: Series;
   factory?: FactoryJob;
   manual?: { chapter: string; page: number; pdfPage: number; anchor: string };
+  reference?: {title:string;href:string};
 };
 
 function namedEngines(title: string): string[] {
@@ -45,15 +49,19 @@ const e30Topics: RepairTopic[] = [...e30Jobs.values()].map(job => ({
   ...job, series: 'e30', factory: e30FactoryJobs.find(source => source.id === job.id),
   guide: job.id === 'e30-cooling-system' ? 'e30-cold-cooling-inspection' : e30Guides.find(guide => guide.slug === job.id)?.slug,
 }));
-export const repairTopicsFor = (series: Series) => series === 'e30' ? e30Topics : repairTopics;
+const e36Topics: RepairTopic[]=[...e36Sources,...e36FactoryJobs].map(topic=>({...topic,series:'e36',guide:e36Guides.find(guide=>guide.slug===topic.id)?.slug}));
+const topicLibraries = { e34: repairTopics, e30: e30Topics, e36: e36Topics } satisfies Record<Series, RepairTopic[]>;
+const guideLibraries = { e34: manualGuides, e30: e30Guides, e36: e36Guides } satisfies Record<Series, readonly { slug: string }[]>;
+export const repairTopicsFor = (series: Series) => topicLibraries[series] ?? [];
+export const guidesForSeries = (series: Series) => guideLibraries[series] ?? [];
 export function repairTopic(id: string | null | undefined, series?: Series) {
-  const match = [...repairTopics, ...nativeTopics, ...e30Topics].find(t => t.id === id);
+  const match = [...repairTopics, ...nativeTopics, ...e30Topics, ...e36Topics].find(t => t.id === id);
   return !series || (match?.series ?? 'e34') === series ? match : undefined;
 }
 export function topicForGuide(id: string) {
-  return manualTopics.find(t => t.guide === id) || nativeTopics.find(t => t.guide === id) || e30Topics.find(t => t.guide === id);
+  return manualTopics.find(t => t.guide === id) || nativeTopics.find(t => t.guide === id) || e30Topics.find(t => t.guide === id) || e36Topics.find(t=>t.guide===id);
 }
-export function topicGuide(topic: RepairTopic) { return (topic.series === 'e30' ? e30Guides : manualGuides).find(g => g.slug === topic.guide); }
+export function topicGuide(topic: RepairTopic) { return guidesForSeries(topic.series ?? 'e34').find(g => g.slug === topic.guide); }
 export function manualTopicHref(topic: RepairTopic) {
   return topic.manual ? `/manual/${topic.manual.chapter}?pdf=${topic.manual.pdfPage}#${topic.manual.anchor}` : '';
 }
@@ -61,7 +69,7 @@ export function browseRepairTopics({ query = '', system = '', engine = '', plann
   const term = query.trim().toLowerCase();
   const matches = term && series === 'e34' ? searchRepairReferences(query, engine, system) : null;
   return repairTopicsFor(series).filter(topic => {
-    if (series === 'e30' && term && ![topic.title, ...topic.engines, ...topic.systems].join(' ').toLowerCase().includes(term)) return false;
+    if (series !== 'e34' && term && ![topic.title, ...topic.engines, ...topic.systems].join(' ').toLowerCase().includes(term)) return false;
     const guide = topicGuide(topic);
     // Keep standalone swap/modification plans out of the repair-job list.
     if (planning !== (!topic.manual && !topic.factory && !!guide && ['planning', 'reference'].includes(guide.kind))) return false;

@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Register an E34 model/year/body index only after observing its public root link and H1."""
+"""Register a model/year/body source index after checking its public root link and H1."""
 import argparse, gzip, hashlib, json, re, time, urllib.parse, urllib.request, urllib.robotparser
 from html.parser import HTMLParser
 from pathlib import Path
 from import_public_catalog import HOST, UA
+from catalog_platforms import PLATFORMS, platform_spec, validate_source_context, model_slug
 
 class IndexLinks(HTMLParser):
     def __init__(self):
@@ -19,12 +20,13 @@ class IndexLinks(HTMLParser):
         if tag=='h1': self.h1=False
 
 def observed_inventory(model,year,body,root_html,index_html,url,platform="E34"):
-    if platform not in ("E34","E30"): raise ValueError("Unsupported generation")
+    platform_spec(platform)
     root=IndexLinks(); root.feed(root_html)
     if url not in [urllib.parse.urljoin('https://'+HOST,h) for h,_ in root.links]: raise ValueError('The model root does not advertise this exact selection')
     return verified_index_inventory(model,year,body,index_html,url,platform)
 
 def verified_index_inventory(model,year,body,index_html,url,platform):
+    validate_source_context({'platform':platform,'modelYear':year})
     page=IndexLinks(); page.feed(index_html); heading=' '.join(' '.join(page.heading).split())
     if not re.fullmatch(fr'{year} BMW {re.escape(model)} {re.escape(body)}\({platform}\) Parts',heading,re.I): raise ValueError('Index heading does not verify the requested chassis selection')
     prefix=f'/parts-list/{year}-bmw-{model.lower()}-{body.lower()}_{platform.lower()}/'
@@ -39,7 +41,7 @@ def verified_index_inventory(model,year,body,index_html,url,platform):
     return {'schemaVersion':1,'source':'BMWPartsDeal','sourceUrl':url,'sourceHttpStatus':200,'sourceModelRoot':f'https://{HOST}/bmw-{model.lower()}-parts.html','sourceHtmlSha256':hashlib.sha256(index_html.encode()).hexdigest(),'heading':heading,'context':{'platform':platform,'model':model,'modelYear':year,'body':body,'engine':None,'market':None,'contextEvidence':'Observed model-root link plus index H1; marketing prose excluded.'},'routeCount':len(routes),'leafFetchesPerformed':0,'routes':[routes[k] for k in sorted(routes)]}
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--platform',choices=['E34','E30'],default='E34');p.add_argument('--model',choices=['518i','520i','525i','530i','535i','540i','m5','316','316i','318i','318is','320i','320is','323i','324d','324td','325','325e','325i','325ix','m3'],required=True);p.add_argument('--year',type=int,choices=range(1982,1998),required=True);p.add_argument('--body',choices=['Sedan','Wagon','Coupe','Convertible'],required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--cache',type=Path,required=True);a=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--platform',choices=sorted(PLATFORMS),default='E34');p.add_argument('--model',type=model_slug,required=True);p.add_argument('--year',type=int,choices=range(min(s['firstYear'] for s in PLATFORMS.values()),max(s['lastYear'] for s in PLATFORMS.values())+1),required=True);p.add_argument('--body',choices=['Sedan','Wagon','Coupe','Convertible','Hatchback'],required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--cache',type=Path,required=True);a=p.parse_args()
     if {'public','src'} & set(a.cache.resolve().parts):p.error('Raw HTML must stay outside published source/assets')
     robots=urllib.robotparser.RobotFileParser('https://'+HOST+'/robots.txt')
     with urllib.request.urlopen(urllib.request.Request(robots.url,headers={'User-Agent':UA}),timeout=25)as r:robots.parse(r.read().decode().splitlines())

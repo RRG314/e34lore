@@ -1,6 +1,10 @@
 import { describe, it, expect, vi } from "vitest";
 import { boundedBody, activeVerifiedSession } from "../supabase/functions/_shared/request.mjs";
 import { secureResponse } from "../worker/security";
+import { referencesForSeries } from "../src/digital-twin/public/load-reference";
+vi.mock('../src/digital-twin/public/load-reference', () => ({
+  referencesForSeries: (series: string) => [{id: series + '-public-reference', revision: 7}],
+}));
 describe("bounded request streams", () => {
   const request = (stream: ReadableStream, extra: RequestInit = {}) => new Request("https://test/", {method:"POST",body:stream,duplex:"half",...extra} as RequestInit);
   it("cancels chunked bodies as soon as the byte limit is crossed", async () => {
@@ -39,13 +43,17 @@ describe("response security", () => {
     vi.stubGlobal("HTMLRewriter", TestHTMLRewriter);
     const response = () => new Response("<head></head>", {headers: {"Content-Type":"text/html; charset=utf-8"}});
     try {
-      for (const path of ["/", "/?source=app", "/workshop", "/e30/workshop"]) {
+      const pinned = (['e30', 'e34', 'e36'] as const).map(series => {
+        const reference = referencesForSeries(series)[0];
+        return (series === 'e34' ? '' : '/' + series) + '/workshop?' + new URLSearchParams({mode:'explore',reference:reference.id,revision:String(reference.revision)});
+      });
+      for (const path of ["/", "/?source=app", "/workshop", "/e30/workshop", "/e36", "/e36/workshop", "/vehicles", "/roadmap", "/library?series=e36", "/community/topics", "/community/specialists", ...pinned]) {
         const result = secureResponse(new Request("https://e34lore.com" + path), response());
         expect(result.headers.get("Content-Security-Policy")).toContain("https://cloudflareinsights.com/cdn-cgi/rum");
         expect(append).toHaveBeenLastCalledWith(expect.stringContaining('"spa":false'), {html: true});
       }
       append.mockClear();
-      for (const path of ["/scanner", "/e30/scanner", "/garage", "/account", "/manage/analytics", "/community/private-thread", "/workshop?configuration_revision=private"]) {
+      for (const path of ["/scanner", "/e30/scanner", "/e36/scanner", "/e36/workshop?scan=private", "/garage", "/account", "/manage/analytics", "/community/private-thread", "/workshop?configuration_revision=private", "/workshop?mode=build", "/workshop?reference=e34-private-identity", "/workshop?revision=123", "/workshop?mode=explore&mode=build", "/library?series=e36&vehicle=private", "/e99/workshop"]) {
         const result = secureResponse(new Request("https://e34lore.com" + path), response());
         expect(result.headers.get("Content-Security-Policy")).not.toContain("cloudflareinsights.com");
       }

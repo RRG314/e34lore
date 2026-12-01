@@ -45,7 +45,7 @@ export function AppearancePanel({
     onChange(next, category);
   }
   const hasE34Appearance = series === "e34";
-  const wheelGroups = series === "e30" ? ["E30"] : ["E34", "M5", "525iX"];
+  const wheelGroups = series === "e36" ? [] : series === "e30" ? ["E30"] : ["E34", "M5", "525iX"];
   const paints = hasE34Appearance ? paintReferences : paintReferences.filter(paint => ["181", "252"].includes(paint.code));
   const wheelSource=localWheelPackages.find(wheel=>wheel.id===value.wheels.packageId);
   return (

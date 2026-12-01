@@ -54,7 +54,7 @@ export async function deleteAccount(request, admin, allowedOrigins) {
     });
   // Remove all owned source uploads, including uploads without evidence rows.
   // Metadata lookup is service-role only; the target is the freshly authenticated user.
-  for (const [lookup,bucket] of [["account_twin_file_paths","e34-twin-submissions"],["account_car_file_paths","e34-car-photos"]]) {
+  for (const [lookup,bucket] of [["account_twin_file_paths","e34-twin-submissions"],["account_car_file_paths","e34-car-photos"],["account_maintenance_file_paths","maintenance-documents"]]) {
   let cursor = "";
   while (true) {
     const files = await admin.rpc(lookup, {

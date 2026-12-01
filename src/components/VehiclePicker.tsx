@@ -2,15 +2,18 @@
 import { useState, useCallback } from "react";
 import { ChevronDown, Car, Check } from "lucide-react";
 import { emptyVehicle, type Vehicle } from "../data/catalog";
-import { seriesDefinitions, seriesYears } from "../series/registry";
+import { manufacturers, seriesDefaultVehicle, seriesDefinitions, seriesIds, seriesYears, switchSeriesHref, type Series } from "../series/registry";
+import { seriesAvailable } from '../series/availability';
+import { rememberVehicle } from '../lib/app-state';
 import { useApp } from "./context";
-import { Modal, Notice } from "./common";
+import { Modal } from "./common";
 import { useOwnedCars } from "../vehicle/use-owned-cars";
 export function VehiclePicker() {
   const { vehicle, setVehicle, toast, series } = useApp();
   const owned = useOwnedCars();
   const [open, setOpen] = useState(false),
-    [draft, setDraft] = useState(vehicle);
+    [draft, setDraft] = useState(vehicle),
+    [draftSeries, setDraftSeries] = useState<Series>(series);
   const close = useCallback(() => setOpen(false), []);
   const change = (key: keyof Vehicle, value: string) =>
     setDraft((v) => ({
@@ -18,7 +21,7 @@ export function VehiclePicker() {
       [key]: value,
       ...(key === "model" ? { engine: "" } : {}),
     }));
-  const {models,bodies}=seriesDefinitions[series];
+  const {models,bodies}=seriesDefinitions[draftSeries];
   const model = models.find((m) => m.id === draft.model);
   return (
     <>
@@ -26,27 +29,33 @@ export function VehiclePicker() {
         className="vehicle-picker"
         onClick={() => {
           setDraft(vehicle);
+          setDraftSeries(series);
           setOpen(true);
         }}
       >
         <Car size={19} />
         <span>
-          <small>{owned.selected ? owned.selected.nickname : 'YOUR '+series.toUpperCase()}</small>
+          <small>{series.toUpperCase()} · {owned.selected ? owned.selected.nickname : seriesDefinitions[series].designation}</small>
           {vehicle.model
             ? [vehicle.year, "BMW", vehicle.model, vehicle.engine]
                 .filter(Boolean)
                 .join(" ")
-            : "Select your vehicle"}
+            : "Choose model & configuration"}
         </span>
         <ChevronDown size={15} />
       </button>
       {open && (
-        <Modal title={"Select your "+series.toUpperCase()} onClose={close}>
+        <Modal title="Choose a vehicle" onClose={close}>
           {owned.cars.length > 0 && <label>From My garage<select aria-label="Use a garage car" value={owned.activeId} onChange={e => { owned.selectCar(e.target.value); if (e.target.value) { close(); toast('Car selected.'); } }}><option value="">General vehicle reference</option>{owned.cars.map(c => <option key={c.id} value={c.id}>{c.nickname}</option>)}</select></label>}
           <form
             onSubmit={(e) => {
               e.preventDefault();
               owned.selectCar('');
+              rememberVehicle(draftSeries, draft);
+              if (draftSeries !== series) {
+                window.location.assign(switchSeriesHref(location.pathname, location.search, draftSeries));
+                return;
+              }
               setVehicle(draft);
               close();
               toast(
@@ -55,6 +64,10 @@ export function VehiclePicker() {
             }}
           >
             <div className="form-grid">
+              <label>Manufacturer<select aria-label="Vehicle manufacturer" value={seriesDefinitions[draftSeries].manufacturer} onChange={event=>{const next=seriesIds.find(id=>seriesAvailable(id)&&seriesDefinitions[id].manufacturer===event.target.value);if(next){setDraftSeries(next);setDraft(seriesDefaultVehicle(next));}}}>{Object.entries(manufacturers).map(([id,maker])=><option key={id} value={id}>{maker.name}</option>)}</select></label>
+              <label>Series &amp; chassis<select aria-label="Vehicle series and chassis" value={draftSeries} onChange={event=>{const next=event.target.value as Series;setDraftSeries(next);setDraft(seriesDefaultVehicle(next));}}>
+                {Object.entries(manufacturers[seriesDefinitions[draftSeries].manufacturer].ranges).map(([range,label])=><optgroup key={range} label={label}>{seriesIds.filter(id=>seriesAvailable(id)&&seriesDefinitions[id].range===range).map(id=><option key={id} value={id}>{seriesDefinitions[id].chassis} · {seriesDefinitions[id].years.join('–')}</option>)}</optgroup>)}
+              </select></label>
               <label>
                 Model
                 <select
@@ -87,7 +100,7 @@ export function VehiclePicker() {
                   onChange={(e) => change("year", e.target.value)}
                 >
                   <option value="">Unknown</option>
-                  {seriesYears(series).map(
+                  {seriesYears(draftSeries).map(
                     (y) => (
                       <option key={y}>{y}</option>
                     ),
@@ -153,15 +166,12 @@ export function VehiclePicker() {
                 </select>
               </label>
             </div>
-            <Notice>
-              These are owner-entered details. No VIN decoding or factory-option
-              inference is performed.
-            </Notice>
+            <p className="vehicle-reference-scope">{seriesDefinitions[draftSeries].referenceScope}</p>
             <div className="form-actions">
               <button
                 className="button quiet"
                 type="button"
-                onClick={() => {setDraft(emptyVehicle);setVehicle(emptyVehicle);close();toast("No vehicle selected. Browsing all E34 references.");}}
+                onClick={() => {owned.selectCar('');setDraft(emptyVehicle);setVehicle(emptyVehicle);close();toast('Model selection cleared.');}}
               >
                 Clear vehicle
               </button>

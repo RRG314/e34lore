@@ -1,5 +1,5 @@
 import fs from 'node:fs/promises';
-import {statSync} from 'node:fs';
+import {spawn} from 'node:child_process';
 import path from 'node:path';
 import assert from 'node:assert/strict';
 import {pathToFileURL} from 'node:url';
@@ -31,38 +31,58 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(path.resolve(process.argv[1]
  const content=siteContent();
  if(content.release && e30ReleaseEnabled()) {
    const aliases=immutableAssetAliases(content.publicDir);
-   for(const [duplicate,canonical] of Object.entries(aliases)){
-     const target=await fs.stat('dist/client'+canonical);
-     assert.ok(target.isFile(),'Expected a packaged asset for '+duplicate);
-     await fs.unlink('dist/client'+duplicate);
-   }
-   console.log('Reused '+Object.keys(aliases).length+' byte-identical archived assets.');
    const {compressed, omitted} = modelAssetPackage(aliases);
-   for (const url of omitted) {
-     if (!aliases[url]) await fs.unlink('dist/client' + url);
-   }
-   let saved = 0;
-   for (const url of [...releaseManifestPaths(), ...compressed]) {
-     if (aliases[url]) continue;
-     const filename = 'dist/client' + url;
-     const raw = await fs.readFile(filename);
-     const packed = compressModelAsset(raw);
-     await fs.writeFile(filename, packed);
-     saved += raw.length - packed.length;
-   }
-   console.log('Omitted '+omitted.size+' preview files and compressed packaged model assets, saving '+saved+' bytes before upload.');
+   const result=await copyPublicAssetPackage(content.publicDir,'dist/client',{
+     aliases,omitted,compressed:new Set([...releaseManifestPaths(),...compressed]),
+   });
+   console.log('Packaged '+result.files+' public assets once; omitted '+result.skipped+' duplicate or preview assets and saved '+result.saved+' bytes by compression.');
  }
  const count=await prepareDeploymentAssets('dist/client','dist/server');
  const maps=await archiveServerMaps(path.resolve('dist/server'),path.resolve('work/server-source-maps'));
+ const browserAssets=await archiveUnusedBrowserAssets(path.resolve('dist/client'),path.resolve('dist/server'),path.resolve('work/server-browser-assets'));
  console.log(`Moved ${count} private build indexes and ${maps} server source maps outside the upload tree; runtime bundles unchanged.`);
+ console.log(`Archived ${browserAssets} unused server copies of browser workers; public worker URLs unchanged.`);
  if (e30ReleaseEnabled()) {
-   let bytes = statSync('.openai/hosting.json', {throwIfNoEntry: false})?.size ?? 0;
-   for (const directory of ['dist/client', 'dist/server']) {
-     for (const name of await assetFiles(directory)) bytes += (await fs.stat(path.join(directory, name))).size;
-   }
-   assert(bytes <= 256 * 1024 * 1024, 'Site assets exceed the 256 MiB upload limit: ' + bytes + ' bytes.');
-   console.log('Site package expands to ' + bytes + ' bytes.');
+   const bytes = await checkDeploymentBudget(path.resolve('dist'));
+   console.log('Site archive expands to ' + bytes + ' bytes, including file headers; 64 KiB reserved for packaging metadata.');
  }
+}
+
+// Apply the release plan before copying, so archived and duplicate raw models
+// never occupy temporary output. Source files remain byte-for-byte unchanged.
+export async function copyPublicAssetPackage(sourceDir,destinationDir,{aliases={},omitted=new Set(),compressed=new Set()}={}){
+ let files=0,skipped=0,saved=0;
+ for(const name of await assetFiles(sourceDir)){
+  const url='/'+name;if(aliases[url]||omitted.has(url)){skipped++;continue;}
+  const source=path.join(sourceDir,name),destination=path.join(destinationDir,name);
+  await fs.mkdir(path.dirname(destination),{recursive:true});
+  if(compressed.has(url)){
+   const raw=await fs.readFile(source),packed=compressModelAsset(raw);
+   await fs.writeFile(destination,packed);saved+=raw.length-packed.length;
+  }else await fs.copyFile(source,destination);
+  files++;
+ }
+ return {files,skipped,saved};
+}
+
+// Stream the same tar format used by Sites without writing another archive.
+// Long paths and filesystem metadata make a fixed per-file allowance unreliable.
+export async function checkDeploymentBudget(directory, limit = 256 * 1024 * 1024) {
+  const root = path.resolve(directory);
+  const bytes = await new Promise((resolve, reject) => {
+    const child = spawn(process.platform === 'win32' ? 'tar.exe' : 'tar',
+      ['-cf', '-', path.basename(root)], {
+        cwd: path.dirname(root), env: {...process.env, COPYFILE_DISABLE: '1'},
+        stdio: ['ignore', 'pipe', 'pipe'],
+      });
+    let size = 0, error = '';
+    child.stdout.on('data', chunk => { size += chunk.length; });
+    child.stderr.on('data', chunk => { error = (error + chunk.toString()).slice(-4000); });
+    child.on('error', reject);
+    child.on('close', code => code === 0 ? resolve(size) : reject(new Error('Cannot measure deployment archive: ' + error)));
+  });
+  assert(bytes + 64 * 1024 <= limit, 'Site archive exceeds the deployment limit including file headers and packaging metadata: ' + bytes + ' bytes.');
+  return bytes;
 }
 
 
@@ -82,4 +102,23 @@ export async function archiveServerMaps(serverDir, destinationDir) {
     }
   }
   await visit(serverDir);return count;
+}
+
+// Vite can emit a browser worker into both builds even when SSR no longer
+// references it. Keep its public copy and archive only byte-identical,
+// unreferenced server output. Executable SSR modules are never removed.
+export async function archiveUnusedBrowserAssets(clientDir,serverDir,destinationDir){
+ const names=await assetFiles(serverDir),scripts=names.filter(name=>name.endsWith('.js'));
+ const text=new Map(await Promise.all(scripts.map(async name=>[name,await fs.readFile(path.join(serverDir,name),'utf8')])));
+ let count=0;
+ for(const name of scripts.filter(name=>name.includes('/_next/static/workers/'))){
+  const publicName=name.slice(name.indexOf('_next/')),filename=path.basename(name);
+  if([...text].some(([other,source])=>other!==name&&source.includes(filename)))continue;
+  const serverFile=path.join(serverDir,name),clientFile=path.join(clientDir,publicName);
+  let client;try{client=await fs.readFile(clientFile);}catch(error){if(error.code==='ENOENT')continue;throw error;}
+  if(!client.equals(await fs.readFile(serverFile)))continue;
+  const target=path.join(destinationDir,name);await fs.mkdir(path.dirname(target),{recursive:true});
+  await fs.rename(serverFile,target);count++;
+ }
+ return count;
 }

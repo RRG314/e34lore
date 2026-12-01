@@ -1,5 +1,5 @@
 import type{Vehicle}from'../data/catalog';
-export type VehicleReference={id:string;model:string;year:number;body:string;engine:string;transmission:string;contextId?:string;exteriorOnly?:boolean;equipment?:string};
+export type VehicleReference={id:string;model:string;year:number;body:string;engine:string;transmission:string;contextId?:string;exteriorOnly?:boolean;equipment?:string;guidedRepairs?:boolean};
 export function engineMatches(reference:string,selected:string){
  if(!selected)return true;const r=reference.toUpperCase(),s=selected.toUpperCase();
  if(r===s)return true;

@@ -27,6 +27,13 @@ describe("public sharing boundary", () => {
       "https://e34lore.com/parts/catalog?part=bmw-11511315559&drawing=11_1234",
     );
   });
+  it('shares E36 catalog and model links while dropping private garage context',()=>{
+    expect(publicShareUrl('/e36/workshop?reference=e36-325i-coupe-manual&vehicle=private&scan=private'))
+      .toBe('https://e34lore.com/e36/workshop?reference=e36-325i-coupe-manual');
+    expect(publicShareUrl('/e36/parts/catalog?q=11517527799&access_token=private'))
+      .toBe('https://e34lore.com/e36/parts/catalog?q=11517527799');
+    expect(publicShareUrl('/e36/garage')).toBeNull();
+  });
   it("retains a specific reply and published journal anchor", () => {
     const thread =
       "/community/12345678-1234-1234-1234-123456789abc?reply=abc#post-abc";
@@ -86,4 +93,12 @@ it("shares the support and roadmap pages without private context",()=>{
  expect(publicShareUrl('/support?reference=/account&email=private@example.test')).toBe('https://e34lore.com/support');
  expect(publicShareUrl('/roadmap?access_token=private')).toBe('https://e34lore.com/roadmap');
  expect(publicShareUrl('/manage/support?ticket=private')).toBeNull();
+});
+it('shares the platform directory and selected library without private vehicle records',()=>{
+ expect(publicShareUrl('/vehicles?vehicle=private-car&access_token=secret')).toBe('https://e34lore.com/vehicles');
+ expect(publicShareUrl('/library?series=e36&scan=private-scan')).toBe('https://e34lore.com/library?series=e36');
+ expect(publicShareUrl('/e34?vehicle=private-car')).toBe('https://e34lore.com/e34');
+ expect(publicShareUrl('/e30/electrical?vehicle=private-car')).toBe('https://e34lore.com/e30/electrical');
+ expect(publicShareUrl('/app?scan=private-scan')).toBe('https://e34lore.com/app');
+ expect(publicShareUrl('/e36/workshop?mode=repair&service=e36-clutch&vehicle=private-car')).toContain('mode=repair&service=e36-clutch');
 });
