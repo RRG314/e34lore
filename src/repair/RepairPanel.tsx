@@ -261,6 +261,8 @@ export function RepairPanel({
     <section
       className="interactive-repair"
       aria-label="Interactive coolant pump repair"
+      data-driving-dirty={outcome.trim() && !row?.service_record_id ? "true" : "false"}
+      data-driving-saving={busy || undefined}
     >
       <div className="repair-heading">
         <div>

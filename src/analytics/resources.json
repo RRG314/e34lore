@@ -480,6 +480,12 @@
     "kind": "guide"
   },
   {
+    "id": "/help",
+    "path": "/help",
+    "title": "Help & guided tasks",
+    "kind": "page"
+  },
+  {
     "id": "/library",
     "path": "/library",
     "title": "Technical library",
@@ -1030,6 +1036,66 @@
     "path": "/parts",
     "title": "Water pump & thermostat",
     "kind": "drawing"
+  },
+  {
+    "id": "guide:build",
+    "path": "/help",
+    "title": "build",
+    "kind": "guidance"
+  },
+  {
+    "id": "guide:catalog",
+    "path": "/help",
+    "title": "catalog",
+    "kind": "guidance"
+  },
+  {
+    "id": "guide:community",
+    "path": "/help",
+    "title": "community",
+    "kind": "guidance"
+  },
+  {
+    "id": "guide:diagnostics",
+    "path": "/help",
+    "title": "diagnostics",
+    "kind": "guidance"
+  },
+  {
+    "id": "guide:drive-explore",
+    "path": "/help",
+    "title": "drive-explore",
+    "kind": "guidance"
+  },
+  {
+    "id": "guide:first-drive",
+    "path": "/help",
+    "title": "first-drive",
+    "kind": "guidance"
+  },
+  {
+    "id": "guide:maintenance",
+    "path": "/help",
+    "title": "maintenance",
+    "kind": "guidance"
+  },
+  {
+    "id": "guide:repair",
+    "path": "/help",
+    "title": "repair",
+    "kind": "guidance"
+  },
+  {
+    "id": "guide:scanner",
+    "path": "/help",
+    "title": "scanner",
+    "kind": "guidance"
+  },
+  {
+    "id": "guide:workshop",
+    "path": "/help",
+    "title": "workshop",
+    "kind": "guidance"
   },
   {
     "id": "node:e34body:assembly",

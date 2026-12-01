@@ -1,4 +1,5 @@
 "use client";
+import { featureActivity } from '../lib/feature-activity';
 import { e30CatalogArchive } from "../series/e30-manual";
 import { displayCatalogModels, e30CatalogIndexFor, e30CatalogSources, seriesInventory } from "../series/catalog";
 import { useKeyedResource } from "../hooks/use-keyed-resource";
@@ -29,6 +30,8 @@ import { referenceModelForPart } from "../digital-twin/model-registry";
 import { PartCompatibility } from "./PartCompatibility";
 import { PartMedia } from './PartMedia';
 import { WhereToBuy } from "./Commercial";
+import { SponsorPlacements } from "../sponsorship/Placements";
+import { catalogSponsorSystem } from "../sponsorship/domain";
 import { CatalogProcedureLinks } from "../digital-twin/public/CatalogProcedures";
 import { CatalogApplications } from "./CatalogApplications";
 import { CatalogDrawingPreview } from "./CatalogDrawingPreview";
@@ -225,6 +228,7 @@ export function CatalogBrowser({
       : db.rpc('catalog_find_parts',{search_query,context_filter:contextId,max_results:31,after_number:searchCursor?.number||null,after_position:searchCursor?.id||null});
     Promise.resolve(request.abortSignal(controller.signal)).then(({data,error})=>{
       if(!active)return;if(error)throw error;const raw=(data||[]).slice(0,30)as CatalogIdentityHit[],page=catalogOrderingRows(raw),last=raw.at(-1);
+      if(page.length)featureActivity('catalog_search');
       setSearchPage(old=>({base:searchBase,request:searchRequest,rows:searchCursor&&old?.base===searchBase?[...old.rows,...page.filter(p=>!old.rows.some(o=>(o.position_id||o.part_id)===(p.position_id||p.part_id)))]:page,more:(data||[]).length>30,next:last?{number:last.number_normalized,id:last.position_id||''}:null,error:''}));
     }).catch(()=>{if(active)setSearchPage({base:searchBase,request:searchRequest,rows:[],more:false,next:null,error:'Catalog search could not load. Retry your search.'});}).finally(()=>clearTimeout(deadline));
     return()=>{active=false;clearTimeout(deadline);controller.abort();};
@@ -278,6 +282,7 @@ export function CatalogBrowser({
   const missingTransmission = transmission !== 'all' && !loading && !!contextId && assemblies.length > 0 && !assemblies.some(a => a.source_category === transmissionGroup);
   const alternateBody = context?.body === 'Touring' ? catalogForModel(contexts.filter(c => c.body === 'Sedan'), context.model_id, context) : undefined;
   function chooseContext(next: string) {
+    featureActivity('catalog_context');
     setContextId(next);
     try { localStorage.setItem(series+".catalog.context.v1", next); } catch {}
     setAssemblyId(""); setSelectedId(""); setArchived(null); setCategory(""); setAssemblyFilter("");
@@ -374,7 +379,7 @@ export function CatalogBrowser({
     <div className="input-icon">
       <Search size={18} />
       <input
-        aria-label="Search catalog part number or name"
+        data-guide="catalog-search" aria-label="Search catalog part number or name"
         maxLength={200}
         disabled={!contextId && !searchAll}
         placeholder="BMW number or component name"
@@ -518,6 +523,7 @@ export function CatalogBrowser({
             <label>
               Catalog vehicle
               <select
+                data-guide="catalog-vehicle"
                 aria-label="Catalog vehicle"
                 value={contextId}
                 onChange={(e) => chooseContext(e.target.value)}
@@ -594,7 +600,7 @@ export function CatalogBrowser({
           {assembly && !assemblyInTransmission(assembly, transmission) && <Notice tone="warning">This linked assembly is listed for {assemblyTransmission(assembly)} transmission, outside your current browsing filter. <button className="text-link" onClick={() => chooseTransmission('all')}>Show all transmission diagrams</button></Notice>}
           </>}
           {(seriesSearchActive || (debounced.length >= 2 && (contextId || searchAll))) ? (
-            <section className="catalog-search">
+            <section data-guide="catalog-results" className="catalog-search">
               <div className="section-heading">
                 <h2>Catalog results</h2>
                 <button className="text-link" onClick={() => setQuery("")}>
@@ -608,6 +614,7 @@ export function CatalogBrowser({
                   {visibleHits.map(hit => {
                     const direct = !searchAll && hit.assembly_id && hit.position_id;
                     return <button key={hit.position_id || hit.part_id} onClick={() => {
+                      track('component_select','part:'+hit.part_id);
                       if (direct) chooseAssembly(hit.assembly_id!, hit.position_id!);
                       else navigateDocument(journey.href(catalogIdentityHref(hit)));
                     }}>
@@ -995,7 +1002,7 @@ export function CatalogBrowser({
                   </section>
                   <aside
                     className="catalog-detail"
-                    aria-label="Catalog part details"
+                    data-guide={selected ? "catalog-details" : undefined} aria-label="Catalog part details"
                     aria-live="polite"
                   >
                     {selected ? (
@@ -1134,6 +1141,7 @@ export function CatalogBrowser({
                           <DocumentLink className="button outline full" href={componentHref({partId:selected.part_id,positionId:selected.id,assemblyId:selected.assembly_id,catalogContextId:selected.context_id},{vehicle:journey.activeId,scan:journey.scanId})}>Open part workspace ↗</DocumentLink>
                           <CatalogProcedureLinks partId={selected.part_id} partNumber={selected.parts.number_normalized} positionId={selected.id} assemblyId={selected.assembly_id} catalogContextId={selected.context_id} navigation={{ vehicle: journey.activeId, scan: journey.scanId }} vehicleOverride={vehicle}/>
                           <PartMedia number={selected.parts.number_normalized}/><WhereToBuy key={"offers-"+selected.id} partId={selected.part_id} positionId={selected.id}/>
+                          <SponsorPlacements context={{kind:'parts',series,part_id:selected.part_id,systems:catalogSponsorSystem(assemblyMap.get(selected.assembly_id)?.source_category,selected.parts.name+' '+(assemblyMap.get(selected.assembly_id)?.title||''))}}/>
                           <RelatedDiscussions kind="part" id={selected.part_id}/>
                           <RelatedJournalEntries kind="part" id={selected.part_id}/>
                           <Correction type="part" id={selected.part_id}/>

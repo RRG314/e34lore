@@ -5,7 +5,7 @@ import { useApp } from '../lib/app-state';
 import { sanitizeVehicle, type Vehicle } from '../data/catalog';
 import {isTechnicalSection, seriesForModel, switchSeriesHref, seriesRoute} from '../series/registry';
 import { ownedSelection } from '../domain/repair-journey';
-export type OwnedCar = { id: string; nickname: string; model_id: string; configuration: Vehicle };
+export type OwnedCar = { id: string; nickname: string; model_id: string; configuration: Vehicle; exterior_color?: string | null };
 type Cars = { cars: OwnedCar[]; activeId: string; selected?: OwnedCar; ready: boolean; loading: boolean; error: string; selectCar: (id: string) => void; retry: () => void };
 const Context = createContext<Cars | null>(null);
 export function OwnedCarsProvider({ children }: { children: ReactNode }) {
@@ -22,7 +22,7 @@ export function OwnedCarsProvider({ children }: { children: ReactNode }) {
     if (!authReady || !userId) return;
     let live = true;
     const controller = new AbortController(), timeout = setTimeout(() => controller.abort(), 12000);
-    Promise.resolve(db.from('owned_vehicles').select('id,nickname,model_id,configuration').eq('user_id', userId).order('created_at').limit(100).abortSignal(controller.signal))
+    Promise.resolve(db.from('owned_vehicles').select('id,nickname,model_id,configuration,exterior_color').eq('user_id', userId).order('created_at').limit(100).abortSignal(controller.signal))
       .then(({ data, error }) => {
         if (!live) return;
         if (error) { setResponse({ key, cars: [], activeId: '', error: 'Your cars could not load. Retry before saving to a car.' }); return; }

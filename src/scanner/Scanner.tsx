@@ -46,6 +46,7 @@ import { ScanHistory } from "./History";
 import { garageIdentificationHref, journeyHref } from "../domain/repair-journey";
 import { useRepairJourney } from "../repair/use-journey";
 import { componentScannerHref, type ComponentContext } from "../servicing/context";
+import { featureActivity } from "../lib/feature-activity";
 export type ScanMatch = { id: string; name: string; number_normalized: string; positionId?:string; assemblyId?:string; contextId?:string; contextName?:string };
 type Match = ScanMatch;
 export function Scanner({ initialComponent }: { initialComponent?: Partial<ComponentContext> }) {
@@ -223,6 +224,7 @@ export function Scanner({ initialComponent }: { initialComponent?: Partial<Compo
   }
   function changed(next: CapturedImage,reason:"add"|"edit",scan=false) {
     generation.current++;abort.current?.abort();inference.current.stop();setBusy(false);setError('');setPhotoError('');setVisual([]);setDetections([]);setLastScan('');
+    if(reason==='add'&&!photos.photos.length)photos.patch({sample:false});
     const draft=reason==='edit'?photos.edit(next):photos.add(next);
     requestedScan.current=scan&&draft?{draftId:draft.id,revision:draft.revision}:null;
     setStatus(scan?'Preparing to scan this part…':'Photo ready. Scan this part, or add another angle.');
@@ -313,6 +315,7 @@ export function Scanner({ initialComponent }: { initialComponent?: Partial<Compo
   }
   async function read() {
     if (!image || busy || !photos.ready) return;
+    featureActivity('scanner_use_photo');
     const g = ++generation.current;
     abort.current?.abort();
     abort.current = new AbortController();
@@ -408,6 +411,7 @@ export function Scanner({ initialComponent }: { initialComponent?: Partial<Compo
   function runScan(){return mode==='markings'?read():compareShape();}
   async function compareShape() {
     if (!image || !visualAllowed || capturePending || busy || !photos.ready) return;
+    featureActivity('scanner_use_photo');
     const g=++generation.current;
     abort.current?.abort(); inference.current.stop();
     const controller=new AbortController();abort.current=controller;
@@ -452,6 +456,7 @@ export function Scanner({ initialComponent }: { initialComponent?: Partial<Compo
   },[photos.ready,photos.saving,photos.draft?.id,photos.draft?.revision,capturePending,busy]);
   async function save(nodeId?: string,familyId?:string) {
     if(busy)return;
+    if(photos.draft?.sample){setError("Use a photo you took to save an owner record. The sample stays on this device.");return;}
     if(selected&&!partConfirmationCurrent(photos.draft)){setError("Confirm the part number before saving.");return;}
     if(capturePending){setError("Use or cancel the photo before continuing.");return;}
     if (!user || user.is_anonymous) {
@@ -552,6 +557,7 @@ export function Scanner({ initialComponent }: { initialComponent?: Partial<Compo
     finally {savingObservation.current=false;setSavingScan(false);if(g===generation.current)setBusy(false);}
   }
   async function retrySavedPhotos(){
+    if(photos.draft?.sample)return;
     if(!savedForCurrent||!persistedSave||!user)return;
     const retryGeneration=++generation.current;savingObservation.current=true;setSavingScan(true);setBusy(true);
     const uploadController=new AbortController();abort.current?.abort();abort.current=uploadController;
@@ -561,8 +567,24 @@ export function Scanner({ initialComponent }: { initialComponent?: Partial<Compo
     }catch(e){if(retryGeneration===generation.current)setPhotoError(e instanceof Error?e.message:'Photos could not save. Try again.');}
     finally{savingObservation.current=false;setSavingScan(false);if(retryGeneration===generation.current)setBusy(false);}
   }
+  async function useSamplePhoto() {
+    if(busy||capturePending||!photos.ready)return;
+    if(photos.photos.length||photos.previous?.photos.length){setError("Your earlier scan is still here. Resume it, or choose Start new scan before trying the sample.");return;}
+    const controller=new AbortController(),g=++generation.current;
+    abort.current?.abort();abort.current=controller;setCapturePending(true);setError("");
+    try {
+      const response=await fetch('/scanner/references/water-pump-reference.jpg',{signal:controller.signal});
+      if(!response.ok)throw Error('The sample photo could not load. Choose a photo instead.');
+      const prepared=await prepareImage(await response.blob());
+      if(controller.signal.aborted||g!==generation.current)return;
+      capture.current?.showImage(prepared,false);
+      changed({...prepared,url:""},'add');photos.patch({sample:true});setMode('loose');setSavePhotos(false);
+      setStatus('Sample photo ready. Choose Scan this part to compare it.');featureActivity('scanner_capture');
+    } catch(e){if(!controller.signal.aborted)setError(e instanceof Error?e.message:'The sample could not load.');}
+    finally{setCapturePending(false);}
+  }
   function startNewScan(){
-    if(photos.photos.length&&!savedForCurrent&&!confirm('Start a new scan? Unsaved photos will be removed from this device.'))return;
+    if((photos.photos.length||photos.previous?.photos.length)&&!savedForCurrent&&!confirm('Start a new scan? Unsaved photos will be removed from this device.'))return;
     history.replaceState(history.state,'',journeyHref(location.pathname,{vehicle:car}));
     restored.current='';
     photos.reset();setSelected(null);setCatalogAnchor(null);setLastScan('');setMatches([]);setNumbers([]);setStatus('');setError('');setPhotoError('');
@@ -628,17 +650,19 @@ export function Scanner({ initialComponent }: { initialComponent?: Partial<Compo
       <div className="scanner-layout">
         <div>
           <nav className="scan-steps" aria-label="Identify a part steps"><button aria-current={!comparison?'step':undefined} onClick={()=>photosHost.current?.scrollIntoView({block:'start',behavior:'smooth'})}>1 · Photo</button><button disabled={!comparison} aria-current={comparison&&!selected?'step':undefined} onClick={()=>resultsHost.current?.scrollIntoView({block:'start',behavior:'smooth'})}>2 · Compare</button><button disabled={!selected} aria-current={selected?'step':undefined} onClick={()=>reviewHost.current?.scrollIntoView({block:'start',behavior:'smooth'})}>3 · Part & location</button><button disabled={!selected&&!reviewedFamily} onClick={()=>saveHost.current?.scrollIntoView({block:"start",behavior:"smooth"})}>4 · Save</button></nav>
-          <div ref={photosHost}>
+          <div ref={photosHost} data-guide="scanner-photo">
           <p className="scan-guidance"><strong>One part per scan.</strong> Start with one clear photo. Extra angles of the same part are optional.</p>
           {photos.previous&&!image&&<div className="scan-actions"><button type="button" className="button outline" onClick={photos.resume}>{photos.previous.savedScan?.photoSave==='pending'?'Resume saving photos':'Resume previous scan'}</button></div>}
-          <ImageCapture onPickerChange={open=>{nativePicker.current=open;}} onPendingChange={setCapturePending} ref={capture} key={(userId||"device")+":"+(photos.draft?.id||"loading")} canAdd={photos.photos.length<3} disabled={busy||photos.saving||!photos.ready||savedForCurrent} onImage={changed} onClear={()=>{if(image)photos.remove(image.id)}} scanAction={image&&<div className={'scan-runbar'+(comparison||selected?' is-complete':'')}><div><strong>{busy?'Scanning this part…':savedForCurrent?'Saved in My garage':comparison?'Scan complete':'Ready to scan this part'}</strong><small role="status">{photos.saving?'Saving photo on this device…':photos.error||(savedForCurrent?(persistedSave?.photoSave==='complete'?'Your result and photos are saved.':persistedSave?.photoSave==='pending'?'Your result is saved. Photos still need saving.':'Your result is saved.'):comparison?'Compare the results below.':'Photos stay on this device until you save them to your garage.')}</small></div><button className="button primary" disabled={capturePending||busy||photos.saving||!photos.ready} onClick={()=>savedForCurrent?startNewScan():void runScan()}><ScanLine size={18}/>{busy?'Scanning…':savedForCurrent?'Scan another part':mode==='markings'?'Read part number':'Scan this part'}</button>{comparison&&!busy&&<button className="text-link" onClick={()=>resultsHost.current?.scrollIntoView({block:'start',behavior:'smooth'})}>View results</button>}</div>}/>
+          {!image&&<button className="button outline" type="button" disabled={busy||capturePending||!photos.ready} onClick={()=>void useSamplePhoto()}>Try a sample photo</button>}
+          {photos.draft?.sample&&<p className="small">Sample coolant-pump photo · <a href="https://commons.wikimedia.org/wiki/File:Pompa_wody2.jpg" target="_blank" rel="noreferrer">Maly LOLek</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noreferrer">CC BY-SA 3.0</a>. Resized and re-encoded. Category example; vehicle and OEM identity unverified. This sample cannot be saved to My Garage.</p>}
+          <ImageCapture onPickerChange={open=>{nativePicker.current=open;}} onPendingChange={setCapturePending} ref={capture} key={(userId||"device")+":"+(photos.draft?.id||"loading")} canAdd={photos.photos.length<3} disabled={busy||photos.saving||!photos.ready||savedForCurrent} onImage={changed} onClear={()=>{if(image)photos.remove(image.id)}} scanAction={image&&<div data-guide="scanner-run" className={'scan-runbar'+(comparison||selected?' is-complete':'')}><div><strong>{busy?'Scanning this part…':savedForCurrent?'Saved in My garage':comparison?'Scan complete':'Ready to scan this part'}</strong><small role="status">{photos.saving?'Saving photo on this device…':photos.error||(savedForCurrent?(persistedSave?.photoSave==='complete'?'Your result and photos are saved.':persistedSave?.photoSave==='pending'?'Your result is saved. Photos still need saving.':'Your result is saved.'):comparison?'Compare the results below.':'Photos stay on this device until you save them to your garage.')}</small></div><button className="button primary" disabled={capturePending||busy||photos.saving||!photos.ready} onClick={()=>savedForCurrent?startNewScan():void runScan()}><ScanLine size={18}/>{busy?'Scanning…':savedForCurrent?'Scan another part':mode==='markings'?'Read part number':'Scan this part'}</button>{comparison&&!busy&&<button className="text-link" onClick={()=>resultsHost.current?.scrollIntoView({block:'start',behavior:'smooth'})}>View results</button>}</div>}/>
           </div>
           {photos.photos.length>1&&<div className="scan-photo-set" aria-label="Views of this part">{photos.photos.map((photo,index)=><article key={photo.id}><button disabled={busy||capturePending||photos.saving} aria-pressed={image?.id===photo.id} onClick={()=>photos.select(photo.id)} aria-label={'View photo '+(index+1)}><img src={photo.url} alt={'Part view '+(index+1)}/><span>View {index+1}</span></button><button disabled={busy||capturePending||photos.saving} onClick={()=>photos.remove(photo.id)} aria-label={'Remove photo '+(index+1)}>Remove</button></article>)}</div>}
           {busy&&!savingScan&&<button className="button outline" onClick={()=>{generation.current++;abort.current?.abort();inference.current.stop();setBusy(false);setStatus('Scan stopped. All photos are still kept.')}}>Stop scan</button>}
           <div className="scan-actions"><button className="text-link" disabled={busy||photos.saving||!photos.ready} onClick={startNewScan}>Start new scan</button><button className="text-link" disabled={!image||capturePending||busy||!photos.ready} onClick={()=>void read()}>Read markings</button></div>
           {status&&<p className="scan-status" role="status" aria-live="polite">{status}</p>}{error&&<p className="scan-error" role="alert">{error}</p>}
           {photos.draft?.photoText&&<ScanTextResults result={photos.draft.photoText} revision={photos.draft.revision} disabled={busy||capturePending} onCheck={number=>{setText(number);void checkCatalog(number)}} onCheckEnding={ending=>void checkCatalogEnding(ending)}/>}
-          <div ref={resultsHost} className="scan-results-anchor">
+          <div ref={resultsHost} data-guide="scanner-results" className="scan-results-anchor">
           {matches.length>0&&<section className="scan-catalog-results"><h3>Choose a catalog match</h3>{matches.map(m=><button className={"scan-match"+(selected?.id===m.id?" selected":"")} key={m.id} disabled={busy} aria-pressed={selected?.id===m.id} onClick={()=>chooseCatalogPart(m,matchesMethod)}><PartChoiceImage number={m.number_normalized}/><span className="scan-match-copy"><strong>{m.number_normalized}</strong><span>{m.name}</span>{m.contextName&&<small>{m.contextName}</small>}</span></button>)}</section>}
 
           {(comparison||reviewedFamily||(image&&!busy)) && <FamilyResults disabled={busy||capturePending} onAddView={()=>photosHost.current?.scrollIntoView({block:'start',behavior:'smooth'})} key={photos.draft?.comparison?.ms} chosen={reviewedFamily} onFamilyChange={id=>{photos.patch({reviewedFamily:id});setPartQuery(componentFamilies.find(f=>f.id===id)?.search||'');setSelected(null);setCatalogAnchor(null);setLastScan('');}} comparison={comparison} series={series} vehicle={effectiveVehicle} navigation={{vehicle:car,scan:savedId}} onCatalogNumber={number=>{
@@ -803,9 +827,9 @@ export function Scanner({ initialComponent }: { initialComponent?: Partial<Compo
         </details></aside>
       </div>
       <div ref={reviewHost}>{catalogAnchor&&selected&&<ScanPartReview scannerAction={savedId?<DocumentLink href={garageIdentificationHref({vehicle:car,scan:savedId})}>View in My Garage</DocumentLink>:<a href="#scan-save">Save to My Garage</a>} anchor={catalogAnchor} selected={selected} vehicle={effectiveVehicle} navigation={{vehicle:car,scan:savedId}} onSelect={part=>chooseCatalogPart(part)} context={{referenceId:photos.draft?.referenceId||'',sourcePositionId:photos.draft?.sourcePositionId||'',modelRevision:photos.draft?.modelRevision}} onContextChange={changeReferenceContext}/>}</div>
-          {(comparison||selected||reviewedFamily)&&<section id="scan-save" ref={saveHost} className="scan-garage-save"><h3>Save this part</h3><p>{selected?selected.name:reviewedFamily?componentFamilies.find(f=>f.id===reviewedFamily)?.name:'Choose a possible component above, or select its OEM record.'}</p>{(!user||user.is_anonymous)?<DocumentLink href={"/account?next="+encodeURIComponent(seriesHref(partToSave?componentScannerHref({...initialComponent,partId:partToSave}):"/scanner",series))} onClick={()=>{if(photos.draft)try{keepScanForSignIn(photos.draft,guestScope)}catch{}}}>Sign in and keep this scan ↗</DocumentLink>:<><label>Save for<select value={car} disabled={busy||owned.loading} onChange={e=>setCar(e.target.value)}><option value="">General part reference</option>{eligibleCars.map(c=><option key={c.id} value={c.id}>{c.nickname}</option>)}</select></label>{!owned.loading&&!eligibleCars.length&&<DocumentLink href="/garage">Add your car to My garage ↗</DocumentLink>}{selected&&<><label className="scan-confirm-part"><input type="checkbox" checked={confirmed} disabled={busy||capturePending} onChange={e=>photos.patch({confirmedSelection:e.target.checked?{draftId:photos.draft!.id,revision:photos.draft!.revision,partId:selected.id}:null})}/>I checked the number and this is my part.</label>{photos.photos.length>0&&<><label className="scan-photo-choice"><input type="checkbox" checked={savePhotos} disabled={busy||!!savedId} onChange={e=>setSavePhotos(e.target.checked)}/>Save my photos with this result.</label>{savePhotos&&<><label className="scan-photo-choice"><input type="checkbox" checked={sharePhotos} disabled={busy||!!savedId} onChange={e=>setPhotoConsent({key:consentKey,enabled:e.target.checked})}/>I took these photos and agree E34 Lore can use them in the parts catalog and to improve scanning.</label><p className="small muted">Optional. Shared photos are reviewed first. Keep faces, plates, VINs and addresses out.</p></>}</>}</>}
+          {(comparison||selected||reviewedFamily)&&<section data-guide="scanner-save" id="scan-save" ref={saveHost} className="scan-garage-save"><h3>Save this part</h3><p>{selected?selected.name:reviewedFamily?componentFamilies.find(f=>f.id===reviewedFamily)?.name:'Choose a possible component above, or select its OEM record.'}</p>{photos.draft?.sample?<p className="small">The sample stays on this device. Start a new scan with your own photo to save a private Garage record.</p>:(!user||user.is_anonymous)?<DocumentLink href={"/account?next="+encodeURIComponent(seriesHref(partToSave?componentScannerHref({...initialComponent,partId:partToSave}):"/scanner",series))} onClick={()=>{if(photos.draft)try{keepScanForSignIn(photos.draft,guestScope)}catch{}}}>Sign in and keep this scan ↗</DocumentLink>:<><label>Save for<select value={car} disabled={busy||owned.loading} onChange={e=>setCar(e.target.value)}><option value="">General part reference</option>{eligibleCars.map(c=><option key={c.id} value={c.id}>{c.nickname}</option>)}</select></label>{!owned.loading&&!eligibleCars.length&&<DocumentLink href="/garage">Add your car to My garage ↗</DocumentLink>}{selected&&<><label className="scan-confirm-part"><input type="checkbox" checked={confirmed} disabled={busy||capturePending} onChange={e=>photos.patch({confirmedSelection:e.target.checked?{draftId:photos.draft!.id,revision:photos.draft!.revision,partId:selected.id}:null})}/>I checked the number and this is my part.</label>{photos.photos.length>0&&<><label className="scan-photo-choice"><input type="checkbox" checked={savePhotos} disabled={busy||!!savedId} onChange={e=>setSavePhotos(e.target.checked)}/>Save my photos with this result.</label>{savePhotos&&<><label className="scan-photo-choice"><input type="checkbox" checked={sharePhotos} disabled={busy||!!savedId} onChange={e=>setPhotoConsent({key:consentKey,enabled:e.target.checked})}/>I took these photos and agree E34 Lore can use them in the parts catalog and to improve scanning.</label><p className="small muted">Optional. Shared photos are reviewed first. Keep faces, plates, VINs and addresses out.</p></>}</>}</>}
           {selected&&savePhotos&&photos.photos.length>0&&!savedId&&<ScanPhotoLabels photos={photos.photos} disabled={busy||capturePending} onLabel={photos.label}/>}
-          <label>Private notes<textarea value={notes} disabled={busy} maxLength={3000} onChange={e=>{setNotes(e.target.value);setLastScan('')}}/></label><button className="button" disabled={busy||capturePending||(!!selected&&!confirmed)||(!selected&&!reviewedFamily)||!!savedId} onClick={()=>save(undefined,selected?undefined:reviewedFamily)}>{savedId?'Saved':selected&&savePhotos&&photos.photos.length>0?'Save result & photos':'Save result'}</button><p className="small muted">Your result and notes are private. You can save photos after confirming the BMW part number.</p>{(photoError||(savedForCurrent&&persistedSave?.photoSave==='pending'&&photos.photos.length>0))&&<p role="status">{photoError||'Your result is saved. Finish saving its photos.'} {savedForCurrent&&<button type="button" className="text-link" disabled={busy} onClick={retrySavedPhotos}>{photoError?'Retry saving photos':'Save photos'}</button>}</p>}{savedId&&<><SavedScanPhotos observation={savedId} refresh={refresh}/><button className="button outline" type="button" disabled={busy} onClick={startNewScan}>Scan another part</button></>}{savedId&&<DocumentLink href={garageIdentificationHref({vehicle:car,scan:savedId})}>View saved part in My Garage</DocumentLink>}</>}</section>}
+          <label>Private notes<textarea value={notes} disabled={busy} maxLength={3000} onChange={e=>{setNotes(e.target.value);setLastScan('')}}/></label><button className="button" disabled={!!photos.draft?.sample||busy||capturePending||(!!selected&&!confirmed)||(!selected&&!reviewedFamily)||!!savedId} onClick={()=>save(undefined,selected?undefined:reviewedFamily)}>{savedId?'Saved':selected&&savePhotos&&photos.photos.length>0?'Save result & photos':'Save result'}</button><p className="small muted">Your result and notes are private. You can save photos after confirming the BMW part number.</p>{(photoError||(savedForCurrent&&persistedSave?.photoSave==='pending'&&photos.photos.length>0))&&<p role="status">{photoError||'Your result is saved. Finish saving its photos.'} {savedForCurrent&&<button type="button" className="text-link" disabled={busy} onClick={retrySavedPhotos}>{photoError?'Retry saving photos':'Save photos'}</button>}</p>}{savedId&&<><SavedScanPhotos observation={savedId} refresh={refresh}/><button className="button outline" type="button" disabled={busy} onClick={startNewScan}>Scan another part</button></>}{savedId&&<DocumentLink href={garageIdentificationHref({vehicle:car,scan:savedId})}>View saved part in My Garage</DocumentLink>}</>}</section>}
       <ScanHistory key={userId} refreshKey={refresh} onDeleted={id => { if (id === lastScan) { setLastScan(''); history.replaceState(null, '', journeyHref(location.pathname + location.search, { vehicle: car })); } }}/>
 
     </div>

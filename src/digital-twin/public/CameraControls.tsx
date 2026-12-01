@@ -1,5 +1,6 @@
 "use client";
 import {useEffect,useRef,useState,type RefObject} from 'react';
+import { featureActivity } from '../../lib/feature-activity';
 import type {ReferenceRenderer} from './renderer';
 import type {CameraMode,CameraMove} from '../../graphics/camera-navigation';
 
@@ -13,8 +14,8 @@ export function CameraControls({renderer,ready,cabin}:Props){
  return <div className="camera-navigation" aria-label="Camera controls">
   <div className="camera-navigation-modes" role="group" aria-label="Camera movement">
    {([['orbit','Orbit'],['pan','Move'],['look','Look']] as const).map(([id,label])=>
-    <button type="button" key={id} disabled={!ready} aria-pressed={mode===id} onClick={()=>setChoice(id)}>{label}</button>)}
-   <button type="button" disabled={!ready} onClick={()=>renderer.current?.fit()}>Fit view</button>
+    <button type="button" key={id} disabled={!ready} aria-pressed={mode===id} onClick={()=>{setChoice(id);featureActivity('camera_preset');}}>{label}</button>)}
+   <button type="button" disabled={!ready} onClick={()=>{renderer.current?.fit();featureActivity('camera_preset');}}>Fit view</button>
   </div>
   {mode==='look'&&<div className="camera-navigation-moves" role="group" aria-label="Move camera">
    {moves.map(([direction,label])=><MoveButton key={direction} direction={direction} label={label} renderer={renderer} disabled={!ready}/>)}
@@ -36,5 +37,5 @@ function MoveButton({renderer,direction,label,disabled}:{renderer:Props['rendere
  return <button type="button" disabled={disabled} aria-label={'Move camera '+label.toLowerCase()}
   onPointerDown={event=>{if(event.button!==0)return;event.currentTarget.setPointerCapture(event.pointerId);held.current=false;timer.current=setTimeout(()=>{timer.current=null;held.current=true;renderer.current?.moveCamera(direction,true);},180);}}
   onPointerUp={stop} onLostPointerCapture={stop} onPointerCancel={()=>{held.current=true;stop();}} onBlur={stop}
-  onClick={()=>{if(!held.current)renderer.current?.stepCamera(direction);held.current=false;}}>{label}</button>;
+  onClick={()=>{if(!held.current){renderer.current?.stepCamera(direction);featureActivity('camera_move');}held.current=false;}}>{label}</button>;
 }

@@ -5,7 +5,8 @@ import {e36ReleasePlugin,e36ReleaseEnabled} from "./scripts/vite/e36-release-plu
 import {local525iFit} from "./scripts/vite/525i-fit-preview-plugin.mjs";
 import{buildReview}from"./scripts/vite/build-review-plugin.mjs";
 import { defineConfig, loadEnv, type Plugin } from "vite";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, realpathSync } from "node:fs";
+import { resolve } from "node:path";
 import { readExecutionProfile } from "./scripts/execution-profile.mjs";
 import { configureToolEnvironment } from "./scripts/tool-environment.mjs";
 import { sites } from "./scripts/vite/sites-vite-plugin";
@@ -34,6 +35,14 @@ const localManagementOnly: Plugin = {
       let pathname: string;
       try { pathname = decodeURIComponent(new URL(request.url || "/", "http://localhost").pathname); }
       catch { response.writeHead(400).end(); return; }
+      const clientCache = /^\/work\/vite-cache\/deps\/[a-zA-Z0-9_@.-]+\.(?:js|js\.map)$/.test(pathname);
+      const filePath = pathname.startsWith('/@fs/') ? resolve(pathname.slice(4)) : '';
+      const dependency = filePath.startsWith(realpathSync('node_modules')+'/') || filePath.startsWith(resolve('work/vite-cache/deps')+'/');
+      if (!loopback && ((!clientCache && /^\/(?:private|work|\.git|\.codex)(?:\/|$)/.test(pathname)) ||
+        (filePath && !dependency))) {
+        response.writeHead(403, { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" }).end("Local source access only.");
+        return;
+      }
       if (!loopback && (pathname.startsWith("/cdn-cgi/local") || pathname.startsWith("/__open-in-editor") || pathname.startsWith("/__inspect"))) {
         response.writeHead(403, { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" }).end("Local access only.");
         return;

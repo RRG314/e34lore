@@ -3,6 +3,25 @@ import {readFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {resolve,basename} from 'node:path';
 import {checkedE36Reference} from '../vite/e36-release-plugin.mjs';
+import {siteContent} from '../site-content.mjs';
+
+export async function registerPinnedReviewReferences(sql) {
+  const content=siteContent();
+  if(!content.release)return 0;
+  const releases=[];
+  for(const name of ['public-reference','vehicle-references','525i-service-release','e30-candidate','e30-vehicle-references','e36-reference']) {
+    const value=JSON.parse(await readFile('data/digital-twin/'+name+'.json','utf8'));
+    for(const r of Array.isArray(value)?value:[value]) {
+      if(!/^[a-z0-9-]{1,100}$/.test(r.id)||!Number.isSafeInteger(r.revision)||r.revision<1||!/^[a-f0-9]{64}$/.test(r.sha256)||!/^\/models\/[a-z0-9/_-]+\/(?:manifest\.)?[a-f0-9]{64}\.json$/.test(r.manifestUrl))throw Error('Invalid asset-pack review pin');
+      const bytes=await readFile(content.publicDir+r.manifestUrl);
+      if(createHash('sha256').update(bytes).digest('hex')!==r.sha256)throw Error('Asset-pack review manifest hash mismatch');
+      const m=JSON.parse(bytes);
+      if(m.id!==r.id||m.revision!==r.revision)throw Error('Asset-pack review identity mismatch');
+      releases.push(r);
+    }
+  }
+  return pinReferences(sql,releases);
+}
 
 export async function registerReviewReferences(sql, candidateRoot='work/525i-service-candidate') {
   const root=resolve(candidateRoot);

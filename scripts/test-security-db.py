@@ -13,7 +13,7 @@ def sql(path, database="e34_test"):
  print('APPLY',str(path),flush=True);call(['psql','-X','-q','-v','ON_ERROR_STOP=1','-h',str(sock),'-U','postgres','-d',database,'-f',str(path)])
 try:
  call(['initdb','-D',str(work/'db'),'-U','postgres','--auth=trust','--encoding=UTF8','--no-locale'],stdout=subprocess.DEVNULL)
- call(['pg_ctl','-D',str(work/'db'),'-o',f"-c listen_addresses='' -k {sock}",'-l',str(work/'db.log'),'-w','start'],stdout=subprocess.DEVNULL)
+ call(['pg_ctl','-D',str(work/'db'),'-o',f"-c listen_addresses='' -c shared_buffers=16MB -c max_connections=30 -c min_wal_size=32MB -c max_wal_size=64MB -k {sock}",'-l',str(work/'db.log'),'-w','start'],stdout=subprocess.DEVNULL)
  call(['createdb','-h',str(sock),'-U','postgres','e34_test'])
  sql(repo/'tests/security-bootstrap.sql')
  sql(repo/'tests/support-provider-fixtures.sql')
@@ -76,6 +76,8 @@ try:
  sql(repo/'tests/vehicle-series.sql')
  sql(repo/'tests/garage-profile-photos.sql')
  sql(repo/'tests/build-studio-persistence.sql')
+ sql(repo/'tests/driving-security.sql')
+ sql(repo/'tests/guidance-security.sql')
  sql(repo/'tests/servicing-persistence.sql')
  sql(repo/'tests/support-transaction.sql')
  sql(repo/'tests/support-security-integration.sql')
@@ -108,6 +110,8 @@ try:
  print(f'PASS full application synthetic restore: {len(hashes)} object byte hashes; {archive.stat().st_size} archive bytes; {time.monotonic()-start:.2f}s',flush=True)
  print('Provider OAuth/SMTP settings, Auth encryption keys, actual MFA secrets, real member data and remote Storage export are NOT certified by this local drill.',flush=True)
  if os.environ.get('E34_BUILD_REVIEW')=='1':
+  call(['dropdb','-h',str(sock),'-U','postgres','e34_restored'])
+  archive.unlink();shutil.rmtree(source_objects);shutil.rmtree(work/'restored-objects')
   print('Starting disposable local review transport. No hosted backend is used.',flush=True)
   subprocess.run(['node','scripts/build-studio/review-api.mjs'],cwd=repo,env={**env,'E34_REVIEW_SOCKET':str(sock),'E34_REVIEW_PG':str(pg)},check=True)
 finally:

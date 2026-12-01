@@ -5827,3 +5827,24 @@ footer {
 .reference-opening-controls button:hover{border-color:var(--ink)}
 .reference-opening-controls button[aria-pressed=true]{background:var(--ink);color:var(--white);border-color:var(--ink)}
 @media(max-width:700px){.reference-opening-controls button{min-height:44px}}
+.app-update {position:fixed;bottom:12px;left:50%;transform:translateX(-50%);z-index:70;display:flex;align-items:center;gap:10px;width:max-content;max-width:calc(100vw - 24px);padding:10px 14px;background:#fffef8;border:1px solid #cbd1c4;border-radius:8px;box-shadow:0 3px 18px #15251a22;font-size:13px;flex-wrap:wrap;}
+
+.account-settings-grid { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 32px; }
+.account-settings-grid>a { display:flex;flex-direction:column;gap:8px;padding:18px;border:1px solid var(--line);background:var(--white);min-height:96px;text-decoration:none; }
+.account-settings-grid>a:hover { border-color:var(--ink);background:var(--paper); }
+.account-settings-grid strong { display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:15px; }
+.account-settings-grid span { font-size:13px;line-height:1.5;color:var(--muted); }
+.account-settings-section { padding:24px 0;border-top:1px solid var(--line);scroll-margin-top:24px; }
+.account-settings-section>h2,.account-settings-section>summary { font-size:23px; }
+.account-settings-section>summary { cursor:pointer;min-height:44px; }
+.account-settings-section .account-links { margin-top:12px; }
+.account-settings-section .member-identity { padding-top:12px; }
+.auth-methods { display:flex;flex-wrap:wrap;gap:8px;margin:18px 0; }
+.auth-methods>button { flex:1;min-height:44px;padding:10px 12px;border:1px solid var(--line);font-size:13px; }
+.auth-methods>button[aria-pressed="true"] { background:var(--ink);color:var(--white); }
+#garage-export { scroll-margin-top:28px; }
+@media(max-width:600px) { .account-settings-grid>a { padding:14px;min-height:108px; }.account-settings-grid strong { font-size:14px; }.account-settings-grid span { font-size:12px; }.auth-methods>button { flex-basis:100%; } }
+
+.account-password { margin:20px 0;padding:20px;border:1px solid var(--line);background:var(--white); }
+.account-password p { margin:10px 0 18px; }
+@media(max-width:760px) { .auth-page { display:block;padding-top:24px; }.auth-page .auth-story { display:none; }.auth-page .auth-panel { padding:20px; } }

@@ -13,15 +13,21 @@ export function openingPose(panel:OpeningPanel,progress:number,pivotShiftY=0){
     transform.setPosition(shift.add(pivot).sub(pivot.clone().applyQuaternion(rotation)));
     return {rotation,transform};
 }
+/** Compose child hinges before their parents in installed model coordinates. */
+export function openingTransformForNode(node:Pick<ReferenceNode,'id'|'parentId'>,nodes:ReadonlyMap<string,Pick<ReferenceNode,'id'|'parentId'>>,poses:ReadonlyMap<string,Matrix4>){
+    let part:Pick<ReferenceNode,'id'|'parentId'>|undefined=node,transform:Matrix4|null=null;
+    const seen=new Set<string>();
+    while(part&&!seen.has(part.id)){seen.add(part.id);const pose=poses.get(part.id);if(pose){transform??=new Matrix4();transform.premultiply(pose);}part=part.parentId?nodes.get(part.parentId):undefined;}
+    return transform;
+}
 function openingBoundsTransforms(model:ReferenceModel,view:ReaderView){
     const result=new Map<string,Matrix4>();
     if(!canOpenPanels(view)||!view.openPanels?.length)return result;
     const nodes=new Map(model.nodes.map(node=>[node.id,node]));
     const poses=new Map((model.openingPanels??[]).filter(panel=>view.openPanels!.includes(panel.id)&&(!panel.requires||view.openPanels!.includes(panel.requires))).map(panel=>[panel.id,openingPose(panel,1).transform]));
     for(const node of model.nodes){
-        let part:ReferenceNode|undefined=node;const transform=new Matrix4();let moved=false;
-        while(part){const pose=poses.get(part.id);if(pose){transform.premultiply(pose);moved=true;}part=part.parentId?nodes.get(part.parentId):undefined;}
-        if(moved)result.set(node.id,transform);
+        const transform=openingTransformForNode(node,nodes,poses);
+        if(transform)result.set(node.id,transform);
     }
     return result;
 }

@@ -3,6 +3,7 @@ import { DocumentLink } from "./DocumentLink";
 
 import { track } from "../analytics/client";
 import { WhereToBuy } from "./Commercial";
+import { SponsorPlacements } from "../sponsorship/Placements";
 import { PartMedia } from './PartMedia';
 import { RelatedJournalEntries } from "./Journals";
 import { RelatedDiscussions } from "./RelatedDiscussions";
@@ -35,7 +36,7 @@ export function PartsPage({
     [q, setQ] = useState(""),
     [view, setView] = useState("assembly"),
     [tab, setTab] = useState("details");
-  const { vehicle, toast } = useApp();
+  const { vehicle, toast, series } = useApp();
   const selectAssembly = useCallback((id: string) => {
     track("assembly_view","drawing:"+id);
     setA(id);
@@ -367,6 +368,7 @@ export function PartsPage({
                 </dl>
                 <p className="part-note">{p.note}</p>
                 {p.number&&<PartMedia number={p.number}/>}<WhereToBuy key={p.id} partId={p.id}/>
+                <SponsorPlacements context={{kind:'parts',series,part_id:p.id,systems:[a.system]}}/>
                 {p.id === "pump-seal" && (
                   <>
                     <Quantity label="Catalog diameter" value={68} unit="mm" />

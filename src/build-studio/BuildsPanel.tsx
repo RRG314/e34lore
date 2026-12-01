@@ -77,10 +77,11 @@ export function BuildsPanel({
   if (!user || user.is_anonymous)
     return (
       <section className="build-list" id="builds">
-        <h2>Build Studio</h2>
+        <h1>Build Studio</h1>
         <p>
           Plan a build, compare parts and keep alternatives for your garage cars.
         </p>
+        <DocumentLink className="button outline" href={"/workshop?mode=build&preview=1&reference="+ref}>Try an appearance</DocumentLink>
         <DocumentLink className="button primary" href="/account">
           Sign in to save a build
         </DocumentLink>
@@ -91,7 +92,7 @@ export function BuildsPanel({
       <header>
         <div>
           <span className="eyebrow">MY GARAGE</span>
-          <h2>My builds</h2>
+          <h1>My builds</h1>
           <p>
             Plans stay separate from your installed car and any published build.
           </p>
@@ -100,6 +101,7 @@ export function BuildsPanel({
           Community builds ↗
         </DocumentLink>
       </header>
+      <DocumentLink className="button outline" href={"/workshop?mode=build&preview=1&reference="+ref}>Try an appearance</DocumentLink>
       <details className="build-add" open={!rows.length}>
         <summary>Start a build</summary>
         <div className="form-grid">

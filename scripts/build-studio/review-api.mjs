@@ -9,11 +9,13 @@ import { createClient } from "@supabase/supabase-js";
 import codec from "jpeg-js";
 import { carMedia } from "../../supabase/functions/car-media/core.mjs";
 import { scannerMedia } from "../../supabase/functions/scanner-media/core.mjs";
+import {maintenanceService} from '../../supabase/functions/maintenance/core.mjs';
+import {runMaintenance,runtimeStore} from '../../supabase/functions/maintenance/worker.mjs';
 import {specialistService} from '../../supabase/functions/specialists/core.mjs';
 import {specialistStore} from '../../supabase/functions/specialists/store.mjs';
 import {geoapifyProvider,openStreetMapProvider} from '../../supabase/functions/specialists/providers.mjs';
 import {registerReviewWheels} from "./review-wheels.mjs";
-import { registerReviewReferences, registerE30ReviewReferences,registerE36ReviewReferences } from "./review-references.mjs";
+import { registerReviewReferences, registerE30ReviewReferences,registerE36ReviewReferences,registerPinnedReviewReferences } from "./review-references.mjs";
 const socket = process.env.E34_REVIEW_SOCKET,
   pg = process.env.E34_REVIEW_PG;
 if (
@@ -24,9 +26,10 @@ if (
   throw Error("Requires a disposable local review database");
 const root = resolve("work/build-studio/review");
 await mkdir(root, { recursive: true, mode: 0o700 });
-const secret = randomBytes(48).toString("base64url"),
+const secret = await readFile(root+"/session-key","utf8").catch(()=>randomBytes(48).toString("base64url")),
   port = 54431,
   restPort = 54430;
+await writeFile(root+"/session-key",secret,{mode:0o600});
 const users = [1, 2, 3].map((n) => ({
   id: "e34a0000-0000-4000-8000-" + String(n).padStart(12, "0"),
   sid: "e34a0000-0000-4000-9000-" + String(n).padStart(12, "0"),
@@ -61,6 +64,7 @@ function sql(query) {
 await registerReviewReferences(sql);
 await registerE30ReviewReferences(sql);
 await registerE36ReviewReferences(sql);
+await registerPinnedReviewReferences(sql);
 registerReviewWheels(sql);
 for (const u of users) {
   sql(
@@ -68,7 +72,7 @@ for (const u of users) {
   );
 }
 sql(
-  `insert into auth.mfa_factors(user_id,status)select '${users[2].id}','verified' where not exists(select 1 from auth.mfa_factors where user_id='${users[2].id}' and status='verified');insert into e34_private.staff_roles(user_id,role)values('${users[2].id}','moderator')on conflict do nothing;insert into public.owned_vehicles(id,user_id,nickname,model_id,configuration)values('e34a0000-0000-4000-a000-000000000001','${users[0].id}','Local test 525i','525i','{"model":"525i","engine":"M50TU","year":"1994","month":"06","market":"USA","body":"Sedan","transmission":"Automatic","steering":"LHD"}')on conflict(id)do nothing;`,
+  `insert into auth.mfa_factors(user_id,status)select '${users[2].id}','verified' where not exists(select 1 from auth.mfa_factors where user_id='${users[2].id}' and status='verified');insert into e34_private.staff_roles(user_id,role)values('${users[2].id}','admin')on conflict do nothing;insert into public.owned_vehicles(id,user_id,nickname,model_id,configuration)values('e34a0000-0000-4000-a000-000000000001','${users[0].id}','Local test 525i','525i','{"model":"525i","engine":"M50TU","year":"1994","month":"06","market":"USA","body":"Sedan","transmission":"Automatic","steering":"LHD"}')on conflict(id)do nothing;`,
 );
 function sign(payload) {
   const head = Buffer.from(
@@ -194,6 +198,8 @@ const base = "http://127.0.0.1:" + port,
 const origins = [front, "http://127.0.0.1:3012", "http://localhost:3012"];
 const directoryConfig=await readFile(root+'/directory-provider.json','utf8').then(JSON.parse).catch(()=>null);
 const directoryStore=specialistStore(admin),directoryProvider=directoryConfig?.apiKey?geoapifyProvider(directoryConfig):openStreetMapProvider();
+const capturedMaintenance={email:{send:async(payload,id)=>{await writeFile(root+"/maintenance-"+id+".json",JSON.stringify(payload),{mode:0o600});return {id:"local-capture-"+id};}},push:{send:async()=>{}}};
+const maintenanceTimer=setInterval(()=>{runMaintenance({store:runtimeStore(admin),...capturedMaintenance,budgetMs:5000}).catch(()=>{});},60000);maintenanceTimer.unref();
 const server = createServer(async (req, res) => {
   try {
     const path = new URL(req.url, base),
@@ -222,7 +228,7 @@ const server = createServer(async (req, res) => {
       size = 0;
     for await (const chunk of req) {
       size += chunk.length;
-      if (size > 2200000) {
+      if (size > (path.pathname.startsWith('/functions/v1/maintenance/documents')?5242880:2200000)) {
         res.writeHead(413);
         res.end();
         return;
@@ -295,6 +301,12 @@ const server = createServer(async (req, res) => {
       res.end();
       return;
     }
+
+    if(path.pathname.startsWith('/functions/v1/maintenance/')){
+      const request=new Request(base+path.pathname+path.search,{method:req.method,headers:req.headers,body:['POST','DELETE'].includes(req.method)?body:undefined});
+      const result=await maintenanceService(request,{admin,origins,enabled:false,previewRun:async(userId,p)=>{const now=new Date(p.now||Date.now());if(!Number.isFinite(+now)||Math.abs(+now-Date.now())>366*86400000)throw Error('Choose a preview date within one year.');const result=await runMaintenance({store:runtimeStore(admin),onlyUser:userId,now,...capturedMaintenance});return {message:result.processed+' local reminder batches processed. Email is captured locally; nothing was sent.'};}});
+      res.writeHead(result.status,Object.fromEntries(result.headers));res.end(Buffer.from(await result.arrayBuffer()));return;
+    }
     if(path.pathname.startsWith('/functions/v1/specialists/')){
       const request=new Request(base+path.pathname,{method:req.method,headers:req.headers,body:req.method==='POST'?body:undefined});
       const result=await specialistService(request,{store:directoryStore,provider:directoryProvider,origins});
@@ -316,6 +328,17 @@ const server = createServer(async (req, res) => {
       res.writeHead(result.status, Object.fromEntries(result.headers));
       res.end(Buffer.from(await result.arrayBuffer()));
       return;
+    }
+
+    if(path.pathname.startsWith('/storage/v1/object/')&&path.pathname.includes('/maintenance-documents')){
+      const match=/^\/storage\/v1\/object\/(sign\/)?maintenance-documents(?:\/(.*))?$/.exec(path.pathname),signed=!!match?.[1],name=decodeURIComponent(match?.[2]||''),safe=/^[0-9a-f-]{36}\/[0-9a-f-]{36}$/i;
+      if(!match)return reply(404,{error:'Not found'});
+      if(req.method==='POST'&&signed&&c?.role==='service_role'&&safe.test(name)){const link=sign({file:name,exp:Math.floor(Date.now()/1000)+60});return reply(200,{signedURL:'/object/sign/maintenance-documents/'+name+'?token='+link});}
+      if(req.method==='GET'&&signed&&safe.test(name)&&claims(path.searchParams.get('token'))?.file===name){try{const bytes=await readFile(root+'/maintenance/'+name);res.writeHead(200,{'Content-Type':'application/octet-stream','Content-Disposition':'attachment; filename="maintenance-document"','Cache-Control':'no-store'});res.end(bytes);}catch{reply(404,{error:'Not found'});}return;}
+      if(c?.role!=='service_role')return reply(403,{error:'Private storage'});
+      if(req.method==='POST'&&!signed&&safe.test(name)){await mkdir(root+'/maintenance/'+name.split('/')[0],{recursive:true,mode:0o700});await writeFile(root+'/maintenance/'+name,body,{flag:'wx',mode:0o600});return reply(200,{Key:'maintenance-documents/'+name});}
+      if(req.method==='DELETE'){const names=JSON.parse(body).prefixes;if(!Array.isArray(names)||names.some(n=>!safe.test(n)))return reply(400,{error:'Invalid paths'});for(const n of names)await unlink(root+'/maintenance/'+n).catch(()=>{});return reply(200,names.map(name=>({name})));}
+      return reply(404,{error:'Not found'});
     }
     if (path.pathname.startsWith("/storage/v1/object/")) {
       let rel = path.pathname.slice("/storage/v1/object/".length);

@@ -6,6 +6,7 @@ import {splitPaintSurfaces} from '../../build-studio/paint-surfaces';
 import wheelPackages from'../../../data/build-studio/wheel-packages.json';
 import {localWheelPackages, type WheelAsset, type WheelPackage} from '../../build-studio/local-wheel-packages';
 import {sha256Hex} from "../../graphics/sha256";
+import { featureActivity } from '../../lib/feature-activity';
 import * as T from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
@@ -184,7 +185,8 @@ export class ReferenceRenderer {
         this.cameraMode=view.cabin?'look':'orbit';
         this.controls.target.set(0, .7, 0);
         this.camera.position.set(7, 3.5, 7);
-        const start = () => { this.destination = null; }, change = () => this.invalidate();
+        let userMoved = false;
+        const start = () => { this.destination = null; userMoved = true; }, change = () => { this.invalidate(); if(userMoved){featureActivity('camera_move');userMoved=false;} };
         this.controls.addEventListener('start', start);
         this.controls.addEventListener('change', change);
         this.cleanup.push(() => { this.controls.removeEventListener('start', start); this.controls.removeEventListener('change', change); });

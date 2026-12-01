@@ -7,7 +7,9 @@
   "start_url": "/?source=app",
   "scope": "/",
   "display": "standalone",
-  "launch_handler": { "client_mode": "navigate-existing" },
+  "launch_handler": {
+    "client_mode": "navigate-existing"
+  },
   "background_color": "#f6f5ef",
   "theme_color": "#252e29",
   "categories": [
@@ -85,6 +87,16 @@
       "name": "Interchange",
       "url": "/parts/interchange",
       "description": "Replacement numbers and documented interchange"
+    },
+    {
+      "name": "E36 Workshop",
+      "url": "/e36/workshop",
+      "description": "Explore the interactive E36 325i"
+    },
+    {
+      "name": "Maintenance",
+      "url": "/garage/maintenance",
+      "description": "Record service and track upcoming work"
     }
   ]
 }

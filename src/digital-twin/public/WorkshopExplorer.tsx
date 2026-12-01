@@ -11,9 +11,9 @@ import { journeyHref } from '../../domain/repair-journey';
 const Build=lazy(()=>import('../../build-studio/BuildStudio').then(m=>({default:m.BuildStudio})));
 const Catalog = lazy(() => import('../../components/CatalogBrowser').then(m => ({ default: m.CatalogBrowser })));
 const Model = lazy(() => import('./ReferenceWorkshop').then(m => ({ default: m.ReferenceWorkshop })));
-type Props = Parameters<typeof import('./ReferenceWorkshop').ReferenceWorkshop>[0] & { diagrams?: boolean;buildMode?:boolean;buildProject?:string;workshopMode?:string;quickReference?:boolean };
+type Props = Parameters<typeof import('./ReferenceWorkshop').ReferenceWorkshop>[0] & { diagrams?: boolean;buildMode?:boolean;buildProject?:string;workshopMode?:string;quickReference?:boolean;buildPreview?:boolean };
 
-export function WorkshopExplorer({ diagrams,buildMode,buildProject,workshopMode,quickReference, ...modelProps }: Props) {
+export function WorkshopExplorer({ diagrams,buildMode,buildProject,workshopMode,quickReference,buildPreview, ...modelProps }: Props) {
   const{vehicleReady,series}=useApp();
   const resolution=useReferenceSelection(modelProps.initialReference);
   const explicit=!!modelProps.initialReference||!!modelProps.initialModelRevision;
@@ -45,7 +45,7 @@ export function WorkshopExplorer({ diagrams,buildMode,buildProject,workshopMode,
     <DocumentLink href={link(diagramQuery)} aria-current={mode==='diagrams'?'page':undefined}><BookOpen size={15}/>Catalog diagrams</DocumentLink>
     <DocumentLink href={link({mode:'build'})} aria-current={mode==='build'?'page':undefined}>Build</DocumentLink>
   </nav>;
-  if(buildMode)return <Suspense fallback={<p className="page" role="status">Loading Build Studio…</p>}><Build project={buildProject} reference={effectiveReference} controls={controls}/></Suspense>;
+  if(buildMode)return <Suspense fallback={<p className="page" role="status">Loading Build Studio…</p>}><Build project={buildProject} reference={effectiveReference} controls={controls} preview={buildPreview}/></Suspense>;
   if(!modelProps.repairMode&&(!vehicleReady||!chosen)&&!diagrams)return <section className="page reference-choice">
     <h1>{repair?'Repair':'Explore'} your {series.toUpperCase()}</h1>{controls}
     <p>{!vehicleReady?'Loading your vehicle selection…':resolution.status==='ambiguous'?'Choose a body and transmission reference. More than one illustrated model matches your selection.':'Choose an available 3D reference or open the repair guides for this car.'}</p>

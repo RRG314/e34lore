@@ -5,6 +5,11 @@ import { previewFeatures } from "../release/features";
 import { demoAssets, demoBackend } from "../lib/backend";
 import { seriesDefinitions, seriesHomeHref, seriesHref, type Series } from "../series/registry";
 import { seriesAvailable, vehicleSeriesEnabled } from "../series/availability";
+import { DriverBridge } from "../driving/DriverBridge";
+import { DrivingAccess } from '../driving/DrivingAccess';
+import { GuidanceAccess } from '../guidance/GuidanceAccess';
+import { PageTravelContext, useDrivenPage } from '../driving/PageTravel';
+import type { DrivePage } from '../driving/page-travel';
 import { OemNavigation } from "./OemNavigation";
 import { AppProvider, useApp } from "./context";
 import { useOwnedCars } from "../vehicle/use-owned-cars";
@@ -24,6 +29,7 @@ const SpecialistDirectory=lazy(()=>import('./SpecialistDirectory').then(m=>({def
 const DirectoryManagement=lazy(()=>import('./SpecialistManagement').then(m=>({default:m.DirectoryManagement})));
 const MyDirectorySubmissions=lazy(()=>import('./SpecialistManagement').then(m=>({default:m.MyDirectorySubmissions})));
 const Roadmap=lazy(()=>import('./Roadmap').then(m=>({default:m.Roadmap})));
+const HelpPage=lazy(()=>import('../guidance/Guidance').then(m=>({default:m.HelpPage})));
 const SupportPage=lazy(()=>import('./SupportPage').then(m=>({default:m.SupportPage})));
 const SupportInbox=lazy(()=>import('./SupportInbox').then(m=>({default:m.SupportInbox})));
 const SecurityStatus = lazy(()=>import("./SecurityStatus").then(m=>({default:m.SecurityStatus})));
@@ -40,6 +46,12 @@ const Scanner=lazy(()=>import('../scanner/Scanner').then(m=>({default:m.Scanner}
 const ScannerCredits=lazy(()=>import('../scanner/Review').then(m=>({default:m.ScannerCredits})));
 const ScannerReview=lazy(()=>import('../scanner/Review').then(m=>({default:m.ScannerReview})));
 const VehicleConfiguration=lazy(()=>import('../vehicle/VehicleConfiguration').then(m=>({default:m.VehicleConfiguration})));
+const DriverManagement=lazy(()=>import("../driving/DriverManagement").then(m=>({default:m.DriverManagement})));
+const MaintenanceManagement=lazy(()=>import('../maintenance/Management').then(m=>({default:m.MaintenanceManagement})));
+const SponsorshipPage=lazy(()=>import('../sponsorship/Sponsorship').then(m=>({default:m.SponsorshipPage})));
+const SponsorAccount=lazy(()=>import('../sponsorship/Account').then(m=>({default:m.SponsorAccount})));
+const SponsorshipManagement=lazy(()=>import('../sponsorship/Management').then(m=>({default:m.SponsorshipManagement})));
+const GarageMaintenance=lazy(()=>import('../maintenance/GarageMaintenance').then(m=>({default:m.GarageMaintenance})));
 const VinRegistry=lazy(()=>import('../vehicle/VinRegistry').then(m=>({default:m.VinRegistry})));
 import { UsageAnalytics } from "./UsageAnalytics";
 import { Home } from "./Home";
@@ -59,10 +71,16 @@ import { CommunityPolicies, CommunitySettings, CommunityAdministration } from ".
 import { GaragePage, AccountPage, AdminPage } from "./Owner";
 import { DiagnosticPage } from "./Diagnostics";
 
+async function preloadDrivingPage(page: DrivePage) {
+  if (page.section === 'workshop') await import('../digital-twin/public/WorkshopExplorer');
+  else if (page.section === 'parts') await import('./CatalogBrowser');
+  else if (page.section === 'roadmap') await import('./Roadmap');
+}
+
 function Site({
-  path,
-  query,
-  platformHome,
+  path: initialPath,
+  query: initialQuery,
+  platformHome: initialHome,
 }: {
   platformHome: boolean;
   path: string[];
@@ -71,16 +89,20 @@ function Site({
   const [menu, setMenu] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
   const { user, authRevision, series } = useApp();
+  const driven = useDrivenPage({ path: initialPath, query: initialQuery, platformHome: initialHome }, series, preloadDrivingPage, user?.id || 'guest');
+  const { path, query, platformHome } = driven.route;
   const owned = useOwnedCars();
   const accountKey = user?.id || "signed-out";
   const staffSessionKey = accountKey + ":" + authRevision;
   const section = path[0] || "";
-  const globalSection = (platformHome && !section) || ["vehicles", "library", "specialists", "roadmap", "support", "terms", "privacy", "copyright", "app", "manage", "account", "garage", "community", "builds", "garages"].includes(section);
+  const globalSection = (platformHome && !section) || ["vehicles", "library", "specialists", "roadmap", "help", "support", "sponsors", "partnerships", "terms", "privacy", "copyright", "app", "manage", "account", "garage", "community", "builds", "garages"].includes(section);
   const publicPath=globalSection ? "/"+path.join("/") : seriesHref("/"+path.join("/"), series);
-  const advertisements=usePublicAdvertising(publicPath);
+  const advertisements=usePublicAdvertising(section==="parts"?"":publicPath);
   return (
-    <>
+    <PageTravelContext.Provider value={driven.travel}>
       <AppRegistration />
+      <DriverBridge key={"progress:" + accountKey} section={section}/>
+      <DrivingAccess key={"drive:" + accountKey} section={section}/>
       <DocumentLink href="#main" className="skip-link">
         Skip to content
       </DocumentLink>
@@ -92,6 +114,10 @@ function Site({
         </DocumentLink>
       </div>
       <header className="site-header">
+        <DocumentLink series="e34" href={seriesHomeHref(series)} className="site-identity">
+          <strong>{seriesDefinitions[series].name}</strong>
+          <span>BMW technical reference</span>
+        </DocumentLink>
         <nav className="generation-brands" aria-label="BMW series">{(['e30', 'e34', 'e36'] as const).filter(seriesAvailable).map(id =>
           <DocumentLink series="e34" href={seriesHomeHref(id)} key={id} aria-current={!globalSection && series === id ? 'location' : undefined}>
             <img src={seriesDefinitions[id].grille} alt="" width={96} height={28}/><span>{seriesDefinitions[id].chassis}</span>
@@ -109,6 +135,7 @@ function Site({
           </DocumentLink>
         </nav>
         <div className="header-actions">
+          <GuidanceAccess route={publicPath+"?"+new URLSearchParams(Object.entries(query).flatMap(([k,v])=>v===undefined?[]:[[k,v]])).toString()}/>
           {previewFeatures.scanner&&<DocumentLink className="icon-button mobile-scanner" aria-label="Part Scanner" title="Part Scanner" href="/scanner"><ScanLine size={21}/></DocumentLink>}
           <DocumentLink
             className="icon-button global-search"
@@ -125,9 +152,10 @@ function Site({
           <DocumentLink
             className="account-button"
             href="/account"
-            aria-label={user ? "Your account" : "Sign in"}
+            aria-label={user && !user.is_anonymous ? "Your account" : "Sign in"}
           >
             <UserRound size={18} />
+            <span>{user && !user.is_anonymous ? "Account" : "Sign in"}</span>
           </DocumentLink>
           <button
             className="icon-button mobile-menu"
@@ -151,7 +179,7 @@ function Site({
           <ArrowUpRight size={14} />
         </DocumentLink>
       </div>}
-      <main id="main" tabIndex={-1}>
+      <main id="main" key={publicPath} tabIndex={-1} data-drive-enter={driven.direction || undefined} onInputCapture={driven.noteEdit}>
         {['community','garages','builds'].includes(section) && <CommunityNavigation section={section==='community'?path[1]:section}/>}
         {section === "parts" && <OemNavigation section={path[1]} series={series}/>}
         <AdvertisingSlot ads={advertisements} placement="public_top" path={publicPath}/>
@@ -159,9 +187,14 @@ function Site({
           platformHome ? <PlatformHome /> : <Home />
         ) : section === "vehicles" ? (
           <VehicleDirectory />
+        ) : section === "help" ? (<Suspense fallback={<p className="page" role="status">Loading help…</p>}><HelpPage/></Suspense>
         ) : section === "library" ? (
           <TechnicalLibrary />
         ) : section === "scanner" && previewFeatures.scanner ? (<Suspense fallback={<p className="page">Loading component identification…</p>}>{path[1]==="credits"?<ScannerCredits/>:<Scanner key={accountKey} initialComponent={requestedComponent(query)}/>}</Suspense>
+        ) : section === "manage" && path[1]==="driving" ? (<Suspense fallback={<p className="page">Loading driving rewards…</p>}><DriverManagement key={staffSessionKey}/></Suspense>
+        ) : section === "manage" && path[1]==="maintenance" ? (<Suspense fallback={<p className="page">Loading maintenance administration…</p>}><MaintenanceManagement key={accountKey}/></Suspense>
+        ) : section === "manage" && path[1]==="sponsors" ? (<Suspense fallback={<p className="page">Loading sponsorship management…</p>}><SponsorshipManagement key={staffSessionKey}/></Suspense>
+        ) : section === "garage" && path[1]==="maintenance" ? (<Suspense fallback={<p className="page">Loading maintenance…</p>}><GarageMaintenance key={accountKey} initialVehicle={query.vehicle} initialTab={query.tab} initialTask={query.task} initialAction={query.action}/></Suspense>
         ) : section === "garage" && path[1]==="vins" ? (<Suspense fallback={<p className="page">Loading your VIN registry…</p>}><VinRegistry key={accountKey} initialCar={query.vehicle}/></Suspense>
         ) : section === "garage" && path[1]==="configuration" && previewFeatures.vehicleConfiguration ? (<Suspense fallback={<p className="page">Loading your vehicle configuration…</p>}><VehicleConfiguration key={accountKey + ":" + owned.activeId}/></Suspense>
         ) : section === "manual" ? (
@@ -200,7 +233,7 @@ function Site({
           )
         ) : section === "workshop" ? (
           <Suspense fallback={<p className="page">Loading the workshop…</p>}>
-            {path[1]==="assets"||path[1]==="inspections"||!!query.configuration_revision?<PrivateWorkshop key={staffSessionKey} archive={!!query.configuration_revision&&path[1]!=="assets"&&path[1]!=="inspections"} assets={path[1]==="assets"} initialPart={query.part} initialNode={query.node} initialRevisionId={query.configuration_revision}/>:<ReferenceWorkshop buildMode={query.mode==='build'} buildProject={query.project} workshopMode={query.mode} initialService={query.service} repairComponent={query.mode==='repair'?requestedComponent(query):undefined} key={accountKey} diagrams={query.tab==="diagrams"} repairMode={series === "e34" && previewFeatures.interactiveRepairs && path[1]==="repair" && query.task!=="center-support-bearing"} repairTask={series === "e34" && path[1]==="repair"?query.task:undefined} initialVehicle={query.vehicle} initialScan={query.scan} initialPart={query.part} initialNode={query.node} initialSystem={query.system} initialCatalogPosition={query.catalog_position} initialModelRevision={query.model_revision} initialReference={query.reference}/>}
+            {path[1]==="assets"||path[1]==="inspections"||!!query.configuration_revision?<PrivateWorkshop key={staffSessionKey} archive={!!query.configuration_revision&&path[1]!=="assets"&&path[1]!=="inspections"} assets={path[1]==="assets"} initialPart={query.part} initialNode={query.node} initialRevisionId={query.configuration_revision}/>:<ReferenceWorkshop buildPreview={query.preview==='1'} buildMode={query.mode==='build'} buildProject={query.project} workshopMode={query.mode} initialService={query.service} repairComponent={query.mode==='repair'?requestedComponent(query):undefined} key={accountKey} diagrams={query.tab==="diagrams"} repairMode={series === "e34" && previewFeatures.interactiveRepairs && path[1]==="repair" && query.task!=="center-support-bearing"} repairTask={series === "e34" && path[1]==="repair"?query.task:undefined} initialVehicle={query.vehicle} initialScan={query.scan} initialPart={query.part} initialNode={query.node} initialSystem={query.system} initialCatalogPosition={query.catalog_position} initialModelRevision={query.model_revision} initialReference={query.reference}/>}
           </Suspense>
         ) : section === "diagnostics" ? (
           <DiagnosticPage initialSymptom={query.symptom} />
@@ -239,7 +272,7 @@ function Site({
         ) : section === "garage" ? (
           <GaragePage key={accountKey} />
         ) : section === "account" ? (
-          <AccountPage key={accountKey} />
+          <AccountPage key={accountKey} initialMethod={query.method} />
         ) : section === "roadmap" ? (<Suspense fallback={<p className="page">Loading the roadmap…</p>}><Roadmap/></Suspense>
         ) : section === "support" ? (<Suspense fallback={<p className="page">Loading support…</p>}><SupportPage key={accountKey} category={query.category} reference={query.reference}/></Suspense>
         ) : section === "manage" ? (
@@ -254,6 +287,8 @@ function Site({
           <ResourcesPage initialChapter={query.chapter} />
         ) : section === "partnerships" ? (
           <PartnershipPolicy/>
+        ) : section === "sponsors" ? (
+          <Suspense fallback={<p className="page">Loading sponsorships…</p>}>{path[1]==="account"?<SponsorAccount key={accountKey} apply={query.apply==="1"}/>:<SponsorshipPage/>}</Suspense>
         ) : section === "search" ? (
           <SearchPage initialQuery={query.q} universal={query.scope==='all'} />
         ) : (
@@ -267,7 +302,7 @@ function Site({
         <AdvertisingSlot ads={advertisements} placement="public_bottom" path={publicPath}/>
       </main>
       <UsageAnalytics path={publicPath}/>
-      <Analytics path={publicPath} privateView={!!query.configuration_revision||path[1]==="repair"}/>
+      <Analytics path={publicPath} privateView={!!query.configuration_revision||path[1]==="repair"||(section==="sponsors"&&path[1]==="account")}/>
       <footer>
         <div className="footer-main">
           <DocumentLink series="e34" className="footer-brand" href="/">
@@ -289,13 +324,13 @@ function Site({
           </span>
           <nav className="footer-links" aria-label="Site information">
             <div><span>Reference</span><DocumentLink href="/manual">Mobile manual</DocumentLink><DocumentLink href="/quick-reference">Quick reference</DocumentLink><DocumentLink href="/resources#evidence">Evidence & coverage</DocumentLink><DocumentLink href={series==='e34'?'/resources#credits':'/copyright'}>Credits</DocumentLink></div>
-            <div><span>Community & help</span><DocumentLink href="/community/specialists">BMW specialists</DocumentLink><DocumentLink href="/community/policies">Community guidelines</DocumentLink><DocumentLink href="/support">Contact & account help</DocumentLink><DocumentLink href="/app">Install E34 Lore</DocumentLink><DocumentLink href="/roadmap">Roadmap</DocumentLink></div>
-            <div><span>Site policies</span><DocumentLink href="/terms">Terms of use</DocumentLink><DocumentLink href="/privacy">Privacy & choices</DocumentLink><DocumentLink href="/copyright">Copyright & permissions</DocumentLink><DocumentLink href="/partnerships">Retailer links & ads</DocumentLink></div>
+            <div><span>Community & help</span><DocumentLink href="/help">Help &amp; guided tasks</DocumentLink><DocumentLink href="/community/specialists">BMW specialists</DocumentLink><DocumentLink href="/community/policies">Community guidelines</DocumentLink><DocumentLink href="/support">Contact & account help</DocumentLink><DocumentLink href="/app">Install E34 Lore</DocumentLink><DocumentLink href="/roadmap">Roadmap</DocumentLink></div>
+            <div><span>Site policies</span><DocumentLink href="/terms">Terms of use</DocumentLink><DocumentLink href="/privacy">Privacy & choices</DocumentLink><DocumentLink href="/copyright">Copyright & permissions</DocumentLink><DocumentLink href="/partnerships">Retailer links & ads</DocumentLink><DocumentLink series="e34" href="/sponsors">Sponsorships</DocumentLink></div>
           </nav>
           <span className="footer-copyright">© 2026 E34 Lore, operating as E34 Lore. Eligible original work; contributor and third-party rights remain with their owners.</span>
         </div>
       </footer>
-    </>
+    </PageTravelContext.Provider>
   );
 }
 export function Shell({

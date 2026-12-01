@@ -1,0 +1,232 @@
+.sponsorship-page {
+  max-width: 1120px;
+}
+.sponsorship-page .page-intro {
+  max-width: 800px;
+}
+.sponsor-intro-grid,
+.sponsor-benefits {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin: 30px 0;
+}
+.sponsor-benefits article,
+.sponsor-panel {
+  padding: 24px;
+  border: 1px solid var(--line, #d6d9ce);
+}
+.sponsor-benefits h2 {
+  font-size: 1.35rem;
+}
+.sponsorship-page p {
+  max-width: 75ch;
+  line-height: 1.65;
+}
+.sponsor-panel {
+  margin: 24px 0;
+}
+.sponsor-panel h2:first-child,
+.sponsor-panel h3:first-child {
+  margin-top: 0;
+}
+.sponsor-panel dl {
+  display: grid;
+  grid-template-columns: minmax(100px, 1fr) 3fr;
+  gap: 10px;
+}
+.sponsor-panel dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.sponsor-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.sponsor-form label,
+.sponsor-form fieldset {
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+}
+.sponsor-form .span-all {
+  grid-column: 1/-1;
+}
+.sponsor-form textarea,
+.sponsor-form input,
+.sponsor-form select {
+  width: 100%;
+  min-width: 0;
+}
+.sponsor-form textarea {
+  min-height: 100px;
+}
+.sponsor-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+.sponsor-form .sponsor-check,
+.sponsor-choices label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.sponsor-check input,
+.sponsor-choices input {
+  width: auto;
+}
+.sponsor-dashboard-nav {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 24px 0;
+}
+.sponsor-table-wrap {
+  overflow: auto;
+  max-width: 100%;
+}
+.sponsor-table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.95rem;
+}
+.sponsor-table td,
+.sponsor-table th {
+  text-align: left;
+  padding: 12px;
+  border-bottom: 1px solid var(--line, #d6d9ce);
+  vertical-align: top;
+}
+.sponsor-table th {
+  font-weight: 600;
+}
+.sponsor-error {
+  padding: 14px;
+  border-left: 3px solid #b74724;
+  background: #fbefea;
+}
+.sponsor-status {
+  text-transform: capitalize;
+}
+.sponsor-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 16px;
+  margin: 20px 0;
+}
+.sponsor-filters label {
+  display: grid;
+  gap: 5px;
+}
+.reference-sponsor {
+  border: 1px solid var(--line, #d6d9ce);
+  border-left: 3px solid #566b5c;
+  padding: 24px;
+  margin: 28px 0;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+.reference-sponsor h3 {
+  margin: 4px 0 10px;
+}
+.reference-sponsor p:last-child {
+  margin-bottom: 0;
+}
+.reference-sponsor .eyebrow {
+  font-size: 0.8rem;
+}
+.reference-sponsor-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  flex-shrink: 0;
+  max-width: 40%;
+}
+.sponsor-metrics {
+  display: flex;
+  gap: 26px;
+  flex-wrap: wrap;
+}
+.sponsor-metrics strong {
+  font-size: 1.5rem;
+  display: block;
+}
+.sponsor-metrics span {
+  display: block;
+}
+.sponsor-public-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.sponsor-public-list .sponsor-panel {
+  margin: 0;
+}
+.sponsor-notice {
+  padding: 14px;
+  background: #e7ecdf;
+  margin: 20px 0;
+}
+.sponsor-print-title {
+  display: none;
+}
+@media (max-width: 700px) {
+  .sponsor-benefits,
+  .sponsor-intro-grid,
+  .sponsor-public-list,
+  .sponsor-form {
+    grid-template-columns: 1fr;
+  }
+  .sponsor-form .span-all {
+    grid-column: auto;
+  }
+  .sponsor-panel {
+    padding: 18px;
+  }
+  .reference-sponsor {
+    display: block;
+    padding: 18px;
+  }
+  .reference-sponsor-actions {
+    margin-top: 20px;
+    max-width: 100%;
+  }
+  .sponsor-panel dl {
+    display: block;
+  }
+  .sponsor-panel dd {
+    margin: 0 0 14px;
+  }
+  .sponsor-panel dt {
+    font-weight: 600;
+  }
+  .sponsor-benefits {
+    gap: 12px;
+  }
+  .sponsor-filters > * {
+    max-width: 100%;
+  }
+}
+@media print {
+  .sponsor-dashboard-nav,
+  .sponsor-filters,
+  .sponsor-form,
+  .sponsor-panel button,
+  .sponsor-no-print {
+    display: none !important;
+  }
+  .sponsor-print-title {
+    display: block;
+  }
+  .sponsor-panel {
+    break-inside: avoid;
+  }
+  .sponsor-table-wrap {
+    overflow: visible;
+  }
+}

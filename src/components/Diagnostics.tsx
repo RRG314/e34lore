@@ -54,7 +54,7 @@ function ExistingDiagnosticPage({
         description="Select a symptom, record test observations and attach the results to a technical discussion."
       />
       <div className="diagnostic-layout">
-        <aside className="filter-sidebar">
+        <aside data-guide="diagnostic-symptoms" className="filter-sidebar">
           <span className="eyebrow">CHOOSE A SYMPTOM</span>
           {quickSymptoms.map((s) => (
             <button
@@ -83,7 +83,7 @@ function ExistingDiagnosticPage({
             {series === "e30" ? "Record the symptoms and check the manual for your configuration." : "Cooling is a sourced triage flow. Other branches help record observations for further assessment."}
           </p>
         </aside>
-        <section className="diagnostic-main">
+        <section data-guide="diagnostic-answers" className="diagnostic-main">
           <div className="diagnostic-heading">
             <Tag>
               {vehicle.model

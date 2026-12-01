@@ -1,4 +1,5 @@
 "use client";
+import { featureActivity } from "../lib/feature-activity";
 import { db } from "../lib/supabase";
 import backend, { demoBackend } from "../lib/backend";
 import resources from "./resources.json";
@@ -85,6 +86,7 @@ export function resourceTarget(href: string) {
   }
 }
 type EventName =
+  | "guidance_first_action" | "guidance_start" | "guidance_action" | "guidance_review" | "guidance_skip" | "guidance_close" | "guidance_end" | "guidance_finish"
   | "build_open"
   | "build_create"
   | "build_save"
@@ -204,9 +206,10 @@ function browserExpiry() {
     return Date.now();
   }
 }
-export function track(name: EventName, resource?: string, fields: Fields = {}) {
+export function track(name: EventName, resource?: string, fields: Fields = {}, series?: string) {
+  featureActivity(name, resource, fields.value);
   if (demoBackend) return;
-  countPublicActivity(name);
+  countPublicActivity(name, series);
   if (
     !active ||
     !active.consent[categoryFor(name) as "traffic" | "search" | "performance"]
@@ -244,7 +247,7 @@ export function track(name: EventName, resource?: string, fields: Fields = {}) {
   if (
     fields.target &&
     !registry.has(fields.target) &&
-    !/^part:[a-z0-9-]{1,100}$/i.test(fields.target)
+    !/^part:[a-z0-9-]{1,100}$/i.test(fields.target) && !(name.startsWith("guidance_") && /^guide:(?:workshop|catalog|repair|scanner|build|maintenance|diagnostics|community|first-drive|drive-explore)$/.test(fields.target))
   )
     return;
   const e: AnalyticsEvent = {

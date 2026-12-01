@@ -187,12 +187,15 @@ export function OwnerDashboard() {
         title="Site management."
         description="Reports, member activity, contributions and website operations. Protected actions require your assigned permission and authenticator."
       >
+        {state&&<DocumentLink className="button outline" href="/manage/maintenance">Maintenance schedules & reminders</DocumentLink>}
         {state&&<DocumentLink className="button outline" href="/manage/support">Support inbox <ArrowUpRight size={15}/></DocumentLink>}
         {state&&<DocumentLink className="button outline" href="/manage/specialists">Directory review desk <ArrowUpRight size={15}/></DocumentLink>}
         {state&&analyticsAccess?.scope===scope&&analyticsAccess.allowed&&<DocumentLink className="button outline" href="/manage/analytics">Analytics & reports <BarChart3 size={15}/></DocumentLink>}
         <DocumentLink className="button outline" href="/manage/scanner">Scanner corrections</DocumentLink>
         {state&&analyticsAccess?.scope===scope&&analyticsAccess.allowed&&<DocumentLink className="button outline" href="/manage/security">Security status <Shield size={15}/></DocumentLink>}
         <DocumentLink className="button outline" href="/manage/partners">Affiliate & advertising <ArrowUpRight size={15}/></DocumentLink>
+        <DocumentLink className="button outline" href="/manage/sponsors">Sponsorships</DocumentLink>
+        {state&&<DocumentLink className="button outline" href="/manage/driving">Driving rewards</DocumentLink>}
         {state&&<DocumentLink className="button outline" href="/manage/models">Model sources <ArrowUpRight size={15}/></DocumentLink>}
         <button
           className="button outline"

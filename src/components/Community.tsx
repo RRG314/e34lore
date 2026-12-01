@@ -132,7 +132,7 @@ export function CommunityPage({boardQuery}:{boardQuery?:Record<string,string|und
         description="Ask a repair question, compare parts or share what worked on your car."
         share={false}
       >
-        <DocumentLink href={composeHref} className="button primary">
+        <DocumentLink data-guide="community-compose" href={composeHref} className="button primary">
           Start a discussion
           <ArrowUpRight size={17} />
         </DocumentLink>
@@ -175,7 +175,7 @@ export function CommunityPage({boardQuery}:{boardQuery?:Record<string,string|und
                 value={q}
                 maxLength={160}
                 onChange={(e) => setQ(e.target.value)}
-                aria-label="Search discussions"
+                data-guide="community-search" aria-label="Search discussions"
                 placeholder="Search discussions"
               />
             </span>
@@ -715,6 +715,7 @@ function QuestionForm({boardSelection}:{boardSelection:CommunityBoardSelection})
           <label>
             {repairContext?.intent === 'repair-writeup' ? 'Your walkthrough' : repairContext ? 'Your comment or question' : 'Your post'}
             <textarea
+              data-guide="community-compose"
               required
               disabled={!linkReady || busy}
               minLength={user?.is_anonymous ? 40 : 20}

@@ -1,4 +1,5 @@
 "use client";
+import {SponsorPlacements} from '../sponsorship/Placements';
 import { useState } from 'react';
 import { ArrowLeft, ArrowUpRight, BookOpen, Box, Camera, Search } from 'lucide-react';
 import { DocumentLink } from '../components/DocumentLink';
@@ -65,7 +66,7 @@ export function RepairLibrary({ initialQuery = '', initialSystem = '', track }: 
       <DocumentLink href="/manual">Full manual index ↗</DocumentLink>
     </nav>
     <section id="repair-jobs" aria-label="Find a repair">
-      <form className="filter-bar repair-job-filters" onSubmit={event => { event.preventDefault(); setPage(1); }}>
+      <form method="get" className="filter-bar repair-job-filters" onSubmit={event => { event.preventDefault(); setPage(1); }}>
         <div className="input-icon"><Search size={17}/><input aria-label="Search repair jobs" placeholder="Water pump, brake pads, window regulator…" value={query} onChange={event => { setQuery(event.target.value); setPage(1); }}/></div>
         <select aria-label="Filter repairs by system" value={system} onChange={event => { setSystem(event.target.value); setPage(1); }}><option value="">All systems</option>{systems.map(s => <option value={s.id} key={s.id}>{s.name}</option>)}</select>
         <select aria-label="Filter repairs by engine" value={engine} onChange={event => { setEngine(event.target.value); setPage(1); }}><option value="">All engines</option>{[...new Set(seriesDefinitions[series].models.flatMap(model => [...model.engines]))].sort().map(code => <option key={code}>{code}</option>)}</select>
@@ -151,6 +152,7 @@ export function RepairJobPage({ id, component={}, initialScan }: { id: string; c
       {!guide && !specs.length && !guided.length && <p className="small muted">Tools, job time and process pictures are supplied by the full sources above where available. They have not been independently indexed for this manual topic.</p>}
     </section>
     {guide && <GuideSupport guide={guide} series={series} specsShown={!!specs.length}/>}
+    <SponsorPlacements context={{kind:'repairs',series,repair_id:topic.id,systems:topic.systems}}/>
     <RepairCommunity topic={topic}/>
     {related.length > 0 && <section className="repair-related"><h2>Related jobs in this chapter</h2><div className="related-links">{related.map(t => <DocumentLink key={t.id} href={'/repairs/' + t.id}>{t.title}<ArrowUpRight size={15}/></DocumentLink>)}</div></section>}
   </div>;

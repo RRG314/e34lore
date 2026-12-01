@@ -33,7 +33,7 @@ export function GuidedRepairs({ choices, loading, onStart, workLog }: {
     if (group) group.push(job);
     else groups.set(area, [job]);
   }
-  return <section className="workshop-guided" aria-labelledby="guided-repairs">
+  return <section data-guide="repair-jobs" className="workshop-guided" aria-labelledby="guided-repairs">
     <div className="workshop-guided-heading">
       <h2 id="guided-repairs">Guided repairs</h2>
       <nav aria-label="Repair references">

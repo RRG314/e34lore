@@ -1,0 +1,201 @@
+import type { OwnedVehicle } from "../domain/owner-records";
+export type Json = Record<string, unknown>;
+export type Schedule = {
+  kind: string;
+  recurring?: boolean;
+  months?: number | null;
+  distance_km?: number | null;
+  hours?: number | null;
+  due_on?: string | null;
+  baseline_on?: string | null;
+  baseline_km?: number | null;
+  baseline_hours?: number | null;
+  season_month?: number | null;
+  season_day?: number | null;
+  lead_days?: number;
+  lead_km?: number;
+  lead_hours?: number;
+};
+export type Task = {
+  id: string;
+  vehicle_id: string;
+  title: string;
+  definition_id?: string;
+  definition_version?: number;
+  revision: number;
+  schedule: Schedule;
+  source: { kind: string; label?: string; href?: string; scope?: string };
+  plan: {
+    notes?: string;
+    scheduled_on?: string;
+    provider?: string;
+    parts?: {
+      name: string;
+      number?: string;
+      brand?: string;
+      purchased: boolean;
+      estimate?: number;
+    }[];
+    tools?: string[];
+    inspection_id?: string;
+  };
+  enabled: boolean;
+  paused: boolean;
+  condition_state?: string | null;
+  condition_revision?: number;
+  snoozed_until?: string | null;
+  dismissed_cycle?: string | null;
+  preferences: { in_app?: boolean; email?: boolean; push?: boolean };
+  created_at: string;
+};
+export type Car = OwnedVehicle & {
+  maintenance_settings: {
+    state?: string;
+    usage?: string;
+    operating_hours?: number;
+    production_on?: string;
+    acquired_on?: string;
+    email?: boolean;
+    push?: boolean;
+    in_app?: boolean;
+  };
+  maintenance_revision: number;
+};
+export type Reading = {
+  id: string;
+  vehicle_id: string;
+  value: number;
+  unit: "mi" | "km";
+  observed_on: string | null;
+  distance_km: number | null;
+  kind: string;
+  reason: string;
+  superseded_by?: string;
+  created_at: string;
+  confirmed: boolean;
+};
+export type Service = {
+  id: string;
+  vehicle_id: string;
+  title: string;
+  performed_on: string;
+  mileage: number | null;
+  mileage_unit: "mi" | "km";
+  distance_km: number | null;
+  notes: string;
+  revision: number;
+  voided_at?: string;
+  created_at: string;
+  updated_at: string;
+  tasks: {
+    task_id: string;
+    state: "complete" | "partial";
+    cycle_due_on?: string;
+  }[];
+  details: {
+    tasks: Service["tasks"];
+    currency: string;
+    kind?: string;
+    parts_cost?: number;
+    labor_cost?: number;
+    other_cost?: number;
+    provider?: string;
+    diy?: boolean;
+    parts?: string;
+    warranty?: string;
+    warranty_until?: string;
+    guide?: string;
+    journal?: string;
+    project?: string;
+    operating_hours?: number;
+    legacy_unit_assumed?: boolean;
+  };
+};
+export type Expense = {
+  id: string;
+  vehicle_id: string;
+  title: string;
+  spent_on: string;
+  category: string;
+  amount: number;
+  currency: string;
+  notes: string;
+  revision: number;
+  voided_at?: string;
+};
+export type Inspection = {
+  id: string;
+  vehicle_id: string;
+  performed_on: string;
+  title: string;
+  checklist_id: string;
+  items: {
+    label: string;
+    condition: string;
+    notes: string;
+    follow_up: boolean;
+  }[];
+};
+export type Document = {
+  id: string;
+  vehicle_id: string;
+  service_id?: string;
+  inspection_id?: string;
+  name: string;
+  mime: string;
+  bytes: number;
+};
+export type Preferences = {
+  in_app: boolean;
+  email: boolean;
+  push: boolean;
+  time_zone: string;
+  frequency: string;
+  quiet_start: number;
+  quiet_end: number;
+  weekday: number;
+  mileage_days: number;
+};
+export type MaintenanceData = {
+  vehicles: Car[];
+  tasks: Task[];
+  services: Service[];
+  readings: Reading[];
+  expenses: Expense[];
+  inspections: Inspection[];
+  documents: Document[];
+  preferences: Preferences;
+  devices: { id: string; label: string; enabled: boolean }[];
+  deliveries: {
+    id: string;
+    channel: string;
+    status: string;
+    created_at: string;
+    error?: string;
+    items: Json[];
+  }[];
+  audit: {
+    id: number;
+    vehicle_id: string;
+    kind: string;
+    target_id: string;
+    previous: Json;
+    created_at: string;
+  }[];
+  definitions: { id: string; version: number; content: Json }[];
+};
+export type Evaluation = {
+  id: string;
+  title: string;
+  status: string;
+  due_on: string | null;
+  due_km: number | null;
+  due_hours: number | null;
+  last_service: Service | null;
+  remaining_days: number | null;
+  remaining_km: number | null;
+  reasons: string[];
+  paused: boolean;
+  snoozed: boolean;
+  cycle: string;
+};

@@ -1,0 +1,259 @@
+.guidance-access {
+  min-width: 44px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+.guidance-access span {
+  font-size: 14px;
+}
+.guidance-choices,
+.guidance-task-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.guidance-choices button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 6px;
+  padding: 14px;
+  border: 1px solid var(--line, #cbd1c4);
+  background: var(--paper, #fffef8);
+  min-height: 76px;
+  font: inherit;
+  color: inherit;
+}
+.guidance-choices button strong {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.guidance-choices button span {
+  font-size: 14px;
+  line-height: 1.45;
+}
+.guidance-preference {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 20px;
+}
+.guidance-preference input {
+  width: 22px;
+  height: 22px;
+}
+[data-guide-highlight="true"] {
+  outline: 3px solid #c74624 !important;
+  outline-offset: 4px;
+  scroll-margin: 180px 20px;
+}
+.guidance-card {
+  position: fixed;
+  z-index: 37;
+  right: max(12px, env(safe-area-inset-right));
+  bottom: max(12px, env(safe-area-inset-bottom));
+  width: min(340px, calc(100vw - 24px));
+  max-height: calc(100dvh - 100px);
+  overflow: auto;
+  padding: 14px;
+  background: #fffef8;
+  color: #27362e;
+  border: 1px solid #8b9587;
+  box-shadow: 0 5px 24px #17251c29;
+  font: 15px/1.45 var(--font-sans, Arial, sans-serif);
+}
+.guidance-card.at-top {
+  top: 80px;
+  bottom: auto;
+}
+.guidance-card header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+}
+.guidance-card header button {
+  border: 0;
+  background: transparent;
+  min-height: 44px;
+  min-width: 44px;
+  color: inherit;
+  cursor: pointer;
+}
+.guidance-card-title {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  gap: 6px;
+  font: 600 14px/1.35 var(--font-sans, Arial, sans-serif);
+  flex: 1;
+}
+.guidance-card h2 {
+  font: 600 18px/1.3 var(--font-sans, Arial, sans-serif);
+  margin: 6px 0;
+}
+.guidance-card p {
+  margin: 8px 0;
+}
+.guidance-card-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+.guidance-card-actions button {
+  font: 600 14px/1.3 var(--font-sans, Arial, sans-serif);
+  padding: 10px;
+  min-height: 44px;
+  background: #fffef8;
+  border: 1px solid #aeb6a5;
+  color: #27362e;
+  cursor: pointer;
+}
+.guidance-card-actions button.primary {
+  background: #273c30;
+  color: #fff;
+}
+.guidance-card.for-driving {
+  top: 80px;
+  bottom: auto;
+  max-width: 310px;
+}
+.guidance-card.is-collapsed {
+  padding: 3px 8px;
+}
+.guidance-bindings {
+  font-size: 14px;
+  border-top: 1px solid #cbd1c4;
+  padding-top: 8px;
+}
+.guidance-home .guidance-task-grid article {
+  padding: 22px;
+  border: 1px solid var(--line, #cbd1c4);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.guidance-home .guidance-task-grid h2,
+.guidance-home .guidance-task-grid p {
+  margin: 0;
+}
+.guidance-home section {
+  margin-top: 36px;
+}
+.guidance-more {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 18px 0;
+}
+.guidance-more a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+.guidance-card button:focus-visible,
+.guidance-choices button:focus-visible {
+  outline: 3px solid #c74624;
+  outline-offset: 2px;
+}
+@media (max-width: 1350px) {
+  .guidance-access span {
+    display: none;
+  }
+}
+@media (max-width: 600px) {
+  .guidance-task-grid,
+  .guidance-more {
+    grid-template-columns: 1fr;
+  }
+  .guidance-choices {
+    grid-template-columns: 1fr;
+  }
+  .guidance-card {
+    font-size: 14px;
+  }
+  .guidance-card.for-driving {
+    top: 76px;
+    width: min(280px, calc(100vw - 24px));
+    max-height: calc(100dvh - 260px);
+  }
+  .guidance-card.for-driving h2 {
+    font-size: 17px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-guide-highlight] {
+    scroll-behavior: auto;
+  }
+}
+
+.build-preview .build-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(280px, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+.build-preview .build-top-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+.home-get-started {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 6px;
+}
+@media (max-width: 800px) {
+  .build-preview .build-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.guidance-other-tasks {
+  margin-top: 16px;
+}
+.guidance-other-tasks summary {
+  min-height: 44px;
+  cursor: pointer;
+}
+.guidance-other-tasks[open] summary {
+  margin-bottom: 10px;
+}
+.modal .guidance-preference {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
+  text-align: left;
+}
+.guidance-card.for-driving {
+  z-index: 39;
+  top: 115px;
+}
+.guidance-card.for-driving.with-driving-settings {
+  top: auto;
+  bottom: 12px;
+  max-height: 40dvh;
+}
+@media (max-height: 500px) and (min-width: 600px) {
+  .guidance-card.for-driving {
+    top: 54px;
+    left: 240px;
+    right: auto;
+    width: 280px;
+    max-height: calc(100dvh - 80px);
+  }
+}
+
+.header-actions .garage-link {
+  white-space: nowrap;
+}

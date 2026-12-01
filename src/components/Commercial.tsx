@@ -50,7 +50,7 @@ export function CommercialConsent() {
             window.dispatchEvent(new Event(consentEvent));
           }}
         />
-        Retailer link counts
+        Retailer and sponsor counts
       </label>
       <small>
         Optional. Counts contain a day and link or campaign only. No account
@@ -471,6 +471,7 @@ export function PartnershipPolicy() {
         description="A technical reference first. Commercial links stay separate from compatibility evidence."
       />
       <RetailerDirectory />
+      <section><h2>Business sponsorship</h2><p>Promote relevant parts and services beside matching BMW references.</p><DocumentLink series="e34" className="button outline" href="/sponsors">Sponsorship information</DocumentLink></section>
       <section>
         <h2>Retailer links</h2>
         <p>{affiliateDisclosure}</p>
@@ -492,8 +493,10 @@ export function PartnershipPolicy() {
         <p>
           Enabled sponsor placements are marked Advertisement and name the
           advertiser. At most two placements appear on eligible public pages.
-          Display ads are excluded from walkthroughs, diagnostic flows, the 3D
-          workshop, private garages, account settings and management pages.
+          General display ads are excluded from walkthroughs, diagnostic flows, the 3D
+          workshop, private garages, account settings and management pages. A relevant
+          sponsorship may appear after a public repair reference or beside a selected
+          catalog part, clearly separated from technical instructions.
         </p>
         <p>
           Site ownership verification with Google and Impact does not load their

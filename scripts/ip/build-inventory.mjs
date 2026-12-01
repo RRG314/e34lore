@@ -12,6 +12,11 @@ const json = async p => JSON.parse(await fs.readFile(p, 'utf8'));
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const registry = await json('data/ip/rights-families.json');
 const overrides = new Map();
+for (const p of await json('data/driving/props.json')) overrides.set('public'+p.file, {
+  family:'model-derivative',creator:p.creator,source:p.source,license:p.license,licenseUrl:p.licenseUrl,
+  sourceRecord:'data/driving/props.json',attribution:`${p.title} by ${p.creator}; ${p.source}; ${p.licenseUrl}`,
+  changes:p.changes,permittedUses:'Share and adapt with attribution under CC BY 4.0.',ownership:'Third-party model; creator retains rights.',review:'Source page and download license checked 2026-11-30.'
+});
 function photo(file, p) {
   overrides.set(file, { family: 'licensed-photo', creator: p.creator, source: p.filePageUrl ?? p.source,
     license: p.license, licenseUrl: p.licenseUrl, attribution: p.attribution ?? `${p.creator}; ${p.filePageUrl ?? p.source}; ${p.license}`,

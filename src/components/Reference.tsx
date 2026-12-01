@@ -1,4 +1,5 @@
 "use client";
+import {SponsorPlacements} from '../sponsorship/Placements';
 import { useKeyedResource } from "../hooks/use-keyed-resource";
 import { DocumentLink } from "./DocumentLink";
 import { ServiceOverview } from "../servicing/ServiceOverview";
@@ -659,6 +660,7 @@ export function GuidePage({
           )}
           <Correction type="guide" id={slug} />
           <GuideRetailerReferences guideId={slug}/>
+          <SponsorPlacements context={{kind:'repairs',series,repair_id:topic?.id||slug,systems:[g.system]}}/>
           <RelatedJournalEntries kind="guide" id={slug} />
           {topic && <RepairCommunity topic={topic}/>}
           <div className="related-links">

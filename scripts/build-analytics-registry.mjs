@@ -49,6 +49,7 @@ for (const [path, title] of [
   ["/electrical", "Wiring & electrical"],
   ["/quick-reference", "Quick reference"],
   ["/roadmap", "Roadmap"],
+  ["/help", "Help & guided tasks"],
   ["/shop", "Merchandise"],
   ["/marketplace", "Exchange"],
 ])
@@ -72,6 +73,8 @@ for (const [section, title] of [
     add(path, path, chassis.toUpperCase() + ' ' + title, 'page');
   }
 }
+for (const id of ['workshop','catalog','repair','scanner','build','maintenance','diagnostics','community','first-drive','drive-explore'])
+  add('guide:' + id, '/help', id, 'guidance');
 for (const x of manualGuides)
   add("/guides/" + x.slug, "/guides/" + x.slug, x.title, "guide");
 for (const x of manualChapters)

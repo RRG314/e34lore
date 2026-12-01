@@ -1,12 +1,15 @@
 import { DocumentLink } from './DocumentLink';
 import { PageIntro } from './common';
-import { roadmap } from '../data/roadmap';
+import { roadmap, roadmapStages } from '../data/roadmap';
 
 export function Roadmap() {
   return <div className="page roadmap-page platform-roadmap">
-    <PageIntro eyebrow="E34 LORE / ROADMAP" title="A reference for every BMW." description="It started with a favourite, the E34. The goal is a complete interactive vehicle reference for BMWs: how they fit together, which parts they use and how to work on them."/>
-    <aside className="roadmap-today"><div><span className="eyebrow">AVAILABLE TODAY</span><p>E30, E34 and E36 models, parts catalogs, service references and one My Garage.</p></div><DocumentLink series="e34" href="/vehicles" className="text-link">Browse the current vehicles</DocumentLink></aside>
-    <nav className="roadmap-sequence" aria-label="Roadmap stages">{roadmap.map(stage => <a key={stage.id} href={'#' + stage.id}><span>{stage.phase}</span><strong>{stage.title}</strong></a>)}</nav>
+    <PageIntro eyebrow="E34 LORE / ROADMAP" title="A reference for every BMW." description="The priority is refining the E30, E34 and E36 already here: more accurate parts and models, reliable everyday tools and simpler navigation. Broader coverage and more driving features follow as that work progresses."/>
+    <aside className="roadmap-today"><div><span className="eyebrow">AVAILABLE TODAY</span><p>Selectable E30, E34 and E36 reference cars, parts catalogs, service literature and one My Garage.</p></div><DocumentLink series="e34" href="/vehicles" className="text-link">Browse the current vehicles</DocumentLink></aside>
+    <nav className="roadmap-sequence" aria-label="Roadmap stages">{roadmapStages.map(stage => {
+      const first = roadmap.find(item => item.phase === stage.phase);
+      return first && <a key={stage.phase} href={'#' + first.id}><span>{stage.phase}</span><strong>{stage.title}</strong></a>;
+    })}</nav>
     <ol className="roadmap-milestones">{roadmap.map(stage => <li key={stage.id} id={stage.id} className={stage.phase === 'Current focus' ? 'roadmap-milestone current' : 'roadmap-milestone'}>
       <div className="roadmap-phase"><span>{stage.phase}</span></div>
       <section aria-labelledby={'roadmap-' + stage.id}>

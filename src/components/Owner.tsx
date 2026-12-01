@@ -1,9 +1,10 @@
 "use client";
+import { DrivingSettingsLink } from "../driving/DrivingAccess";
 import { demoAssets, demoBackend } from "../lib/backend";
 import { displayModel, modelKey, seriesDefinitions, seriesForModel, seriesHref, seriesIds, type Series } from "../series/registry";
 import type { OwnedVehicle, ServiceRecord, Bookmark as SavedBookmark, MemberNotification, VehicleModification, InstalledPart } from "../domain/owner-records";
 import { BuildsPanel } from "../build-studio/BuildsPanel";
-import { DocumentLink } from "./DocumentLink";
+import { DocumentLink, navigateDocument } from "./DocumentLink";
 import { useEffect, useState } from "react";
 import { ArrowUpRight, ArrowRight, Plus, Car, Download, Trash2, Bell, Check } from "lucide-react";
 import { safeReturnPath } from "../domain/navigation";
@@ -40,12 +41,13 @@ function localDate() {
     String(d.getDate()).padStart(2, "0")
   );
 }
-export function AccountPage() {
+export function AccountPage({initialMethod}:{initialMethod?:string}) {
   const { user, authReady, authError, toast } = useApp();
-  const [mode, setMode] = useState("login"),
+  const [mode, setMode] = useState(initialMethod === "email" ? "link" : "login"),
     [busy, setBusy] = useState(false),
     [message, setMessage] = useState(""),
-    [recover, setRecover] = useState(false);
+    [recover, setRecover] = useState(false),
+    [securityOpen, setSecurityOpen] = useState(false);
   // Hydrate the recovery fragment and subscribe to the external Auth recovery event.
   useEffect(() => {
     const {
@@ -53,8 +55,9 @@ export function AccountPage() {
     } = db.auth.onAuthStateChange((e) => {
       if (e === "PASSWORD_RECOVERY") setRecover(true);
     });
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- Restore the external recovery URL fragment after hydration.
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- Restore initial account URL state after browser hydration.
     if (location.hash.includes("type=recovery")) setRecover(true);
+    if (["#account-security", "#account-sign-in"].includes(location.hash)) setSecurityOpen(true);
     return () => subscription.unsubscribe();
   }, []);
   // Read account notices and the saved return URL only after browser hydration.
@@ -99,6 +102,7 @@ export function AccountPage() {
           eyebrow="YOUR ACCOUNT"
           title={recover ? "Set a new password." : "Account settings."}
           description={user.email || "Signed in"}
+          share={false}
         />
         {recover ? (
           <form
@@ -131,28 +135,47 @@ export function AccountPage() {
           </form>
         ) : (
           <>
-            <div className="account-primary-actions"><DocumentLink className="button primary" href="/garage">My Garage <ArrowUpRight size={16}/></DocumentLink><SignOutButton /></div>
-            <MemberIdentity />
-            <details className="account-security-options" open={typeof location!=="undefined"&&location.hash==="#account-security"}><summary>Sign-in & security</summary><AccountSecurity /></details>
-            <div className="account-links">
-              <DocumentLink href="/community/settings">
-                Community preferences & appeals <ArrowUpRight size={18} />
-              </DocumentLink>
-              <DocumentLink href="/garage">
-                Open My Garage
-                <ArrowUpRight size={18} />
-              </DocumentLink>
-              <DocumentLink href="/workshop">
-                Open virtual workshop
-                <ArrowUpRight size={18} />
-              </DocumentLink>
-              <DocumentLink href="/admin">
-                My corrections & review desk
-                <ArrowUpRight size={18} />
-              </DocumentLink>
-              <DocumentLink href="/support?category=account">Get account help <ArrowUpRight size={18}/></DocumentLink>
-              <DeleteAccount />
-            </div>
+            <nav className="account-settings-grid" aria-label="Account settings">
+              <DocumentLink href="/garage/maintenance?tab=settings"><strong>Notifications <Bell size={17}/></strong><span>Email, push and maintenance reminders</span></DocumentLink>
+              <DocumentLink href="#account-profile"><strong>Profile &amp; sharing <ArrowRight size={17}/></strong><span>Username, profile picture and photo visibility</span></DocumentLink>
+              <DocumentLink href="#account-sign-in" onClick={()=>setSecurityOpen(true)}><strong>Sign-in &amp; security <ArrowRight size={17}/></strong><span>Password and two-step verification</span></DocumentLink>
+              <DocumentLink href="/garage"><strong>My Garage <ArrowRight size={17}/></strong><span>Cars, photos and service records</span></DocumentLink>
+              <DocumentLink href="#account-driving"><strong>Driving controls <ArrowRight size={17}/></strong><span>Keyboard, touch, tilt and car settings</span></DocumentLink>
+              <DocumentLink href="#account-data"><strong>Your data &amp; help <ArrowRight size={17}/></strong><span>Downloads, privacy and account support</span></DocumentLink>
+            </nav>
+            <section className="account-settings-section" id="account-profile">
+              <h2>Profile &amp; sharing</h2>
+              <MemberIdentity />
+              <GarageProfileSettings revision={0}/>
+              <DocumentLink className="text-link" href="/community/settings">Community preferences &amp; blocked members <ArrowUpRight size={16}/></DocumentLink>
+            </section>
+            <details id="account-sign-in" className="account-security-options account-settings-section" open={securityOpen} onToggle={event=>setSecurityOpen(event.currentTarget.open)}>
+              <summary>Sign-in &amp; security</summary>
+              <section className="account-password"><h2>Password</h2><p>Email yourself a link to set or change your password.</p>
+                <button className="button outline" disabled={busy || !user.email} onClick={async()=>{
+                  if(!user.email)return;
+                  setBusy(true);
+                  try {
+                    const {error}=await withTimeout(db.auth.resetPasswordForEmail(user.email,{redirectTo:accountRedirect()}),15000,"The email request could not be confirmed. Check your inbox before trying again.");
+                    if(error)throw error;
+                    toast("Password email sent. Check your inbox or Spam.");
+                  } catch(error) {toast((error as Error).message);} finally {setBusy(false);}
+                }}>Send password link</button>
+              </section>
+              <AccountSecurity />
+            </details>
+            <section className="account-settings-section" id="account-driving"><h2>Miniature car</h2><DrivingSettingsLink /></section>
+            <section className="account-settings-section" id="account-data">
+              <h2>Your data &amp; account help</h2><DocumentLink href="/help">Help and guided tasks</DocumentLink>
+              <div className="account-links">
+                <DocumentLink href="/garage#garage-export">Download your account data <Download size={17}/></DocumentLink>
+                <DocumentLink href="/admin">Your contributions &amp; corrections <ArrowUpRight size={17}/></DocumentLink>
+                <DocumentLink href="/privacy">Privacy policy &amp; choices <ArrowUpRight size={17}/></DocumentLink>
+                <DocumentLink href="/support?category=account">Get account help <ArrowUpRight size={17}/></DocumentLink>
+                <SignOutButton />
+                <DeleteAccount />
+              </div>
+            </section>
           </>
         )}
       </div>
@@ -181,13 +204,6 @@ export function AccountPage() {
         </span>
       </div>
       <div className="auth-panel">
-        <GuestSubmissions />
-        <p className="small muted">
-          Member access ·{" "}
-          <DocumentLink href="/community/policies">Community guidelines</DocumentLink>
-        </p>
-        <p className="small muted">By creating or using an account, you agree to the <DocumentLink href="/terms">Terms of use</DocumentLink>. See <DocumentLink href="/privacy">Privacy</DocumentLink> for account data and publication choices.</p>
-        <Tag>E34 LORE</Tag>
         <h2>
           {mode === "signup"
             ? "Create an account."
@@ -206,11 +222,10 @@ export function AccountPage() {
                 ? "Get a one-time link. No password needed."
                 : "Sign in to your account."}
         </p>
-        <DocumentLink href="/community" className="button outline full">
-          Browse without signing in
-        </DocumentLink>
-        <GuestAccess />
-        {mode !== "reset" && <SocialSignIn onError={setMessage} />}
+        {(mode === "login" || mode === "link") && <div className="auth-methods" role="group" aria-label="Sign-in method">
+          <button type="button" aria-pressed={mode === "link"} onClick={()=>{setMode("link");setMessage("");}}>Email me a sign-in link</button>
+          <button type="button" aria-pressed={mode === "login"} onClick={()=>{setMode("login");setMessage("");}}>Use a password</button>
+        </div>}
         <form
           onSubmit={async (e) => {
             e.preventDefault();
@@ -308,6 +323,7 @@ export function AccountPage() {
               {message || authError}
             </div>
           )}
+          <p className="small muted">By creating or using an account, you agree to the <DocumentLink href="/terms">Terms of use</DocumentLink>. See <DocumentLink href="/privacy">Privacy</DocumentLink> for account data and publication choices.</p>
           <button className="button primary full" disabled={busy}>
             {busy
               ? "Working…"
@@ -321,17 +337,10 @@ export function AccountPage() {
             <ArrowRight size={17} />
           </button>
         </form>
+        {mode !== "reset" && <SocialSignIn onError={setMessage} />}
         <div className="auth-switch">
           {mode === "login" ? (
             <>
-              <button
-                onClick={() => {
-                  setMode("link");
-                  setMessage("");
-                }}
-              >
-                Email me a sign-in link
-              </button>
               <button
                 onClick={() => {
                   setMode("signup");
@@ -360,6 +369,9 @@ export function AccountPage() {
             </button>
           )}
         </div>
+        <DocumentLink href="/community" className="button outline full">Browse without signing in</DocumentLink>
+        <GuestAccess />
+        <GuestSubmissions />
         <p className="small muted">
           <DocumentLink href="/support?category=account">Trouble signing in? Contact support</DocumentLink>
           <br/><DocumentLink href="/privacy">How your information is handled</DocumentLink>.
@@ -449,7 +461,7 @@ function AccountGarage() {
         db.from("owned_vehicles").select("*").eq("user_id",user!.id).order("created_at").abortSignal(abort.signal),
         db
           .from("service_records")
-          .select("*")
+          .select("*").is("voided_at",null)
           .order("performed_on", { ascending: false }).abortSignal(abort.signal),
         db
           .from("bookmarks")
@@ -556,7 +568,7 @@ function AccountGarage() {
       return;
     const { error } = await db.from(table).delete().eq("id", id);
     if (error) toast(error.message);
-    else { refresh(); if (table === "owned_vehicles") owned.retry(); }
+    else { refresh(); if (table === "owned_vehicles") {owned.retry(); await db.functions.invoke("maintenance/cleanup",{body:{}});} }
   }
   return (
     <div className="page">
@@ -568,7 +580,9 @@ function AccountGarage() {
       >
         <div className="inline-tags">
           <DocumentLink className="button outline" href="/garage/vins">VIN registry</DocumentLink>
+          <DocumentLink className="button outline" href="/garage/maintenance?tab=settings"><Bell size={16}/>Notifications</DocumentLink>
           <button
+            id="garage-export"
             className="button outline"
             disabled={loading}
             onClick={async () => {
@@ -619,6 +633,11 @@ function AccountGarage() {
                 ],
               ];
               const exports = await Promise.allSettled([
+                (async()=>{const {data,error}=await db.rpc("guidance_account",{operation:"read",payload:{}});if(error)throw error;return ["guidedTaskPreferences",data] as const;})(),
+                (async()=>{const {data,error}=await db.rpc('driver_progression',{operation:'export',payload:{}});if(error)throw error;return ['driverProgress',data] as const;})(),
+                (async()=>{const {data,error}=await db.rpc('driving_account',{operation:'read',payload:{}});if(error)throw error;return ['miniatureSettings',data] as const;})(),
+                (async()=>{const {data,error}=await db.rpc('sponsor_account');if(error)throw error;return ['sponsorships',data] as const;})(),
+                (async()=>{const {data,error}=await db.rpc('maintenance_read');if(error)throw error;return ['maintenance',data] as const;})(),
                 (async () => {const {data,error}=await db.rpc('support_my_export');if(error)throw error;return ['supportConversations',data] as const;})(),
                 (async () => {const {data,error}=await db.rpc('my_garage_profile_photo');if(error)throw error;return ['garageProfilePicture',data] as const;})(),
                 (async () => {
@@ -713,6 +732,7 @@ function AccountGarage() {
           </button>
         </div>
       </PageIntro>
+      <p><DocumentLink href="/account?driving=1">Driver progress &amp; miniature setups</DocumentLink></p>
       <GarageProfileSettings vehicleId={active || undefined} revision={profileRevision} />
       {garageError&&<Notice tone="warning"><p role="alert">{garageError}</p><button className="button outline" onClick={refresh}>Retry loading garage</button></Notice>}
       {notifications.some((n) => !n.read_at) && (
@@ -889,6 +909,7 @@ function AccountGarage() {
           ) : tab === "journal" ? (
             v && (
               <>
+                <a className="button" href={"/garage/maintenance?vehicle="+v.id}>Maintenance & service history</a>
                 {previewFeatures.vehicleConfiguration && <a className="button outline" href={"/garage/configuration?vehicle="+v.id}>Vehicle evidence & installed configuration</a>}
                 {previewFeatures.scanner && <a className="button outline" href={seriesHref("/scanner?vehicle="+v.id, seriesForModel(v.model_id))}>Identify a component</a>}
                 <PrivateJournal
@@ -972,7 +993,7 @@ function AccountGarage() {
                     <button
                       className="button outline"
                       onClick={() =>
-                        setModal(tab === "service" ? "service" : "modification")
+                        tab === "service" ? navigateDocument("/garage/maintenance?vehicle="+v.id+"&action=service") : setModal("modification")
                       }
                     >
                       <Plus size={16} />
@@ -998,6 +1019,7 @@ function AccountGarage() {
                     </button>
                   </div>
                 </div>
+                <a className="button" href={"/garage/maintenance?vehicle="+v.id}>Maintenance & service history</a>
                 {previewFeatures.vehicleConfiguration && <a className="button outline" href={"/garage/configuration?vehicle="+v.id}>Vehicle evidence & installed configuration</a>}
                 {previewFeatures.scanner && <a className="button outline" href={seriesHref("/scanner?vehicle="+v.id, seriesForModel(v.model_id))}>Identify a component</a>}
                 {tab === "service" ? (
@@ -1014,11 +1036,11 @@ function AccountGarage() {
                               {r.mileage !== null
                                 ? Number(r.mileage).toLocaleString() +
                                   " " +
-                                  v.mileage_unit
+                                  (r.mileage_unit||v.mileage_unit)
                                 : ""}
                               {r.due_on ? " · Next due " + r.due_on : ""}
                               {r.due_mileage
-                                ? " / " + r.due_mileage + " " + v.mileage_unit
+                                ? " / " + r.due_mileage + " " + (r.mileage_unit||v.mileage_unit)
                                 : ""}
                             </small>
                             {r.due_on && r.due_on < localDate() && (
@@ -1027,10 +1049,10 @@ function AccountGarage() {
                           </div>
                           <button
                             className="icon-button"
-                            aria-label={"Delete " + r.title}
-                            onClick={() => remove("service_records", r.id)}
+                            aria-label={"Review " + r.title}
+                            onClick={() => navigateDocument("/garage/maintenance?vehicle="+v.id+"&tab=history")}
                           >
-                            <Trash2 size={15} />
+                            <ArrowUpRight size={15} />
                           </button>
                         </div>
                       ))}
@@ -1102,9 +1124,7 @@ function AccountGarage() {
           title={
             modal === "vehicle"
               ? (seriesEnabled ? "Add a car" : "Add an E34")
-              : modal === "service"
-                ? "Record maintenance"
-                : modal === "installed"
+              : modal === "installed"
                   ? "Record an installed part"
                   : "Document a modification"
           }
@@ -1143,18 +1163,6 @@ function AccountGarage() {
                     f.get("released_year")
                       ? Number(f.get("released_year"))
                       : null,
-                }).abortSignal(abort.signal);
-              } else if (modal === "service") {
-                result = await db.from("service_records").insert({
-                  vehicle_id: active,
-                  title: f.get("title"),
-                  performed_on: f.get("date"),
-                  mileage: f.get("mileage") ? Number(f.get("mileage")) : null,
-                  notes: f.get("notes") || "",
-                  due_on: f.get("due_on") || null,
-                  due_mileage: f.get("due_mileage")
-                    ? Number(f.get("due_mileage"))
-                    : null,
                 }).abortSignal(abort.signal);
               } else if (modal === "installed") {
                 result = await db.from("installed_parts").insert({
@@ -1315,37 +1323,6 @@ function AccountGarage() {
                       );
                     }}
                   />
-                )}
-                {modal === "service" && (
-                  <>
-                    <div className="form-grid">
-                      <label>
-                        Service date
-                        <input
-                          type="date"
-                          name="date"
-                          required
-                          defaultValue={localDate()}
-                        />
-                      </label>
-                      <label>
-                        Mileage ({v?.mileage_unit})
-                        <input name="mileage" type="number" min="0" />
-                      </label>
-                      <label>
-                        Next due date (optional)
-                        <input type="date" name="due_on" />
-                      </label>
-                      <label>
-                        Next due mileage (optional)
-                        <input name="due_mileage" type="number" min="0" />
-                      </label>
-                    </div>
-                    <p className="small muted">
-                      Reminders appear in your garage. No email or push
-                      notifications are scheduled.
-                    </p>
-                  </>
                 )}
                 <label>
                   Notes
