@@ -25,7 +25,7 @@ export function BearingInspection({initialScan,onLocate,showService=true}:{initi
   try{localStorage.setItem(key,JSON.stringify(next));setMessage('Inspection notes saved on this device.');setError('');}catch{setError('This browser could not save the inspection. Keep a copy before leaving.');}
  }
  const current=bearingInspection[step],href=(path:string)=>journeyHref(path,{vehicle:journey.activeId,scan:journey.scanId});
- return <section className="interactive-repair bearing-inspection" aria-label="Center support bearing inspection">
+ return <section className="interactive-repair bearing-inspection" aria-label="Center support bearing inspection" data-driving-dirty={error ? 'true' : 'false'}>
   <div className="repair-heading"><div><span className="eyebrow">DRIVELINE / IDENTIFICATION & SERVICE PREPARATION</span><h2>Center support bearing</h2></div><DocumentLink href={href('/scanner')}>Return to photo comparison ↗</DocumentLink></div>
   <JourneyBar journey={journey}/>
   <p>Check the part, compare its ordering identity and prepare the matching service procedure. These checks record observations; they do not mark a repair complete or confirm fitment.</p>

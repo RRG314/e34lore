@@ -8,6 +8,10 @@ The standalone demo includes an original model and sample coolant-pump drawing f
 
 The viewer supports rotation, zoom, pan, camera presets, component search, isolation, body visibility and an expanded view. Supported doors, hood, trunk, glove box, sunroof and fuel flap have opening controls. Selecting an opening panel also retains its part information.
 
+Choose **Orbit** to rotate around the current target, **Move** to drag the centre point sideways or vertically, or **Look** to turn from the current position. In Look mode, Forward, Back, Left, Right, Up and Down move the camera through the model. Tap for a small adjustment or hold to travel. **Fit view** brings the current assembly back into view.
+
+Scroll or pinch zooms toward the current centre point in every mode. Change that point with **Move** and a drag, right-drag on desktop, or select a component and choose **Focus**. Pinching keeps the centre point fixed. Forward and Back are separate travel controls. With the model focused, W/A/S/D or the arrow keys move, Q/E lower or raise the camera, and Shift increases travel speed. Movement works inside, outside and underneath the vehicle. The Workshop, guided repairs, Build Studio and homepage models use the same camera controls.
+
 Exploded views separate modeled assemblies and their components. Restoring the assembled view returns them to their installed positions. Wiring views provide harness isolation, sleeve separation and links to the matching electrical references.
 
 ## Repair

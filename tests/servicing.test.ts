@@ -10,8 +10,24 @@ import {catalogProcedures} from '../src/digital-twin/public/catalog';
 import {guidedRepairHref} from '../src/digital-twin/public/assembly-links';
 import {assemblyProcedures} from '../src/digital-twin/public/assembly-service';
 import {garageIdentificationHref,requestedJourney} from '../src/domain/repair-journey';
-import {seriesHref} from '../src/series/registry';
+import {seriesHref,switchSeriesHref,seriesHomeHref,seriesIds} from '../src/series/registry';
 const guide=manualGuides.find(g=>g.slug===repairPlan.guide)!;
+describe('changing vehicle references',()=>{
+ it.each(seriesIds)('starts %s with its own component selection while retaining stable technical URLs',series=>{
+   expect(switchSeriesHref('/e30/workshop','?node=e30assembly:engine&service=e30-water-pump&scan=private',series)).toBe(seriesHref('/workshop',series));
+   expect(switchSeriesHref('/parts/catalog','?part=bmw-11517527799&position=old-source',series)).toBe(seriesHref('/parts/catalog',series));
+   expect(switchSeriesHref('/e36/guides/e36-clutch','?reference=old-reference',series)).toBe(seriesHref('/repairs',series));
+   expect(switchSeriesHref('/e30','',series)).toBe(seriesHomeHref(series));
+ });
+ it('keeps a search phrase while discarding old source filters and scopes',()=>{
+   expect(switchSeriesHref('/search','?q=water%20pump&scope=all&vehicle=old-car','e36')).toBe('/e36/search?q=water%20pump');
+ });
+ it('keeps shared community and account destinations in one system',()=>{
+   expect(switchSeriesHref('/community','?category=repair','e30')).toBe('/community?category=repair&series=e30');
+   expect(switchSeriesHref('/account','','e36')).toBe('/account?series=e36');
+   expect(switchSeriesHref('/garage','?tab=scans&vehicle=old-car&scan=old-scan','e30')).toBe('/garage?tab=scans&series=e30');
+ });
+});
 describe('one existing component context',()=>{
  const context={partId:'bmw-11510007042',positionId:'source-position',catalogContextId:'source-context',nodeId:'m60b30:water-pump',referenceId:'e34-530i-touring-automatic',modelRevision:22};
  const journey={vehicle:'c3400000-0000-4000-9000-000000000001',scan:'c3400000-0000-4000-9000-000000000002'};

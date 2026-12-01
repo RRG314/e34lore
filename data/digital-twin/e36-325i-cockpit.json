@@ -1,0 +1,570 @@
+{
+  "schemaVersion": 1,
+  "reference": "e36-325i-coupe-manual",
+  "units": "mm",
+  "shapeBasis": "Photo- and catalog-matched cockpit parts fitted to the coupe reference. Unpublished contours, wall thicknesses and mounting coordinates are authoring dimensions, not factory manufacturing measurements.",
+  "sources": [
+    {
+      "title": "1995 325is interior photographs",
+      "url": "https://bringatrailer.com/listing/1995-bmw-325is-18/"
+    },
+    {
+      "title": "Dashboard mouldings",
+      "url": "https://www.bmwpartsdeal.com/parts-list/1995-bmw-325is-coupe_e36/vehicle_trim/trim_panel_dashboard.html"
+    },
+    {
+      "title": "Instrument cluster",
+      "url": "https://www.bmwpartsdeal.com/parts-list/1995-bmw-325is-coupe_e36/instruments_measuring_systems/instrument_cluster.html"
+    },
+    {
+      "title": "Fixed steering column",
+      "url": "https://www.bmwpartsdeal.com/parts-list/1995-bmw-325is-coupe_e36/steering_drive_shaft/fixed_steering_column_tube.html"
+    },
+    {
+      "title": "Four-spoke airbag wheel",
+      "url": "https://www.bmwpartsdeal.com/parts-list/1995-bmw-325is-coupe_e36/steering_drive_shaft/steering_wheel_airbag.html"
+    },
+    {
+      "title": "Pedal support and brake pedal",
+      "url": "https://www.bmwpartsdeal.com/parts-list/1995-bmw-325is-coupe_e36/brakes_pedals/pedals_supporting_bracket_brake_pedal.html"
+    },
+    {
+      "title": "Accelerator pedal and cable",
+      "url": "https://www.bmwpartsdeal.com/parts-list/1995-bmw-325is-coupe_e36/brakes_pedals/accelerator_pedal_bowden_cable.html"
+    },
+    {
+      "title": "Console and storage inserts",
+      "url": "https://www.bmwpartsdeal.com/parts-list/1995-bmw-325is-coupe_e36/vehicle_trim/centre_console.html"
+    }
+  ],
+  "dashboard": {
+    "thickness": 4,
+    "frontHalfWidth": 748,
+    "rearHalfWidth": 700,
+    "lowerY": 550,
+    "shoulderY": 715,
+    "frontX": 305,
+    "podFrontX": 242,
+    "podCenterZ": -385,
+    "podHalfWidth": 225,
+    "podHeight": 78,
+    "topY": 814,
+    "edgeDrop": 20,
+    "windshield": [
+      [
+        -748,
+        611.1209,
+        898.3587
+      ],
+      [
+        -701.25,
+        632.6805284644194,
+        899.1476198501872
+      ],
+      [
+        -654.5,
+        703.6177509477311,
+        902.0011425473865
+      ],
+      [
+        -607.75,
+        743.3974091901207,
+        904.060250459506
+      ],
+      [
+        -561,
+        772.9116858849276,
+        907.8313216011672
+      ],
+      [
+        -514.25,
+        796.9927315218382,
+        912.5084956232333
+      ],
+      [
+        -467.5,
+        818.7676962930274,
+        918.9207846425419
+      ],
+      [
+        -420.75,
+        832.1663205496964,
+        925.7399072273204
+      ],
+      [
+        -374,
+        839.3230000000001,
+        925.7399285714285
+      ],
+      [
+        -327.25,
+        846.4796794503036,
+        925.7399499155366
+      ],
+      [
+        -280.5,
+        853.6363589006072,
+        925.7399712596448
+      ],
+      [
+        -233.75,
+        860.7930383509108,
+        925.739992603753
+      ],
+      [
+        -187.00000000000006,
+        864.5777730163118,
+        925.7400281540872
+      ],
+      [
+        -140.25,
+        866.5744387614045,
+        925.740071237674
+      ],
+      [
+        -93.50000000000003,
+        868.5711045064971,
+        925.7401143212606
+      ],
+      [
+        -46.74999999999996,
+        870.5677702515898,
+        925.7401574048475
+      ],
+      [
+        0,
+        872.5191642475348,
+        925.7401997557829
+      ],
+      [
+        46.74999999999996,
+        870.5225200442355,
+        925.7401782139895
+      ],
+      [
+        93.50000000000003,
+        868.5258758409364,
+        925.7401566721961
+      ],
+      [
+        140.25,
+        866.529231637637,
+        925.7401351304027
+      ],
+      [
+        187.00000000000006,
+        864.5325874343379,
+        925.7401135886093
+      ],
+      [
+        233.75,
+        860.6307486165647,
+        925.7400842388822
+      ],
+      [
+        280.5,
+        853.4737424070861,
+        925.7400415487169
+      ],
+      [
+        327.25000000000006,
+        846.3167361976075,
+        925.7399988585516
+      ],
+      [
+        373.9999999999999,
+        839.1597299881289,
+        925.7399561683865
+      ],
+      [
+        420.74999999999994,
+        832.0027237786504,
+        925.7399134782212
+      ],
+      [
+        467.5,
+        818.3904961394219,
+        918.6864331568497
+      ],
+      [
+        514.2500000000001,
+        796.4452534287798,
+        912.4022110523435
+      ],
+      [
+        561,
+        772.3620118183476,
+        907.7245678825461
+      ],
+      [
+        607.75,
+        742.4870690551408,
+        904.0131469844916
+      ],
+      [
+        654.5000000000001,
+        702.7074779437104,
+        901.9541062033315
+      ],
+      [
+        701.2499999999999,
+        629.9080358614234,
+        899.046226264045
+      ],
+      [
+        748,
+        611.1211,
+        898.3588
+      ]
+    ]
+  },
+  "cluster": {
+    "origin": [
+      264,
+      786,
+      -385
+    ],
+    "tiltDegrees": -12,
+    "contour": [
+      [
+        -205,
+        -70
+      ],
+      [
+        -211,
+        -42
+      ],
+      [
+        -199,
+        16
+      ],
+      [
+        -167,
+        65
+      ],
+      [
+        -85,
+        85
+      ],
+      [
+        0,
+        89
+      ],
+      [
+        85,
+        85
+      ],
+      [
+        167,
+        65
+      ],
+      [
+        199,
+        16
+      ],
+      [
+        211,
+        -42
+      ],
+      [
+        205,
+        -70
+      ],
+      [
+        0,
+        -73
+      ]
+    ],
+    "caseDepth": 82,
+    "faceX": 12,
+    "lensX": 2,
+    "gauges": [
+      {
+        "id": "speed",
+        "y": 4,
+        "z": -70,
+        "radius": 51,
+        "max": 160,
+        "unit": "MPH"
+      },
+      {
+        "id": "tach",
+        "y": 4,
+        "z": 70,
+        "radius": 51,
+        "max": 7,
+        "unit": "1/MIN x1000"
+      },
+      {
+        "id": "fuel",
+        "y": -10,
+        "z": -160,
+        "radius": 27,
+        "max": 1,
+        "unit": "FUEL"
+      },
+      {
+        "id": "temperature",
+        "y": -10,
+        "z": 160,
+        "radius": 27,
+        "max": 1,
+        "unit": "TEMP"
+      }
+    ]
+  },
+  "column": {
+    "start": 61,
+    "end": 305,
+    "halfWidth": 55,
+    "halfHeight": 46,
+    "wall": 3,
+    "lockX": 208,
+    "lockRadius": 25,
+    "frame": "steering-axis"
+  },
+  "wheel": {
+    "outerRadius": 188,
+    "rimRadius": 17,
+    "rimDepth": 20,
+    "hubRadius": 40,
+    "hubLength": 52,
+    "airbagFront": -48,
+    "airbagRear": -5,
+    "emblemFace": -51
+  },
+  "pedals": {
+    "pivotX": 546,
+    "pivotY": 548,
+    "clutchZ": -521,
+    "brakeZ": -389,
+    "padOrigin": [
+      432,
+      386
+    ],
+    "padTiltDegrees": -20,
+    "padWidth": 56,
+    "padHeight": 64,
+    "acceleratorHinge": [
+      438,
+      -245
+    ],
+    "acceleratorLength": 154,
+    "acceleratorTiltDegrees": -35
+  },
+  "stack": {
+    "origin": [
+      232,
+      640,
+      28
+    ],
+    "yawDegrees": -6.302535746439056,
+    "rakeDegrees": -27.02158159117704,
+    "bottom": -130,
+    "top": 182,
+    "halfWidth": 158,
+    "depth": 78,
+    "openings": [
+      {
+        "y": 125,
+        "width": 242,
+        "height": 60
+      },
+      {
+        "y": 64,
+        "width": 198,
+        "height": 39
+      },
+      {
+        "y": -15,
+        "width": 216,
+        "height": 70
+      },
+      {
+        "y": -100,
+        "width": 196,
+        "height": 48
+      }
+    ]
+  },
+  "storage": {
+    "matrix": [
+      0.7834294110657782,
+      0.61542791731476,
+      0.08652650730698223,
+      0,
+      -0.6117083312677954,
+      0.7881931733969897,
+      -0.06756063105057566,
+      0,
+      -0.10977830083717481,
+      0,
+      0.9939560979566968,
+      0,
+      0.20914728827036808,
+      0.47809569532992,
+      0.024758115549301872,
+      1
+    ],
+    "faceWidth": 280,
+    "faceHeight": 116.97418315352449,
+    "openingWidth": 210,
+    "openingHeight": 60,
+    "depth": 53
+  },
+  "parts": [
+    {
+      "id": "dashboard",
+      "object": "DashboardShell",
+      "kind": "dashboard",
+      "runtimeIds": [
+        "e36cabin:dashboard"
+      ]
+    },
+    {
+      "id": "cluster-case",
+      "object": "InstrumentCase",
+      "kind": "cluster-case",
+      "runtimeIds": [
+        "e36cabin:instruments"
+      ]
+    },
+    {
+      "id": "cluster-face",
+      "object": "InstrumentFace",
+      "kind": "cluster-face",
+      "runtimeIds": [
+        "e36cabin:instruments:dial-face"
+      ]
+    },
+    {
+      "id": "cluster-lens",
+      "object": "InstrumentLens",
+      "kind": "cluster-lens",
+      "runtimeIds": [
+        "e36cabin:instruments:lens"
+      ]
+    },
+    {
+      "id": "driver-knee",
+      "object": "DriverKneePanel",
+      "kind": "knee",
+      "runtimeIds": [
+        "e36cabin:knee-panel"
+      ]
+    },
+    {
+      "id": "passenger-undertray",
+      "object": "PassengerClosingPanel",
+      "kind": "undertray",
+      "runtimeIds": [
+        "e36cabin:undertray-right"
+      ]
+    },
+    {
+      "id": "column-upper",
+      "object": "ColumnUpperCover",
+      "kind": "column-upper",
+      "runtimeIds": [
+        "e36cabin:column-trim-upper"
+      ]
+    },
+    {
+      "id": "column-lower",
+      "object": "ColumnLowerCover",
+      "kind": "column-lower",
+      "runtimeIds": [
+        "e36cabin:column-trim-lower"
+      ]
+    },
+    {
+      "id": "wheel-rim",
+      "object": "SteeringWheelRim",
+      "kind": "wheel-rim",
+      "runtimeIds": [
+        "e36cabin:steering-wheel"
+      ]
+    },
+    {
+      "id": "wheel-frame",
+      "object": "SteeringWheelSpokes",
+      "kind": "wheel-frame",
+      "runtimeIds": [
+        "e36cabin:steering-wheel:frame"
+      ]
+    },
+    {
+      "id": "airbag-pad",
+      "object": "DriverAirbagModule",
+      "kind": "airbag",
+      "runtimeIds": [
+        "e36cabin:steering-airbag"
+      ]
+    },
+    {
+      "id": "clutch-arm",
+      "object": "ClutchPedalArm",
+      "kind": "clutch-arm",
+      "runtimeIds": [
+        "e36cabin:pedal-clutch"
+      ]
+    },
+    {
+      "id": "brake-arm",
+      "object": "BrakePedalArm",
+      "kind": "brake-arm",
+      "runtimeIds": [
+        "e36cabin:pedal-brake"
+      ]
+    },
+    {
+      "id": "pedal-pad",
+      "object": "PedalRubberCover",
+      "kind": "pedal-pad",
+      "runtimeIds": [
+        "e36cabin:pedal-clutch:pad",
+        "e36cabin:pedal-brake:pad"
+      ]
+    },
+    {
+      "id": "accelerator-pad",
+      "object": "AcceleratorPedal",
+      "kind": "accelerator",
+      "runtimeIds": [
+        "e36cabin:pedal-accelerator"
+      ]
+    },
+    {
+      "id": "pedal-carrier",
+      "object": "PedalCarrier",
+      "kind": "pedal-carrier",
+      "runtimeIds": [
+        "e36cabin:pedal-carrier"
+      ]
+    },
+    {
+      "id": "stack-carrier",
+      "object": "CentreStackCarrier",
+      "kind": "stack",
+      "runtimeIds": [
+        "e36cabin:center-stack"
+      ]
+    },
+    {
+      "id": "storage-pocket",
+      "object": "ConsoleStoragePocket",
+      "kind": "bin",
+      "runtimeIds": [
+        "e36cabin:console:storage-pocket"
+      ]
+    },
+    {
+      "id": "passenger-fascia",
+      "object": "PassengerFascia",
+      "kind": "passenger-fascia",
+      "runtimeIds": [
+        "e36cabin:dashboard-vent-right"
+      ]
+    }
+  ]
+}

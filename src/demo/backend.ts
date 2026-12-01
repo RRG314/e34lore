@@ -1,5 +1,6 @@
 import { demoCatalog } from "./catalog";
 import { demoAssets } from "../lib/backend";
+import {seriesRoute} from '../series/registry';
 
 const fixtures = Object.values(demoCatalog);
 const tables: Record<string, object[]> = {
@@ -9,10 +10,10 @@ const tables: Record<string, object[]> = {
   part_assembly_positions: fixtures.map(f => f.position),
   technical_drawings: fixtures.map(f => f.drawing),
 };
-const referenceTables = new Set(["catalog_inventory", "assemblies", "parts", "part_assembly_positions"]);
+const referenceTables = new Set(["catalog_inventory", "assemblies", "parts", "part_assembly_positions", "technical_drawings"]);
 const searches = new Set(["catalog_search_parts", "catalog_find_parts", "catalog_find_series_parts"]);
 const emptyQueries = new Set([
-  "approved_part_photos", "browse_community", "browse_garage_entries",
+  "approved_part_photos", "browse_community", "browse_series_community", "browse_garage_entries",
   "public_advertisements", "public_affiliate_offers", "public_affiliate_retailers",
 ]);
 
@@ -57,7 +58,7 @@ export const demoFetch: typeof fetch = async (input, init) => {
     if (useReference && referenceTables.has(table)) {
       try {
         const { referenceCatalogRows } = await import("./reference-catalog");
-        source = await referenceCatalogRows(table, url.searchParams, request.signal);
+        source = await referenceCatalogRows(table, url.searchParams, request.signal, seriesRoute(window.location.pathname.split('/').filter(Boolean)).series);
       } catch {
         request.signal.throwIfAborted();
         return reply({ message: "The local catalog reference could not load." }, 503);

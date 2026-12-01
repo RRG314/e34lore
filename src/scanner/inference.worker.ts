@@ -1,8 +1,8 @@
 /// <reference lib="webworker" />
 import { env, pipeline, RawImage } from "@huggingface/transformers";
 import { models, componentPrompts, rankReferences } from "./contracts";
-import { compareLicensedFamilies } from "./licensed-family-comparison";
-import { centerSupportComparison, centerSupportShape } from "./center-support-shape";
+import {demoAssets} from '../lib/backend';
+import { comparePartImages } from './identify-part';
 import licensedReferences from "../../data/scanner/licensed-family/reference-index.json";
 env.allowLocalModels = false;
 // CacheStorage is unavailable on LAN HTTP. Preserve inference without weakening browser security.
@@ -18,9 +18,12 @@ if (env.backends.onnx.wasm) {
 }
 async function prepareRuntime() {
   const wasm = env.backends.onnx.wasm;
-  if (!packagedRuntime || !wasm || wasm.wasmBinary) return;
+  if (!wasm || wasm.wasmBinary) return;
   const response = await fetch("/scanner-runtime/onnx/ort-wasm-simd-threaded.wasm.bin");
-  if (!response.ok || !response.body) throw Error("The scanner runtime could not load.");
+  if (!response.ok || !response.body) {
+    if(!packagedRuntime)return;
+    throw Error("The scanner runtime could not load.");
+  }
   const stream = response.body.pipeThrough(new DecompressionStream("gzip"));
   wasm.wasmBinary = await new Response(stream).arrayBuffer();
 }
@@ -32,7 +35,7 @@ self.onmessage = async ({ data }) => {
   const started = performance.now();
   try {
     if(!import.meta.env.DEV && data.action !== 'compare')throw Error('This recognition experiment is not released.');
-    const localComparison = data.action === 'compare' && import.meta.env.DEV;
+    const localComparison = data.action === 'compare' && import.meta.env.DEV && !demoAssets;
     env.allowLocalModels = localComparison;
     env.allowRemoteModels = !localComparison;
     if(localComparison) env.localModelPath = '/scanner-models/6b7c523703ae26e39be4b03774966f8571c7f523/';
@@ -41,18 +44,25 @@ self.onmessage = async ({ data }) => {
       self.postMessage({ id: data.id, type: "progress", progress: event });
     const views: Blob[] = data.action === "compare" ? [data.image, ...(data.additionalImages || [])] : [];
     if (views.length > 3) throw Error("Too many views");
-    if (views.length) {
-      const matches = [];
-      for (let i = 0; i < views.length; i++) {
-        const view = i === 0 ? image : await RawImage.fromBlob(views[i]);
-        matches.push(centerSupportShape(view));
-        if (!matches.at(-1)) break;
-      }
-      const comparison = centerSupportComparison(matches);
-      if (comparison) {
-        self.postMessage({id:data.id,type:"result",comparison,ms:performance.now()-started});
-        return;
-      }
+    if(data.action==='compare'){
+      const images=[];
+      for(const [i,blob] of views.entries())images.push(i===0?image:await RawImage.fromBlob(blob));
+      let encoder:Awaited<ReturnType<typeof pipeline<'image-feature-extraction'>>>|undefined;
+      const comparison=await comparePartImages(images,licensedReferences,async framed=>{
+        if(!encoder){
+          await prepareRuntime();
+          encoder=await pipeline('image-feature-extraction',models.embedding.id,{
+            revision:models.embedding.revision,dtype:'q8',device:'wasm',progress_callback:progress});
+          model=encoder;
+        }
+        const tensor=await encoder(framed,{});
+        try{
+          if(tensor.dims.length!==2||tensor.dims[0]!==1||tensor.dims[1]!==512)throw Error('The model returned an unsupported image representation.');
+          return Array.from(tensor.data,Number);
+        }finally{tensor.dispose();}
+      },(view,total)=>progress({status:'view',text:`Comparing view ${view} of ${total}…`}));
+      self.postMessage({id:data.id,type:'result',comparison,ms:performance.now()-started,model:models.embedding});
+      return;
     }
     await prepareRuntime();
     if (data.action === "detect") {
@@ -91,23 +101,6 @@ self.onmessage = async ({ data }) => {
         },
       );
       model = encoder;
-      if (data.action === "compare") {
-        const embeddings: number[][] = [];
-        const framing=await import('./whole-part-image');
-        for (let i=0;i<views.length;i++) {
-          progress({ status:"view", text:`Comparing view ${i+1} of ${views.length}…` });
-          const view = i === 0 ? image : await RawImage.fromBlob(views[i]);
-          const tensor = await encoder(await framing.wholePartImage(view), {});
-          if(tensor.dims.length!==2||tensor.dims[0]!==1||tensor.dims[1]!==512){tensor.dispose();throw Error('The model returned an unsupported image representation.');}
-          embeddings.push(Array.from(tensor.data, Number));
-          tensor.dispose();
-        }
-        // Preview and release run the same rights-clean category policy. The
-        // older retailer-vector experiment remains separate and unreleased.
-        const comparison=compareLicensedFamilies(embeddings,licensedReferences);
-        self.postMessage({id:data.id,type:"result",comparison,ms:performance.now()-started,model:models.embedding});
-        return;
-      }
       const tensor = await encoder(image, {});
       const embedding = Array.from(tensor.data, Number),
         candidates = rankReferences(embedding, data.references || []);

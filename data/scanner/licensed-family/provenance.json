@@ -1,23 +1,459 @@
 {
   "schema": 1,
-  "generatedAtUtc": "2026-11-10T18:20:46.439Z",
-  "referencePhotos": 16,
-  "mediaManifestSha256": "6d07726aacc8e34b9532c274f41d0122c52b8bea097cf95acd68fb24edad1251",
-  "policySha256": "066803587d1d956fe912dc00921e3e7612602148bb31dbdd733c3c176a5b1405",
-  "indexSha256": "5bcc0201cb85c0d332dcaff8a297f189dec101f4285d0631c84aa9b9d10aae08",
+  "generatedAtUtc": "2026-11-26T22:15:05.288Z",
+  "photos": 30,
+  "negativePhotos": 5,
+  "coveredFamilies": 19,
+  "families": [
+    {
+      "id": "center-support-bearing",
+      "name": "Driveshaft center support bearing",
+      "photos": 0,
+      "sourceObjects": 0
+    },
+    {
+      "id": "flex-disc",
+      "name": "Driveshaft flex disc (guibo)",
+      "photos": 0,
+      "sourceObjects": 0
+    },
+    {
+      "id": "ball-bearing",
+      "name": "Loose ball bearing",
+      "photos": 1,
+      "sourceObjects": 1
+    },
+    {
+      "id": "cv-joint",
+      "name": "Constant velocity joint",
+      "photos": 2,
+      "sourceObjects": 2
+    },
+    {
+      "id": "engine-mount",
+      "name": "Engine or transmission mount",
+      "photos": 0,
+      "sourceObjects": 0
+    },
+    {
+      "id": "control-arm-bushing",
+      "name": "Suspension bushing",
+      "photos": 1,
+      "sourceObjects": 1
+    },
+    {
+      "id": "wheel-hub",
+      "name": "Wheel hub or wheel bearing",
+      "photos": 0,
+      "sourceObjects": 0
+    },
+    {
+      "id": "belt-pulley",
+      "name": "Belt pulley or tensioner",
+      "photos": 0,
+      "sourceObjects": 0
+    },
+    {
+      "id": "water-pump",
+      "name": "Coolant pump",
+      "photos": 1,
+      "sourceObjects": 1
+    },
+    {
+      "id": "alternator",
+      "name": "Alternator",
+      "photos": 2,
+      "sourceObjects": 2
+    },
+    {
+      "id": "starter",
+      "name": "Starter motor",
+      "photos": 1,
+      "sourceObjects": 1
+    },
+    {
+      "id": "brake-caliper",
+      "name": "Brake caliper",
+      "photos": 1,
+      "sourceObjects": 1
+    },
+    {
+      "id": "brake-disc",
+      "name": "Brake disc",
+      "photos": 0,
+      "sourceObjects": 0
+    },
+    {
+      "id": "thermostat",
+      "name": "Thermostat or thermostat housing",
+      "photos": 3,
+      "sourceObjects": 2
+    },
+    {
+      "id": "oil-filter",
+      "name": "Oil filter",
+      "photos": 1,
+      "sourceObjects": 1
+    },
+    {
+      "id": "air-filter",
+      "name": "Air filter or intake housing",
+      "photos": 1,
+      "sourceObjects": 1
+    },
+    {
+      "id": "radiator",
+      "name": "Radiator",
+      "photos": 0,
+      "sourceObjects": 0
+    },
+    {
+      "id": "hose",
+      "name": "Hose or rubber boot",
+      "photos": 0,
+      "sourceObjects": 0
+    },
+    {
+      "id": "shock",
+      "name": "Shock absorber or strut",
+      "photos": 1,
+      "sourceObjects": 1
+    },
+    {
+      "id": "control-arm",
+      "name": "Control arm or suspension link",
+      "photos": 1,
+      "sourceObjects": 1
+    },
+    {
+      "id": "spark-plug",
+      "name": "Spark plug",
+      "photos": 1,
+      "sourceObjects": 1
+    },
+    {
+      "id": "injector",
+      "name": "Fuel injector",
+      "photos": 0,
+      "sourceObjects": 0
+    },
+    {
+      "id": "sensor",
+      "name": "Electrical sensor",
+      "photos": 0,
+      "sourceObjects": 0
+    },
+    {
+      "id": "headlight",
+      "name": "Headlight or rear lamp",
+      "photos": 1,
+      "sourceObjects": 1
+    },
+    {
+      "id": "battery",
+      "name": "Battery",
+      "photos": 1,
+      "sourceObjects": 1
+    },
+    {
+      "id": "fastener",
+      "name": "Fastener or retaining clip",
+      "photos": 2,
+      "sourceObjects": 2
+    },
+    {
+      "id": "gearbox",
+      "name": "Transmission",
+      "photos": 1,
+      "sourceObjects": 1
+    },
+    {
+      "id": "engine",
+      "name": "Engine assembly",
+      "photos": 2,
+      "sourceObjects": 2
+    },
+    {
+      "id": "wheel",
+      "name": "Wheel and tire",
+      "photos": 1,
+      "sourceObjects": 1
+    }
+  ],
+  "missingPhotographs": [
+    "center-support-bearing",
+    "flex-disc",
+    "engine-mount",
+    "wheel-hub",
+    "belt-pulley",
+    "brake-disc",
+    "radiator",
+    "hose",
+    "injector",
+    "sensor"
+  ],
   "exactOemReferences": 0,
+  "mediaManifestSha256": "d5d835422932e31835e4cb88788c57199aa0ff39c6b0a56f34304570dd928282",
+  "policySha256": "6245c40986d505081b9b9c47b29360db109b0767227e2d0444107bdb56f51060",
+  "indexSha256": "b35fdc51c12a41b01d119cb72240a381db1998c1af275ea5cee9142268fbffbc",
+  "modelSha256": "583fd1110a514667812fee7d684952aaf82a99b959760c8d7dca7e0ab9839299",
   "retailerReferences": 0,
   "memberPhotos": 0,
-  "scope": "Category candidate; release requires measured review and device acceptance. No automatic exact-part identity.",
-  "validation": "18 unique convenience checks: 15 historical regressions and 3 added cases. No representative accuracy or phone certification; no automatic OEM identity.",
+  "scope": "Component categories; exact BMW identity requires separate evidence.",
   "evaluation": {
-    "evaluatedAtUtc": "2026-11-10T18:43:56.447Z",
-    "referencePhotos": 16,
-    "uniqueQueries": 18,
-    "resultsSha256": "31b3c31a112410ce5353743921fe23cd954ad59202e9ca3d05b8a1fa7df9c596",
-    "freezeSha256": "17e3984bb8839e5760acea977bd87859a32ac5d5ea6549df62e284b5a4b4bd22",
-    "crossPartitionNearDuplicates": 0,
+    "evaluatedAtUtc": "2026-11-26T22:32:51.143Z",
+    "manifest": "data/scanner/licensed-family/evaluation-sources.json",
+    "manifestSha256": "66b8fb709f50bb6f25bb28a16629f176d7a2e7c3e9f19b994c76141fdc6c5038",
+    "metrics": {
+      "samples": 20,
+      "positives": 9,
+      "unknowns": 11,
+      "correctProposals": 4,
+      "wrongProposals": 0,
+      "precision": 1,
+      "recall": 0.4444444444444444,
+      "unknownRejected": 11,
+      "unknownRejectionRate": 1,
+      "positiveTopOneAccuracy": 0.4444444444444444,
+      "perFamily": [
+        {
+          "family": "ball-bearing",
+          "expected": 2,
+          "proposed": 1,
+          "precision": 1,
+          "recall": 0.5
+        },
+        {
+          "family": "battery",
+          "expected": 2,
+          "proposed": 1,
+          "precision": 1,
+          "recall": 0.5
+        },
+        {
+          "family": "brake-disc",
+          "expected": 1,
+          "proposed": 0,
+          "precision": null,
+          "recall": 0
+        },
+        {
+          "family": "flex-disc",
+          "expected": 1,
+          "proposed": 0,
+          "precision": null,
+          "recall": 0
+        },
+        {
+          "family": "injector",
+          "expected": 1,
+          "proposed": 0,
+          "precision": null,
+          "recall": 0
+        },
+        {
+          "family": "wheel",
+          "expected": 2,
+          "proposed": 2,
+          "precision": 1,
+          "recall": 1
+        }
+      ],
+      "exactOem": {
+        "acceptedClaims": 0,
+        "precision": null,
+        "recall": null,
+        "reason": "Exact identity needs a separate labeled OEM test set; category labels cannot measure it."
+      }
+    },
+    "partitions": {
+      "development-regression": {
+        "metrics": {
+          "samples": 10,
+          "positives": 4,
+          "unknowns": 6,
+          "correctProposals": 3,
+          "wrongProposals": 0,
+          "precision": 1,
+          "recall": 0.75,
+          "unknownRejected": 6,
+          "unknownRejectionRate": 1,
+          "positiveTopOneAccuracy": 0.75,
+          "perFamily": [
+            {
+              "family": "ball-bearing",
+              "expected": 1,
+              "proposed": 1,
+              "precision": 1,
+              "recall": 1
+            },
+            {
+              "family": "injector",
+              "expected": 1,
+              "proposed": 0,
+              "precision": null,
+              "recall": 0
+            },
+            {
+              "family": "wheel",
+              "expected": 2,
+              "proposed": 2,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "exactOem": {
+            "acceptedClaims": 0,
+            "precision": null,
+            "recall": null,
+            "reason": "Exact identity needs a separate labeled OEM test set; category labels cannot measure it."
+          }
+        },
+        "baselineMetrics": {
+          "samples": 10,
+          "positives": 4,
+          "unknowns": 6,
+          "correctProposals": 0,
+          "wrongProposals": 0,
+          "precision": null,
+          "recall": 0,
+          "unknownRejected": 6,
+          "unknownRejectionRate": 1,
+          "positiveTopOneAccuracy": 0,
+          "perFamily": [
+            {
+              "family": "ball-bearing",
+              "expected": 1,
+              "proposed": 0,
+              "precision": null,
+              "recall": 0
+            },
+            {
+              "family": "injector",
+              "expected": 1,
+              "proposed": 0,
+              "precision": null,
+              "recall": 0
+            },
+            {
+              "family": "wheel",
+              "expected": 2,
+              "proposed": 0,
+              "precision": null,
+              "recall": 0
+            }
+          ],
+          "exactOem": {
+            "acceptedClaims": 0,
+            "precision": null,
+            "recall": null,
+            "reason": "Exact identity needs a separate labeled OEM test set; category labels cannot measure it."
+          }
+        }
+      },
+      "validation-convenience": {
+        "metrics": {
+          "samples": 10,
+          "positives": 5,
+          "unknowns": 5,
+          "correctProposals": 1,
+          "wrongProposals": 0,
+          "precision": 1,
+          "recall": 0.2,
+          "unknownRejected": 5,
+          "unknownRejectionRate": 1,
+          "positiveTopOneAccuracy": 0.2,
+          "perFamily": [
+            {
+              "family": "ball-bearing",
+              "expected": 1,
+              "proposed": 0,
+              "precision": null,
+              "recall": 0
+            },
+            {
+              "family": "battery",
+              "expected": 2,
+              "proposed": 1,
+              "precision": 1,
+              "recall": 0.5
+            },
+            {
+              "family": "brake-disc",
+              "expected": 1,
+              "proposed": 0,
+              "precision": null,
+              "recall": 0
+            },
+            {
+              "family": "flex-disc",
+              "expected": 1,
+              "proposed": 0,
+              "precision": null,
+              "recall": 0
+            }
+          ],
+          "exactOem": {
+            "acceptedClaims": 0,
+            "precision": null,
+            "recall": null,
+            "reason": "Exact identity needs a separate labeled OEM test set; category labels cannot measure it."
+          }
+        },
+        "baselineMetrics": {
+          "samples": 10,
+          "positives": 5,
+          "unknowns": 5,
+          "correctProposals": 0,
+          "wrongProposals": 0,
+          "precision": null,
+          "recall": 0,
+          "unknownRejected": 5,
+          "unknownRejectionRate": 1,
+          "positiveTopOneAccuracy": 0,
+          "perFamily": [
+            {
+              "family": "ball-bearing",
+              "expected": 1,
+              "proposed": 0,
+              "precision": null,
+              "recall": 0
+            },
+            {
+              "family": "battery",
+              "expected": 2,
+              "proposed": 0,
+              "precision": null,
+              "recall": 0
+            },
+            {
+              "family": "brake-disc",
+              "expected": 1,
+              "proposed": 0,
+              "precision": null,
+              "recall": 0
+            },
+            {
+              "family": "flex-disc",
+              "expected": 1,
+              "proposed": 0,
+              "precision": null,
+              "recall": 0
+            }
+          ],
+          "exactOem": {
+            "acceptedClaims": 0,
+            "precision": null,
+            "recall": null,
+            "reason": "Exact identity needs a separate labeled OEM test set; category labels cannot measure it."
+          }
+        }
+      }
+    },
     "independentAccuracyEstablished": false,
     "physicalPhoneTested": false
-  }
+  },
+  "independentAccuracyEstablished": false,
+  "physicalPhoneTested": false,
+  "recognizer": "licensed-family-v2"
 }

@@ -1,0 +1,2192 @@
+[
+  {
+    "id": "e36-factory-68f4a9ec6eec6b43",
+    "title": "Ignition Switch",
+    "systems": [
+      "electrical"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Ignition Switch",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Sensors%20and%20Switches/Sensors%20and%20Switches%20-%20Powertrain%20Management/Sensors%20and%20Switches%20-%20Ignition%20System/Ignition%20Switch/Service%20and%20Repair/"
+    }
+  },
+  {
+    "id": "e36-factory-01278b2ac2596d76",
+    "title": "Ignition Switch",
+    "systems": [
+      "electrical"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Ignition Switch",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Sensors%20and%20Switches/Sensors%20and%20Switches%20-%20Starting%20and%20Charging/Ignition%20Switch/Service%20and%20Repair/"
+    }
+  },
+  {
+    "id": "e36-factory-b45ddece4c277da3",
+    "title": "Wheel Hub",
+    "systems": [
+      "electrical"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Wheel Hub",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Maintenance/Wheels%20and%20Tires/Wheel%20Hub/Service%20and%20Repair/"
+    }
+  },
+  {
+    "id": "e36-factory-23156e2f6a2099b1",
+    "title": "Install · Cylinder Head Assembly",
+    "systems": [
+      "engine"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Install · Cylinder Head Assembly",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Cylinder%20Head%20Assembly/Service%20and%20Repair/Install/"
+    }
+  },
+  {
+    "id": "e36-factory-a57dcf93c4f6ed9a",
+    "title": "Preparation · Cylinder Head Assembly",
+    "systems": [
+      "engine"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Preparation · Cylinder Head Assembly",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Cylinder%20Head%20Assembly/Service%20and%20Repair/Preparation/"
+    }
+  },
+  {
+    "id": "e36-factory-324d2c318722184c",
+    "title": "Remove · Cylinder Head Assembly",
+    "systems": [
+      "engine"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Remove · Cylinder Head Assembly",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Cylinder%20Head%20Assembly/Service%20and%20Repair/Remove/"
+    }
+  },
+  {
+    "id": "e36-factory-bf0a93cf1b81f1b5",
+    "title": "Disassembling Oil Pump · Oil Pump",
+    "systems": [
+      "engine"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Disassembling Oil Pump · Oil Pump",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Engine%20Lubrication/Oil%20Pump/Service%20and%20Repair/Disassembling%20Oil%20Pump/"
+    }
+  },
+  {
+    "id": "e36-factory-23701c1785995c97",
+    "title": "Replace Oil Pump With Out VANOS · Oil Pump",
+    "systems": [
+      "engine"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Replace Oil Pump With Out VANOS · Oil Pump",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Engine%20Lubrication/Oil%20Pump/Service%20and%20Repair/Replace%20Oil%20Pump%20With%20Out%20VANOS/"
+    }
+  },
+  {
+    "id": "e36-factory-3e39ed48a450e459",
+    "title": "Replace Oil Pump With VANOS · Oil Pump",
+    "systems": [
+      "engine"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Replace Oil Pump With VANOS · Oil Pump",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Engine%20Lubrication/Oil%20Pump/Service%20and%20Repair/Replace%20Oil%20Pump%20With%20VANOS/"
+    }
+  },
+  {
+    "id": "e36-factory-0c3cb70b833f09c9",
+    "title": "Water Pump",
+    "systems": [
+      "engine"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Water Pump",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Water%20Pump/Service%20and%20Repair/"
+    }
+  },
+  {
+    "id": "e36-factory-eb3e7e4db4a89664",
+    "title": "Procedures · Engine",
+    "systems": [
+      "engine"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Procedures · Engine",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Service%20and%20Repair/Procedures/"
+    }
+  },
+  {
+    "id": "e36-factory-63137f44fec690f7",
+    "title": "Removal and Replacement/Engine Removal and Installation · Engine",
+    "systems": [
+      "engine"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Removal and Replacement/Engine Removal and Installation · Engine",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Service%20and%20Repair/Removal%20and%20Replacement/Engine%20Removal%20and%20Installation/"
+    }
+  },
+  {
+    "id": "e36-factory-08432e69134224e5",
+    "title": "Removal and Replacement/Engine Wiring Harness Arrangement · Engine",
+    "systems": [
+      "engine"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Removal and Replacement/Engine Wiring Harness Arrangement · Engine",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Service%20and%20Repair/Removal%20and%20Replacement/Engine%20Wiring%20Harness%20Arrangement/"
+    }
+  },
+  {
+    "id": "e36-factory-19f9173ea4520d40",
+    "title": "Checking Coolant Level · Cooling System",
+    "systems": [
+      "cooling"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Checking Coolant Level · Cooling System",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Cooling%20System/Service%20and%20Repair/Checking%20Coolant%20Level/"
+    }
+  },
+  {
+    "id": "e36-factory-48462ee6b83f9ad1",
+    "title": "Bleeding Cooling System & Checking For Water Leaks · Cooling System",
+    "systems": [
+      "cooling"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Bleeding Cooling System & Checking For Water Leaks · Cooling System",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Cooling%20System/Service%20and%20Repair/Bleeding%20Cooling%20System%20%26%20Checking%20For%20Water%20Leaks/"
+    }
+  },
+  {
+    "id": "e36-factory-ce3a443070fab75a",
+    "title": "Draining and Topping Up Coolant · Cooling System",
+    "systems": [
+      "cooling"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Draining and Topping Up Coolant · Cooling System",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Cooling%20System/Service%20and%20Repair/Draining%20and%20Topping%20Up%20Coolant/"
+    }
+  },
+  {
+    "id": "e36-factory-78c9f57a9d70b407",
+    "title": "Instructions For Working on Cooling System · Cooling System",
+    "systems": [
+      "cooling"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Instructions For Working on Cooling System · Cooling System",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Cooling%20System/Service%20and%20Repair/Instructions%20For%20Working%20on%20Cooling%20System/"
+    }
+  },
+  {
+    "id": "e36-factory-80bb2b20ec504d38",
+    "title": "Exhaust System",
+    "systems": [
+      "engine"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Exhaust System",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Exhaust%20System/Service%20and%20Repair/"
+    }
+  },
+  {
+    "id": "e36-factory-d18010639b4574b3",
+    "title": "Ignition Switch",
+    "systems": [
+      "electrical"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Ignition Switch",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Powertrain%20Management/Sensors%20and%20Switches%20-%20Powertrain%20Management/Sensors%20and%20Switches%20-%20Ignition%20System/Ignition%20Switch/Service%20and%20Repair/"
+    }
+  },
+  {
+    "id": "e36-factory-c431511bc24047a6",
+    "title": "Fuel Pump · Fuel Pump",
+    "systems": [
+      "electrical"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Fuel Pump · Fuel Pump",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Powertrain%20Management/Fuel%20Delivery%20and%20Air%20Induction/Fuel%20Pump/Service%20and%20Repair/Fuel%20Pump/"
+    }
+  },
+  {
+    "id": "e36-factory-4c2485b86cdb8fba",
+    "title": "Sucking Jet Pump · Fuel Pump",
+    "systems": [
+      "electrical"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Sucking Jet Pump · Fuel Pump",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Powertrain%20Management/Fuel%20Delivery%20and%20Air%20Induction/Fuel%20Pump/Service%20and%20Repair/Sucking%20Jet%20Pump/"
+    }
+  },
+  {
+    "id": "e36-factory-528304564e3bf84b",
+    "title": "Draining and Filling Fuel Tank · Fuel Tank",
+    "systems": [
+      "electrical"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Draining and Filling Fuel Tank · Fuel Tank",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Powertrain%20Management/Fuel%20Delivery%20and%20Air%20Induction/Fuel%20Tank/Service%20and%20Repair/Draining%20and%20Filling%20Fuel%20Tank/"
+    }
+  },
+  {
+    "id": "e36-factory-aa23f0f0e87dd24b",
+    "title": "Removing and Installing · Fuel Tank",
+    "systems": [
+      "electrical"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Removing and Installing · Fuel Tank",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Powertrain%20Management/Fuel%20Delivery%20and%20Air%20Induction/Fuel%20Tank/Service%20and%20Repair/Removing%20and%20Installing/"
+    }
+  },
+  {
+    "id": "e36-factory-6c0731f0c85ffa73",
+    "title": "Ignition Switch",
+    "systems": [
+      "electrical"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Ignition Switch",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Powertrain%20Management/Ignition%20System/Sensors%20and%20Switches%20-%20Ignition%20System/Ignition%20Switch/Service%20and%20Repair/"
+    }
+  },
+  {
+    "id": "e36-factory-3b20646903a49425",
+    "title": "Fill Procedure With Dipstick · Transaxle",
+    "systems": [
+      "drivetrain"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Fill Procedure With Dipstick · Transaxle",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Automatic%20Transmission%2FTransaxle/Service%20and%20Repair/Fill%20Procedure%20With%20Dipstick/"
+    }
+  },
+  {
+    "id": "e36-factory-3df94f592677624d",
+    "title": "Fill Procedure Without Dipstick · Transaxle",
+    "systems": [
+      "drivetrain"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Fill Procedure Without Dipstick · Transaxle",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Automatic%20Transmission%2FTransaxle/Service%20and%20Repair/Fill%20Procedure%20Without%20Dipstick/"
+    }
+  },
+  {
+    "id": "e36-factory-6ce040e08e2a9680",
+    "title": "Installing Exchange Transmission · Transaxle",
+    "systems": [
+      "drivetrain"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Installing Exchange Transmission · Transaxle",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Automatic%20Transmission%2FTransaxle/Service%20and%20Repair/Installing%20Exchange%20Transmission/"
+    }
+  },
+  {
+    "id": "e36-factory-1d22e3f178963d5d",
+    "title": "Oil Change In Automatic Transmission · Transaxle",
+    "systems": [
+      "drivetrain"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Oil Change In Automatic Transmission · Transaxle",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Automatic%20Transmission%2FTransaxle/Service%20and%20Repair/Oil%20Change%20In%20Automatic%20Transmission/"
+    }
+  },
+  {
+    "id": "e36-factory-77b63d6edd74057a",
+    "title": "Overhaul (Disassembly and Assembly)/Transmission Oil Pans · Transaxle",
+    "systems": [
+      "drivetrain"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Overhaul (Disassembly and Assembly)/Transmission Oil Pans · Transaxle",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Automatic%20Transmission%2FTransaxle/Service%20and%20Repair/Overhaul%20%28Disassembly%20and%20Assembly%29/Transmission%20Oil%20Pans/"
+    }
+  },
+  {
+    "id": "e36-factory-ec979567faa7e603",
+    "title": "Overhaul (Disassembly and Assembly)/Torque Convertor · Transaxle",
+    "systems": [
+      "drivetrain"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Overhaul (Disassembly and Assembly)/Torque Convertor · Transaxle",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Automatic%20Transmission%2FTransaxle/Service%20and%20Repair/Overhaul%20%28Disassembly%20and%20Assembly%29/Torque%20Convertor/"
+    }
+  },
+  {
+    "id": "e36-factory-f75b29c49ee564ad",
+    "title": "Overhaul (Disassembly and Assembly)/Shift Control Unit · Transaxle",
+    "systems": [
+      "drivetrain"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Overhaul (Disassembly and Assembly)/Shift Control Unit · Transaxle",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Automatic%20Transmission%2FTransaxle/Service%20and%20Repair/Overhaul%20%28Disassembly%20and%20Assembly%29/Shift%20Control%20Unit/"
+    }
+  },
+  {
+    "id": "e36-factory-b0340319ffcbb00e",
+    "title": "Overhaul (Disassembly and Assembly)/Replacing Oil Pump Housing · Transaxle",
+    "systems": [
+      "drivetrain"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Overhaul (Disassembly and Assembly)/Replacing Oil Pump Housing · Transaxle",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Automatic%20Transmission%2FTransaxle/Service%20and%20Repair/Overhaul%20%28Disassembly%20and%20Assembly%29/Replacing%20Oil%20Pump%20Housing/"
+    }
+  },
+  {
+    "id": "e36-factory-f2e4f281aa1327e5",
+    "title": "Overhaul (Disassembly and Assembly)/Planetary Gear Sets I and II · Transaxle",
+    "systems": [
+      "drivetrain"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Overhaul (Disassembly and Assembly)/Planetary Gear Sets I and II · Transaxle",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Automatic%20Transmission%2FTransaxle/Service%20and%20Repair/Overhaul%20%28Disassembly%20and%20Assembly%29/Planetary%20Gear%20Sets%20I%20and%20II/"
+    }
+  },
+  {
+    "id": "e36-factory-818b1cd943704431",
+    "title": "Overhaul (Disassembly and Assembly)/Planetary Gear Set III · Transaxle",
+    "systems": [
+      "drivetrain"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Overhaul (Disassembly and Assembly)/Planetary Gear Set III · Transaxle",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Automatic%20Transmission%2FTransaxle/Service%20and%20Repair/Overhaul%20%28Disassembly%20and%20Assembly%29/Planetary%20Gear%20Set%20III/"
+    }
+  },
+  {
+    "id": "e36-factory-3c0214a9e3ceec6b",
+    "title": "Overhaul (Disassembly and Assembly)/Multi-Disc Brakes D/G · Transaxle",
+    "systems": [
+      "drivetrain"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Overhaul (Disassembly and Assembly)/Multi-Disc Brakes D/G · Transaxle",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Automatic%20Transmission%2FTransaxle/Service%20and%20Repair/Overhaul%20%28Disassembly%20and%20Assembly%29/Multi-Disc%20Brakes%20D%2FG/"
+    }
+  },
+  {
+    "id": "e36-factory-004695de4527bfd7",
+    "title": "Overhaul (Disassembly and Assembly)/Input Clutch \"F\" · Transaxle",
+    "systems": [
+      "drivetrain"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Overhaul (Disassembly and Assembly)/Input Clutch \"F\" · Transaxle",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Automatic%20Transmission%2FTransaxle/Service%20and%20Repair/Overhaul%20%28Disassembly%20and%20Assembly%29/Input%20Clutch%20%22F%22/"
+    }
+  },
+  {
+    "id": "e36-factory-700b65e09ba73c50",
+    "title": "Overhaul (Disassembly and Assembly)/Input Clutch \"B\" · Transaxle",
+    "systems": [
+      "drivetrain"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Overhaul (Disassembly and Assembly)/Input Clutch \"B\" · Transaxle",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Automatic%20Transmission%2FTransaxle/Service%20and%20Repair/Overhaul%20%28Disassembly%20and%20Assembly%29/Input%20Clutch%20%22B%22/"
+    }
+  },
+  {
+    "id": "e36-factory-d79300af7644d753",
+    "title": "Overhaul (Disassembly and Assembly)/Input Clutch \"A\" · Transaxle",
+    "systems": [
+      "drivetrain"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Overhaul (Disassembly and Assembly)/Input Clutch \"A\" · Transaxle",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Automatic%20Transmission%2FTransaxle/Service%20and%20Repair/Overhaul%20%28Disassembly%20and%20Assembly%29/Input%20Clutch%20%22A%22/"
+    }
+  },
+  {
+    "id": "e36-factory-fbc6376b2f529e0d",
+    "title": "Overhaul (Disassembly and Assembly)/Sealing Intermediate Plate · Transaxle",
+    "systems": [
+      "drivetrain"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Overhaul (Disassembly and Assembly)/Sealing Intermediate Plate · Transaxle",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Automatic%20Transmission%2FTransaxle/Service%20and%20Repair/Overhaul%20%28Disassembly%20and%20Assembly%29/Sealing%20Intermediate%20Plate/"
+    }
+  },
+  {
+    "id": "e36-factory-384269b2e7c25d01",
+    "title": "Overhaul (Disassembly and Assembly)/Removing and Installing/Sealing Converter Bell Housing · Transaxle",
+    "systems": [
+      "drivetrain"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Overhaul (Disassembly and Assembly)/Removing and Installing/Sealing Converter Bell Housing · Transaxle",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Automatic%20Transmission%2FTransaxle/Service%20and%20Repair/Overhaul%20%28Disassembly%20and%20Assembly%29/Removing%20and%20Installing%2FSealing%20Converter%20Bell%20Housing/"
+    }
+  },
+  {
+    "id": "e36-factory-b598bca88f5d769e",
+    "title": "Overhaul (Disassembly and Assembly)/Removing and Installing/Sealing Transmission Extension · Transaxle",
+    "systems": [
+      "drivetrain"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Overhaul (Disassembly and Assembly)/Removing and Installing/Sealing Transmission Extension · Transaxle",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Automatic%20Transmission%2FTransaxle/Service%20and%20Repair/Overhaul%20%28Disassembly%20and%20Assembly%29/Removing%20and%20Installing%2FSealing%20Transmission%20Extension/"
+    }
+  },
+  {
+    "id": "e36-factory-397bb4e7e8703364",
+    "title": "Removing and Installing Automatic Transmission · Transaxle",
+    "systems": [
+      "drivetrain"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Removing and Installing Automatic Transmission · Transaxle",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Automatic%20Transmission%2FTransaxle/Service%20and%20Repair/Removing%20and%20Installing%20Automatic%20Transmission/"
+    }
+  },
+  {
+    "id": "e36-factory-f25e2725b34cc6bb",
+    "title": "Disassembly · Differential Assembly",
+    "systems": [
+      "drivetrain"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Disassembly · Differential Assembly",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Differential%20Assembly/Service%20and%20Repair/Disassembly/"
+    }
+  },
+  {
+    "id": "e36-factory-c05a409e8fc11768",
+    "title": "Installation & Adjustment · Differential Assembly",
+    "systems": [
+      "drivetrain"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Installation & Adjustment · Differential Assembly",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Differential%20Assembly/Service%20and%20Repair/Installation%20%26%20Adjustment/"
+    }
+  },
+  {
+    "id": "e36-factory-f0c42faec51c8d8a",
+    "title": "Wheel Hub",
+    "systems": [
+      "drivetrain"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Wheel Hub",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Drive%20Axles%2C%20Bearings%20and%20Joints/Wheel%20Hub/Service%20and%20Repair/"
+    }
+  },
+  {
+    "id": "e36-factory-f8fb99386706d021",
+    "title": "S5D 250G/Replacing Output Flange Seal · Transaxle",
+    "systems": [
+      "drivetrain"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · S5D 250G/Replacing Output Flange Seal · Transaxle",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Manual%20Transmission%2FTransaxle/Service%20and%20Repair/S5D%20250G/Replacing%20Output%20Flange%20Seal/"
+    }
+  },
+  {
+    "id": "e36-factory-33b647722c68b5e4",
+    "title": "S5D 250G/Replacing Selector Shaft Seal · Transaxle",
+    "systems": [
+      "drivetrain"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · S5D 250G/Replacing Selector Shaft Seal · Transaxle",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Manual%20Transmission%2FTransaxle/Service%20and%20Repair/S5D%20250G/Replacing%20Selector%20Shaft%20Seal/"
+    }
+  },
+  {
+    "id": "e36-factory-2550540b7083d45a",
+    "title": "S5D 250G/Replacing Input Shaft Seal · Transaxle",
+    "systems": [
+      "drivetrain"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · S5D 250G/Replacing Input Shaft Seal · Transaxle",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Manual%20Transmission%2FTransaxle/Service%20and%20Repair/S5D%20250G/Replacing%20Input%20Shaft%20Seal/"
+    }
+  },
+  {
+    "id": "e36-factory-a608b3fc91306129",
+    "title": "S5D 250G/Removing and Installing Complete Drive and Output Shafts · Transaxle",
+    "systems": [
+      "drivetrain"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · S5D 250G/Removing and Installing Complete Drive and Output Shafts · Transaxle",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Manual%20Transmission%2FTransaxle/Service%20and%20Repair/S5D%20250G/Removing%20and%20Installing%20Complete%20Drive%20and%20Output%20Shafts/"
+    }
+  },
+  {
+    "id": "e36-factory-e18c6e39bb6b45ca",
+    "title": "S5D 250G/Replace the Bearings of All Transmission Shafts · Transaxle",
+    "systems": [
+      "drivetrain"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · S5D 250G/Replace the Bearings of All Transmission Shafts · Transaxle",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Manual%20Transmission%2FTransaxle/Service%20and%20Repair/S5D%20250G/Replace%20the%20Bearings%20of%20All%20Transmission%20Shafts/"
+    }
+  },
+  {
+    "id": "e36-factory-ed39e737c4b17fe0",
+    "title": "S5D 250G/Detaching and Mounting All Synchronizing Devices · Transaxle",
+    "systems": [
+      "drivetrain"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · S5D 250G/Detaching and Mounting All Synchronizing Devices · Transaxle",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Manual%20Transmission%2FTransaxle/Service%20and%20Repair/S5D%20250G/Detaching%20and%20Mounting%20All%20Synchronizing%20Devices/"
+    }
+  },
+  {
+    "id": "e36-factory-ec9687b33f8e6967",
+    "title": "S5D 310Z/Replacing Selector Shaft Seal · Transaxle",
+    "systems": [
+      "drivetrain"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · S5D 310Z/Replacing Selector Shaft Seal · Transaxle",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Manual%20Transmission%2FTransaxle/Service%20and%20Repair/S5D%20310Z/Replacing%20Selector%20Shaft%20Seal/"
+    }
+  },
+  {
+    "id": "e36-factory-b2869a345f9d3c21",
+    "title": "S5D 310Z/Removing and Installing Complete Drive and Output Shafts · Transaxle",
+    "systems": [
+      "drivetrain"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · S5D 310Z/Removing and Installing Complete Drive and Output Shafts · Transaxle",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Manual%20Transmission%2FTransaxle/Service%20and%20Repair/S5D%20310Z/Removing%20and%20Installing%20Complete%20Drive%20and%20Output%20Shafts/"
+    }
+  },
+  {
+    "id": "e36-factory-05437a81b4a4133e",
+    "title": "S5D 310Z/Replace the Bearings of All Transmission Shafts · Transaxle",
+    "systems": [
+      "drivetrain"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · S5D 310Z/Replace the Bearings of All Transmission Shafts · Transaxle",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Manual%20Transmission%2FTransaxle/Service%20and%20Repair/S5D%20310Z/Replace%20the%20Bearings%20of%20All%20Transmission%20Shafts/"
+    }
+  },
+  {
+    "id": "e36-factory-892c41eb665f6c0e",
+    "title": "S5D 310Z/Dismantle and Re-Assemble All the Synchronizing Devices · Transaxle",
+    "systems": [
+      "drivetrain"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · S5D 310Z/Dismantle and Re-Assemble All the Synchronizing Devices · Transaxle",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Manual%20Transmission%2FTransaxle/Service%20and%20Repair/S5D%20310Z/Dismantle%20and%20Re-Assemble%20All%20the%20Synchronizing%20Devices/"
+    }
+  },
+  {
+    "id": "e36-factory-a4d6fddd9e818903",
+    "title": "S5D 310Z/Exploded Views/Arrangement of Transmission · Transaxle",
+    "systems": [
+      "drivetrain"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · S5D 310Z/Exploded Views/Arrangement of Transmission · Transaxle",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Manual%20Transmission%2FTransaxle/Service%20and%20Repair/S5D%20310Z/Exploded%20Views/Arrangement%20of%20Transmission/"
+    }
+  },
+  {
+    "id": "e36-factory-ad47ee86555ef32f",
+    "title": "S5D 310Z/Exploded Views/Arrangement of Case Front and Rear Section · Transaxle",
+    "systems": [
+      "drivetrain"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · S5D 310Z/Exploded Views/Arrangement of Case Front and Rear Section · Transaxle",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Manual%20Transmission%2FTransaxle/Service%20and%20Repair/S5D%20310Z/Exploded%20Views/Arrangement%20of%20Case%20Front%20and%20Rear%20Section/"
+    }
+  },
+  {
+    "id": "e36-factory-a04b55ddc43031d5",
+    "title": "S5D 310Z/Exploded Views/Arrangement of Transmission, Front Section · Transaxle",
+    "systems": [
+      "drivetrain"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · S5D 310Z/Exploded Views/Arrangement of Transmission, Front Section · Transaxle",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Manual%20Transmission%2FTransaxle/Service%20and%20Repair/S5D%20310Z/Exploded%20Views/Arrangement%20of%20Transmission%2C%20Front%20Section/"
+    }
+  },
+  {
+    "id": "e36-factory-e84315a9f1bc8152",
+    "title": "S5D 310Z/Exploded Views/Arrangement of Transmission, Rear Section · Transaxle",
+    "systems": [
+      "drivetrain"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · S5D 310Z/Exploded Views/Arrangement of Transmission, Rear Section · Transaxle",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Manual%20Transmission%2FTransaxle/Service%20and%20Repair/S5D%20310Z/Exploded%20Views/Arrangement%20of%20Transmission%2C%20Rear%20Section/"
+    }
+  },
+  {
+    "id": "e36-factory-649397bd3f608cc8",
+    "title": "S5D 310Z/Exploded Views/Arrangement of Gear Set · Transaxle",
+    "systems": [
+      "drivetrain"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · S5D 310Z/Exploded Views/Arrangement of Gear Set · Transaxle",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Manual%20Transmission%2FTransaxle/Service%20and%20Repair/S5D%20310Z/Exploded%20Views/Arrangement%20of%20Gear%20Set/"
+    }
+  },
+  {
+    "id": "e36-factory-45a3b4dd25a8fdf1",
+    "title": "S5D 310Z/Exploded Views/Arrangement of Gearshift Control Parts · Transaxle",
+    "systems": [
+      "drivetrain"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · S5D 310Z/Exploded Views/Arrangement of Gearshift Control Parts · Transaxle",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Manual%20Transmission%2FTransaxle/Service%20and%20Repair/S5D%20310Z/Exploded%20Views/Arrangement%20of%20Gearshift%20Control%20Parts/"
+    }
+  },
+  {
+    "id": "e36-factory-cb1a44939cbd8497",
+    "title": "Brake Warning Indicator",
+    "systems": [
+      "brakes"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Brake Warning Indicator",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Brakes%20and%20Traction%20Control/Brake%20Warning%20Indicator/Service%20and%20Repair/"
+    }
+  },
+  {
+    "id": "e36-factory-708c4f45441db657",
+    "title": "Brakes and Traction Control",
+    "systems": [
+      "brakes"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Brakes and Traction Control",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Brakes%20and%20Traction%20Control/Service%20and%20Repair/"
+    }
+  },
+  {
+    "id": "e36-factory-f6b29a2a27c765d3",
+    "title": "Ignition Switch",
+    "systems": [
+      "electrical"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Ignition Switch",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Starting%20and%20Charging/Sensors%20and%20Switches%20-%20Starting%20and%20Charging/Ignition%20Switch/Service%20and%20Repair/"
+    }
+  },
+  {
+    "id": "e36-factory-d640a9eed62b8479",
+    "title": "Ignition Switch",
+    "systems": [
+      "electrical"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Ignition Switch",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Starting%20and%20Charging/Starting%20System/Ignition%20Switch/Service%20and%20Repair/"
+    }
+  },
+  {
+    "id": "e36-factory-69818bdb1ea8220f",
+    "title": "Removing and Installing Starter/M50, M52, With Manual Transmission Up to 9/95, S50US · Starter Motor",
+    "systems": [
+      "electrical"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Removing and Installing Starter/M50, M52, With Manual Transmission Up to 9/95, S50US · Starter Motor",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Starting%20and%20Charging/Starting%20System/Starter%20Motor/Service%20and%20Repair/Removing%20and%20Installing%20Starter/M50%2C%20M52%2C%20With%20Manual%20Transmission%20Up%20to%209%2F95%2C%20S50US/"
+    }
+  },
+  {
+    "id": "e36-factory-8f0249ffd5ea0b0b",
+    "title": "Removing and Installing Starter/M50, S50US Auto Trans · Starter Motor",
+    "systems": [
+      "electrical"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Removing and Installing Starter/M50, S50US Auto Trans · Starter Motor",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Starting%20and%20Charging/Starting%20System/Starter%20Motor/Service%20and%20Repair/Removing%20and%20Installing%20Starter/M50%2C%20S50US%20Auto%20Trans/"
+    }
+  },
+  {
+    "id": "e36-factory-75e5bac6c5addd67",
+    "title": "Disassembling and Assembling Starter Motor · Starter Motor",
+    "systems": [
+      "electrical"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Disassembling and Assembling Starter Motor · Starter Motor",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Starting%20and%20Charging/Starting%20System/Starter%20Motor/Service%20and%20Repair/Disassembling%20and%20Assembling%20Starter%20Motor/"
+    }
+  },
+  {
+    "id": "e36-factory-7c865c397dcb2fed",
+    "title": "Power and Ground Distribution",
+    "systems": [
+      "electrical"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Power and Ground Distribution",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Starting%20and%20Charging/Power%20and%20Ground%20Distribution/Service%20and%20Repair/"
+    }
+  },
+  {
+    "id": "e36-factory-517bb586031b5909",
+    "title": "Power and Ground Distribution",
+    "systems": [
+      "electrical"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Power and Ground Distribution",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Power%20and%20Ground%20Distribution/Service%20and%20Repair/"
+    }
+  },
+  {
+    "id": "e36-factory-32666b34bd2f3999",
+    "title": "Removing and Installing Complete Steering Column · Steering Column",
+    "systems": [
+      "suspension"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Removing and Installing Complete Steering Column · Steering Column",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Steering%20and%20Suspension/Steering/Steering%20Column/Service%20and%20Repair/Removing%20and%20Installing%20Complete%20Steering%20Column/"
+    }
+  },
+  {
+    "id": "e36-factory-dc9de7ddee5ccb42",
+    "title": "Disassembling and Assembling Complete Steering Column · Steering Column",
+    "systems": [
+      "suspension"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Disassembling and Assembling Complete Steering Column · Steering Column",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Steering%20and%20Suspension/Steering/Steering%20Column/Service%20and%20Repair/Disassembling%20and%20Assembling%20Complete%20Steering%20Column/"
+    }
+  },
+  {
+    "id": "e36-factory-29d369ea69777955",
+    "title": "Front ·  Leaf )",
+    "systems": [
+      "suspension"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Front ·  Leaf )",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Steering%20and%20Suspension/Suspension/Suspension%20Spring%20%28%20Coil%20%2F%20Leaf%20%29/Service%20and%20Repair/Front/"
+    }
+  },
+  {
+    "id": "e36-factory-ae0113a596248b5f",
+    "title": "Rear ·  Leaf )",
+    "systems": [
+      "suspension"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Rear ·  Leaf )",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Steering%20and%20Suspension/Suspension/Suspension%20Spring%20%28%20Coil%20%2F%20Leaf%20%29/Service%20and%20Repair/Rear/"
+    }
+  },
+  {
+    "id": "e36-factory-00cca1e6484be227",
+    "title": "Trailing Arm",
+    "systems": [
+      "suspension"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Trailing Arm",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Steering%20and%20Suspension/Suspension/Trailing%20Arm/Service%20and%20Repair/"
+    }
+  },
+  {
+    "id": "e36-factory-ef54c7ac97257e93",
+    "title": "Wheel Hub",
+    "systems": [
+      "suspension"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Wheel Hub",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Steering%20and%20Suspension/Suspension/Wheel%20Hub/Service%20and%20Repair/"
+    }
+  },
+  {
+    "id": "e36-factory-352b0eb3da628927",
+    "title": "Wheel Hub",
+    "systems": [
+      "electrical"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Wheel Hub",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Steering%20and%20Suspension/Wheels%20and%20Tires/Wheel%20Hub/Service%20and%20Repair/"
+    }
+  },
+  {
+    "id": "e36-factory-180797d3939daf6a",
+    "title": "Air Door",
+    "systems": [
+      "cooling"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Air Door",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Heating%20and%20Air%20Conditioning/Air%20Door/Service%20and%20Repair/"
+    }
+  },
+  {
+    "id": "e36-factory-22f9bccc95697623",
+    "title": "Compressor HVAC",
+    "systems": [
+      "cooling"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Compressor HVAC",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Heating%20and%20Air%20Conditioning/Compressor%20HVAC/Service%20and%20Repair/"
+    }
+  },
+  {
+    "id": "e36-factory-fcf7de82a9f9d3fe",
+    "title": "Condenser Fan",
+    "systems": [
+      "cooling"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Condenser Fan",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Heating%20and%20Air%20Conditioning/Condenser%20Fan/Service%20and%20Repair/"
+    }
+  },
+  {
+    "id": "e36-factory-b059955073dac673",
+    "title": "Retrofitting · Heating and Air Conditioning",
+    "systems": [
+      "cooling"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Retrofitting · Heating and Air Conditioning",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Heating%20and%20Air%20Conditioning/Service%20and%20Repair/Retrofitting/"
+    }
+  },
+  {
+    "id": "e36-factory-de5d56a58e0d1db5",
+    "title": "Celsius to Fahrenheit Display · Heating and Air Conditioning",
+    "systems": [
+      "cooling"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Celsius to Fahrenheit Display · Heating and Air Conditioning",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Heating%20and%20Air%20Conditioning/Service%20and%20Repair/Celsius%20to%20Fahrenheit%20Display/"
+    }
+  },
+  {
+    "id": "e36-factory-652725131ff4ea5f",
+    "title": "Refrigerant System Service/Cleaning Refrigerant (R-134a) · Heating and Air Conditioning",
+    "systems": [
+      "cooling"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Refrigerant System Service/Cleaning Refrigerant (R-134a) · Heating and Air Conditioning",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Heating%20and%20Air%20Conditioning/Service%20and%20Repair/Refrigerant%20System%20Service/Cleaning%20Refrigerant%20%28R-134a%29/"
+    }
+  },
+  {
+    "id": "e36-factory-e70fe3fbd2f9a962",
+    "title": "Refrigerant System Service/Connecting and Disconnecting Service Fittings · Heating and Air Conditioning",
+    "systems": [
+      "cooling"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Refrigerant System Service/Connecting and Disconnecting Service Fittings · Heating and Air Conditioning",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Heating%20and%20Air%20Conditioning/Service%20and%20Repair/Refrigerant%20System%20Service/Connecting%20and%20Disconnecting%20Service%20Fittings/"
+    }
+  },
+  {
+    "id": "e36-factory-b57ac72deba1b55a",
+    "title": "Refrigerant System Service/Evacuating and Charging Air Conditioner (R-134A) · Heating and Air Conditioning",
+    "systems": [
+      "cooling"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Refrigerant System Service/Evacuating and Charging Air Conditioner (R-134A) · Heating and Air Conditioning",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Heating%20and%20Air%20Conditioning/Service%20and%20Repair/Refrigerant%20System%20Service/Evacuating%20and%20Charging%20Air%20Conditioner%20%28R-134A%29/"
+    }
+  },
+  {
+    "id": "e36-factory-95080c3df783986d",
+    "title": "Refrigerant System Service/Leak Detectors · Heating and Air Conditioning",
+    "systems": [
+      "cooling"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Refrigerant System Service/Leak Detectors · Heating and Air Conditioning",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Heating%20and%20Air%20Conditioning/Service%20and%20Repair/Refrigerant%20System%20Service/Leak%20Detectors/"
+    }
+  },
+  {
+    "id": "e36-factory-2ba104f288809a1c",
+    "title": "Refrigerant System Service/Proper Reading of the Sight Glass · Heating and Air Conditioning",
+    "systems": [
+      "cooling"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Refrigerant System Service/Proper Reading of the Sight Glass · Heating and Air Conditioning",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Heating%20and%20Air%20Conditioning/Service%20and%20Repair/Refrigerant%20System%20Service/Proper%20Reading%20of%20the%20Sight%20Glass/"
+    }
+  },
+  {
+    "id": "e36-factory-e774b47bcd8e4a91",
+    "title": "Refrigerant System Service/Receiver/Dryer Replacement · Heating and Air Conditioning",
+    "systems": [
+      "cooling"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Refrigerant System Service/Receiver/Dryer Replacement · Heating and Air Conditioning",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Heating%20and%20Air%20Conditioning/Service%20and%20Repair/Refrigerant%20System%20Service/Receiver%2FDryer%20Replacement/"
+    }
+  },
+  {
+    "id": "e36-factory-bcd112f6bd22f861",
+    "title": "Refrigerant System Service/Repair of Refrigerant Leaks · Heating and Air Conditioning",
+    "systems": [
+      "cooling"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Refrigerant System Service/Repair of Refrigerant Leaks · Heating and Air Conditioning",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Heating%20and%20Air%20Conditioning/Service%20and%20Repair/Refrigerant%20System%20Service/Repair%20of%20Refrigerant%20Leaks/"
+    }
+  },
+  {
+    "id": "e36-factory-ef77e5c8ebd7776e",
+    "title": "Refrigerant System Service/System Repair · Heating and Air Conditioning",
+    "systems": [
+      "cooling"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Refrigerant System Service/System Repair · Heating and Air Conditioning",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Heating%20and%20Air%20Conditioning/Service%20and%20Repair/Refrigerant%20System%20Service/System%20Repair/"
+    }
+  },
+  {
+    "id": "e36-factory-e283b9b6e784b086",
+    "title": "Scrapping \"Airbag\" Vehicles/Driver's Airbag · Air Bag Systems",
+    "systems": [
+      "electrical"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Scrapping \"Airbag\" Vehicles/Driver's Airbag · Air Bag Systems",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Restraints%20and%20Safety%20Systems/Air%20Bag%20Systems/Service%20and%20Repair/Scrapping%20%22Airbag%22%20Vehicles/Driver%27s%20Airbag/"
+    }
+  },
+  {
+    "id": "e36-factory-227c175a5aa92dbc",
+    "title": "Scrapping \"Airbag\" Vehicles/Passenger's Airbag · Air Bag Systems",
+    "systems": [
+      "electrical"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Scrapping \"Airbag\" Vehicles/Passenger's Airbag · Air Bag Systems",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Restraints%20and%20Safety%20Systems/Air%20Bag%20Systems/Service%20and%20Repair/Scrapping%20%22Airbag%22%20Vehicles/Passenger%27s%20Airbag/"
+    }
+  },
+  {
+    "id": "e36-factory-d985e08c74fb6319",
+    "title": "Cleaning After A Deployment · Air Bag Systems",
+    "systems": [
+      "electrical"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Cleaning After A Deployment · Air Bag Systems",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Restraints%20and%20Safety%20Systems/Air%20Bag%20Systems/Service%20and%20Repair/Cleaning%20After%20A%20Deployment/"
+    }
+  },
+  {
+    "id": "e36-factory-d278d657a0ca2aee",
+    "title": "Antenna, Radio",
+    "systems": [
+      "electrical"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Antenna, Radio",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Accessories%20and%20Optional%20Equipment/Antenna/Antenna%2C%20Radio/Service%20and%20Repair/"
+    }
+  },
+  {
+    "id": "e36-factory-db93f688c6e216f4",
+    "title": "Keyless Entry Transmitter",
+    "systems": [
+      "electrical"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Keyless Entry Transmitter",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Accessories%20and%20Optional%20Equipment/Antitheft%20and%20Alarm%20Systems/Keyless%20Entry/Keyless%20Entry%20Transmitter/Service%20and%20Repair/"
+    }
+  },
+  {
+    "id": "e36-factory-9123d5a2470ec393",
+    "title": "Collision Avoidance and Parking Assist Systems",
+    "systems": [
+      "electrical"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Collision Avoidance and Parking Assist Systems",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Accessories%20and%20Optional%20Equipment/Collision%20Avoidance%20and%20Parking%20Assist%20Systems/Service%20and%20Repair/"
+    }
+  },
+  {
+    "id": "e36-factory-ac4477906869fe8f",
+    "title": "Removing and Installing Front Loudspeakers · Speaker",
+    "systems": [
+      "electrical"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Removing and Installing Front Loudspeakers · Speaker",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Accessories%20and%20Optional%20Equipment/Radio%2C%20Stereo%2C%20and%20Compact%20Disc/Speaker/Service%20and%20Repair/Removing%20and%20Installing%20Front%20Loudspeakers/"
+    }
+  },
+  {
+    "id": "e36-factory-b6a0317771696572",
+    "title": "Removing and Installing Rear Loudspeakers · Speaker",
+    "systems": [
+      "electrical"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Removing and Installing Rear Loudspeakers · Speaker",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Accessories%20and%20Optional%20Equipment/Radio%2C%20Stereo%2C%20and%20Compact%20Disc/Speaker/Service%20and%20Repair/Removing%20and%20Installing%20Rear%20Loudspeakers/"
+    }
+  },
+  {
+    "id": "e36-factory-2cdcf032d10191e3",
+    "title": "Bavaria C Professional · Radio, Stereo, and Compact Disc",
+    "systems": [
+      "electrical"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Bavaria C Professional · Radio, Stereo, and Compact Disc",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Accessories%20and%20Optional%20Equipment/Radio%2C%20Stereo%2C%20and%20Compact%20Disc/Service%20and%20Repair/Bavaria%20C%20Professional/"
+    }
+  },
+  {
+    "id": "e36-factory-19c8307184a57798",
+    "title": "Bavaria C · Radio, Stereo, and Compact Disc",
+    "systems": [
+      "electrical"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Bavaria C · Radio, Stereo, and Compact Disc",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Accessories%20and%20Optional%20Equipment/Radio%2C%20Stereo%2C%20and%20Compact%20Disc/Service%20and%20Repair/Bavaria%20C/"
+    }
+  },
+  {
+    "id": "e36-factory-9ed850f7b1131de3",
+    "title": "Trip Computer",
+    "systems": [
+      "electrical"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Trip Computer",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Accessories%20and%20Optional%20Equipment/Trip%20Computer/Service%20and%20Repair/"
+    }
+  },
+  {
+    "id": "e36-factory-d24480777cc15afa",
+    "title": "Disassembling and Assembling Front Bumper · Front Bumper",
+    "systems": [
+      "body"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Disassembling and Assembling Front Bumper · Front Bumper",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Body%20and%20Frame/Bumper/Front%20Bumper/Service%20and%20Repair/Disassembling%20and%20Assembling%20Front%20Bumper/"
+    }
+  },
+  {
+    "id": "e36-factory-8a126f109743ad55",
+    "title": "Replacing Complete Front Bumper (E36) · Front Bumper",
+    "systems": [
+      "body"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Replacing Complete Front Bumper (E36) · Front Bumper",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Body%20and%20Frame/Bumper/Front%20Bumper/Service%20and%20Repair/Replacing%20Complete%20Front%20Bumper%20%28E36%29/"
+    }
+  },
+  {
+    "id": "e36-factory-49301b2462f9c350",
+    "title": "Replacing Complete Rear Bumper · Rear Bumper",
+    "systems": [
+      "body"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Replacing Complete Rear Bumper · Rear Bumper",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Body%20and%20Frame/Bumper/Rear%20Bumper/Service%20and%20Repair/Replacing%20Complete%20Rear%20Bumper/"
+    }
+  },
+  {
+    "id": "e36-factory-ef8f4795ac7dd33e",
+    "title": "Disassembling and Assembling Rear Bumper · Rear Bumper",
+    "systems": [
+      "body"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Disassembling and Assembling Rear Bumper · Rear Bumper",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Body%20and%20Frame/Bumper/Rear%20Bumper/Service%20and%20Repair/Disassembling%20and%20Assembling%20Rear%20Bumper/"
+    }
+  },
+  {
+    "id": "e36-factory-43a3de7c3974ed2f",
+    "title": "Instrument Panel, Dash Board ·  Instrument Panel",
+    "systems": [
+      "body"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Instrument Panel, Dash Board ·  Instrument Panel",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Body%20and%20Frame/Interior%20Moulding%20%2F%20Trim/Dashboard%20%2F%20Instrument%20Panel/Service%20and%20Repair/Instrument%20Panel%2C%20Dash%20Board/"
+    }
+  },
+  {
+    "id": "e36-factory-b2791f0bb007e49b",
+    "title": "Replacing Instrument Panel Trim, Dash Board ·  Instrument Panel",
+    "systems": [
+      "body"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Replacing Instrument Panel Trim, Dash Board ·  Instrument Panel",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Body%20and%20Frame/Interior%20Moulding%20%2F%20Trim/Dashboard%20%2F%20Instrument%20Panel/Service%20and%20Repair/Replacing%20Instrument%20Panel%20Trim%2C%20Dash%20Board/"
+    }
+  },
+  {
+    "id": "e36-factory-28cd8d11d7a7de76",
+    "title": "Replacing Glove Box · Glove Compartment",
+    "systems": [
+      "body"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Replacing Glove Box · Glove Compartment",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Body%20and%20Frame/Interior%20Moulding%20%2F%20Trim/Glove%20Compartment/Service%20and%20Repair/Replacing%20Glove%20Box/"
+    }
+  },
+  {
+    "id": "e36-factory-96c39e999f20ac4e",
+    "title": "Replacing Modules/Relays Behind Glove Compartment · Glove Compartment",
+    "systems": [
+      "body"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Replacing Modules/Relays Behind Glove Compartment · Glove Compartment",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Body%20and%20Frame/Interior%20Moulding%20%2F%20Trim/Glove%20Compartment/Service%20and%20Repair/Replacing%20Modules%2FRelays%20Behind%20Glove%20Compartment/"
+    }
+  },
+  {
+    "id": "e36-factory-b5a7bf010b6f00f3",
+    "title": "Removing and Installing/Replacing Door Lock on Left or Right Front Door · Door Locks",
+    "systems": [
+      "body"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Removing and Installing/Replacing Door Lock on Left or Right Front Door · Door Locks",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Body%20and%20Frame/Locks/Door%20Locks/Service%20and%20Repair/Removing%20and%20Installing%2FReplacing%20Door%20Lock%20on%20Left%20or%20Right%20Front%20Door/"
+    }
+  },
+  {
+    "id": "e36-factory-ce06f6ff8dbebf40",
+    "title": "Removing and Installing/Replacing Door Lock on Left or Right Back Door · Door Locks",
+    "systems": [
+      "body"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Removing and Installing/Replacing Door Lock on Left or Right Back Door · Door Locks",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Body%20and%20Frame/Locks/Door%20Locks/Service%20and%20Repair/Removing%20and%20Installing%2FReplacing%20Door%20Lock%20on%20Left%20or%20Right%20Back%20Door/"
+    }
+  },
+  {
+    "id": "e36-factory-5cf4900740c1d6b4",
+    "title": "Keyless Entry Transmitter",
+    "systems": [
+      "body"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Keyless Entry Transmitter",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Body%20and%20Frame/Locks/Keyless%20Entry/Keyless%20Entry%20Transmitter/Service%20and%20Repair/"
+    }
+  },
+  {
+    "id": "e36-factory-9adf109e5b2d1044",
+    "title": "Cementing of Mirror Base · Mirrors",
+    "systems": [
+      "body"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Cementing of Mirror Base · Mirrors",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Body%20and%20Frame/Mirrors/Service%20and%20Repair/Cementing%20of%20Mirror%20Base/"
+    }
+  },
+  {
+    "id": "e36-factory-a6dedd2e5c786da4",
+    "title": "Replacing Rearview Mirror (With Remote Control) · Mirrors",
+    "systems": [
+      "body"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Replacing Rearview Mirror (With Remote Control) · Mirrors",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Body%20and%20Frame/Mirrors/Service%20and%20Repair/Replacing%20Rearview%20Mirror%20%28With%20Remote%20Control%29/"
+    }
+  },
+  {
+    "id": "e36-factory-8df0c8020379554c",
+    "title": "Replacing Mirror Glass For Rear-View Mirror (On Front Door) · Mirrors",
+    "systems": [
+      "body"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Replacing Mirror Glass For Rear-View Mirror (On Front Door) · Mirrors",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Body%20and%20Frame/Mirrors/Service%20and%20Repair/Replacing%20Mirror%20Glass%20For%20Rear-View%20Mirror%20%28On%20Front%20Door%29/"
+    }
+  },
+  {
+    "id": "e36-factory-b13ecba7b21a235e",
+    "title": "Replacing or Replacing Interior Rear-View Mirror · Mirrors",
+    "systems": [
+      "body"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Replacing or Replacing Interior Rear-View Mirror · Mirrors",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Body%20and%20Frame/Mirrors/Service%20and%20Repair/Replacing%20or%20Replacing%20Interior%20Rear-View%20Mirror/"
+    }
+  },
+  {
+    "id": "e36-factory-e9ddbe84850e51ec",
+    "title": "Replacing Rear-View Mirror On Front Door · Mirrors",
+    "systems": [
+      "body"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Replacing Rear-View Mirror On Front Door · Mirrors",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Body%20and%20Frame/Mirrors/Service%20and%20Repair/Replacing%20Rear-View%20Mirror%20On%20Front%20Door/"
+    }
+  },
+  {
+    "id": "e36-factory-7dc0244f8e318944",
+    "title": "Replacing, Outside Mirror Housing · Mirrors",
+    "systems": [
+      "body"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Replacing, Outside Mirror Housing · Mirrors",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Body%20and%20Frame/Mirrors/Service%20and%20Repair/Replacing%2C%20Outside%20Mirror%20Housing/"
+    }
+  },
+  {
+    "id": "e36-factory-ceee9312353df0ce",
+    "title": "Front/Replace Backrest Release Lever · Seat Back",
+    "systems": [
+      "body"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Front/Replace Backrest Release Lever · Seat Back",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Body%20and%20Frame/Seats/Seat%20Back/Service%20and%20Repair/Front/Replace%20Backrest%20Release%20Lever/"
+    }
+  },
+  {
+    "id": "e36-factory-b1c1f4ceb3377915",
+    "title": "Front/Replace Backrest Release Cable · Seat Back",
+    "systems": [
+      "body"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Front/Replace Backrest Release Cable · Seat Back",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Body%20and%20Frame/Seats/Seat%20Back/Service%20and%20Repair/Front/Replace%20Backrest%20Release%20Cable/"
+    }
+  },
+  {
+    "id": "e36-factory-2685e95f9602ac64",
+    "title": "Front/Replacing Backrest Shell on Front Seat (Electrical/Mechanical) · Seat Back",
+    "systems": [
+      "body"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Front/Replacing Backrest Shell on Front Seat (Electrical/Mechanical) · Seat Back",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Body%20and%20Frame/Seats/Seat%20Back/Service%20and%20Repair/Front/Replacing%20Backrest%20Shell%20on%20Front%20Seat%20%28Electrical%2FMechanical%29/"
+    }
+  },
+  {
+    "id": "e36-factory-2039c387072c93c0",
+    "title": "Front/Replacing Lumbar Support Drive Unit (Power Sports Seat) · Seat Back",
+    "systems": [
+      "body"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Front/Replacing Lumbar Support Drive Unit (Power Sports Seat) · Seat Back",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Body%20and%20Frame/Seats/Seat%20Back/Service%20and%20Repair/Front/Replacing%20Lumbar%20Support%20Drive%20Unit%20%28Power%20Sports%20Seat%29/"
+    }
+  },
+  {
+    "id": "e36-factory-2067b78f2b4874d7",
+    "title": "Front/Replacing Lumbar Support - Front Seat/Sports Seat (Power) · Seat Back",
+    "systems": [
+      "body"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Front/Replacing Lumbar Support - Front Seat/Sports Seat (Power) · Seat Back",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Body%20and%20Frame/Seats/Seat%20Back/Service%20and%20Repair/Front/Replacing%20Lumbar%20Support%20-%20Front%20Seat%2FSports%20Seat%20%28Power%29/"
+    }
+  },
+  {
+    "id": "e36-factory-921ed6414cdc7e12",
+    "title": "Rear/Replacing Backrest For Rear Seat (Load Through System) · Seat Back",
+    "systems": [
+      "body"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Rear/Replacing Backrest For Rear Seat (Load Through System) · Seat Back",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Body%20and%20Frame/Seats/Seat%20Back/Service%20and%20Repair/Rear/Replacing%20Backrest%20For%20Rear%20Seat%20%28Load%20Through%20System%29/"
+    }
+  },
+  {
+    "id": "e36-factory-000d110b1763ac7f",
+    "title": "Rear/Replacing Backrest Side Section - Rear Seat (Load Through) · Seat Back",
+    "systems": [
+      "body"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Rear/Replacing Backrest Side Section - Rear Seat (Load Through) · Seat Back",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Body%20and%20Frame/Seats/Seat%20Back/Service%20and%20Repair/Rear/Replacing%20Backrest%20Side%20Section%20-%20Rear%20Seat%20%28Load%20Through%29/"
+    }
+  },
+  {
+    "id": "e36-factory-25b7448975fd9107",
+    "title": "Rear/Replacing Padding For Rear Seat Backrest (Load Through System) · Seat Back",
+    "systems": [
+      "body"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Rear/Replacing Padding For Rear Seat Backrest (Load Through System) · Seat Back",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Body%20and%20Frame/Seats/Seat%20Back/Service%20and%20Repair/Rear/Replacing%20Padding%20For%20Rear%20Seat%20Backrest%20%28Load%20Through%20System%29/"
+    }
+  },
+  {
+    "id": "e36-factory-30f757c73e42f056",
+    "title": "Rear/Replacing Cover For Rear Seat Backrest (Load Through System) · Seat Back",
+    "systems": [
+      "body"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Rear/Replacing Cover For Rear Seat Backrest (Load Through System) · Seat Back",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Body%20and%20Frame/Seats/Seat%20Back/Service%20and%20Repair/Rear/Replacing%20Cover%20For%20Rear%20Seat%20Backrest%20%28Load%20Through%20System%29/"
+    }
+  },
+  {
+    "id": "e36-factory-929b5d8982051301",
+    "title": "Front Seats · Seats",
+    "systems": [
+      "body"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Front Seats · Seats",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Body%20and%20Frame/Seats/Service%20and%20Repair/Front%20Seats/"
+    }
+  },
+  {
+    "id": "e36-factory-02b3624c3918d428",
+    "title": "Rear Seats/Cushion and Backrest · Seats",
+    "systems": [
+      "body"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Rear Seats/Cushion and Backrest · Seats",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Body%20and%20Frame/Seats/Service%20and%20Repair/Rear%20Seats/Cushion%20and%20Backrest/"
+    }
+  },
+  {
+    "id": "e36-factory-f72c3e0fa0c4015d",
+    "title": "Rear Seats/Load Through System/Cushion and Backrest · Seats",
+    "systems": [
+      "body"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Rear Seats/Load Through System/Cushion and Backrest · Seats",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Body%20and%20Frame/Seats/Service%20and%20Repair/Rear%20Seats/Load%20Through%20System/Cushion%20and%20Backrest/"
+    }
+  },
+  {
+    "id": "e36-factory-58dbf92760c1331c",
+    "title": "Rear Seats/Load Through System/Backrest Side Section · Seats",
+    "systems": [
+      "body"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Rear Seats/Load Through System/Backrest Side Section · Seats",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Body%20and%20Frame/Seats/Service%20and%20Repair/Rear%20Seats/Load%20Through%20System/Backrest%20Side%20Section/"
+    }
+  },
+  {
+    "id": "e36-factory-9e0eea88d3e97b10",
+    "title": "Rear Seats/Head Rests · Seats",
+    "systems": [
+      "body"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Rear Seats/Head Rests · Seats",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Body%20and%20Frame/Seats/Service%20and%20Repair/Rear%20Seats/Head%20Rests/"
+    }
+  },
+  {
+    "id": "e36-factory-467de8e3747f9ee2",
+    "title": "Brake Warning Indicator",
+    "systems": [
+      "electrical"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Brake Warning Indicator",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Instrument%20Panel%2C%20Gauges%20and%20Warning%20Indicators/Brake%20Warning%20Indicator/Service%20and%20Repair/"
+    }
+  },
+  {
+    "id": "e36-factory-90957a1a73cb1b59",
+    "title": "Instrument Panel, Dash Board ·  Instrument Panel",
+    "systems": [
+      "electrical"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Instrument Panel, Dash Board ·  Instrument Panel",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Instrument%20Panel%2C%20Gauges%20and%20Warning%20Indicators/Dashboard%20%2F%20Instrument%20Panel/Service%20and%20Repair/Instrument%20Panel%2C%20Dash%20Board/"
+    }
+  },
+  {
+    "id": "e36-factory-1083bb604b74e980",
+    "title": "Replacing Instrument Panel Trim, Dash Board ·  Instrument Panel",
+    "systems": [
+      "electrical"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Replacing Instrument Panel Trim, Dash Board ·  Instrument Panel",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Instrument%20Panel%2C%20Gauges%20and%20Warning%20Indicators/Dashboard%20%2F%20Instrument%20Panel/Service%20and%20Repair/Replacing%20Instrument%20Panel%20Trim%2C%20Dash%20Board/"
+    }
+  },
+  {
+    "id": "e36-factory-495632358a52759b",
+    "title": "Changing the Language on the Instrument Cluster ·  Carrier",
+    "systems": [
+      "electrical"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Changing the Language on the Instrument Cluster ·  Carrier",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Instrument%20Panel%2C%20Gauges%20and%20Warning%20Indicators/Instrument%20Cluster%20%2F%20Carrier/Service%20and%20Repair/Changing%20the%20Language%20on%20the%20Instrument%20Cluster/"
+    }
+  },
+  {
+    "id": "e36-factory-606a0c291bfb7404",
+    "title": "Removing and Installing Instrument Carrier ·  Carrier",
+    "systems": [
+      "electrical"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Removing and Installing Instrument Carrier ·  Carrier",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Instrument%20Panel%2C%20Gauges%20and%20Warning%20Indicators/Instrument%20Cluster%20%2F%20Carrier/Service%20and%20Repair/Removing%20and%20Installing%20Instrument%20Carrier/"
+    }
+  },
+  {
+    "id": "e36-factory-b9c5ea4b5c44d0f0",
+    "title": "Replacing Control Units/Relays Underneath Instrument Panel ·  Carrier",
+    "systems": [
+      "electrical"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Replacing Control Units/Relays Underneath Instrument Panel ·  Carrier",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Instrument%20Panel%2C%20Gauges%20and%20Warning%20Indicators/Instrument%20Cluster%20%2F%20Carrier/Service%20and%20Repair/Replacing%20Control%20Units%2FRelays%20Underneath%20Instrument%20Panel/"
+    }
+  },
+  {
+    "id": "e36-factory-f4c47870eff240d7",
+    "title": "62 21 000 Removing and Installing Complete Instrument Carrier ·  Carrier",
+    "systems": [
+      "electrical"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · 62 21 000 Removing and Installing Complete Instrument Carrier ·  Carrier",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Instrument%20Panel%2C%20Gauges%20and%20Warning%20Indicators/Instrument%20Cluster%20%2F%20Carrier/Service%20and%20Repair/62%2021%20000%20Removing%20and%20Installing%20Complete%20Instrument%20Carrier/"
+    }
+  },
+  {
+    "id": "e36-factory-096e6d08696d9a5e",
+    "title": "62 21 001 Replacing Instrument Carrier ·  Carrier",
+    "systems": [
+      "electrical"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · 62 21 001 Replacing Instrument Carrier ·  Carrier",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Instrument%20Panel%2C%20Gauges%20and%20Warning%20Indicators/Instrument%20Cluster%20%2F%20Carrier/Service%20and%20Repair/62%2021%20001%20Replacing%20Instrument%20Carrier/"
+    }
+  },
+  {
+    "id": "e36-factory-1743f2aab0112978",
+    "title": "Foglight Replacement · Driving Lamp",
+    "systems": [
+      "electrical"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Foglight Replacement · Driving Lamp",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Lighting%20and%20Horns/Fog%2FDriving%20Lamp/Service%20and%20Repair/Foglight%20Replacement/"
+    }
+  },
+  {
+    "id": "e36-factory-177dbf12c889c2c9",
+    "title": "Halogen Bulb Replacement · Driving Lamp",
+    "systems": [
+      "electrical"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Halogen Bulb Replacement · Driving Lamp",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Lighting%20and%20Horns/Fog%2FDriving%20Lamp/Service%20and%20Repair/Halogen%20Bulb%20Replacement/"
+    }
+  },
+  {
+    "id": "e36-factory-2d3f32dcf23f46df",
+    "title": "Headlamp",
+    "systems": [
+      "electrical"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Headlamp",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Lighting%20and%20Horns/Headlamp/Service%20and%20Repair/"
+    }
+  },
+  {
+    "id": "e36-factory-4f689032dd17e877",
+    "title": "License Plate Lamp",
+    "systems": [
+      "electrical"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · License Plate Lamp",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Lighting%20and%20Horns/License%20Plate%20Lamp/Service%20and%20Repair/"
+    }
+  },
+  {
+    "id": "e36-factory-2a1930e323462f61",
+    "title": "Tail Lamp",
+    "systems": [
+      "electrical"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Tail Lamp",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Lighting%20and%20Horns/Tail%20Lamp/Service%20and%20Repair/"
+    }
+  },
+  {
+    "id": "e36-factory-856d44e28a8fed08",
+    "title": "Turn Signals",
+    "systems": [
+      "electrical"
+    ],
+    "engines": [
+      "M50TU"
+    ],
+    "series": "e36",
+    "reference": {
+      "title": "BMW 1995 325is · Turn Signals",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Lighting%20and%20Horns/Turn%20Signals/Service%20and%20Repair/"
+    }
+  }
+]

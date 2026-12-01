@@ -36,7 +36,7 @@ export function ElectricalReference({initialQuery=''}:{initialQuery?:string}) {
       </select>}
     </div>
     <div className="wiring-links">
-      <DocumentLink className="text-link" href={wiringWorkshopHref(series)}>3D harnesses · {wiringReferences[series].name} <ArrowUpRight size={15}/></DocumentLink>
+      {wiringReferences[series]&&<DocumentLink className="text-link" href={wiringWorkshopHref(series)}>3D harnesses · {wiringReferences[series]?.name} <ArrowUpRight size={15}/></DocumentLink>}
       <DocumentLink className="text-link" href={'/quick-reference/fuses'+(fuse?'?fuse='+fuse:'')}><Zap size={16}/>Fuse box layouts</DocumentLink>
       <DocumentLink className="text-link" href="/diagnostics?symptom=no-start">Starting and charging troubleshooting <ArrowUpRight size={15}/></DocumentLink>
     </div>

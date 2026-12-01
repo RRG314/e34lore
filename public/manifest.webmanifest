@@ -2,12 +2,14 @@
   "id": "/",
   "name": "E34 Lore",
   "short_name": "E34 Lore",
-  "description": "BMW E34 and E30 parts, repairs, interactive Workshop and your private garage.",
+  "description": "BMW E30, E34 and E36 parts, repair references, interactive Workshop and your private Garage.",
   "lang": "en",
   "start_url": "/?source=app",
   "scope": "/",
   "display": "standalone",
-  "launch_handler": { "client_mode": "navigate-existing" },
+  "launch_handler": {
+    "client_mode": "navigate-existing"
+  },
   "background_color": "#f6f5ef",
   "theme_color": "#252e29",
   "categories": [
@@ -49,7 +51,7 @@
     {
       "name": "Build Studio",
       "url": "/workshop?mode=build",
-      "description": "Plan and save an E34 build"
+      "description": "Plan and save a vehicle build"
     },
     {
       "name": "My Garage",
@@ -69,7 +71,7 @@
     {
       "name": "Workshop",
       "url": "/workshop",
-      "description": "Explore the interactive E34 reference"
+      "description": "Explore the interactive vehicle reference"
     },
     {
       "name": "Quick reference",
@@ -85,6 +87,16 @@
       "name": "Interchange",
       "url": "/parts/interchange",
       "description": "Replacement numbers and documented interchange"
+    },
+    {
+      "name": "E36 Workshop",
+      "url": "/e36/workshop",
+      "description": "Explore the interactive E36 325i"
+    },
+    {
+      "name": "Maintenance",
+      "url": "/garage/maintenance",
+      "description": "Record service and track upcoming work"
     }
   ]
 }

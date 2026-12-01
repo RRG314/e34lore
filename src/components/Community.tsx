@@ -15,15 +15,15 @@ import { db, useApp } from "./context";
 import { displayModel, modelKey, seriesDefinitions, seriesForModel, seriesHref, seriesIds, type Series } from "../series/registry";
 import { articles, quickSymptoms, systems, parts, emptyVehicle, sanitizeVehicle } from "../data/catalog";
 import { GarageAvatar,useGarageAvatars } from "./GarageProfile";
-import { restoreCommunityDraft, type CommunityDraft } from "../community/drafts";
-import { e30Guides } from "../series/e30-repairs";
-import { manualGuides, manualChapters } from "../data/manual";
+import { communityDraftStorageKey, restoreCommunityDraft, type CommunityDraft } from "../community/drafts";
+import { manualChapters } from "../data/manual";
+import { guidesForSeries } from '../repair/library';
 import { PageIntro, Tag, Notice, Empty, Modal, SaveButton } from "./common";
 import { RevisionHistory } from "./RevisionHistory";
 import { catalogPositionHref, type CatalogPosition } from "../domain/catalog";
 import { MemberControls, useCommunityPreferences } from "./CommunityGovernance";
 import { formatPartNumber } from "../domain/fitment";
-import { communityCategories, communityTags, discussionTemplates, editorials, editorialHref, templateBody, type TemplateId } from "../community/content";
+import { communityCategories, communityTags, communityTagsForSeries, discussionTemplates, editorials, editorialHref, templateBody, type TemplateId } from "../community/content";
 import { AdviceFeedback, CommunityTagPicker, ProposeReview, type AdviceSummary } from "./CommunityFeatures";
 import { boardForCategory, communityBoardHref, communityBoardLabel, communityBoards, communityBoardSelection, communityReplyHref, type CommunityBoardSelection } from '../community/boards';
 type DiscussionSummary={body:string;engine:string|null;id:string;author_id:string;title:string;category:string;model_id:string|null;created_at:string;posts:{count:number}[];accepted_answers:{post_id:string}[]};
@@ -43,6 +43,7 @@ export function CommunityPage({boardQuery}:{boardQuery?:Record<string,string|und
   const [list, setList] = useState<DiscussionSummary[]>([]),
     [names, setNames] = useState<Record<string, string>>({}),
     [boardId,setBoardId] = useState(initial.board),
+    [allSeries,setAllSeries] = useState(initial.scope==='all'),
     [tag, setTag] = useState(initial.tag),
     [q, setQ] = useState(initial.q),
     [searchQuery, setSearchQuery] = useState(initial.q),
@@ -55,14 +56,14 @@ export function CommunityPage({boardQuery}:{boardQuery?:Record<string,string|und
     [refresh,setRefresh] = useState(0);
   const board = communityBoards.find(item=>item.id===boardId);
   const category = board?.name ?? '';
-  const selection = {board:boardId,tag,q:q.trim()};
+  const selection = {board:boardId,tag,q:q.trim(),...(allSeries?{scope:'all' as const}:{})};
   const visible = list.filter(thread=>!preferences.some(p=>p.target_user_id===thread.author_id));
   const avatars=useGarageAvatars(visible.map(thread=>thread.author_id));
   const composeHref = communityBoardHref(selection,'/community/new');
   useEffect(() => {
-    const url = seriesHref(communityBoardHref({board:boardId,tag,q:searchQuery}),series);
+    const url = seriesHref(communityBoardHref({board:boardId,tag,q:searchQuery,...(allSeries?{scope:'all' as const}:{})}),series);
     window.history.replaceState(window.history.state,'',url);
-  }, [boardId,tag,searchQuery,series]);
+  }, [boardId,tag,searchQuery,series,allSeries]);
   useEffect(() => {
     const timer = setTimeout(() => {
       setCursor(null);
@@ -76,7 +77,8 @@ export function CommunityPage({boardQuery}:{boardQuery?:Record<string,string|und
       setLoading(true);
       setError(false);
       const { data, error } = await db
-        .rpc("browse_community", {
+        .rpc("browse_series_community", {
+          series_filter: allSeries ? null : series,
           search_query: searchQuery,
           category_filter: category,
           tag_filter: tag,
@@ -121,7 +123,7 @@ export function CommunityPage({boardQuery}:{boardQuery?:Record<string,string|und
     return () => {
       active = false;
     };
-  }, [category, tag, searchQuery, cursor, user?.id, refresh]);
+  }, [category, tag, searchQuery, cursor, user?.id, refresh,series,allSeries]);
   return (
     <div className="page">
       <PageIntro
@@ -130,12 +132,13 @@ export function CommunityPage({boardQuery}:{boardQuery?:Record<string,string|und
         description="Ask a repair question, compare parts or share what worked on your car."
         share={false}
       >
-        <DocumentLink href={composeHref} className="button primary">
+        <DocumentLink data-guide="community-compose" href={composeHref} className="button primary">
           Start a discussion
           <ArrowUpRight size={17} />
         </DocumentLink>
       </PageIntro>
       <div className="community-board-filters">
+          <label>Cars<select value={allSeries?'all':series} onChange={event=>{setAllSeries(event.target.value==='all');setCursor(null);}}><option value={series}>{series.toUpperCase()} &amp; general BMW</option><option value="all">All generations</option></select></label>
           <label>
             Board
             <select value={boardId} onChange={event=>{
@@ -156,7 +159,7 @@ export function CommunityPage({boardQuery}:{boardQuery?:Record<string,string|und
               }}
             >
               <option value="">All tags</option>
-              {communityTags.map((t) => (
+              {(allSeries?communityTags:communityTagsForSeries(series)).map((t) => (
                 <option key={t.id} value={t.id}>
                   {t.label}
                 </option>
@@ -172,7 +175,7 @@ export function CommunityPage({boardQuery}:{boardQuery?:Record<string,string|und
                 value={q}
                 maxLength={160}
                 onChange={(e) => setQ(e.target.value)}
-                aria-label="Search discussions"
+                data-guide="community-search" aria-label="Search discussions"
                 placeholder="Search discussions"
               />
             </span>
@@ -272,7 +275,7 @@ function QuestionForm({boardSelection}:{boardSelection:CommunityBoardSelection})
   const [specialistDraft,setSpecialistDraft]=useState(false);
   const specialistTemplate = useRef("");
   const defaultDraftKey = series + ".question.draft.v1" + (startBoard?'.'+startBoard.id:'');
-  const draftStorageKey = useRef(defaultDraftKey);
+  const draftStorageKey = useRef(communityDraftStorageKey(defaultDraftKey,user?.id));
   const [repairContext, setRepairContext] = useState<ReturnType<typeof repairComposeContext>>(null);
   const [busy, setBusy] = useState(false),
     [storedDraft, setDraft] = useState<CommunityDraft>({
@@ -328,12 +331,21 @@ function QuestionForm({boardSelection}:{boardSelection:CommunityBoardSelection})
     setRepairContext(repair);
     if (repair) setComposeSeries(repair.topic.series??'e34');
     const specialist=p.get('intent')==='specialist';
-    draftStorageKey.current = repair ? repairDraftKey(repair.topic, repair.intent) : specialist ? 'e34.question.specialist.draft.v1' : defaultDraftKey;
+    const base=repair ? repairDraftKey(repair.topic, repair.intent) : specialist ? 'e34.question.specialist.draft.v1' : defaultDraftKey;
+    draftStorageKey.current=communityDraftStorageKey(base,user?.id);
+    if(user?.id)try{
+      const transfer='e34.community.draft-handoff.v2',guestKey=communityDraftStorageKey(base);
+      if(sessionStorage.getItem(transfer)===guestKey){
+        const guestDraft=sessionStorage.getItem(guestKey);
+        if(guestDraft)sessionStorage.setItem(draftStorageKey.current,guestDraft);
+        sessionStorage.removeItem(guestKey);sessionStorage.removeItem(transfer);
+      }
+    }catch{}
     setSpecialistDraft(specialist);
     specialistTemplate.current = specialist ? (p.get("observations") || "").trim() : "";
     setDraft((d) => ({
       ...d,
-      chapter: [...manualChapters.map((c) => c.id), "EWD", "INDEX"].includes(
+      chapter: [...(series==='e34'?manualChapters.map((c) => c.id):[]), "EWD", "INDEX"].includes(
         p.get("chapter") || "",
       )
         ? p.get("chapter")!
@@ -360,14 +372,14 @@ function QuestionForm({boardSelection}:{boardSelection:CommunityBoardSelection})
       guideStep: (p.get("guide_step") || "").slice(0, 3),
       part: (p.get("part") || "").slice(0, 100),
       catalogPosition: (p.get("catalog_position") || "").slice(0, 160),
-      guide: (series === "e30" ? e30Guides : manualGuides).some((g) => g.slug === p.get("guide"))
+      guide: guidesForSeries(series).some((g) => g.slug === p.get("guide"))
         ? p.get("guide")!
         : "",
     }));
     setContext(true);
     try {
       const saved = restoreCommunityDraft(
-        JSON.parse(sessionStorage.getItem(draftStorageKey.current) || "null"),
+        JSON.parse(sessionStorage.getItem(draftStorageKey.current) || "null"), series,
       );
       if (saved)
         setDraft((d) => ({
@@ -432,13 +444,13 @@ function QuestionForm({boardSelection}:{boardSelection:CommunityBoardSelection})
       } catch {}
     if (repair) {
       let saved: Partial<CommunityDraft> = {};
-      try { saved = restoreCommunityDraft(JSON.parse(sessionStorage.getItem(draftStorageKey.current) || 'null')); } catch {}
+      try { saved = restoreCommunityDraft(JSON.parse(sessionStorage.getItem(draftStorageKey.current) || 'null'),repair.topic.series??'e34'); } catch {}
       setDraft(d => attachRepairContext({ ...d, ...repairComposeDefaults(repair.topic, repair.intent),
         ...saved, template: repair.intent === 'repair-writeup' ? 'repair' : 'general', category: 'Maintenance, Repairs & DIY',
         observations: saved.observations || [],
       }, repair.topic));
     }
-  }, []);
+  }, [defaultDraftKey,series,user?.id]);
   useEffect(() => {
     if (!context) return;
     let active = true;
@@ -636,6 +648,7 @@ function QuestionForm({boardSelection}:{boardSelection:CommunityBoardSelection})
                 return;
               }
             }
+            if(!user)try{sessionStorage.setItem('e34.community.draft-handoff.v2',draftStorageKey.current);}catch{}
             if (!user?.is_anonymous && !requireAuth()) return;
             setBusy(true);
             const linkedDraft = repairContext ? attachRepairContext(draft, repairContext.topic) : draft;
@@ -702,6 +715,7 @@ function QuestionForm({boardSelection}:{boardSelection:CommunityBoardSelection})
           <label>
             {repairContext?.intent === 'repair-writeup' ? 'Your walkthrough' : repairContext ? 'Your comment or question' : 'Your post'}
             <textarea
+              data-guide="community-compose"
               required
               disabled={!linkReady || busy}
               minLength={user?.is_anonymous ? 40 : 20}
@@ -784,7 +798,7 @@ function QuestionForm({boardSelection}:{boardSelection:CommunityBoardSelection})
               {linkedPosition?.source_name ||
                 linkedPart?.name ||
                 parts.find((p) => p.id === draft.part)?.name ||
-                manualGuides.find((g) => g.slug === draft.guide)?.title}
+                guidesForSeries(composeSeries).find((g) => g.slug === draft.guide)?.title}
               {draft.guideStep && (
                 <span>
                   Step {draft.guideStep} · guide revision{" "}
@@ -846,7 +860,8 @@ function QuestionForm({boardSelection}:{boardSelection:CommunityBoardSelection})
                 </label>
                 {seriesEnabled && <label>BMW series<select value={draft.garage ? seriesForModel(draft.model) : composeSeries} disabled={!!draft.garage || !!repairContext} onChange={e => {
                   setComposeSeries(e.target.value as Series);
-                  setDraft(d => ({ ...d, model: "", engine: "" }));
+                  const permitted=new Set(communityTagsForSeries(e.target.value as Series).map(tag=>tag.id));
+                  setDraft(d => ({ ...d, model: "", engine: "",tags:d.tags.filter(tag=>permitted.has(tag)) }));
                 }}>{seriesIds.map(id => <option key={id} value={id}>{id.toUpperCase()}</option>)}</select></label>}
                 <label>
                   Vehicle model
@@ -893,6 +908,7 @@ function QuestionForm({boardSelection}:{boardSelection:CommunityBoardSelection})
                 }
               </p>
               <CommunityTagPicker
+                seriesOverride={draft.garage?seriesForModel(draft.model):composeSeries}
                 value={draft.tags || []}
                 onChange={(tags) => setDraft((d) => ({ ...d, tags }))}
               />
@@ -989,8 +1005,9 @@ function QuestionForm({boardSelection}:{boardSelection:CommunityBoardSelection})
   );
 }
 export function ThreadPage({id,boardQuery}:{id:string;boardQuery?:Record<string,string|undefined>}) {
+  const {user,authReady,series}=useApp();
   const boardSelection = communityBoardSelection(boardQuery);
-  if (id === "new") return <QuestionForm boardSelection={boardSelection}/>;
+  if (id === "new") return authReady?<QuestionForm key={series+':'+(user?.id??'guest')} boardSelection={boardSelection}/>:<p role="status">Loading the editor…</p>;
   return <Discussion key={id} id={id} boardSelection={boardSelection}/>;
 }
 function Discussion({id,boardSelection}:{id:string;boardSelection:CommunityBoardSelection}) {

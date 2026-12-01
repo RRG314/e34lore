@@ -858,5 +858,148 @@
       "Cycle the steering",
       "Recheck level and leaks"
     ]
+  },
+  {
+    "guide": "e36-front-brakes",
+    "revision": "8123d3620f68df2c9c29e47e",
+    "title": "Front brake pads and discs",
+    "steps": [
+      "Support the car and remove the wheel",
+      "Release the spring and guide covers",
+      "Remove the guide bolts and support the caliper",
+      "Remove the pads and carrier",
+      "Remove and inspect the disc",
+      "Fit the disc and carrier",
+      "Install pads and refit the caliper",
+      "Refit spring and protective covers",
+      "Refit the wheel and finish the checks"
+    ]
+  },
+  {
+    "guide": "e36-rear-brakes",
+    "revision": "40d302cab5ec10552990f4e1",
+    "title": "Rear brake pads and discs",
+    "steps": [
+      "Support the car and remove the wheel",
+      "Release the spring and guide covers",
+      "Remove the guide bolts and support the caliper",
+      "Remove the pads and carrier",
+      "Remove and inspect the disc",
+      "Fit the disc and carrier",
+      "Install pads and refit the caliper",
+      "Refit spring and protective covers",
+      "Refit the wheel and finish the checks"
+    ]
+  },
+  {
+    "guide": "e36-front-strut",
+    "revision": "684b6f7375daaeeb20ba7f7e",
+    "title": "Front strut and spring",
+    "steps": [
+      "Support the car and remove the wheel",
+      "Support the knuckle and free attached lines",
+      "Release the lower strut fixings",
+      "Lower out the complete strut",
+      "Secure and compress the spring",
+      "Remove the upper stack and spring",
+      "Inspect and rebuild the strut",
+      "Compress the spring for reassembly",
+      "Refit the upper stack and release the compressor",
+      "Install the strut and lower fixings",
+      "Refit the wheel and finish the checks"
+    ]
+  },
+  {
+    "guide": "e36-rear-shock",
+    "revision": "9578195e84eb9ba5b17a45fd",
+    "title": "Rear shock and upper mount",
+    "steps": [
+      "Open the trunk and expose the upper mount",
+      "Support the car and remove the wheel",
+      "Support the trailing arm and remove the lower screw",
+      "Remove the upper support nuts and shock",
+      "Dismantle and inspect the mount",
+      "Rebuild the upper support",
+      "Install the shock and tighten its fixings",
+      "Refit the wheel and finish the checks",
+      "Refit trunk trim and close the lid"
+    ]
+  },
+  {
+    "guide": "e36-control-arm",
+    "revision": "cf8e4d69043ab4ba64dbc840",
+    "title": "Front control arm and rear bushing",
+    "steps": [
+      "Support the car and remove the wheel",
+      "Support the carrier and release the arm attachments",
+      "Release both ball-joint tapers",
+      "Remove the rear bracket and arm",
+      "Install the matching arm and bracket",
+      "Restore attachments and inspect steering clearance",
+      "Refit the wheel and finish the checks"
+    ]
+  },
+  {
+    "guide": "e36-air-filter",
+    "revision": "22e701823f50d0fd61dcff32",
+    "title": "Engine air-filter element",
+    "steps": [
+      "Open the hood and inspect the intake",
+      "Release the housing spring clips",
+      "Lift the lid and old element",
+      "Fit the replacement element",
+      "Seat the lid and secure the clips",
+      "Close the hood and finish"
+    ]
+  },
+  {
+    "guide": "e36-gearbox-oil",
+    "revision": "d561b4b183b7d52534fc1e6d",
+    "title": "Manual gearbox oil service",
+    "steps": [
+      "Prepare the oil service",
+      "Open the filler first",
+      "Drain the gearbox",
+      "Refit the drain plug",
+      "Fill to the lower edge of the opening",
+      "Close the filler and check for leaks"
+    ]
+  },
+  {
+    "guide": "e36-clutch",
+    "revision": "bf82a9bb370dac55ade4d283",
+    "title": "Clutch and release mechanism",
+    "steps": [
+      "Begin with the transmission removed",
+      "Unload the diaphragm spring evenly",
+      "Lift off the pressure plate",
+      "Remove and inspect the clutch disc",
+      "Remove the release bearing",
+      "Unclip and lift the release fork",
+      "Refit the fork, spring and bearing",
+      "Centre the new disc",
+      "Seat the pressure plate and start the screws",
+      "Tighten for the actual screw grade",
+      "Return to transmission installation"
+    ]
+  },
+  {
+    "guide": "e36-water-pump",
+    "revision": "25e3efb42002534d88d36aaf",
+    "title": "M50TU water-pump replacement",
+    "steps": [
+      "Open the hood and drain the cold system",
+      "Remove the fan and coupling",
+      "Lift out the fan shroud",
+      "Release the belt and remove the pulley",
+      "Release the pump mountings",
+      "Press the pump out evenly",
+      "Inspect the bore and fit the new seal",
+      "Seat the pump and tighten its mountings",
+      "Refit the pulley and belt",
+      "Refit the shroud and fan coupling",
+      "Refill, bleed and check for leaks",
+      "Finish the job"
+    ]
   }
 ]

@@ -1,0 +1,1174 @@
+{
+  "schemaVersion": 1,
+  "reference": "e36-325i-coupe-manual",
+  "configuration": {
+    "year": 1995,
+    "model": "325is",
+    "body": "Coupe",
+    "engine": "M50TU",
+    "transmission": "Manual",
+    "market": "US",
+    "steering": "LHD"
+  },
+  "dimensions": "data/digital-twin/e36-325i-dimensions.json",
+  "sourceAssemblies": [
+    {
+      "id": "e36-cabin-perimeter",
+      "definition": "data/digital-twin/e36-325i-structure.json",
+      "document": "work/e36/cad/body-structure.FCStd",
+      "generator": "tools/generations/build-e36-325i-structure.py",
+      "stage": 1
+    }
+  ],
+  "scope": "All physical assemblies and hardware for the selected configuration. Catalog alternatives retain their production and equipment conditions; an unrepresented option is not automatically a missing installed part.",
+  "coordinateContract": {
+    "cadUnits": "mm",
+    "runtimeUnits": "m",
+    "origin": "Midpoint between axle centres projected onto the ground plane",
+    "x": "forward",
+    "y": "up",
+    "z": "right",
+    "conversionScale": 0.001,
+    "componentGeometry": "Part-local",
+    "assemblyPlacement": "One explicit installed transform per instance"
+  },
+  "stages": [
+    {
+      "id": 0,
+      "name": "Part register, evidence and common datums",
+      "finish": [
+        "Every current model node and catalog row is inventoried",
+        "CAD origin agrees with runtime origin",
+        "Each required component has an owner and source status",
+        "No geometry is accepted from counts or file validity alone",
+        "Initial geometry and on-demand detail packs have separate memory and download budgets"
+      ]
+    },
+    {
+      "id": 1,
+      "name": "Body structure and hardpoints",
+      "finish": [
+        "Approved front, rear, side, roof and section profiles",
+        "Floor, bulkheads, pillars and apertures form one fitted shell",
+        "Mounting interfaces and unknown dimensions are recorded"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Closures, glass and exterior trim",
+      "finish": [
+        "Separate inner/outer panels and serviceable fittings",
+        "Closed gaps, hinge sweeps and seal contact inspected",
+        "Panels retain their component records when opened"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Complete cabin and luggage assemblies",
+      "finish": [
+        "All trim, seat, console, HVAC and restraint components fitted to the shell",
+        "Each physical piece has its own CAD object; service assemblies retain their separate child parts",
+        "Fitted, opened and separated views reviewed on both sides"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Engine, cooling and engine-bay components",
+      "finish": [
+        "Engine internals and accessories are separate where serviceable",
+        "Mounts, shafts, belts, hoses and connectors meet their counterparts",
+        "Clearance to the closed hood, bulkhead and suspension checked"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Transmission and driveline",
+      "finish": [
+        "Individual casings, gears, bearings, clutch and shaft components",
+        "Engine, gearbox, propeller shaft and final-drive datums align",
+        "Removal and refit states retain the same component identities"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Chassis, steering, brakes and wheels",
+      "finish": [
+        "Individual structural, wear, mounting and fastening components",
+        "Corner geometry checked at rest and through intended motion",
+        "Wheel, tyre, disc, hub and driveshaft interfaces align"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Fuel, exhaust, electrical and option packages",
+      "finish": [
+        "Routing, supports, grommets and connections complete for the selected configuration",
+        "Harness geometry distinguishes bundles, connectors and conductors",
+        "Equipment alternatives reuse the base assembly with explicit applicability"
+      ]
+    },
+    {
+      "id": 8,
+      "name": "Whole-vehicle acceptance",
+      "finish": [
+        "Catalog coverage reconciled against the actual vehicle configuration",
+        "All component, motion, fit, repair and manual evidence gates recorded",
+        "Desktop and phone navigation, selection, opening, removal and refit reviewed",
+        "New version remains local until owner testing is complete"
+      ]
+    }
+  ],
+  "assemblies": [
+    {
+      "id": "seats",
+      "name": "Seats and restraint mountings",
+      "stage": 3,
+      "match": {
+        "ancestors": [
+          "e36assembly:front-seat-left",
+          "e36assembly:front-seat-right"
+        ],
+        "prefixes": [
+          "e36cabin:rear-bench",
+          "e36cabin:rear-backrest",
+          "e36cabin:rear-bolster",
+          "e36cabin:rear-belt"
+        ]
+      },
+      "requiredFamilies": [
+        "seat frames and runners",
+        "recliners and fold hinges",
+        "cushion supports and foam",
+        "upholstery and back shells",
+        "headrests, guides and posts",
+        "adjusters, motors and switches",
+        "belt mountings and hardware"
+      ]
+    },
+    {
+      "id": "cockpit",
+      "name": "Dashboard, console, pedals and HVAC",
+      "stage": 3,
+      "match": {
+        "ancestors": [
+          "e36assembly:cockpit",
+          "e36assembly:console"
+        ]
+      },
+      "requiredFamilies": [
+        "dashboard carrier and upper/lower shells",
+        "instrument cluster and controls",
+        "steering column, wheel and shrouds",
+        "glovebox housing, lid and latch",
+        "console carriers, separate trim and shifter parts",
+        "heater/evaporator box, blower, ducts and vents",
+        "pedal carrier, pedals and footrest",
+        "mounting brackets, seals, clips and screws"
+      ]
+    },
+    {
+      "id": "door-trim",
+      "name": "Door trim and operating mechanisms",
+      "stage": 3,
+      "match": {
+        "prefixes": [
+          "e36body:door-left:inner-shell",
+          "e36body:door-right:inner-shell",
+          "e36body:door-left:door-card",
+          "e36body:door-right:door-card",
+          "e36body:door-left:pull",
+          "e36body:door-right:pull",
+          "e36body:door-left:pocket",
+          "e36body:door-right:pocket",
+          "e36body:door-left:latch-handle",
+          "e36body:door-right:latch-handle",
+          "e36body:door-left:speakers",
+          "e36body:door-right:speakers",
+          "e36body:door-left:regulator",
+          "e36body:door-right:regulator",
+          "e36body:door-left:trim-clip",
+          "e36body:door-right:trim-clip"
+        ]
+      },
+      "requiredFamilies": [
+        "inner door frame and moisture barrier",
+        "moulded card and padded insert",
+        "armrest, release and switch inserts",
+        "separate pockets and speaker grilles",
+        "window regulators, runners and motor",
+        "clips, standoffs, seals and fixings"
+      ]
+    },
+    {
+      "id": "cabin-trim",
+      "name": "Carpet, pillars, roof and cabin trim",
+      "stage": 3,
+      "match": {
+        "ancestors": [
+          "e36assembly:cabin"
+        ]
+      },
+      "requiredFamilies": [
+        "floor and tunnel mouldings",
+        "insulation, carpet, mats and sill trim",
+        "A/B/C pillar trim and returns",
+        "headliner and sunroof cassette/lining",
+        "visors, handles, lights and mirror",
+        "belt reels, guides, anchors and covers",
+        "quarter trim and parcel shelf",
+        "all retaining clips and fasteners"
+      ]
+    },
+    {
+      "id": "luggage",
+      "name": "Luggage compartment and rear-seat aperture",
+      "stage": 3,
+      "match": {
+        "ancestors": [
+          "e36assembly:luggage"
+        ]
+      },
+      "requiredFamilies": [
+        "inner wheelhouses and spare-wheel well",
+        "load-through structure and trim",
+        "side and rear lining panels",
+        "floor cover, hinges and retainers",
+        "spare wheel, tool tray and battery cover",
+        "lights, access covers and fixings"
+      ]
+    },
+    {
+      "id": "closures",
+      "name": "Opening panels, glazing and exterior fittings",
+      "stage": 2,
+      "match": {
+        "prefixes": [
+          "e36body:door-",
+          "e36body:hood",
+          "e36body:trunk",
+          "e36body:sunroof",
+          "e36body:fuel-door",
+          "e36body:windshield",
+          "e36body:rear-window",
+          "e36body:quarter-window",
+          "e36body:seals-",
+          "e36body:front-fender",
+          "e36body:headlight",
+          "e36body:tail-light",
+          "e36body:front-bumper",
+          "e36body:rear-bumper",
+          "e36body:mirror"
+        ]
+      },
+      "requiredFamilies": [
+        "hood, doors, trunk, fuel flap and sunroof panels",
+        "inner/outer skins and edge returns",
+        "hinges, latches, strikers and stops",
+        "glass, weatherstrips, guides and seals",
+        "grille, mirrors, lamps and bumper layers",
+        "side mouldings and fixing hardware"
+      ]
+    },
+    {
+      "id": "body",
+      "name": "Body structure, pillars and mounting datums",
+      "stage": 1,
+      "match": {
+        "ancestors": [
+          "e36assembly:body"
+        ],
+        "prefixes": [
+          "e36cabin:floor"
+        ]
+      },
+      "requiredFamilies": [
+        "sills, floor pans and transmission tunnel",
+        "front/rear bulkheads and crossmembers",
+        "roof rails, A/B/C pillars and quarter structure",
+        "door and glazing apertures",
+        "engine/gearbox/subframe mounting interfaces",
+        "suspension towers, wheelhouses and rear load floor",
+        "panel seam and seal interfaces"
+      ]
+    },
+    {
+      "id": "engine",
+      "name": "M50TU engine and internal components",
+      "stage": 4,
+      "match": {
+        "ancestors": [
+          "e36assembly:engine"
+        ],
+        "prefixes": [
+          "m50:",
+          "e36engine:"
+        ]
+      },
+      "requiredFamilies": [
+        "block, bearing caps and rotating assembly",
+        "head, ports, valves, cam carriers and covers",
+        "timing chains, guides, sprockets and VANOS",
+        "lubrication, sump, pump and filter",
+        "intake, exhaust manifolds, fuel rail and injectors",
+        "accessory brackets, pulleys, belts and hardware",
+        "gaskets, seals, connectors and service plugs"
+      ]
+    },
+    {
+      "id": "engine-bay",
+      "name": "Cooling, intake and engine-bay equipment",
+      "stage": 4,
+      "match": {
+        "ancestors": [
+          "e36assembly:cooling"
+        ],
+        "prefixes": [
+          "e36bay:"
+        ]
+      },
+      "requiredFamilies": [
+        "radiator, condenser, shroud and fan components",
+        "thermostat, water pump and coolant pipes",
+        "reservoirs, caps, hoses and clamps",
+        "airbox, filter, intake ducts and supports",
+        "HVAC pipes, bulkhead fittings and supports",
+        "engine mounts, shields, clips and fasteners"
+      ]
+    },
+    {
+      "id": "transmission",
+      "name": "Transmission, clutch and gearshift linkage",
+      "stage": 5,
+      "match": {
+        "ancestors": [
+          "e36assembly:manual-gearbox"
+        ],
+        "prefixes": [
+          "e36gearbox:"
+        ]
+      },
+      "requiredFamilies": [
+        "case sections and covers",
+        "shafts, gears, bearings and synchronisers",
+        "selector forks, rails and detents",
+        "clutch, flywheel, release parts and hydraulics",
+        "shift lever, carrier, joints and bushings",
+        "mounts, seals, plugs and hardware"
+      ]
+    },
+    {
+      "id": "driveline",
+      "name": "Driveshaft, final drive and half shafts",
+      "stage": 5,
+      "match": {
+        "ancestors": [
+          "e36assembly:driveshaft"
+        ],
+        "prefixes": [
+          "e36axle:differential",
+          "e36axle:halfshaft",
+          "e36driveshaft:",
+          "e36axle:rear-left:halfshaft",
+          "e36axle:rear-right:halfshaft",
+          "e36axle:rear-left:cv-boot",
+          "e36axle:rear-right:cv-boot"
+        ]
+      },
+      "requiredFamilies": [
+        "driveshaft sections, joints and sliding coupling",
+        "centre bearing, rubber carrier and bracket",
+        "flex disc, sleeves, bolts and nuts",
+        "differential case, cover, bearings and gearing",
+        "output flanges, half shafts, boots and hardware"
+      ]
+    },
+    {
+      "id": "front-chassis",
+      "name": "Front suspension, steering, brakes and wheels",
+      "stage": 6,
+      "match": {
+        "ancestors": [
+          "e36assembly:front-axle"
+        ],
+        "prefixes": [
+          "wheel:front-",
+          "e36axle:front-",
+          "e36axle:steering-"
+        ]
+      },
+      "requiredFamilies": [
+        "carrier and mounting bushings",
+        "knuckles, hubs, bearings and dust shields",
+        "struts, springs, seats, stops and top mounts",
+        "control arms, bushings, ball joints and anti-roll parts",
+        "rack, tie rods, joints, boots and steering shaft",
+        "disc, caliper, carrier, pads, hoses and sensors",
+        "wheel, tyre, cap, valve and wheel bolts",
+        "all brackets, clips, washers, nuts and bolts"
+      ]
+    },
+    {
+      "id": "rear-chassis",
+      "name": "Rear suspension, brakes and wheels",
+      "stage": 6,
+      "match": {
+        "ancestors": [
+          "e36assembly:rear-axle"
+        ],
+        "prefixes": [
+          "wheel:rear-",
+          "e36axle:rear-"
+        ]
+      },
+      "requiredFamilies": [
+        "carrier, trailing/central arms and mounting bushings",
+        "wheel carriers, hubs and bearings",
+        "springs, seats, shocks and mounts",
+        "anti-roll components and links",
+        "disc, caliper, carrier, pads, hoses and sensors",
+        "parking-brake shoes, springs, adjuster and cables",
+        "wheel, tyre, cap, valve and wheel bolts",
+        "all brackets, clips, washers, nuts and bolts"
+      ]
+    },
+    {
+      "id": "fuel",
+      "name": "Fuel tank, supply and vent systems",
+      "stage": 7,
+      "match": {
+        "ancestors": [
+          "e36assembly:fuel"
+        ],
+        "prefixes": [
+          "e36body:fuel-neck"
+        ]
+      },
+      "requiredFamilies": [
+        "tank, straps, pads and heat protection",
+        "pump, sender, seals and access covers",
+        "filler, cap, neck, vent and expansion system",
+        "supply/return pipes, filter and mountings",
+        "valves, hoses, clamps and fixing hardware"
+      ]
+    },
+    {
+      "id": "exhaust",
+      "name": "Exhaust, underbody lines and shields",
+      "stage": 7,
+      "match": {
+        "ancestors": [
+          "e36assembly:exhaust"
+        ]
+      },
+      "requiredFamilies": [
+        "headers, catalytic converter and silencer sections",
+        "joints, gaskets, clamps and supports",
+        "underbody heat shields and brackets",
+        "oxygen sensors, wiring supports and fixings"
+      ]
+    }
+  ],
+  "electrical": {
+    "id": "electrical",
+    "stage": 7,
+    "source": "src/data/e36-wiring-routes.ts",
+    "requiredFamilies": [
+      "main/body/engine/door/roof/trunk harnesses",
+      "branch junctions, connectors, boots and grommets",
+      "fuse, relay and distribution housings",
+      "clips, ties, grounds and terminal hardware",
+      "source-matched circuits, pinouts and wire colours"
+    ],
+    "conductorCoverage": "Not inferred from a 3D harness route"
+  },
+  "masters": [
+    {
+      "id": "e36:front-brake-disc",
+      "partNumber": "34116864060",
+      "document": "work/e36/cad/e36-325i.FCStd",
+      "object": "FrontDisc",
+      "generator": "tools/generations/build-e36-325i-cad.py",
+      "runtimeIds": [
+        "e36axle:front-left:disc",
+        "e36axle:front-right:disc"
+      ],
+      "publishedBoundsMm": [
+        286,
+        286,
+        52
+      ],
+      "dimensionToleranceMm": 0.001,
+      "requiredAuthoring": "editable-cad-features",
+      "evidenceDefinition": "data/digital-twin/e36-325i-dimensions.json",
+      "evidenceKey": "frontDisc"
+    },
+    {
+      "id": "e36:cabin:cushion",
+      "document": "work/e36/cad/seat-console.FCStd",
+      "object": "SportCushion",
+      "runtimeIds": [
+        "e36cabin:seat-left:cushion",
+        "e36cabin:seat-right:cushion"
+      ],
+      "definition": "data/digital-twin/e36-325i-seat-console.json",
+      "generator": "tools/generations/build-e36-325i-seat-console.py",
+      "authoredBoundsMm": [
+        420.0000000000001,
+        187.32929010378308,
+        501.826283432943
+      ],
+      "dimensionToleranceMm": 0.001,
+      "shapeBasis": "Photo-matched upholstery and console contours within the cabin datums. Section coordinates are authoring dimensions, not BMW manufacturing measurements.",
+      "envelopeBasis": "Native B-rep envelope; display tessellation can have smaller sampled bounds."
+    },
+    {
+      "id": "e36:cabin:thigh",
+      "document": "work/e36/cad/seat-console.FCStd",
+      "object": "ThighExtension",
+      "runtimeIds": [
+        "e36cabin:seat-left:thigh-extension",
+        "e36cabin:seat-right:thigh-extension"
+      ],
+      "definition": "data/digital-twin/e36-325i-seat-console.json",
+      "generator": "tools/generations/build-e36-325i-seat-console.py",
+      "authoredBoundsMm": [
+        117.00000000000011,
+        110.78202300444926,
+        370.9032260477914
+      ],
+      "dimensionToleranceMm": 0.001,
+      "shapeBasis": "Photo-matched upholstery and console contours within the cabin datums. Section coordinates are authoring dimensions, not BMW manufacturing measurements.",
+      "envelopeBasis": "Native B-rep envelope; display tessellation can have smaller sampled bounds."
+    },
+    {
+      "id": "e36:cabin:backrest",
+      "document": "work/e36/cad/seat-console.FCStd",
+      "object": "SportBackrest",
+      "runtimeIds": [
+        "e36cabin:seat-left:backrest",
+        "e36cabin:seat-right:backrest"
+      ],
+      "definition": "data/digital-twin/e36-325i-seat-console.json",
+      "generator": "tools/generations/build-e36-325i-seat-console.py",
+      "authoredBoundsMm": [
+        193.78097367899431,
+        562.0,
+        492.16994981782614
+      ],
+      "dimensionToleranceMm": 0.001,
+      "shapeBasis": "Photo-matched upholstery and console contours within the cabin datums. Section coordinates are authoring dimensions, not BMW manufacturing measurements.",
+      "envelopeBasis": "Native B-rep envelope; display tessellation can have smaller sampled bounds."
+    },
+    {
+      "id": "e36:cabin:back-cover",
+      "document": "work/e36/cad/seat-console.FCStd",
+      "object": "BackrestShell",
+      "runtimeIds": [
+        "e36cabin:seat-left:back-cover",
+        "e36cabin:seat-right:back-cover"
+      ],
+      "definition": "data/digital-twin/e36-325i-seat-console.json",
+      "generator": "tools/generations/build-e36-325i-seat-console.py",
+      "authoredBoundsMm": [
+        43.43486193151766,
+        442.0000000000001,
+        466.9698850539979
+      ],
+      "dimensionToleranceMm": 0.001,
+      "shapeBasis": "Photo-matched upholstery and console contours within the cabin datums. Section coordinates are authoring dimensions, not BMW manufacturing measurements.",
+      "envelopeBasis": "Native B-rep envelope; display tessellation can have smaller sampled bounds."
+    },
+    {
+      "id": "e36:cabin:headrest",
+      "document": "work/e36/cad/seat-console.FCStd",
+      "object": "HeadRestraint",
+      "runtimeIds": [
+        "e36cabin:seat-left:headrest",
+        "e36cabin:seat-right:headrest"
+      ],
+      "definition": "data/digital-twin/e36-325i-seat-console.json",
+      "generator": "tools/generations/build-e36-325i-seat-console.py",
+      "authoredBoundsMm": [
+        120.20358127298549,
+        186.87418850945798,
+        298.2203060318142
+      ],
+      "dimensionToleranceMm": 0.001,
+      "shapeBasis": "Photo-matched upholstery and console contours within the cabin datums. Section coordinates are authoring dimensions, not BMW manufacturing measurements.",
+      "envelopeBasis": "Native B-rep envelope; display tessellation can have smaller sampled bounds."
+    },
+    {
+      "id": "e36:cabin:console-front",
+      "document": "work/e36/cad/seat-console.FCStd",
+      "object": "FrontConsole",
+      "runtimeIds": [
+        "e36cabin:console"
+      ],
+      "definition": "data/digital-twin/e36-325i-seat-console.json",
+      "generator": "tools/generations/build-e36-325i-seat-console.py",
+      "authoredBoundsMm": [
+        307.00000000000006,
+        146.11,
+        298.0
+      ],
+      "dimensionToleranceMm": 0.001,
+      "shapeBasis": "Photo-matched upholstery and console contours within the cabin datums. Section coordinates are authoring dimensions, not BMW manufacturing measurements.",
+      "envelopeBasis": "Native B-rep envelope; display tessellation can have smaller sampled bounds."
+    },
+    {
+      "id": "e36:cabin:console-rear",
+      "document": "work/e36/cad/seat-console.FCStd",
+      "object": "RearConsole",
+      "runtimeIds": [
+        "e36cabin:console:rear-shell"
+      ],
+      "definition": "data/digital-twin/e36-325i-seat-console.json",
+      "generator": "tools/generations/build-e36-325i-seat-console.py",
+      "authoredBoundsMm": [
+        581.0,
+        75.0,
+        250.00000000000006
+      ],
+      "dimensionToleranceMm": 0.001,
+      "shapeBasis": "Photo-matched upholstery and console contours within the cabin datums. Section coordinates are authoring dimensions, not BMW manufacturing measurements.",
+      "envelopeBasis": "Native B-rep envelope; display tessellation can have smaller sampled bounds."
+    },
+    {
+      "id": "e36:cabin:shifter-surround",
+      "document": "work/e36/cad/seat-console.FCStd",
+      "object": "ShiftSurround",
+      "runtimeIds": [
+        "e36cabin:console:shift-surround"
+      ],
+      "definition": "data/digital-twin/e36-325i-seat-console.json",
+      "generator": "tools/generations/build-e36-325i-seat-console.py",
+      "authoredBoundsMm": [
+        168.0,
+        5.000000000000057,
+        150.00000000000006
+      ],
+      "dimensionToleranceMm": 0.001,
+      "shapeBasis": "Photo-matched upholstery and console contours within the cabin datums. Section coordinates are authoring dimensions, not BMW manufacturing measurements.",
+      "envelopeBasis": "Native B-rep envelope; display tessellation can have smaller sampled bounds."
+    },
+    {
+      "id": "e36:cabin:cup-insert",
+      "document": "work/e36/cad/seat-console.FCStd",
+      "object": "CupHolderInsert",
+      "runtimeIds": [
+        "e36cabin:console:cup-holder"
+      ],
+      "definition": "data/digital-twin/e36-325i-seat-console.json",
+      "generator": "tools/generations/build-e36-325i-seat-console.py",
+      "authoredBoundsMm": [
+        202.0,
+        5.0,
+        75.00000000000004
+      ],
+      "dimensionToleranceMm": 0.001,
+      "shapeBasis": "Photo-matched upholstery and console contours within the cabin datums. Section coordinates are authoring dimensions, not BMW manufacturing measurements.",
+      "envelopeBasis": "Native B-rep envelope; display tessellation can have smaller sampled bounds."
+    },
+    {
+      "id": "e36:cabin:armrest",
+      "document": "work/e36/cad/seat-console.FCStd",
+      "object": "ArmrestPad",
+      "runtimeIds": [
+        "e36cabin:armrest"
+      ],
+      "definition": "data/digital-twin/e36-325i-seat-console.json",
+      "generator": "tools/generations/build-e36-325i-seat-console.py",
+      "authoredBoundsMm": [
+        231.0,
+        106.37462860036571,
+        233.86742836026463
+      ],
+      "dimensionToleranceMm": 0.001,
+      "shapeBasis": "Photo-matched upholstery and console contours within the cabin datums. Section coordinates are authoring dimensions, not BMW manufacturing measurements.",
+      "envelopeBasis": "Native B-rep envelope; display tessellation can have smaller sampled bounds."
+    },
+    {
+      "id": "e36:suspension:front-wishbone",
+      "document": "work/e36/cad/suspension.FCStd",
+      "object": "FrontWishbone",
+      "runtimeIds": [
+        "e36axle:front-left:control-arm",
+        "e36axle:front-right:control-arm"
+      ],
+      "definition": "data/digital-twin/e36-325i-suspension.json",
+      "generator": "tools/generations/build-e36-325i-suspension.py",
+      "authoredBoundsMm": [
+        500.0000000000001,
+        69.0000000000004,
+        451.16864732976615
+      ],
+      "dimensionToleranceMm": 0.001,
+      "shapeBasis": "Catalog-shaped reference components fitted to the current coupe's assembly datums. Contours, thicknesses and mounting coordinates are authoring dimensions, not BMW manufacturing measurements.",
+      "envelopeBasis": "Native B-rep envelope; display tessellation can have smaller sampled bounds."
+    },
+    {
+      "id": "e36:suspension:front-strut",
+      "document": "work/e36/cad/suspension.FCStd",
+      "object": "FrontStrutHousing",
+      "runtimeIds": [
+        "e36axle:front-left:strut",
+        "e36axle:front-right:strut"
+      ],
+      "definition": "data/digital-twin/e36-325i-suspension.json",
+      "generator": "tools/generations/build-e36-325i-suspension.py",
+      "authoredBoundsMm": [
+        188.0,
+        310.0,
+        188.0
+      ],
+      "dimensionToleranceMm": 0.001,
+      "shapeBasis": "Catalog-shaped reference components fitted to the current coupe's assembly datums. Contours, thicknesses and mounting coordinates are authoring dimensions, not BMW manufacturing measurements.",
+      "envelopeBasis": "Native B-rep envelope; display tessellation can have smaller sampled bounds."
+    },
+    {
+      "id": "e36:suspension:rear-upper-arm",
+      "document": "work/e36/cad/suspension.FCStd",
+      "object": "RearUpperWishbone",
+      "runtimeIds": [
+        "e36axle:rear-left:upper-lateral-arm",
+        "e36axle:rear-right:upper-lateral-arm"
+      ],
+      "definition": "data/digital-twin/e36-325i-suspension.json",
+      "generator": "tools/generations/build-e36-325i-suspension.py",
+      "authoredBoundsMm": [
+        174.0,
+        182.0,
+        454.00000000000034
+      ],
+      "dimensionToleranceMm": 0.001,
+      "shapeBasis": "Catalog-shaped reference components fitted to the current coupe's assembly datums. Contours, thicknesses and mounting coordinates are authoring dimensions, not BMW manufacturing measurements.",
+      "envelopeBasis": "Native B-rep envelope; display tessellation can have smaller sampled bounds."
+    },
+    {
+      "id": "e36:suspension:rear-lower-arm",
+      "document": "work/e36/cad/suspension.FCStd",
+      "object": "RearLowerWishbone",
+      "runtimeIds": [
+        "e36axle:rear-left:lower-lateral-arm",
+        "e36axle:rear-right:lower-lateral-arm"
+      ],
+      "definition": "data/digital-twin/e36-325i-suspension.json",
+      "generator": "tools/generations/build-e36-325i-suspension.py",
+      "authoredBoundsMm": [
+        140.0,
+        95.0,
+        454.00000000000034
+      ],
+      "dimensionToleranceMm": 0.001,
+      "shapeBasis": "Catalog-shaped reference components fitted to the current coupe's assembly datums. Contours, thicknesses and mounting coordinates are authoring dimensions, not BMW manufacturing measurements.",
+      "envelopeBasis": "Native B-rep envelope; display tessellation can have smaller sampled bounds."
+    },
+    {
+      "id": "e36:suspension:front-tower",
+      "document": "work/e36/cad/suspension.FCStd",
+      "object": "FrontStrutTower",
+      "runtimeIds": [
+        "e36bay:strut-tower-left",
+        "e36bay:strut-tower-right"
+      ],
+      "definition": "data/digital-twin/e36-325i-suspension.json",
+      "generator": "tools/generations/build-e36-325i-suspension.py",
+      "authoredBoundsMm": [
+        280.0,
+        197.28954894452107,
+        280.0
+      ],
+      "dimensionToleranceMm": 0.001,
+      "shapeBasis": "Catalog-shaped reference components fitted to the current coupe's assembly datums. Contours, thicknesses and mounting coordinates are authoring dimensions, not BMW manufacturing measurements.",
+      "envelopeBasis": "Native B-rep envelope; display tessellation can have smaller sampled bounds."
+    },
+    {
+      "id": "e36:cockpit:dashboard",
+      "document": "work/e36/cad/cockpit.FCStd",
+      "object": "DashboardShell",
+      "runtimeIds": [
+        "e36cabin:dashboard"
+      ],
+      "definition": "data/digital-twin/e36-325i-cockpit.json",
+      "generator": "tools/generations/build-e36-325i-cockpit.py",
+      "authoredBoundsMm": [
+        620.7232833149169,
+        365.740199755783,
+        1494.0
+      ],
+      "dimensionToleranceMm": 0.001,
+      "shapeBasis": "Photo- and catalog-matched cockpit parts fitted to the coupe reference. Unpublished contours, wall thicknesses and mounting coordinates are authoring dimensions, not factory manufacturing measurements.",
+      "envelopeBasis": "Native B-rep envelope; display tessellation can have smaller sampled bounds."
+    },
+    {
+      "id": "e36:cockpit:cluster-case",
+      "document": "work/e36/cad/cockpit.FCStd",
+      "object": "InstrumentCase",
+      "runtimeIds": [
+        "e36cabin:instruments"
+      ],
+      "definition": "data/digital-twin/e36-325i-cockpit.json",
+      "generator": "tools/generations/build-e36-325i-cockpit.py",
+      "authoredBoundsMm": [
+        82.00000000000014,
+        162.0,
+        420.0
+      ],
+      "dimensionToleranceMm": 0.001,
+      "shapeBasis": "Photo- and catalog-matched cockpit parts fitted to the coupe reference. Unpublished contours, wall thicknesses and mounting coordinates are authoring dimensions, not factory manufacturing measurements.",
+      "envelopeBasis": "Native B-rep envelope; display tessellation can have smaller sampled bounds."
+    },
+    {
+      "id": "e36:cockpit:cluster-face",
+      "document": "work/e36/cad/cockpit.FCStd",
+      "object": "InstrumentFace",
+      "runtimeIds": [
+        "e36cabin:instruments:dial-face"
+      ],
+      "definition": "data/digital-twin/e36-325i-cockpit.json",
+      "generator": "tools/generations/build-e36-325i-cockpit.py",
+      "authoredBoundsMm": [
+        2.0000000000001297,
+        153.08999999999997,
+        398.78999999999996
+      ],
+      "dimensionToleranceMm": 0.001,
+      "shapeBasis": "Photo- and catalog-matched cockpit parts fitted to the coupe reference. Unpublished contours, wall thicknesses and mounting coordinates are authoring dimensions, not factory manufacturing measurements.",
+      "envelopeBasis": "Native B-rep envelope; display tessellation can have smaller sampled bounds."
+    },
+    {
+      "id": "e36:cockpit:cluster-lens",
+      "document": "work/e36/cad/cockpit.FCStd",
+      "object": "InstrumentLens",
+      "runtimeIds": [
+        "e36cabin:instruments:lens"
+      ],
+      "definition": "data/digital-twin/e36-325i-cockpit.json",
+      "generator": "tools/generations/build-e36-325i-cockpit.py",
+      "authoredBoundsMm": [
+        1.200000000000132,
+        154.70999999999998,
+        403.01
+      ],
+      "dimensionToleranceMm": 0.001,
+      "shapeBasis": "Photo- and catalog-matched cockpit parts fitted to the coupe reference. Unpublished contours, wall thicknesses and mounting coordinates are authoring dimensions, not factory manufacturing measurements.",
+      "envelopeBasis": "Native B-rep envelope; display tessellation can have smaller sampled bounds."
+    },
+    {
+      "id": "e36:cockpit:driver-knee",
+      "document": "work/e36/cad/cockpit.FCStd",
+      "object": "DriverKneePanel",
+      "runtimeIds": [
+        "e36cabin:knee-panel"
+      ],
+      "definition": "data/digital-twin/e36-325i-cockpit.json",
+      "generator": "tools/generations/build-e36-325i-cockpit.py",
+      "authoredBoundsMm": [
+        381.00000000000017,
+        214.0,
+        592.0000000000002
+      ],
+      "dimensionToleranceMm": 0.001,
+      "shapeBasis": "Photo- and catalog-matched cockpit parts fitted to the coupe reference. Unpublished contours, wall thicknesses and mounting coordinates are authoring dimensions, not factory manufacturing measurements.",
+      "envelopeBasis": "Native B-rep envelope; display tessellation can have smaller sampled bounds."
+    },
+    {
+      "id": "e36:cockpit:passenger-undertray",
+      "document": "work/e36/cad/cockpit.FCStd",
+      "object": "PassengerClosingPanel",
+      "runtimeIds": [
+        "e36cabin:undertray-right"
+      ],
+      "definition": "data/digital-twin/e36-325i-cockpit.json",
+      "generator": "tools/generations/build-e36-325i-cockpit.py",
+      "authoredBoundsMm": [
+        228.0,
+        40.0,
+        471.0
+      ],
+      "dimensionToleranceMm": 0.001,
+      "shapeBasis": "Photo- and catalog-matched cockpit parts fitted to the coupe reference. Unpublished contours, wall thicknesses and mounting coordinates are authoring dimensions, not factory manufacturing measurements.",
+      "envelopeBasis": "Native B-rep envelope; display tessellation can have smaller sampled bounds."
+    },
+    {
+      "id": "e36:cockpit:column-upper",
+      "document": "work/e36/cad/cockpit.FCStd",
+      "object": "ColumnUpperCover",
+      "runtimeIds": [
+        "e36cabin:column-trim-upper"
+      ],
+      "definition": "data/digital-twin/e36-325i-cockpit.json",
+      "generator": "tools/generations/build-e36-325i-cockpit.py",
+      "authoredBoundsMm": [
+        244.0,
+        53.0362315018866,
+        121.62765452854734
+      ],
+      "dimensionToleranceMm": 0.001,
+      "shapeBasis": "Photo- and catalog-matched cockpit parts fitted to the coupe reference. Unpublished contours, wall thicknesses and mounting coordinates are authoring dimensions, not factory manufacturing measurements.",
+      "envelopeBasis": "Native B-rep envelope; display tessellation can have smaller sampled bounds."
+    },
+    {
+      "id": "e36:cockpit:column-lower",
+      "document": "work/e36/cad/cockpit.FCStd",
+      "object": "ColumnLowerCover",
+      "runtimeIds": [
+        "e36cabin:column-trim-lower"
+      ],
+      "definition": "data/digital-twin/e36-325i-cockpit.json",
+      "generator": "tools/generations/build-e36-325i-cockpit.py",
+      "authoredBoundsMm": [
+        244.0,
+        53.0362315018866,
+        121.62765452854734
+      ],
+      "dimensionToleranceMm": 0.001,
+      "shapeBasis": "Photo- and catalog-matched cockpit parts fitted to the coupe reference. Unpublished contours, wall thicknesses and mounting coordinates are authoring dimensions, not factory manufacturing measurements.",
+      "envelopeBasis": "Native B-rep envelope; display tessellation can have smaller sampled bounds."
+    },
+    {
+      "id": "e36:cockpit:wheel-rim",
+      "document": "work/e36/cad/cockpit.FCStd",
+      "object": "SteeringWheelRim",
+      "runtimeIds": [
+        "e36cabin:steering-wheel"
+      ],
+      "definition": "data/digital-twin/e36-325i-cockpit.json",
+      "generator": "tools/generations/build-e36-325i-cockpit.py",
+      "authoredBoundsMm": [
+        39.46073413485068,
+        375.5416240146231,
+        375.5416240146231
+      ],
+      "dimensionToleranceMm": 0.001,
+      "shapeBasis": "Photo- and catalog-matched cockpit parts fitted to the coupe reference. Unpublished contours, wall thicknesses and mounting coordinates are authoring dimensions, not factory manufacturing measurements.",
+      "envelopeBasis": "Native B-rep envelope; display tessellation can have smaller sampled bounds."
+    },
+    {
+      "id": "e36:cockpit:wheel-frame",
+      "document": "work/e36/cad/cockpit.FCStd",
+      "object": "SteeringWheelSpokes",
+      "runtimeIds": [
+        "e36cabin:steering-wheel:frame"
+      ],
+      "definition": "data/digital-twin/e36-325i-cockpit.json",
+      "generator": "tools/generations/build-e36-325i-cockpit.py",
+      "authoredBoundsMm": [
+        43.00000000000007,
+        232.00000000000003,
+        320.0
+      ],
+      "dimensionToleranceMm": 0.001,
+      "shapeBasis": "Photo- and catalog-matched cockpit parts fitted to the coupe reference. Unpublished contours, wall thicknesses and mounting coordinates are authoring dimensions, not factory manufacturing measurements.",
+      "envelopeBasis": "Native B-rep envelope; display tessellation can have smaller sampled bounds."
+    },
+    {
+      "id": "e36:cockpit:airbag-pad",
+      "document": "work/e36/cad/cockpit.FCStd",
+      "object": "DriverAirbagModule",
+      "runtimeIds": [
+        "e36cabin:steering-airbag"
+      ],
+      "definition": "data/digital-twin/e36-325i-cockpit.json",
+      "generator": "tools/generations/build-e36-325i-cockpit.py",
+      "authoredBoundsMm": [
+        91.00000000000006,
+        178.07020028889164,
+        226.43494604636834
+      ],
+      "dimensionToleranceMm": 0.001,
+      "shapeBasis": "Photo- and catalog-matched cockpit parts fitted to the coupe reference. Unpublished contours, wall thicknesses and mounting coordinates are authoring dimensions, not factory manufacturing measurements.",
+      "envelopeBasis": "Native B-rep envelope; display tessellation can have smaller sampled bounds."
+    },
+    {
+      "id": "e36:cockpit:clutch-arm",
+      "document": "work/e36/cad/cockpit.FCStd",
+      "object": "ClutchPedalArm",
+      "runtimeIds": [
+        "e36cabin:pedal-clutch"
+      ],
+      "definition": "data/digital-twin/e36-325i-cockpit.json",
+      "generator": "tools/generations/build-e36-325i-cockpit.py",
+      "authoredBoundsMm": [
+        136.57656401311874,
+        202.33745381198247,
+        48.000000000000114
+      ],
+      "dimensionToleranceMm": 0.001,
+      "shapeBasis": "Photo- and catalog-matched cockpit parts fitted to the coupe reference. Unpublished contours, wall thicknesses and mounting coordinates are authoring dimensions, not factory manufacturing measurements.",
+      "envelopeBasis": "Native B-rep envelope; display tessellation can have smaller sampled bounds."
+    },
+    {
+      "id": "e36:cockpit:brake-arm",
+      "document": "work/e36/cad/cockpit.FCStd",
+      "object": "BrakePedalArm",
+      "runtimeIds": [
+        "e36cabin:pedal-brake"
+      ],
+      "definition": "data/digital-twin/e36-325i-cockpit.json",
+      "generator": "tools/generations/build-e36-325i-cockpit.py",
+      "authoredBoundsMm": [
+        136.57656401311874,
+        202.33745381198247,
+        48.00000000000006
+      ],
+      "dimensionToleranceMm": 0.001,
+      "shapeBasis": "Photo- and catalog-matched cockpit parts fitted to the coupe reference. Unpublished contours, wall thicknesses and mounting coordinates are authoring dimensions, not factory manufacturing measurements.",
+      "envelopeBasis": "Native B-rep envelope; display tessellation can have smaller sampled bounds."
+    },
+    {
+      "id": "e36:cockpit:pedal-pad",
+      "document": "work/e36/cad/cockpit.FCStd",
+      "object": "PedalRubberCover",
+      "runtimeIds": [
+        "e36cabin:pedal-clutch:pad",
+        "e36cabin:pedal-brake:pad"
+      ],
+      "definition": "data/digital-twin/e36-325i-cockpit.json",
+      "generator": "tools/generations/build-e36-325i-cockpit.py",
+      "authoredBoundsMm": [
+        9.000000000000018,
+        64.0,
+        56.0
+      ],
+      "dimensionToleranceMm": 0.001,
+      "shapeBasis": "Photo- and catalog-matched cockpit parts fitted to the coupe reference. Unpublished contours, wall thicknesses and mounting coordinates are authoring dimensions, not factory manufacturing measurements.",
+      "envelopeBasis": "Native B-rep envelope; display tessellation can have smaller sampled bounds."
+    },
+    {
+      "id": "e36:cockpit:accelerator-pad",
+      "document": "work/e36/cad/cockpit.FCStd",
+      "object": "AcceleratorPedal",
+      "runtimeIds": [
+        "e36cabin:pedal-accelerator"
+      ],
+      "definition": "data/digital-twin/e36-325i-cockpit.json",
+      "generator": "tools/generations/build-e36-325i-cockpit.py",
+      "authoredBoundsMm": [
+        12.000000000000016,
+        154.0,
+        44.0
+      ],
+      "dimensionToleranceMm": 0.001,
+      "shapeBasis": "Photo- and catalog-matched cockpit parts fitted to the coupe reference. Unpublished contours, wall thicknesses and mounting coordinates are authoring dimensions, not factory manufacturing measurements.",
+      "envelopeBasis": "Native B-rep envelope; display tessellation can have smaller sampled bounds."
+    },
+    {
+      "id": "e36:cockpit:pedal-carrier",
+      "document": "work/e36/cad/cockpit.FCStd",
+      "object": "PedalCarrier",
+      "runtimeIds": [
+        "e36cabin:pedal-carrier"
+      ],
+      "definition": "data/digital-twin/e36-325i-cockpit.json",
+      "generator": "tools/generations/build-e36-325i-cockpit.py",
+      "authoredBoundsMm": [
+        120.00000000000023,
+        96.0,
+        263.0000000000001
+      ],
+      "dimensionToleranceMm": 0.001,
+      "shapeBasis": "Photo- and catalog-matched cockpit parts fitted to the coupe reference. Unpublished contours, wall thicknesses and mounting coordinates are authoring dimensions, not factory manufacturing measurements.",
+      "envelopeBasis": "Native B-rep envelope; display tessellation can have smaller sampled bounds."
+    },
+    {
+      "id": "e36:cockpit:stack-carrier",
+      "document": "work/e36/cad/cockpit.FCStd",
+      "object": "CentreStackCarrier",
+      "runtimeIds": [
+        "e36cabin:center-stack"
+      ],
+      "definition": "data/digital-twin/e36-325i-cockpit.json",
+      "generator": "tools/generations/build-e36-325i-cockpit.py",
+      "authoredBoundsMm": [
+        78.00000000000011,
+        312.0,
+        316.0
+      ],
+      "dimensionToleranceMm": 0.001,
+      "shapeBasis": "Photo- and catalog-matched cockpit parts fitted to the coupe reference. Unpublished contours, wall thicknesses and mounting coordinates are authoring dimensions, not factory manufacturing measurements.",
+      "envelopeBasis": "Native B-rep envelope; display tessellation can have smaller sampled bounds."
+    },
+    {
+      "id": "e36:cockpit:storage-pocket",
+      "document": "work/e36/cad/cockpit.FCStd",
+      "object": "ConsoleStoragePocket",
+      "runtimeIds": [
+        "e36cabin:console:storage-pocket"
+      ],
+      "definition": "data/digital-twin/e36-325i-cockpit.json",
+      "generator": "tools/generations/build-e36-325i-cockpit.py",
+      "authoredBoundsMm": [
+        53.00000000000011,
+        116.97418315352449,
+        280.0
+      ],
+      "dimensionToleranceMm": 0.001,
+      "shapeBasis": "Photo- and catalog-matched cockpit parts fitted to the coupe reference. Unpublished contours, wall thicknesses and mounting coordinates are authoring dimensions, not factory manufacturing measurements.",
+      "envelopeBasis": "Native B-rep envelope; display tessellation can have smaller sampled bounds."
+    },
+    {
+      "id": "e36:cockpit:passenger-fascia",
+      "document": "work/e36/cad/cockpit.FCStd",
+      "object": "PassengerFascia",
+      "runtimeIds": [
+        "e36cabin:dashboard-vent-right"
+      ],
+      "definition": "data/digital-twin/e36-325i-cockpit.json",
+      "generator": "tools/generations/build-e36-325i-cockpit.py",
+      "authoredBoundsMm": [
+        32.00000000000017,
+        105.0,
+        474.0
+      ],
+      "dimensionToleranceMm": 0.001,
+      "shapeBasis": "Photo- and catalog-matched cockpit parts fitted to the coupe reference. Unpublished contours, wall thicknesses and mounting coordinates are authoring dimensions, not factory manufacturing measurements.",
+      "envelopeBasis": "Native B-rep envelope; display tessellation can have smaller sampled bounds."
+    }
+  ],
+  "partContract": {
+    "master": [
+      "stable component ID",
+      "editable FreeCAD object and feature history, or an attributed source B-rep",
+      "dimensions with source and uncertainty",
+      "local coordinate frame, material and surface construction",
+      "mating interfaces and manufacturing detail that is actually documented"
+    ],
+    "instance": [
+      "stable model ID and CAD-master reference",
+      "explicit installed transform",
+      "assembly parent and mating component IDs",
+      "hinge/slide axis or ordered removal path where relevant",
+      "catalog positions and configuration restrictions",
+      "manual/repair links and fastening data where verified"
+    ],
+    "acceptance": [
+      "valid source CAD and topology",
+      "reference comparison of shape and proportions",
+      "assembled interface and clearance checks",
+      "opened/moving positions",
+      "isolated and exploded parts",
+      "removal and refit sequence",
+      "correct identity and linked information",
+      "runtime resource budget"
+    ]
+  },
+  "resourceBudget": {
+    "maximumCadProcesses": 1,
+    "maximumPreviewServers": 1,
+    "maximumRuntimeAssetBytes": 25165824,
+    "maximumRuntimeAssetCount": 10,
+    "maximumRuntimeAssetBytesEach": 8388608,
+    "maximumGeneratedBytesPerCadRun": 67108864,
+    "retainBaselinePreview": true
+  },
+  "datumDocument": "work/e36/cad/e36-325i.FCStd",
+  "runtimeDetailContract": {
+    "initialView": "A bounded vehicle assembly with shared component IDs",
+    "inspection": "Load detailed geometry only for the assembly being inspected or repaired",
+    "repeatedParts": "Reuse a geometry master with a distinct selectable instance and installed transform for every occurrence",
+    "cadSources": "Keep editable native CAD and STEP masters separate from browser meshes",
+    "identity": "Existing saved component IDs remain assembly parents or aliases when decomposition adds physical child parts",
+    "releaseGate": "No candidate is promoted by geometry counts, topology validity or a matching OEM number alone"
+  }
+}

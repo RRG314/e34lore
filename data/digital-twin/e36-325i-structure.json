@@ -1,0 +1,1033 @@
+{
+  "schemaVersion": 1,
+  "reference": "e36-325i-coupe-manual",
+  "units": "mm",
+  "dimensions": "data/digital-twin/e36-325i-dimensions.json",
+  "document": "work/e36/cad/body-structure.FCStd",
+  "scope": "Coupe cabin floor, tunnel, bulkheads, wheel housings, pillars and perimeter component sources. Exterior skins, trunk floor, mounting hardware and interior trim remain separate assemblies.",
+  "evidence": {
+    "coordinateBasis": "Published axle spacing and coupe envelope",
+    "shapeBasis": "Photo-matched to coupe body and cabin references; not manufacturing drawings",
+    "sectionBasis": "Formed-sheet visual construction; wall thickness, flange widths and section depths require measurement",
+    "sources": [
+      "https://historicdb.fia.com/sites/default/files/car_attachment/1731517801/homologation_form_number_5454_group_a.pdf",
+      "https://manuals.sucatisse.com/e36/400/400-2",
+      "https://www.bmwpartsdeal.com/parts-list/1995-bmw-325is-coupe_e36/bodywork/single_components_for_body_side_frame.html",
+      "https://www.bmwpartsdeal.com/parts-list/1995-bmw-325is-coupe_e36/bodywork/roof.html",
+      "https://bringatrailer.com/listing/1995-bmw-325is-18/",
+      "https://bringatrailer.com/listing/1995-bmw-325is-15/",
+      "https://workshop-manuals.com/bmw/3_series_e36/316i_m43_coupe/2_repair_instructions/41__body_(coupe)/14__wheel_wells/4_ra__replacing_c-pillar_rear_left_(side_panel_removed)/",
+      "https://commons.wikimedia.org/wiki/File:1993_bmw_325is_left.jpg"
+    ],
+    "unresolved": [
+      "OEM sheet contours, thicknesses, bend radii and manufacturing hole locations",
+      "Spot-weld positions, local reinforcements and production-specific mounting hardware",
+      "Trunk floor, exterior skins, closures and complete interior fit against the replacement structure"
+    ],
+    "sourceScope": "The two-door C-pillar repair drawing establishes panel relationships. Its repair cutting distances are not used as manufacturing dimensions. Catalog numbers for complete weldments are retained as parent references when their individual pressed pieces have no verified separate number."
+  },
+  "stationFields": ["x", "y", "z", "width", "depth", "flange", "wall"],
+  "parts": [
+    {
+      "id": "e36structure:lower-a-rocker",
+      "object": "LowerARocker",
+      "name": "Lower A-pillar and rocker",
+      "sides": ["left", "right"],
+      "catalog": {
+        "assembly": "Single Components For Body-Side Frame",
+        "position": "01",
+        "left": "41008209929",
+        "right": "41008209930"
+      },
+      "stations": [
+        [-980, 315, 770, 100, 38, 16, 1.2],
+        [-880, 308, 778, 106, 40, 16, 1.2],
+        [-650, 303, 780, 110, 40, 16, 1.2],
+        [200, 303, 780, 110, 40, 16, 1.2],
+        [475, 315, 772, 106, 38, 16, 1.2],
+        [563, 353, 762, 100, 36, 15, 1.2],
+        [612, 431, 751, 90, 34, 14, 1.2],
+        [632, 650, 731, 76, 32, 12, 1.2],
+        [650, 900, 710, 68, 30, 12, 1.2]
+      ],
+      "endTangent": [-0.5, 0.866025404, -0.08],
+      "lofts": [
+        [0, 1, 2, 3, 4],
+        [4, 5, 6],
+        [6, 7, 8]
+      ],
+      "color": [0.49, 0.56, 0.62]
+    },
+    {
+      "id": "e36structure:upper-a-roof-rail",
+      "object": "UpperARoofRail",
+      "name": "Upper A-pillar and roof rail",
+      "sides": ["left", "right"],
+      "catalog": {
+        "assembly": "Single Components For Body-Side Frame",
+        "position": "03",
+        "left": "41008151923",
+        "right": "41008151924"
+      },
+      "stations": [
+        [650, 900, 710, 68, 30, 12, 1.2],
+        [588, 986, 674, 64, 30, 12, 1.2],
+        [413, 1104, 610, 58, 29, 11, 1.2],
+        [241, 1229, 554, 52, 28, 10, 1.2],
+        [110, 1318, 524, 48, 28, 10, 1.2],
+        [-130, 1331, 513, 44, 27, 9, 1.2],
+        [-650, 1325, 516, 44, 27, 9, 1.2],
+        [-1090, 1306, 534, 46, 28, 10, 1.2]
+      ],
+      "startTangent": [-0.5, 0.866025404, -0.08],
+      "lofts": [
+        [0, 1, 2, 3, 4],
+        [4, 5, 6, 7]
+      ],
+      "color": [0.61, 0.67, 0.72]
+    },
+    {
+      "id": "e36structure:inner-sill",
+      "object": "InnerSill",
+      "normal": [1, 0, 0],
+      "ruled": true,
+      "name": "Inner sill reinforcement",
+      "sides": ["left", "right"],
+      "catalog": {
+        "assembly": "Single Components For Body-Side Frame",
+        "position": "09",
+        "left": "41128153759",
+        "right": "41128153760"
+      },
+      "stations": [
+        [-950, 316, 730, 76, 20, 12, 1.2],
+        [-880, 308, 737, 82, 22, 12, 1.2],
+        [-650, 303, 739, 84, 22, 12, 1.2],
+        [-550, 303, 739, 84, 22, 12, 1.2],
+        [200, 303, 739, 84, 22, 12, 1.2],
+        [475, 315, 733, 80, 20, 12, 1.2]
+      ],
+      "color": [0.69, 0.63, 0.49]
+    },
+    {
+      "id": "e36structure:windshield-header",
+      "object": "WindshieldHeader",
+      "name": "Windshield header",
+      "sides": ["centre"],
+      "catalog": {
+        "assembly": "Roof",
+        "position": "05",
+        "identityStatus": "Assembly locator; exact production variant unresolved"
+      },
+      "sectionAxis": [0, -1, 0],
+      "stations": [
+        [110, 1318, -524, 48, 23, 10, 1.2],
+        [131, 1334, -410, 52, 23, 10, 1.2],
+        [151, 1345, -205, 56, 23, 10, 1.2],
+        [158, 1349, 0, 58, 23, 10, 1.2],
+        [151, 1345, 205, 56, 23, 10, 1.2],
+        [131, 1334, 410, 52, 23, 10, 1.2],
+        [110, 1318, 524, 48, 23, 10, 1.2]
+      ],
+      "color": [0.61, 0.67, 0.72]
+    },
+    {
+      "id": "e36structure:rear-window-upper",
+      "object": "RearWindowUpper",
+      "name": "Rear window upper frame",
+      "sides": ["centre"],
+      "catalog": {
+        "assembly": "Roof",
+        "position": "02",
+        "centre": "41328151465"
+      },
+      "sectionAxis": [0, -1, 0],
+      "stations": [
+        [-1090, 1306, -534, 46, 25, 10, 1.2],
+        [-1152, 1322, -410, 52, 25, 10, 1.2],
+        [-1203, 1332, -205, 58, 25, 10, 1.2],
+        [-1220, 1335, 0, 60, 25, 10, 1.2],
+        [-1203, 1332, 205, 58, 25, 10, 1.2],
+        [-1152, 1322, 410, 52, 25, 10, 1.2],
+        [-1090, 1306, 534, 46, 25, 10, 1.2]
+      ],
+      "color": [0.61, 0.67, 0.72]
+    },
+    {
+      "id": "e36structure:rear-window-lower",
+      "object": "RearWindowLower",
+      "name": "Rear window lower frame",
+      "sides": ["centre"],
+      "catalog": {
+        "assembly": "Roof",
+        "position": "04",
+        "centre": "41328153262"
+      },
+      "sectionAxis": [0, -1, 0],
+      "stations": [
+        [-1645, 956, -710, 60, 27, 12, 1.2],
+        [-1671, 969, -530, 67, 27, 12, 1.2],
+        [-1690, 979, -265, 72, 27, 12, 1.2],
+        [-1695, 982, 0, 74, 27, 12, 1.2],
+        [-1690, 979, 265, 72, 27, 12, 1.2],
+        [-1671, 969, 530, 67, 27, 12, 1.2],
+        [-1645, 956, 710, 60, 27, 12, 1.2]
+      ],
+      "color": [0.49, 0.56, 0.62]
+    },
+    {
+      "id": "e36structure:roof-bow",
+      "object": "RoofBow",
+      "name": "Rear roof bow",
+      "sides": ["centre"],
+      "catalog": {
+        "assembly": "Roof",
+        "position": "03",
+        "centre": "41321977910"
+      },
+      "sectionAxis": [0, -1, 0],
+      "stations": [
+        [-900, 1314, -526, 36, 19, 8, 1.0],
+        [-900, 1331, -400, 40, 19, 8, 1.0],
+        [-900, 1345, -200, 44, 19, 8, 1.0],
+        [-900, 1350, 0, 44, 19, 8, 1.0],
+        [-900, 1345, 200, 44, 19, 8, 1.0],
+        [-900, 1331, 400, 40, 19, 8, 1.0],
+        [-900, 1314, 526, 36, 19, 8, 1.0]
+      ],
+      "color": [0.69, 0.63, 0.49]
+    },
+    {
+      "id": "e36structure:front-floor",
+      "object": "FrontFloor",
+      "name": "Front footwell floor",
+      "kind": "floor",
+      "sides": ["left", "right"],
+      "catalog": {
+        "assembly": "Body shell",
+        "identityStatus": "Pressed subcomponent; separate service number not verified"
+      },
+      "color": [0.52, 0.6, 0.65],
+      "support": "e36structure:inner-sill",
+      "xs": [-650, -550, 200, 475],
+      "floorY": [252, 252, 252, 272],
+      "innerEdgeZ": 180,
+      "wall": 1.2
+    },
+    {
+      "id": "e36structure:rear-footwell",
+      "object": "RearFootwell",
+      "name": "Rear footwell floor",
+      "kind": "floor",
+      "sides": ["left", "right"],
+      "catalog": {
+        "assembly": "Body shell",
+        "identityStatus": "Pressed subcomponent; separate service number not verified"
+      },
+      "color": [0.52, 0.6, 0.65],
+      "support": "e36structure:inner-sill",
+      "xs": [-880, -650],
+      "floorY": [252, 252],
+      "innerEdgeZ": 180,
+      "wall": 1.2
+    },
+    {
+      "id": "e36structure:seat-riser",
+      "object": "SeatRiser",
+      "name": "Rear seat floor riser",
+      "kind": "extension",
+      "sides": ["left", "right"],
+      "catalog": {
+        "assembly": "Body shell",
+        "identityStatus": "Pressed subcomponent; separate service number not verified"
+      },
+      "color": [0.52, 0.6, 0.65],
+      "from": "e36structure:rear-footwell",
+      "fromSection": 0,
+      "wall": 1.2,
+      "sections": [
+        {
+          "x": -1060,
+          "path": [
+            [577.6, 435],
+            [577.6, 408],
+            [555, 390],
+            [392.5, 390],
+            [230, 390],
+            [180, 408],
+            [180, 440]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "e36structure:seat-floor",
+      "object": "SeatFloor",
+      "name": "Rear seat support floor",
+      "kind": "extension",
+      "sides": ["left", "right"],
+      "catalog": {
+        "assembly": "Body shell",
+        "identityStatus": "Pressed subcomponent; separate service number not verified"
+      },
+      "color": [0.52, 0.6, 0.65],
+      "from": "e36structure:seat-riser",
+      "fromSection": -1,
+      "wall": 1.2,
+      "sections": [
+        {
+          "x": -1505,
+          "path": [
+            [577.6, 495],
+            [577.6, 468],
+            [555, 450],
+            [392.5, 450],
+            [230, 450],
+            [180, 468],
+            [180, 500]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "e36structure:toe-board",
+      "object": "ToeBoard",
+      "name": "Front toe board",
+      "kind": "extension",
+      "sides": ["left", "right"],
+      "catalog": {
+        "assembly": "Body shell",
+        "identityStatus": "Pressed subcomponent; separate service number not verified"
+      },
+      "color": [0.52, 0.6, 0.65],
+      "from": "e36structure:front-floor",
+      "fromSection": -1,
+      "wall": 1.2,
+      "sections": [
+        {
+          "x": 650,
+          "path": [
+            [700, 360],
+            [700, 340],
+            [680, 320],
+            [455.0, 320],
+            [230, 320],
+            [180, 338],
+            [180, 388]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "e36structure:tunnel",
+      "object": "TransmissionTunnel",
+      "name": "Transmission tunnel half",
+      "kind": "tunnel",
+      "sides": ["left", "right"],
+      "catalog": {
+        "assembly": "Body shell",
+        "identityStatus": "Pressed subcomponent; separate service number not verified"
+      },
+      "color": [0.52, 0.6, 0.65],
+      "wall": 1.2,
+      "floorParts": [
+        "e36structure:seat-floor",
+        "e36structure:seat-riser",
+        "e36structure:rear-footwell",
+        "e36structure:front-floor",
+        "e36structure:toe-board"
+      ],
+      "crownY": [
+        [-1505, 510],
+        [-1060, 455],
+        [-880, 425],
+        [-650, 425],
+        [-550, 440],
+        [200, 470],
+        [475, 500],
+        [650, 505]
+      ]
+    },
+    {
+      "id": "e36structure:firewall",
+      "object": "Firewall",
+      "name": "Front bulkhead",
+      "kind": "plate",
+      "sides": ["centre"],
+      "catalog": {
+        "assembly": "Splash Wall Parts",
+        "position": "01",
+        "centre": "41131960067",
+        "conditions": [
+          {
+            "name": "Extra Info",
+            "value": "BASIS"
+          }
+        ]
+      },
+      "color": [0.64, 0.68, 0.71],
+      "origin": [650, 0, 0],
+      "plane": "front",
+      "wall": 1.2,
+      "outline": [
+        [-700, 320],
+        [-178.8, 320],
+        [-178.8, 368],
+        [-177.6, 338],
+        [-153, 430],
+        [-100, 490],
+        [-20, 505],
+        [0, 505],
+        [20, 505],
+        [100, 490],
+        [153, 430],
+        [177.6, 338],
+        [178.8, 368],
+        [178.8, 320],
+        [700, 320],
+        [680, 900],
+        [450, 910],
+        [-450, 910],
+        [-680, 900]
+      ]
+    },
+    {
+      "id": "e36structure:rear-bulkhead",
+      "object": "RearBulkhead",
+      "name": "Rear seat bulkhead",
+      "kind": "plate",
+      "sides": ["centre"],
+      "catalog": {
+        "assembly": "Partition Trunk",
+        "position": "01",
+        "identityStatus": "Photo-matched through-loading frame; complete partition reference 41138151007 retains its equipment condition",
+        "conditions": [
+          {
+            "name": "For Vehicles With",
+            "value": "Through-loading facility"
+          }
+        ]
+      },
+      "color": [0.64, 0.68, 0.71],
+      "origin": [-1505, 450, 0],
+      "plane": "raked",
+      "heightVector": [-115, 500, 0],
+      "wall": 1.2,
+      "outline": [
+        [-580, 0],
+        [580, 0],
+        [680, 1],
+        [-680, 1]
+      ],
+      "opening": {
+        "width": 980,
+        "bottom": 75,
+        "top": 445,
+        "radius": 50
+      }
+    },
+    {
+      "id": "e36structure:parcel-shelf",
+      "object": "ParcelShelf",
+      "name": "Rear parcel shelf",
+      "kind": "shelf",
+      "sides": ["centre"],
+      "catalog": {
+        "assembly": "Body shell",
+        "identityStatus": "Pressed subcomponent; separate service number not verified"
+      },
+      "color": [0.64, 0.68, 0.71],
+      "wall": 1.2,
+      "header": "e36structure:rear-window-lower",
+      "bulkhead": "e36structure:rear-bulkhead",
+      "frontReturn": 18
+    },
+    {
+      "id": "e36structure:b-pillar",
+      "object": "BPillar",
+      "name": "Inner B-pillar",
+      "kind": "hat",
+      "sides": ["left", "right"],
+      "catalog": {
+        "assembly": "Single Components For Body-Side Frame",
+        "position": "02",
+        "parentNumbers": {
+          "left": "41008151925",
+          "right": "41008151926"
+        },
+        "identityStatus": "Pressed piece of inner side-frame assembly"
+      },
+      "color": [0.64, 0.68, 0.71],
+      "normal": [0, 1, 0],
+      "anchors": [
+        {
+          "part": "e36structure:inner-sill",
+          "x": -550,
+          "vertex": 0,
+          "target": 0
+        },
+        {
+          "part": "e36structure:upper-a-roof-rail",
+          "x": -650,
+          "vertex": 0,
+          "target": -1
+        }
+      ],
+      "stations": [
+        [-550, 345, 739, 132, 22, 18, 1.2],
+        [-560, 600, 746, 112, 25, 16, 1.2],
+        [-590, 910, 739, 100, 27, 14, 1.2],
+        [-620, 1100, 650, 88, 27, 12, 1.2],
+        [-645, 1240, 563, 84, 27, 12, 1.2],
+        [-650, 1303, 516, 80, 27, 12, 1.2]
+      ],
+      "lofts": [
+        [0, 1, 2],
+        [2, 3, 4],
+        [4, 5]
+      ]
+    },
+    {
+      "id": "e36structure:c-pillar",
+      "object": "CPillar",
+      "name": "Inner C-pillar",
+      "kind": "hat",
+      "sides": ["left", "right"],
+      "catalog": {
+        "assembly": "Single Components For Body-Side Frame",
+        "position": "02",
+        "parentNumbers": {
+          "left": "41008151925",
+          "right": "41008151926"
+        },
+        "identityStatus": "Pressed piece of inner side-frame assembly"
+      },
+      "color": [0.64, 0.68, 0.71],
+      "normal": [0, 1, 0],
+      "anchors": [
+        {
+          "part": "e36structure:upper-a-roof-rail",
+          "station": -1,
+          "vertex": 0,
+          "offset": [-45, 0, 0],
+          "target": -1
+        }
+      ],
+      "stations": [
+        [-1530, 940, 739, 230, 28, 14, 1.2],
+        [-1500, 990, 710, 212, 28, 14, 1.2],
+        [-1375, 1100, 644, 175, 28, 12, 1.2],
+        [-1245, 1200, 584, 132, 28, 12, 1.2],
+        [-1134, 1283, 534, 90, 28, 12, 1.2]
+      ],
+      "lofts": [
+        [0, 1, 2],
+        [2, 3, 4]
+      ]
+    },
+    {
+      "id": "e36structure:rear-quarter-inner",
+      "object": "RearQuarterInner",
+      "name": "Lower inner rear side frame",
+      "kind": "plate",
+      "sides": ["left", "right"],
+      "catalog": {
+        "assembly": "Single Components For Body-Side Frame",
+        "position": "02",
+        "parentNumbers": {
+          "left": "41008151925",
+          "right": "41008151926"
+        },
+        "identityStatus": "Pressed piece of inner side-frame assembly"
+      },
+      "color": [0.64, 0.68, 0.71],
+      "origin": [-1350, 313.5, 739],
+      "plane": "side",
+      "wall": 1.2,
+      "outline": [
+        [795, 31.5],
+        [371.2, 0],
+        [-371.2, 0],
+        [-371.2, 626.5],
+        [-180, 626.5],
+        [760, 596.5]
+      ],
+      "archRadius": 371.2
+    },
+    {
+      "id": "e36structure:wheel-house",
+      "object": "RearWheelHouse",
+      "name": "Rear wheel housing crown",
+      "kind": "wheel-house",
+      "sides": ["left", "right"],
+      "catalog": {
+        "assembly": "Floor Panel Trunk / Wheel Housing Rear",
+        "positions": ["10", "11", "12"],
+        "identityStatus": "Crown of wheel-housing weldment; source alternatives require configuration review"
+      },
+      "color": [0.52, 0.6, 0.65],
+      "origin": [-1350, 313.5, 0],
+      "wall": 1.2,
+      "path": [
+        [580, 350],
+        [590, 365],
+        [620, 370],
+        [780, 370]
+      ]
+    },
+    {
+      "id": "e36structure:wheel-house-inner",
+      "object": "RearWheelHouseInner",
+      "name": "Rear wheel housing inner panel",
+      "kind": "wheel-inner",
+      "sides": ["left", "right"],
+      "catalog": {
+        "assembly": "Floor Panel Trunk / Wheel Housing Rear",
+        "positions": ["10", "11", "12"],
+        "identityStatus": "Inner panel of wheel-housing weldment; separate service identity not verified"
+      },
+      "color": [0.52, 0.6, 0.65],
+      "origin": [-1350, 313.5, 580],
+      "wall": 1.2,
+      "radius": 350
+    },
+    {
+      "id": "e36structure:seat-crossmember-front",
+      "object": "SeatCrossmemberFront",
+      "name": "Front seat front crossmember",
+      "kind": "hat",
+      "sides": ["left", "right"],
+      "catalog": {
+        "assembly": "Rear Floor Parts",
+        "position": "06",
+        "parentNumbers": {
+          "left": "41118119291",
+          "right": "41118119292"
+        },
+        "identityStatus": "Crossmember of front seat console; hole centres and mounting hardware require measurement"
+      },
+      "color": [0.69, 0.63, 0.49],
+      "sectionAxis": [0, -1, 0],
+      "stations": [
+        [-30, 285, 230, 60, 31.8, 9, 1.2],
+        [-30, 285, 430, 60, 31.8, 9, 1.2],
+        [-30, 285, 630, 60, 31.8, 9, 1.2]
+      ]
+    },
+    {
+      "id": "e36structure:seat-crossmember-rear",
+      "object": "SeatCrossmemberRear",
+      "name": "Front seat rear crossmember",
+      "kind": "hat",
+      "sides": ["left", "right"],
+      "catalog": {
+        "assembly": "Rear Floor Parts",
+        "position": "06",
+        "parentNumbers": {
+          "left": "41118119291",
+          "right": "41118119292"
+        },
+        "identityStatus": "Crossmember of front seat console; hole centres and mounting hardware require measurement"
+      },
+      "color": [0.69, 0.63, 0.49],
+      "sectionAxis": [0, -1, 0],
+      "stations": [
+        [-480, 285, 230, 60, 31.8, 9, 1.2],
+        [-480, 285, 430, 60, 31.8, 9, 1.2],
+        [-480, 285, 630, 60, 31.8, 9, 1.2]
+      ]
+    }
+  ],
+  "interfaces": [
+    {
+      "id": "left-a-pillar-section",
+      "first": "e36structure:lower-a-rocker:left",
+      "firstStation": -1,
+      "second": "e36structure:upper-a-roof-rail:left",
+      "secondStation": 0,
+      "type": "shared-section",
+      "toleranceMm": 0.001
+    },
+    {
+      "id": "right-a-pillar-section",
+      "first": "e36structure:lower-a-rocker:right",
+      "firstStation": -1,
+      "second": "e36structure:upper-a-roof-rail:right",
+      "secondStation": 0,
+      "type": "shared-section",
+      "toleranceMm": 0.001
+    },
+    {
+      "id": "left-front-floor-to-inner-sill",
+      "type": "contact",
+      "first": "e36structure:front-floor:left",
+      "second": "e36structure:inner-sill:left",
+      "toleranceMm": 0.5
+    },
+    {
+      "id": "right-front-floor-to-inner-sill",
+      "type": "contact",
+      "first": "e36structure:front-floor:right",
+      "second": "e36structure:inner-sill:right",
+      "toleranceMm": 0.5
+    },
+    {
+      "id": "left-rear-footwell-to-inner-sill",
+      "type": "contact",
+      "first": "e36structure:rear-footwell:left",
+      "second": "e36structure:inner-sill:left",
+      "toleranceMm": 0.5
+    },
+    {
+      "id": "right-rear-footwell-to-inner-sill",
+      "type": "contact",
+      "first": "e36structure:rear-footwell:right",
+      "second": "e36structure:inner-sill:right",
+      "toleranceMm": 0.5
+    },
+    {
+      "id": "left-b-pillar-to-inner-sill",
+      "type": "contact",
+      "first": "e36structure:b-pillar:left",
+      "second": "e36structure:inner-sill:left",
+      "toleranceMm": 0.5
+    },
+    {
+      "id": "right-b-pillar-to-inner-sill",
+      "type": "contact",
+      "first": "e36structure:b-pillar:right",
+      "second": "e36structure:inner-sill:right",
+      "toleranceMm": 0.5
+    },
+    {
+      "id": "left-b-pillar-to-upper-a-roof-rail",
+      "type": "contact",
+      "first": "e36structure:b-pillar:left",
+      "second": "e36structure:upper-a-roof-rail:left",
+      "toleranceMm": 0.5
+    },
+    {
+      "id": "right-b-pillar-to-upper-a-roof-rail",
+      "type": "contact",
+      "first": "e36structure:b-pillar:right",
+      "second": "e36structure:upper-a-roof-rail:right",
+      "toleranceMm": 0.5
+    },
+    {
+      "id": "left-c-pillar-to-upper-a-roof-rail",
+      "type": "contact",
+      "first": "e36structure:c-pillar:left",
+      "second": "e36structure:upper-a-roof-rail:left",
+      "toleranceMm": 0.5
+    },
+    {
+      "id": "right-c-pillar-to-upper-a-roof-rail",
+      "type": "contact",
+      "first": "e36structure:c-pillar:right",
+      "second": "e36structure:upper-a-roof-rail:right",
+      "toleranceMm": 0.5
+    },
+    {
+      "id": "left-c-pillar-to-rear-quarter-inner",
+      "type": "contact",
+      "first": "e36structure:c-pillar:left",
+      "second": "e36structure:rear-quarter-inner:left",
+      "toleranceMm": 0.5
+    },
+    {
+      "id": "right-c-pillar-to-rear-quarter-inner",
+      "type": "contact",
+      "first": "e36structure:c-pillar:right",
+      "second": "e36structure:rear-quarter-inner:right",
+      "toleranceMm": 0.5
+    },
+    {
+      "id": "left-c-pillar-to-rear-window-lower",
+      "type": "contact",
+      "first": "e36structure:c-pillar:left",
+      "second": "e36structure:rear-window-lower:centre",
+      "toleranceMm": 2
+    },
+    {
+      "id": "right-c-pillar-to-rear-window-lower",
+      "type": "contact",
+      "first": "e36structure:c-pillar:right",
+      "second": "e36structure:rear-window-lower:centre",
+      "toleranceMm": 2
+    },
+    {
+      "id": "left-rear-quarter-inner-to-wheel-house",
+      "type": "contact",
+      "first": "e36structure:rear-quarter-inner:left",
+      "second": "e36structure:wheel-house:left",
+      "toleranceMm": 0.01
+    },
+    {
+      "id": "right-rear-quarter-inner-to-wheel-house",
+      "type": "contact",
+      "first": "e36structure:rear-quarter-inner:right",
+      "second": "e36structure:wheel-house:right",
+      "toleranceMm": 0.01
+    },
+    {
+      "id": "left-wheel-house-to-wheel-house-inner",
+      "type": "contact",
+      "first": "e36structure:wheel-house:left",
+      "second": "e36structure:wheel-house-inner:left",
+      "toleranceMm": 0.01
+    },
+    {
+      "id": "right-wheel-house-to-wheel-house-inner",
+      "type": "contact",
+      "first": "e36structure:wheel-house:right",
+      "second": "e36structure:wheel-house-inner:right",
+      "toleranceMm": 0.01
+    },
+    {
+      "id": "left-seat-floor-to-wheel-house-inner",
+      "type": "contact",
+      "first": "e36structure:seat-floor:left",
+      "second": "e36structure:wheel-house-inner:left",
+      "toleranceMm": 0.01
+    },
+    {
+      "id": "right-seat-floor-to-wheel-house-inner",
+      "type": "contact",
+      "first": "e36structure:seat-floor:right",
+      "second": "e36structure:wheel-house-inner:right",
+      "toleranceMm": 0.01
+    },
+    {
+      "id": "left-seat-crossmember-front-to-front-floor",
+      "type": "contact",
+      "first": "e36structure:seat-crossmember-front:left",
+      "second": "e36structure:front-floor:left",
+      "toleranceMm": 0.01
+    },
+    {
+      "id": "right-seat-crossmember-front-to-front-floor",
+      "type": "contact",
+      "first": "e36structure:seat-crossmember-front:right",
+      "second": "e36structure:front-floor:right",
+      "toleranceMm": 0.01
+    },
+    {
+      "id": "left-seat-crossmember-rear-to-front-floor",
+      "type": "contact",
+      "first": "e36structure:seat-crossmember-rear:left",
+      "second": "e36structure:front-floor:left",
+      "toleranceMm": 0.01
+    },
+    {
+      "id": "right-seat-crossmember-rear-to-front-floor",
+      "type": "contact",
+      "first": "e36structure:seat-crossmember-rear:right",
+      "second": "e36structure:front-floor:right",
+      "toleranceMm": 0.01
+    },
+    {
+      "id": "rear-footwell-to-front-floor",
+      "type": "shared-sheet-section",
+      "first": "e36structure:rear-footwell:left",
+      "firstStation": -1,
+      "second": "e36structure:front-floor:left",
+      "secondStation": 0,
+      "wall": 1.2,
+      "toleranceMm": 0.001
+    },
+    {
+      "id": "front-floor-to-toe-board",
+      "type": "shared-sheet-section",
+      "first": "e36structure:front-floor:left",
+      "firstStation": -1,
+      "second": "e36structure:toe-board:left",
+      "secondStation": 0,
+      "wall": 1.2,
+      "toleranceMm": 0.001
+    },
+    {
+      "id": "seat-riser-to-rear-footwell",
+      "type": "shared-sheet-section",
+      "first": "e36structure:seat-riser:left",
+      "firstStation": 0,
+      "second": "e36structure:rear-footwell:left",
+      "secondStation": 0,
+      "wall": 1.2,
+      "toleranceMm": 0.001
+    },
+    {
+      "id": "seat-riser-to-seat-floor",
+      "type": "shared-sheet-section",
+      "first": "e36structure:seat-riser:left",
+      "firstStation": -1,
+      "second": "e36structure:seat-floor:left",
+      "secondStation": 0,
+      "wall": 1.2,
+      "toleranceMm": 0.001
+    },
+    {
+      "id": "shelf-to-bulkhead",
+      "type": "contact",
+      "first": "e36structure:parcel-shelf:centre",
+      "second": "e36structure:rear-bulkhead:centre",
+      "toleranceMm": 0.001
+    },
+    {
+      "id": "shelf-to-window-frame",
+      "type": "contact",
+      "first": "e36structure:parcel-shelf:centre",
+      "second": "e36structure:rear-window-lower:centre",
+      "toleranceMm": 0.001
+    },
+    {
+      "id": "left-toe-board-to-firewall",
+      "type": "contact",
+      "first": "e36structure:toe-board:left",
+      "second": "e36structure:firewall:centre",
+      "toleranceMm": 0.001
+    },
+    {
+      "id": "right-toe-board-to-firewall",
+      "type": "contact",
+      "first": "e36structure:toe-board:right",
+      "second": "e36structure:firewall:centre",
+      "toleranceMm": 0.001
+    },
+    {
+      "id": "left-firewall-to-lower-a-rocker",
+      "type": "contact",
+      "first": "e36structure:firewall:centre",
+      "second": "e36structure:lower-a-rocker:left",
+      "toleranceMm": 2
+    },
+    {
+      "id": "right-firewall-to-lower-a-rocker",
+      "type": "contact",
+      "first": "e36structure:firewall:centre",
+      "second": "e36structure:lower-a-rocker:right",
+      "toleranceMm": 2
+    },
+    {
+      "id": "left-windshield-header-to-upper-a-roof-rail",
+      "type": "contact",
+      "first": "e36structure:windshield-header:centre",
+      "second": "e36structure:upper-a-roof-rail:left",
+      "toleranceMm": 0.001
+    },
+    {
+      "id": "right-windshield-header-to-upper-a-roof-rail",
+      "type": "contact",
+      "first": "e36structure:windshield-header:centre",
+      "second": "e36structure:upper-a-roof-rail:right",
+      "toleranceMm": 0.001
+    },
+    {
+      "id": "left-rear-window-upper-to-upper-a-roof-rail",
+      "type": "contact",
+      "first": "e36structure:rear-window-upper:centre",
+      "second": "e36structure:upper-a-roof-rail:left",
+      "toleranceMm": 0.001
+    },
+    {
+      "id": "right-rear-window-upper-to-upper-a-roof-rail",
+      "type": "contact",
+      "first": "e36structure:rear-window-upper:centre",
+      "second": "e36structure:upper-a-roof-rail:right",
+      "toleranceMm": 0.001
+    },
+    {
+      "id": "left-roof-bow-to-upper-a-roof-rail",
+      "type": "contact",
+      "first": "e36structure:roof-bow:centre",
+      "second": "e36structure:upper-a-roof-rail:left",
+      "toleranceMm": 1
+    },
+    {
+      "id": "right-roof-bow-to-upper-a-roof-rail",
+      "type": "contact",
+      "first": "e36structure:roof-bow:centre",
+      "second": "e36structure:upper-a-roof-rail:right",
+      "toleranceMm": 1
+    },
+    {
+      "id": "left-lower-a-rocker-to-inner-sill",
+      "type": "contact",
+      "first": "e36structure:lower-a-rocker:left",
+      "second": "e36structure:inner-sill:left",
+      "toleranceMm": 0.001
+    },
+    {
+      "id": "right-lower-a-rocker-to-inner-sill",
+      "type": "contact",
+      "first": "e36structure:lower-a-rocker:right",
+      "second": "e36structure:inner-sill:right",
+      "toleranceMm": 0.001
+    },
+    {
+      "id": "left-rear-quarter-inner-to-inner-sill",
+      "type": "contact",
+      "first": "e36structure:rear-quarter-inner:left",
+      "second": "e36structure:inner-sill:left",
+      "toleranceMm": 0.5
+    },
+    {
+      "id": "right-rear-quarter-inner-to-inner-sill",
+      "type": "contact",
+      "first": "e36structure:rear-quarter-inner:right",
+      "second": "e36structure:inner-sill:right",
+      "toleranceMm": 0.5
+    },
+    {
+      "id": "left-tunnel-to-front-floor",
+      "type": "contact",
+      "first": "e36structure:tunnel:left",
+      "second": "e36structure:front-floor:left",
+      "toleranceMm": 0.01
+    },
+    {
+      "id": "right-tunnel-to-front-floor",
+      "type": "contact",
+      "first": "e36structure:tunnel:right",
+      "second": "e36structure:front-floor:right",
+      "toleranceMm": 0.01
+    },
+    {
+      "id": "left-tunnel-to-rear-footwell",
+      "type": "contact",
+      "first": "e36structure:tunnel:left",
+      "second": "e36structure:rear-footwell:left",
+      "toleranceMm": 0.01
+    },
+    {
+      "id": "right-tunnel-to-rear-footwell",
+      "type": "contact",
+      "first": "e36structure:tunnel:right",
+      "second": "e36structure:rear-footwell:right",
+      "toleranceMm": 0.01
+    },
+    {
+      "id": "left-tunnel-to-seat-floor",
+      "type": "contact",
+      "first": "e36structure:tunnel:left",
+      "second": "e36structure:seat-floor:left",
+      "toleranceMm": 0.01
+    },
+    {
+      "id": "right-tunnel-to-seat-floor",
+      "type": "contact",
+      "first": "e36structure:tunnel:right",
+      "second": "e36structure:seat-floor:right",
+      "toleranceMm": 0.01
+    },
+    {"id": "right-rear-footwell-to-front-floor", "type": "shared-sheet-section", "first": "e36structure:rear-footwell:right", "firstStation": -1, "second": "e36structure:front-floor:right", "secondStation": 0, "wall": 1.2, "toleranceMm": 0.001},
+    {"id": "right-front-floor-to-toe-board", "type": "shared-sheet-section", "first": "e36structure:front-floor:right", "firstStation": -1, "second": "e36structure:toe-board:right", "secondStation": 0, "wall": 1.2, "toleranceMm": 0.001},
+    {"id": "right-seat-riser-to-rear-footwell", "type": "shared-sheet-section", "first": "e36structure:seat-riser:right", "firstStation": 0, "second": "e36structure:rear-footwell:right", "secondStation": 0, "wall": 1.2, "toleranceMm": 0.001},
+    {"id": "right-seat-riser-to-seat-floor", "type": "shared-sheet-section", "first": "e36structure:seat-riser:right", "firstStation": -1, "second": "e36structure:seat-floor:right", "secondStation": 0, "wall": 1.2, "toleranceMm": 0.001}
+  ],
+  "acceptance": {
+    "topology": "Each physical component must be a valid single solid with fully constrained source profiles",
+    "interfaces": "Shared sections must meet without a gap or duplicate installed transform",
+    "visual": "Review each component, both sides of the assembly, section views and neighboring installed surfaces",
+    "runtimeReplacementApproved": false
+  }
+}

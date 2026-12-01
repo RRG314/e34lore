@@ -10,11 +10,10 @@ import {
   CartesianGrid,
   Legend,
 } from "recharts";
-import { Download, RefreshCw, Shield } from "lucide-react";
+import { Download, RefreshCw, Shield, Printer } from "lucide-react";
 import { db, useApp } from "../components/context";
 import { PageIntro, Notice } from "../components/common";
 import { DocumentLink } from "../components/DocumentLink";
-import { publicActivityLabels } from "./activity";
 import {
   reportSchema,
   compareMetricCells,
@@ -22,6 +21,9 @@ import {
   comparison,
   opportunities,
   summaryText,
+  reportCsv,
+  businessMetrics,
+  activityBreakdown,
   type Report,
 } from "./report";
 import "./analytics.css";
@@ -117,6 +119,7 @@ function Table({
   );
 }
 const tabs = [
+  "Overview",
   "Activity",
   "Opt-in visits",
   "Search",
@@ -129,6 +132,49 @@ const tabs = [
   "Opportunities",
   "Collection & privacy",
 ];
+function PrintableReport({report}: {report: Report}) {
+  return <section className="analytics-print-report" aria-label="Printable website report">
+    <h1>E34 Lore · Website performance</h1>
+    <p>e34lore.com · {report.start} to {report.end} (UTC, end exclusive)</p>
+    <p>Generated {new Date(report.generated_at).toLocaleString()}</p>
+    <table>
+      <thead><tr><th>Metric</th><th>Recorded total</th><th>Source</th></tr></thead>
+      <tbody>{businessMetrics(report).map(metric => <tr key={metric.label}>
+        <td>{metric.label}</td><td>{metric.value ?? 'Not recorded'}</td><td>{metric.source}</td>
+      </tr>)}</tbody>
+    </table>
+    <h2>Public feature activity</h2>
+    <table>
+      <thead><tr><th>Action</th><th>E30</th><th>E34</th><th>E36</th></tr></thead>
+      <tbody>{activityBreakdown(report).map(row => <tr key={row.label}>
+        <td>{row.label}</td><td>{row.e30}</td><td>{row.e34}</td><td>{row.e36}</td>
+      </tr>)}</tbody>
+    </table>
+    <h2>Report notes</h2>
+    <p>Visitors, traffic sources and countries are reported separately in Cloudflare Web Analytics.
+      Supabase API requests are not visitors. Basic activity counts are automatic; detailed session observations are an opt-in sample.
+      No historical traffic is reconstructed.</p>
+    <p>Actions count once per page load. Page-open and E36 action counters begin with this update.
+      Operational totals describe retained records created within the selected period; deleted records are excluded.</p>
+    {report.current.available && <>
+      <h2>Optional browser sample</h2>
+      <p>{report.current.views} page views · {report.current.sessions} sessions · {report.current.browsers} distinct browsers.
+        These are observations from browsers that opted in, not total site traffic.</p>
+    </>}
+    {report.current.pages.length > 0 && <>
+      <h2>Most viewed content in the optional sample</h2>
+      <table><thead><tr><th>Content</th><th>Views</th></tr></thead><tbody>
+        {report.current.pages.slice(0, 5).map((page, index) => <tr key={index}><td>{page.title}</td><td>{page.views}</td></tr>)}
+      </tbody></table>
+    </>}
+    {report.commercial.revenue.length > 0 && <>
+      <h2>Commercial ledger</h2>
+      <table><thead><tr><th>Month</th><th>Channel</th><th>Currency</th><th>Confirmed net (cents)</th><th>Received (cents)</th></tr></thead><tbody>
+        {report.commercial.revenue.map((row, index) => <tr key={index}><td>{row.month}</td><td>{row.channel}</td><td>{row.currency}</td><td>{row.confirmed_net_cents}</td><td>{row.received_cents}</td></tr>)}
+      </tbody></table>
+    </>}
+  </section>;
+}
 export function AnalyticsDashboard() {
   const { user, authReady, authRevision } = useApp();
   const [preset, setPreset] = useState("Last 30 days"),
@@ -144,10 +190,6 @@ export function AnalyticsDashboard() {
     [approved, setApproved] = useState(false);
   const key = JSON.stringify([user?.id, authRevision, range, kind, revision]);
   const report = response?.key === key ? response.data : null;
-  const activityTotals = new Map<string, number>();
-  for (const row of report?.legacy ?? []) {
-    if (row.area.includes(":")) activityTotals.set(row.area, (activityTotals.get(row.area) ?? 0) + row.opens);
-  }
   useEffect(() => {
     if (!authReady || !user) return;
     let live = true;
@@ -189,20 +231,20 @@ export function AnalyticsDashboard() {
       abort.abort();
     };
   }, [authReady, user, key, range.first, range.last, kind]);
-  const download = (format: "json" | "text") => {
+  const download = (format: "json" | "text" | "csv") => {
     if (!report) return;
     const blob = new Blob(
         [
           format === "json"
             ? JSON.stringify(report, null, 2)
-            : summaryText(report),
+            : format === "csv" ? reportCsv(report) : summaryText(report),
         ],
-        { type: format === "json" ? "application/json" : "text/plain" },
+        { type: format === "json" ? "application/json" : format === "csv" ? "text/csv;charset=utf-8" : "text/plain" },
       ),
       url = URL.createObjectURL(blob),
       a = document.createElement("a");
     a.href = url;
-    a.download = `e34-lore-${range.first}-${range.last}.${format === "json" ? "json" : "txt"}`;
+    a.download = `e34-lore-${range.first}-${range.last}.${format === "json" ? "json" : format === "csv" ? "csv" : "txt"}`;
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
@@ -291,6 +333,8 @@ export function AnalyticsDashboard() {
           <Download size={15} />
           Download summary
         </button>
+        <button className="button outline" disabled={!report} onClick={() => window.print()}><Printer size={15}/>Print or save PDF</button>
+        <button className="button outline" disabled={!report} onClick={() => download("csv")}><Download size={15}/>Download CSV</button>
         <button
           className="button outline"
           disabled={!report}
@@ -370,17 +414,18 @@ export function AnalyticsDashboard() {
         </Notice>
       )}
       {!report && !error && <p role="status">Loading the private report…</p>}
+      {report && <PrintableReport report={report}/>}
       {report && c && p && (
         <>
           <div className="analytics-actions">
             <a className="button outline" href="https://dash.cloudflare.com/?to=/:account/web-analytics" target="_blank" rel="noreferrer">
-              Public visits in Cloudflare
+              Visitors & traffic sources
             </a>
             <a className="button outline" href="https://supabase.com/dashboard/projects" target="_blank" rel="noreferrer">
-              Backend reports in Supabase
+              Backend health in Supabase
             </a>
           </div>
-          {tab !== "Activity" && <div
+          {!["Overview", "Activity"].includes(tab) && <div
             className={"analytics-status " + (report.enabled ? "active" : "")}
           >
             <Shield size={17} />
@@ -396,12 +441,10 @@ export function AnalyticsDashboard() {
             </span>
           </div>}
           <p className="analytics-caption">
-            Generated {new Date(report.generated_at).toLocaleString()} · UTC
-            range {report.start.slice(0, 10)} through {report.end.slice(0, 10)}{" "}
-            · Comparison {report.previous_start.slice(0, 10)} through{" "}
-            {report.previous_end.slice(0, 10)}, with the same elapsed duration.
-            Content filters apply to visitor reports; community and commercial
-            totals remain site-wide.
+            Generated {new Date(report.generated_at).toLocaleString()} · Selected dates {range.first} through {range.last} (UTC).
+            Recorded through {report.end.replace('T', ' ').replace('Z', ' UTC')} (end exclusive).
+            Comparison {report.previous_start.replace('T', ' ').replace('Z', ' UTC')} to {report.previous_end.replace('T', ' ').replace('Z', ' UTC')} (end exclusive), with the same elapsed duration.
+            Content filters apply to the optional browser sample; automatic activity, community and commercial totals remain site-wide.
           </p>
           <nav className="analytics-tabs" aria-label="Analytics reports">
             {tabs.map((t) => (
@@ -414,17 +457,21 @@ export function AnalyticsDashboard() {
               </button>
             ))}
           </nav>
+          {tab === "Overview" && <section className="analytics-overview">
+            <h2>Website performance</h2>
+            <p>Application activity and retained account, Garage and community records for the selected period.</p>
+            <div className="analytics-business-cards">{businessMetrics(report).map(metric=><article key={metric.label}><span>{metric.label}</span><strong>{metric.value === null ? 'Not recorded' : metric.value.toLocaleString()}</strong><small>{metric.source}</small></article>)}</div>
+            <div className="analytics-sources"><h3>Where to find each report</h3><dl><div><dt>Visitors, page views, countries and traffic sources</dt><dd>Cloudflare Web Analytics. Its cookie-free traffic report runs automatically on eligible public pages. Longer date ranges can use sampling; visits are not unique people.</dd></div><div><dt>Feature use, registrations and community activity</dt><dd>This dashboard. Basic action counts are automatic across E30, E34 and E36; account and community figures come from retained records.</dd></div><div><dt>Database, authentication, storage and API requests</dt><dd>Supabase. These describe backend usage and health; they do not count website visitors.</dd></div><div><dt>Detailed journeys and performance samples</dt><dd>The optional browser sample in the other tabs. Its figures do not represent every visitor.</dd></div></dl></div>
+            <p className="analytics-caption">Page-open and E36 action counters begin with this update; earlier traffic is unavailable. Actions count once per page load, not once per person. Private content and identities are excluded.</p>
+            <DocumentLink className="text-link" href="/manage/partners">Advertising and affiliate status</DocumentLink>
+          </section>}
           {tab === "Activity" && (
             <>
               <h2>Public activity</h2>
               <p>These counts run automatically. Each action counts once per page load. Use Cloudflare for visits, page views and traffic sources.</p>
               <Table
-                rows={Object.entries(publicActivityLabels).map(([kind, label]) => ({
-                  label,
-                  e34: activityTotals.get("e34:" + kind) ?? 0,
-                  e30: activityTotals.get("e30:" + kind) ?? 0,
-                }))}
-                columns={[["label", "Action"], ["e34", "E34"], ["e30", "E30"]]}
+                rows={activityBreakdown(report)}
+                columns={[["label", "Action"], ["e30", "E30"], ["e34", "E34"], ["e36", "E36"]]}
               />
             </>
           )}
@@ -966,7 +1013,7 @@ export function AnalyticsDashboard() {
               <p>
                 Known automation and signed-in staff are excluded. Collection is
                 capped at 240 events per browser/hour, 5,000 events per day and
-                100,000 retained events, with a database-size stop at 450 MiB.
+                100,000 retained events, with a separate 16 MiB storage budget for the analytics collector.
                 This is a consent-based sample, not an exhaustive traffic count.
                 Failed delivery and blocked scripts can reduce observations.
               </p>
@@ -1102,8 +1149,7 @@ export function AnalyticsDashboard() {
               </p>
               <h2>Weekly and monthly summaries</h2>
               <p>
-                Choose the last 7 or 30 days above and download the actual
-                report as a readable summary or JSON. No scheduled mail is sent,
+                Choose the last 7 or 30 days above. Print the report, save a PDF, or download CSV, a readable summary or JSON. No scheduled mail is sent,
                 and no arbitrary recipient can be entered.
               </p>
               <h2>Definitions and coverage</h2>

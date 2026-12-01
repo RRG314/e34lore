@@ -1,0 +1,40 @@
+begin;
+create function pg_temp.storage_check(ok boolean,label text) returns void language plpgsql as $$begin
+ if ok is distinct from true then raise exception 'FAIL catalog storage: %',label;end if;
+end $$;
+select pg_temp.storage_check((select count(*)=2 from public.part_assembly_positions where id like 'storage-position-%'),'both stable source identities survived');
+select pg_temp.storage_check((select count(*)=1 from public.catalog_listing_facts where record_sha256=decode(repeat('9',64),'hex')),'shared listing stored once');
+select pg_temp.storage_check((select count(*)=2 from public.catalog_source_receipts where assembly_id like 'storage-assembly-%'),'source receipts remain separate');
+select pg_temp.storage_check((select required_quantity=1 and conditions='[{"name":"Production","value":"Synthetic restriction"}]'::jsonb and source_url='https://www.bmwpartsdeal.com/parts-list/fixture-a.html' and source_sha256=repeat('8',64) and record_sha256=repeat('9',64) and first_seen_at='2026-01-01T00:00:00Z'::timestamptz and last_seen_at='2026-02-01T00:00:00Z'::timestamptz from public.part_assembly_positions where id='storage-position-a'),'ordering facts, fingerprints and timestamps survived');
+select pg_temp.storage_check((select catalog_position_id='storage-position-a' and part_id='coolant-pump' from public.component_observations where id='96800000-0000-4000-9000-000000000001'),'saved scan still pins its exact catalog position');
+select set_config('request.jwt.claims','{"sub":"96800000-0000-4000-8000-000000000001","role":"authenticated","aal":"aal1"}',true);
+set local role authenticated;
+select pg_temp.storage_check((select count(*)=1 from public.owned_vehicles where id='96800000-0000-4000-a000-000000000001'),'owner still sees saved car');
+select pg_temp.storage_check((select count(*)=1 from public.component_observations where id='96800000-0000-4000-9000-000000000001'),'owner still sees saved scan');
+do $$begin
+ begin insert into public.part_assembly_positions(id) values('unauthorized');raise exception 'FAIL catalog write allowed';exception when insufficient_privilege then null;end;
+ begin perform e34_private.upsert_catalog_position('{}');raise exception 'FAIL private importer exposed';exception when insufficient_privilege then null;end;
+end $$;
+select set_config('request.jwt.claims','{"sub":"96800000-0000-4000-8000-000000000002","role":"authenticated","aal":"aal1"}',true);
+select pg_temp.storage_check((select count(*)=0 from public.owned_vehicles where id='96800000-0000-4000-a000-000000000001'),'other account cannot read car');
+select pg_temp.storage_check((select count(*)=0 from public.component_observations where id='96800000-0000-4000-9000-000000000001'),'other account cannot read saved scan');
+reset role;
+update public.part_assembly_positions set source_name='Revised fixture name',record_sha256=repeat('6',64) where id='storage-position-a';
+select pg_temp.storage_check((select bool_and(snapshot->>'source_name'='Water pump fixture' and source_sha256=repeat('8',64)) from e34_private.catalog_position_history where position_id='storage-position-a'),'history retains full original ordering evidence');
+select pg_temp.storage_check((select source_name='Water pump fixture' from public.part_assembly_positions where id='storage-position-b'),'changing an observation does not change other contexts');
+select set_config('request.jwt.claims','{"sub":"96800000-0000-4000-8000-000000000001","role":"authenticated","aal":"aal1"}',true);
+do $$begin
+ begin update public.part_assembly_positions set source_name='Same fingerprint, different facts' where id='storage-position-b';raise exception 'FAIL conflicting fingerprint accepted';exception when check_violation then null;end;
+ begin delete from public.part_assembly_positions where id='storage-position-a';raise exception 'FAIL saved source reference detached';exception when foreign_key_violation then null;end;
+ begin insert into public.component_observations(user_id,mode,part_id,status,catalog_position_id,series)values('96800000-0000-4000-8000-000000000001','loose','pump-seal','owner_confirmed','storage-position-a','e34');raise exception 'FAIL wrong part/source pair accepted';exception when foreign_key_violation then null;end;
+end $$;
+delete from auth.users where id in('96800000-0000-4000-8000-000000000001','96800000-0000-4000-8000-000000000002');
+delete from e34_private.catalog_position_history where position_id like 'storage-position-%';
+delete from public.part_assembly_positions where id like 'storage-position-%';
+delete from public.catalog_source_receipts where assembly_id like 'storage-assembly-%';
+delete from public.catalog_listing_facts where record_sha256 in(decode(repeat('9',64),'hex'),decode(repeat('6',64),'hex'));
+delete from public.assemblies where id like 'storage-assembly-%';
+delete from public.vehicle_catalog_contexts where id like 'storage-context-%';
+delete from public.sources where id='storage-fixture';
+commit;
+select 'PASS existing catalog identities, deduplication, saved ownership, exact part constraints and history' as result;

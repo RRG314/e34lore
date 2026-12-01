@@ -98,6 +98,7 @@ export function WorkshopVehicle({
       </label>}
       {current && (
         <>
+          <a href={"/garage/maintenance?vehicle="+car}>Maintenance & service history</a>
           {previewFeatures.vehicleConfiguration && <a href={"/garage/configuration?vehicle=" + car}>Review installed configuration</a>}
           <p className="small">
             This is the available reference geometry, not a measured

@@ -9,6 +9,7 @@ export const fixtureSource = {
 const entries = {
   e34: { year: 1995, model: "525i", engine: "M50TU", body: "Sedan", transmission: "Automatic", number: "99000034001" },
   e30: { year: 1991, model: "325i", engine: "M20", body: "Coupe", transmission: "Manual", number: "99000030001" },
+  e36: { year: 1995, model: "325i", engine: "M50TU", body: "Coupe", transmission: "Manual", number: "99000036001" },
 };
 
 function catalogFor(series: Series) {

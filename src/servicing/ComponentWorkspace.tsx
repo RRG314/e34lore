@@ -1,5 +1,6 @@
 /* eslint-disable @next/next/no-img-element -- OEM drawings retain their original source pixels rather than an image proxy. */
 'use client';
+import {specialistFinderHref,specialistServiceForSystem} from '../domain/specialist-directory';
 import {PartMedia} from '../components/PartMedia';
 import {PartComparison} from '../components/PartComparison';
 import {BearingInspection} from '../repair/BearingInspection';
@@ -11,6 +12,8 @@ import {db,useApp} from '../components/context';
 import {DocumentLink} from '../components/DocumentLink';
 import {Diagram} from '../components/Diagram';
 import {WhereToBuy} from '../components/Commercial';
+import {SponsorPlacements} from '../sponsorship/Placements';
+import {catalogSponsorSystem} from '../sponsorship/domain';
 import {PartCompatibility} from '../components/PartCompatibility';
 import {CatalogProcedureLinks} from '../digital-twin/public/CatalogProcedures';
 import {referenceRelease,referencesForSeries} from '../digital-twin/public/load-reference';
@@ -128,6 +131,7 @@ export function ComponentWorkspace({anchor,selected,vehicle,navigation,onSelect,
   {!loading&&!error&&!choices.length&&<p>No source assembly is linked to this part in the selected catalog. Its canonical number remains available; no diagram is invented.</p>}
   </details>
   {position?.active!==false&&<WhereToBuy partId={selected.id} positionId={position?.id}/>}
-<section id="scan-service" className="scan-repair-reference"><h3>Repair steps, tools and manual references</h3><CatalogProcedureLinks partId={selected.id} partNumber={selected.number_normalized} positionId={position?.id} assemblyId={position?.assembly_id} catalogContextId={position?.context_id} referenceId={reference?.id} modelRevision={context.modelRevision||undefined} navigation={navigation} vehicleOverride={vehicle}/>{series==='e34'&&isCenterSupportServicePart(selected.id)&&<><details><summary>Center bearing replacement · steps, tools & manual pages</summary><BearingServiceReference/></details><details><summary>Guided inspection and repair preparation</summary><BearingInspection showService={false} initialScan={navigation.scan||undefined} onLocate={()=>document.querySelector('.scan-part-review .reference-frame')?.scrollIntoView({block:'center',behavior:'smooth'})}/></details></>}</section>
+  {position?.active!==false&&<SponsorPlacements context={{kind:'parts',series,part_id:selected.id,systems:catalogSponsorSystem(source?.assembly.source_category,selected.name+' '+(source?.assembly.title||''))}}/>}
+<section id="scan-service" className="scan-repair-reference"><h3>Repair steps, tools and manual references</h3><p><DocumentLink href={specialistFinderHref(series,specialistServiceForSystem(selected.name),vehicle.engine)}>Find a workshop for this component ↗</DocumentLink></p><CatalogProcedureLinks partId={selected.id} partNumber={selected.number_normalized} positionId={position?.id} assemblyId={position?.assembly_id} catalogContextId={position?.context_id} referenceId={reference?.id} modelRevision={context.modelRevision||undefined} navigation={navigation} vehicleOverride={vehicle}/>{series==='e34'&&isCenterSupportServicePart(selected.id)&&<><details><summary>Center bearing replacement · steps, tools & manual pages</summary><BearingServiceReference/></details><details><summary>Guided inspection and repair preparation</summary><BearingInspection showService={false} initialScan={navigation.scan||undefined} onLocate={()=>document.querySelector('.scan-part-review .reference-frame')?.scrollIntoView({block:'center',behavior:'smooth'})}/></details></>}</section>
  </section>;
 }

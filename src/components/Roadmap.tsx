@@ -1,12 +1,23 @@
-import { ArrowUpRight, ArrowDown, Wrench, BookOpen, Camera, CarFront, Users, Layers3, Compass, ShieldCheck } from 'lucide-react';
 import { DocumentLink } from './DocumentLink';
 import { PageIntro } from './common';
-import { roadmap } from '../data/roadmap';
-const icons:Record<string,typeof Wrench>={'e34-foundation':BookOpen,'your-vehicle':CarFront,'repair-workshop':Layers3,'owner-knowledge':Users,'component-identification':Camera,'e-generations':Compass,'support-email':ShieldCheck};
-export function Roadmap(){
- return <div className="page roadmap-page"><PageIntro eyebrow="E34 LORE / THE ROAD AHEAD" title="Built around the cars. Kept by the community." description="A connected place to understand, maintain, repair, restore, modify and preserve BMW’s E-generation cars. We’re starting with the E34."/>
- <div className="roadmap-intro"><p>Good information should stay with the car. Our aim is to connect the reference, the part, the repair and the owner’s experience, so the next person has somewhere useful to start.</p><p>The E34 comes first. Wider coverage and new tools will grow from a reliable foundation, supported by source material and the people who know these cars.</p><a className="text-link" href="#e34-foundation">Follow the milestones <ArrowDown size={15}/></a></div>
- <nav className="roadmap-key" aria-label="Roadmap status meanings"><span><b>Available</b> — use the current feature</span><span><b>Coming soon</b> — not open for public use</span><span><b>Long-term goal</b> — a broader direction</span></nav>
- <ol className="roadmap-timeline">{roadmap.map((phase)=>{const Icon=icons[phase.id]||Wrench;return <li id={phase.id} key={phase.id}><div className="roadmap-marker" aria-hidden="true">{phase.phase}</div><article><div className="roadmap-phase-heading"><Icon size={22} aria-hidden="true"/><span className="eyebrow">PHASE {phase.phase}</span><span className={'roadmap-status status-'+phase.status.toLowerCase().replaceAll(' ','-')}>{phase.status}</span></div><h2>{phase.title}</h2><p className="roadmap-description">{phase.intro}</p><ul>{phase.items.map(item=><li key={item}>{item}</li>)}</ul>{'note' in phase&&<p className="roadmap-note">{phase.note}</p>}{'href' in phase&&<DocumentLink className="text-link" href={phase.href}>{phase.link}<ArrowUpRight size={15}/></DocumentLink>}</article></li>;})}</ol>
- <section className="roadmap-ongoing" aria-labelledby="ongoing-roadmap"><ShieldCheck size={24} aria-hidden="true"/><div><span className="eyebrow">ONGOING</span><h2 id="ongoing-roadmap">Preservation takes care.</h2><p>Technical accuracy, security, accessibility, mobile access and historical references need continuing attention. We’ll keep improving them as the collection grows.</p></div></section><div className="roadmap-closing"><p>Available links open the current feature. Coming-soon tools stay off the public site until they have been tested. Scope and priorities can change; no release dates are promised.</p><DocumentLink href="/support">Suggest an improvement <ArrowUpRight size={14}/></DocumentLink><DocumentLink href="/resources#evidence">See current sources and coverage <ArrowUpRight size={14}/></DocumentLink></div></div>;
+import { roadmap, roadmapStages } from '../data/roadmap';
+
+export function Roadmap() {
+  return <div className="page roadmap-page platform-roadmap">
+    <PageIntro eyebrow="E34 LORE / ROADMAP" title="A reference for every BMW." description="The priority is refining the E30, E34 and E36 already here: more accurate parts and models, reliable everyday tools and simpler navigation. Broader coverage and more driving features follow as that work progresses."/>
+    <aside className="roadmap-today"><div><span className="eyebrow">AVAILABLE TODAY</span><p>Selectable E30, E34 and E36 reference cars, parts catalogs, service literature and one My Garage.</p></div><DocumentLink series="e34" href="/vehicles" className="text-link">Browse the current vehicles</DocumentLink></aside>
+    <nav className="roadmap-sequence" aria-label="Roadmap stages">{roadmapStages.map(stage => {
+      const first = roadmap.find(item => item.phase === stage.phase);
+      return first && <a key={stage.phase} href={'#' + first.id}><span>{stage.phase}</span><strong>{stage.title}</strong></a>;
+    })}</nav>
+    <ol className="roadmap-milestones">{roadmap.map(stage => <li key={stage.id} id={stage.id} className={stage.phase === 'Current focus' ? 'roadmap-milestone current' : 'roadmap-milestone'}>
+      <div className="roadmap-phase"><span>{stage.phase}</span></div>
+      <section aria-labelledby={'roadmap-' + stage.id}>
+        <h2 id={'roadmap-' + stage.id}>{stage.title}</h2><p className="roadmap-intro">{stage.intro}</p>
+        <ul>{stage.items.map(item => <li key={item}>{item}</li>)}</ul>
+        <DocumentLink className="text-link" href={stage.href}>{stage.link}</DocumentLink>
+      </section>
+    </li>)}</ol>
+    <section className="roadmap-contribute"><div><h2>Help shape what comes next.</h2><p>Share a repair, a source or a detail that would make working on your BMW easier.</p></div><DocumentLink href="/community/new" className="button outline">Share an idea</DocumentLink></section>
+  </div>;
 }

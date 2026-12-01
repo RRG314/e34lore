@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { type ReferenceModel, parseReference, defaultView, visibleNodes, members, matches, findNode, resolveInitial, partHref, savedView, toggleOpening } from '../src/digital-twin/public/model';
-import { installedBounds, offsets, viewBounds } from '../src/digital-twin/public/layout';
+import { installedBounds, offsets, viewBounds, referenceFrame } from '../src/digital-twin/public/layout';
 import { assemblyAccess, assemblyCatalogParts, assemblyProcedures, assemblyScene, availableAssemblyServices, sumpSteps, type AssemblyServiceId } from '../src/digital-twin/public/assembly-service';
 import { reconstructionAccess } from '../src/digital-twin/public/access';
 import{usageArea}from'../src/domain/usage';
@@ -60,6 +60,39 @@ describe('published E34 reference integration', () => {
         mutate(altered);
         expect(() => parseReference(altered)).toThrow();
     } });
+});
+describe('version 2 model contracts', () => {
+    const fixture = (): ReferenceModel => {
+        const original = m.nodes.find(node => node.assetId)!;
+        const asset = { ...m.assets[0], url: '/models/e36-lore/r1/' + 'a'.repeat(64) + '.glb' };
+        const part = { ...original, parentId: 'vehicle', systemIds: [], assetId: asset.id, previousIds: undefined };
+        return { schemaVersion: 2, units: 'm', id: 'e36-surface-fixture', revision: 1, reference: 'Synthetic surface fixture',
+            assets: [asset], credit: m.credit, limits: 'Synthetic geometry for reader validation', nodes: [m.nodes.find(node => node.id === 'vehicle')!,
+                { ...part, id: 'panel:bonnet', exterior: true, paintSurface: true },
+                { ...part, id: 'e30body:inner-liner', exterior: false, paintSurface: false }] };
+    };
+    it('uses explicit surface roles without relying on generation-specific part names', () => {
+        const model = parseReference(fixture());
+        expect(visibleNodes(model, defaultView()).map(node => node.id)).toEqual(['panel:bonnet', 'e30body:inner-liner']);
+        expect(visibleNodes(model, { ...defaultView(), shell: 'hidden' }).map(node => node.id)).toEqual(['e30body:inner-liner']);
+    });
+    it('rejects missing roles and millimetre coordinates in a metre manifest', () => {
+        const missingUnits = fixture(); delete missingUnits.units;
+        expect(() => parseReference(missingUnits)).toThrow(/metres/);
+        const missingRoles = fixture(); delete missingRoles.nodes[1].exterior;
+        expect(() => parseReference(missingRoles)).toThrow(/surface roles/);
+        const wrongScale = fixture(); wrongScale.nodes[1].bounds = { min: [0, 0, 0], max: [4433, 1710, 1366] };
+        expect(() => parseReference(wrongScale)).toThrow(/metres/);
+        const obsolete = fixture(); obsolete.schemaVersion = 1;
+        expect(() => parseReference(obsolete)).toThrow(/version 2/);
+    });
+    it('accepts only registered packaged namespaces and hashed assets', () => {
+        for (const url of ['https://example.com/model.glb', '/models/e39-lore/r1/' + 'a'.repeat(64) + '.glb',
+            '/models/e36-lore/r1/../model.glb', '/models/e36-lore/r1/' + 'a'.repeat(64) + '.glb?token=private']) {
+            const altered = fixture(); altered.assets[0].url = url;
+            expect(() => parseReference(altered)).toThrow();
+        }
+    });
 });
 describe('series-specific seated views', () => {
     it('shows the authored cabin and glazing while keeping the drivetrain outside the seated view', () => {
@@ -573,4 +606,16 @@ it.each(['e30-air-cleaner','e34-air-cleaner'] as const)('releases the airbox and
     expect(final.openPanels).toEqual([]);
     expect([...final.offsets.values()].every(point=>point.every(value=>value===0))).toBe(true);
     expect([...final.rotationsX.values()].every(angle=>angle===0)).toBe(true);
+});
+
+it('frames an open panel and its trim together, and restores closed framing',()=>{
+ const matrix=[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
+ const base=m.nodes.find(node=>node.assetId)!;
+ const door={...base,id:'door',parentId:'vehicle',matrix,bounds:{min:[0,0,0],max:[2,1,.02]},exterior:true,internal:false};
+ const trim={...door,id:'trim',parentId:'door',bounds:{min:[0,.1,-.05],max:[2,.9,-.03]}};
+ const model={...m,nodes:[{...m.nodes[0],id:'vehicle'},door,trim],openingPanels:[{id:'door',label:'Door',pivot:[0,0,0],axis:[0,1,0],angle:90,slide:[0,0,0]}]} as ReferenceModel;
+ const closed=viewBounds(model,defaultView()),open=viewBounds(model,{...defaultView(),openPanels:['door']});
+ expect(closed.max.x).toBeCloseTo(2);expect(open.min.z).toBeCloseTo(-2);expect(open.min.x).toBeCloseTo(-.05);
+ expect(referenceFrame(model,{...defaultView(),openPanels:['door']},[1,0,0],1.5,42)).not.toEqual(referenceFrame(model,defaultView(),[1,0,0],1.5,42));
+ expect(viewBounds(model,{...defaultView(),openPanels:[]})).toEqual(closed);
 });

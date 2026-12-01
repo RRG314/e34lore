@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Generate reviewable, transactional PostgreSQL batches from normalized E34 facts."""
+"""Generate transactional PostgreSQL batches from normalized BMW catalog facts."""
 import argparse,hashlib,json,re
 from pathlib import Path
+from catalog_platforms import validate_source_context
 
 # A legacy snapshot can contain reviewed applicability children. Retain the
 # original source file, but never generate an ordering/replacement row for them.
@@ -11,8 +12,12 @@ def sql(value):return 'null' if value is None else "'"+str(value).replace("'","'
 def js(value):return sql(json.dumps(value,ensure_ascii=False,separators=(',',':')))+'::jsonb'
 def stable(prefix,value):return prefix+'-'+hashlib.sha256(value.encode()).hexdigest()[:24]
 def model_context(manifest):
- context=manifest['context'];display_model={'m5':'M5','m3':'M3','325ix':'325iX'}.get(context['model'].lower(),context['model']);raw=context['body'];body='Touring' if raw=='Wagon' else raw
- model_id='e30-'+display_model.lower() if context.get('platform')=='E30' else display_model
+ context=manifest['context'];display_model={'m5':'M5','m3':'M3','325ix':'325iX'}.get(context['model'].lower(),context['model']);raw=context['body'];spec=validate_source_context(context);body=spec['bodyAliases'].get(raw,raw)
+ alias=spec['modelAliases'].get(display_model.lower())
+ if alias:
+  if body!=alias['body']:raise ValueError('Source model alias does not apply to this body')
+  display_model=alias['model']
+ model_id=spec['modelPrefix']+display_model.lower() if spec['modelPrefix'] else display_model
  return {'id':stable(context.get('platform','E34').lower()+'-context',json.dumps(context,sort_keys=True)),'name':f"{context['modelYear']} {display_model}"+(f" {body}" if body else ' · body unspecified')+(f" · {context['engine']}" if context.get('engine') else ''),'model_id':model_id,'model_year':context['modelYear'],'body':body,'engine':context.get('engine'),'market':context.get('market'),'selection':context}
 
 def assembly_sql(page,context):
@@ -31,7 +36,7 @@ def assembly_sql(page,context):
   if replacements:
    statements.append("insert into public.parts(id,assembly_id,name,number_normalized,source_id,source_locator,review_status,detail) select 'bmw-'||n.number,"+sql(assembly)+",'BMW part '||n.number,n.number,"+sql(source)+",'Source-listed replacement','catalog-listed',jsonb_build_object('source_import',true,'description_not_established',true) from jsonb_array_elements_text("+js(replacements)+") as n(number) where true on conflict(number_normalized) do nothing;")
   statements.append("update public.part_assembly_positions set active=false where assembly_id="+sql(assembly)+" and active;")
-  statements.append("insert into public.part_assembly_positions(id,assembly_id,part_id,context_id,reference,source_name,required_quantity,package_quantity,conditions,source_url,source_sha256,record_sha256) select "+sql(assembly+'-')+"||substr(r.record_hash,1,24),"+sql(assembly)+",p.id,"+sql(context['id'])+",r.reference,r.name,r.quantity,r.package_quantity,r.conditions,"+sql(page['source_url'])+","+sql(page['source_sha256'])+",r.record_hash from "+record+" join public.parts p on p.number_normalized=r.number on conflict(id) do update set active=true,last_seen_at=now(),source_sha256=excluded.source_sha256,record_sha256=excluded.record_sha256,conditions=excluded.conditions,source_name=excluded.source_name,required_quantity=excluded.required_quantity,package_quantity=excluded.package_quantity;")
+  statements.append("select e34_private.upsert_catalog_position(to_jsonb(catalog_row)) from (select "+sql(assembly+'-')+"||substr(r.record_hash,1,24) as id,"+sql(assembly)+" as assembly_id,p.id as part_id,"+sql(context['id'])+" as context_id,r.reference,r.name as source_name,r.quantity as required_quantity,r.package_quantity,r.conditions,"+sql(page['source_url'])+" as source_url,"+sql(page['source_sha256'])+" as source_sha256,r.record_hash as record_sha256 from "+record+" join public.parts p on p.number_normalized=r.number) catalog_row;")
   for row in rows:
    position=assembly+'-'+row['record_hash'][:24]
    for replacement in row['replaced_by']:
@@ -41,7 +46,8 @@ def assembly_sql(page,context):
  for drawing in page['drawings']:
   did=stable('catalog-drawing',assembly+':'+drawing['source_id'])
   statements.append("insert into public.technical_drawings(id,assembly_id,source_id,remote_url,credit,applicability,rights_status,coordinate_space,hotspots,source_label) values("+','.join([sql(did),sql(assembly),sql(source),sql(drawing['image_url']),sql('BMW catalog illustration · source: BMWPartsDeal'),sql((drawing.get('scope') or '')+' Source-selected diagram; consult position conditions.'),sql('external-source-artwork-unconfirmed'),sql('percent'),js(drawing['hotspots']),sql(drawing['name'] or page['title'])])+") on conflict(id) do update set remote_url=excluded.remote_url,hotspots=excluded.hotspots,applicability=excluded.applicability,source_label=excluded.source_label;")
- return '\n'.join(statements)+'\n'
+ estimate=8192+len(rows)*1024+len(json.dumps(rows,ensure_ascii=False).encode())*2+len(json.dumps(page['drawings'],ensure_ascii=False).encode())*2
+ return 'select e34_private.assert_catalog_capacity('+str(estimate)+');\n'+'\n'.join(statements)+'\n'
 
 def generate(facts,manifest,inventory,output,max_chars=350000):
  context=model_context(manifest);output.mkdir(parents=True,exist_ok=True)

@@ -1,15 +1,83 @@
 import { releasePublic, hasReleasePack } from './release-content';
-import {describe,it,expect} from 'vitest';
+import {describe,it,expect,vi} from 'vitest';
 import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
-import {gzipSync} from 'node:zlib';
+import {gzipSync,gunzipSync} from 'node:zlib';
 import {assetFiles,privateAssetReason} from '../scripts/ip/asset-boundary.mjs';
 import {checkPublicAssets} from '../scripts/check-public-assets.mjs';
-import {prepareDeploymentAssets} from '../scripts/ip/prepare-deployment-assets.mjs';
+import {copyPublicAssetPackage,prepareDeploymentAssets,archiveUnusedBrowserAssets,checkDeploymentBudget} from '../scripts/ip/prepare-deployment-assets.mjs';
+import {checkedE36Reference,e36ReleasePlugin} from '../scripts/vite/e36-release-plugin.mjs';
 
 describe('asset release boundaries',()=>{
+  it('applies the public asset plan before copying without modifying source bytes',async()=>{
+    const root=await fs.mkdtemp(path.join(os.tmpdir(),'e34-public-package-')),source=path.join(root,'source'),dest=path.join(root,'client');
+    try{
+      await fs.mkdir(source);for(const name of ['mesh.glb','alias.glb','preview.glb','photo.jpg'])await fs.writeFile(path.join(source,name),'original '+name);
+      const result=await copyPublicAssetPackage(source,dest,{aliases:{'/alias.glb':'/mesh.glb'},omitted:new Set(['/preview.glb']),compressed:new Set(['/mesh.glb'])});
+      expect(result.files).toBe(2);expect(result.skipped).toBe(2);
+      expect(gunzipSync(await fs.readFile(path.join(dest,'mesh.glb'))).toString()).toBe('original mesh.glb');
+      expect(await fs.readFile(path.join(source,'mesh.glb'),'utf8')).toBe('original mesh.glb');
+      expect(await fs.readFile(path.join(dest,'photo.jpg'),'utf8')).toBe('original photo.jpg');
+      expect((await fs.readdir(dest)).sort()).toEqual(['mesh.glb','photo.jpg']);
+    }finally{await fs.rm(root,{recursive:true,force:true});}
+  });
+  it('counts archive headers for long paths and rejects an archive that exceeds its limit',async()=>{
+    const root=await fs.mkdtemp(path.join(os.tmpdir(),'e34-archive-budget-'));
+    try{
+      const directory=path.join(root,'dist'), nested=path.join(directory,'models','a'.repeat(120));
+      await fs.mkdir(nested,{recursive:true});
+      await fs.writeFile(path.join(nested,'part.glb'),Buffer.alloc(513));
+      const bytes=await checkDeploymentBudget(directory);
+      expect(bytes).toBeGreaterThan(513);
+      await expect(checkDeploymentBudget(directory,bytes+64*1024-1)).rejects.toThrow('including file headers');
+      expect(await checkDeploymentBudget(directory,bytes+64*1024)).toBe(bytes);
+    }finally{await fs.rm(root,{recursive:true,force:true});}
+  });
+  it('archives an identical unused browser worker but keeps referenced server modules',async()=>{
+    const root=await fs.mkdtemp(path.join(os.tmpdir(),'e34-browser-worker-'));
+    const client=path.join(root,'client'),server=path.join(root,'server'),archive=path.join(root,'archive');
+    try{
+      for(const directory of [client+'/_next/static/workers',server+'/ssr/_next/static/workers'])await fs.mkdir(directory,{recursive:true});
+      for(const name of ['unused.js','referenced.js']){
+        await fs.writeFile(client+'/_next/static/workers/'+name,'browser worker');
+        await fs.writeFile(server+'/ssr/_next/static/workers/'+name,'browser worker');
+      }
+      await fs.writeFile(server+'/entry.js',"import './ssr/_next/static/workers/referenced.js';");
+      expect(await archiveUnusedBrowserAssets(client,server,archive)).toBe(1);
+      expect(await fs.readFile(client+'/_next/static/workers/unused.js','utf8')).toBe('browser worker');
+      expect(await fs.readFile(server+'/ssr/_next/static/workers/referenced.js','utf8')).toBe('browser worker');
+      expect(await fs.readFile(archive+'/ssr/_next/static/workers/unused.js','utf8')).toBe('browser worker');
+    }finally{await fs.rm(root,{recursive:true,force:true});}
+  });
+  it('checks the E36 manifest, mesh and catalog graph before accepting a release',async()=>{
+    const root=await fs.mkdtemp(path.join(os.tmpdir(),'e36-reference-pin-'));
+    const asset=async(prefix:string,value:string)=>{
+      const bytes=Buffer.from(value),sha256=createHash('sha256').update(bytes).digest('hex');
+      const url=prefix+sha256+(prefix.includes('/models/')?'.glb':'.json');
+      await fs.mkdir(path.dirname(root+url),{recursive:true});await fs.writeFile(root+url,bytes);
+      return {url,bytes:bytes.length,sha256};
+    };
+    try{
+      const mesh=await asset('/models/e36-lore/r53/','mesh fixture');
+      const page=await asset('/catalog/workshop/e36-325i-coupe-1995/r53/','{"items":[]}');
+      const search=await asset('/catalog/workshop/e36-325i-coupe-1995/r53/','{"search":[]}');
+      const model={id:'e36-325i-coupe-manual',revision:53,cabin:{driver:{}},openingPanels:[{}],assets:[mesh],catalog:{context:{id:'e36-context-fb40ef3b486452dc06c15049'},assemblies:{page},search}};
+      const bytes=Buffer.from(JSON.stringify(model)),sha256=createHash('sha256').update(bytes).digest('hex');
+      const pin={id:model.id,revision:53,contextId:model.catalog.context.id,sha256,manifestUrl:'/models/e36-lore/r53/manifest.'+sha256+'.json'};
+      await fs.writeFile(root+pin.manifestUrl,bytes);
+      expect(checkedE36Reference(root,pin).files).toHaveLength(4);
+      expect(()=>checkedE36Reference(root,{...pin,revision:52})).toThrow('Invalid E36');
+      await fs.writeFile(root+page.url,'changed catalog');
+      expect(()=>checkedE36Reference(root,pin)).toThrow('does not match its pin');
+    }finally{await fs.rm(root,{recursive:true,force:true});}
+  });
+  it('cannot enable an E36 production reference from private development output alone',()=>{
+    vi.stubEnv('E34_E36_BUILD','1');
+    try{expect(()=>e36ReleasePlugin('build',{release:false,publicDir:'/unused'})).toThrow('reviewed release asset pack');}
+    finally{vi.unstubAllEnvs();}
+  });
   it('physically separates generated source indexes instead of relying on uploader ignore behavior',async()=>{
     const root=await fs.mkdtemp(path.join(os.tmpdir(),'e34-ip-package-'));
     const client=path.join(root,'client'),server=path.join(root,'server');

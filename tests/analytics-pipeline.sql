@@ -74,4 +74,22 @@ select pg_temp.analytics_assert((select sum(clicks)from e34_private.analytics_gs
 -- All sensitive tables have RLS and no general API grants.
 select pg_temp.analytics_assert(not exists(select 1 from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='e34_private' and c.relname like 'analytics_%' and c.relkind='r' and not c.relrowsecurity),'RLS remains enabled');
 select pg_temp.analytics_assert(not has_table_privilege('authenticated','e34_private.analytics_events','select'),'member raw event access denied');
+-- Daily public activity has no per-browser records and includes all supported chassis.
+delete from e34_private.usage_daily;
+set local role anon;
+select public.record_usage('e30:page_view');
+select public.record_usage('e34:page_view');
+select public.record_usage('e36:page_view');
+select public.record_usage('e36:scanner_result');
+select public.record_usage('e36:private-vin-or-user');
+select public.record_usage('e99:page_view');
+select public.record_usage(repeat('x',100));
+reset role;
+select pg_temp.analytics_assert((select count(*) from e34_private.usage_daily)=4,'only fixed public categories accepted across three chassis');
+select pg_temp.analytics_assert(not has_table_privilege('anon','e34_private.usage_daily','select'),'daily observations remain private');
+update e34_private.usage_daily set opens=1000000 where area='e36:page_view';
+set local role anon;
+select public.record_usage('e36:page_view');
+reset role;
+select pg_temp.analytics_assert((select opens from e34_private.usage_daily where area='e36:page_view')=1000000,'daily cap retained');
 rollback;

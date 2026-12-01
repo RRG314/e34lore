@@ -13,7 +13,7 @@ def sql(path, database="e34_test"):
  print('APPLY',str(path),flush=True);call(['psql','-X','-q','-v','ON_ERROR_STOP=1','-h',str(sock),'-U','postgres','-d',database,'-f',str(path)])
 try:
  call(['initdb','-D',str(work/'db'),'-U','postgres','--auth=trust','--encoding=UTF8','--no-locale'],stdout=subprocess.DEVNULL)
- call(['pg_ctl','-D',str(work/'db'),'-o',f"-c listen_addresses='' -k {sock}",'-l',str(work/'db.log'),'-w','start'],stdout=subprocess.DEVNULL)
+ call(['pg_ctl','-D',str(work/'db'),'-o',f"-c listen_addresses='' -c shared_buffers=16MB -c max_connections=30 -c min_wal_size=32MB -c max_wal_size=64MB -k {sock}",'-l',str(work/'db.log'),'-w','start'],stdout=subprocess.DEVNULL)
  call(['createdb','-h',str(sock),'-U','postgres','e34_test'])
  sql(repo/'tests/security-bootstrap.sql')
  sql(repo/'tests/support-provider-fixtures.sql')
@@ -22,6 +22,10 @@ try:
  # Reference data is local public seed, never a copy of member records.
  sql(repo/'database/seed.sql')
  for path in sorted((repo/'supabase/migrations').glob('*.sql')):
+  if path.name.endswith('_normalize_catalog_source_receipts.sql'):
+   sql(repo/'tests/catalog-storage-fixtures.sql');sql(path);continue
+  if path.name.endswith('_complete_catalog_storage_normalization.sql'):
+   sql(path);sql(repo/'tests/catalog-storage.sql');continue
   if path.name.startswith('20261107013338'):
    text=path.read_text().split('do $$')[0];(work/'scoped-ddl.sql').write_text(text);sql(work/'scoped-ddl.sql');continue
   if path.name.startswith(('20261107013757','20261107013758','20261108011951')):continue
@@ -42,7 +46,11 @@ try:
    plan_path=Path(value).resolve()
    if not any(plan_path.is_relative_to((repo/folder).resolve())for folder in ['work','outputs']):raise ValueError('Catalog test plans must be generated in this checkout work/outputs')
    plan=json.loads(plan_path.read_text())
-   if not re.fullmatch(r'e34-context-[a-f0-9]{24}',plan['context']['id']):raise ValueError('Invalid generated context')
+   if not re.fullmatch(r'(?:e30|e34|e36)-context-[a-f0-9]{24}',plan['context']['id']):raise ValueError('Invalid generated context')
+   if plan['context']['id'].startswith('e36-'):
+    if plan['context']['model_id']!='e36-325i':raise ValueError('Unregistered E36 test reference')
+    call(['psql','-X','-q','-v','ON_ERROR_STOP=1','-h',str(sock),'-U','postgres','-d','e34_test','-c',
+      "insert into public.vehicle_series values('e36','BMW 3 Series',1990,2000,2000) on conflict do nothing; insert into public.vehicle_models(id,name,engines,coverage,series)values('e36-325i','325i',array['M50TU'],'E36 coupe reference','e36') on conflict do nothing;"])
    for name in plan['files']:
     if not re.fullmatch(r'\d{3}-(setup|assemblies|finalize)\.sql',name):raise ValueError('Invalid generated SQL filename')
     batches.append(plan_path.parent/name)
@@ -68,6 +76,8 @@ try:
  sql(repo/'tests/vehicle-series.sql')
  sql(repo/'tests/garage-profile-photos.sql')
  sql(repo/'tests/build-studio-persistence.sql')
+ sql(repo/'tests/driving-security.sql')
+ sql(repo/'tests/guidance-security.sql')
  sql(repo/'tests/servicing-persistence.sql')
  sql(repo/'tests/support-transaction.sql')
  sql(repo/'tests/support-security-integration.sql')
@@ -100,6 +110,8 @@ try:
  print(f'PASS full application synthetic restore: {len(hashes)} object byte hashes; {archive.stat().st_size} archive bytes; {time.monotonic()-start:.2f}s',flush=True)
  print('Provider OAuth/SMTP settings, Auth encryption keys, actual MFA secrets, real member data and remote Storage export are NOT certified by this local drill.',flush=True)
  if os.environ.get('E34_BUILD_REVIEW')=='1':
+  call(['dropdb','-h',str(sock),'-U','postgres','e34_restored'])
+  archive.unlink();shutil.rmtree(source_objects);shutil.rmtree(work/'restored-objects')
   print('Starting disposable local review transport. No hosted backend is used.',flush=True)
   subprocess.run(['node','scripts/build-studio/review-api.mjs'],cwd=repo,env={**env,'E34_REVIEW_SOCKET':str(sock),'E34_REVIEW_PG':str(pg)},check=True)
 finally:

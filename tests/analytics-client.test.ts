@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { countPublicActivity } from "../src/analytics/activity";
 const mocks = vi.hoisted(() => ({ rpc: vi.fn(), session: vi.fn() }));
 vi.mock("../src/lib/supabase", () => ({
   db: { rpc: mocks.rpc, auth: { getSession: mocks.session } },
@@ -69,6 +70,26 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 describe("consent-aware client collection", () => {
+  it("counts all three chassis without identifiers and excludes private views", () => {
+    for (const series of ['e30', 'e34', 'e36']) {
+      Object.assign(location, {pathname: '/' + series + '/workshop', search: ''});
+      countPublicActivity('page_view');
+      countPublicActivity('page_view');
+    }
+    expect(net.mock.calls.map(call => JSON.parse(call[1].body))).toEqual([
+      {area_name:'e30:page_view'}, {area_name:'e34:page_view'}, {area_name:'e36:page_view'},
+    ]);
+    net.mockClear();
+    for (const [pathname, search] of [['/garage', ''], ['/manage/analytics',''], ['/e36/workshop','?vehicle=private'], ['/e30/workshop','?mode=build']]) {
+      Object.assign(location, {pathname, search});
+      countPublicActivity('assembly_view');
+    }
+    expect(net).not.toHaveBeenCalled();
+    Object.assign(location, {pathname:'/e36/scanner', search:''});
+    countPublicActivity('scanner_open');
+    expect(net.mock.calls[0][1]).toMatchObject({body:'{"area_name":"e36:scanner_open"}', credentials:'omit', referrerPolicy:'no-referrer'});
+    expect(net.mock.calls[0][1].headers).not.toHaveProperty('Authorization');
+  });
   it("counts a public action once without including an account or page details", () => {
     Object.assign(location, { pathname: "/e30/workshop", search: "?part=private-input" });
     track("component_select", "node:private-input");

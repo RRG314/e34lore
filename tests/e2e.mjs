@@ -26,9 +26,9 @@ const routes = [
   ] : []),
   ["/manage/scanner", "Review scanner contributions."],
   ["/manage/analytics", "Website analytics"],
-  ["/", "Owners’ stories."],
+  ["/", "Workshop, parts"],
   ["/app", "E34 Lore on your phone."],
-  ["/roadmap", "Beyond the E34"],
+  ["/roadmap", "A reference for every BMW."],
   // The server renders contact help; the private form opens after its browser challenge.
   ["/support", "Contact &amp; account help."],
   ["/manage/support", "Checking your account"],

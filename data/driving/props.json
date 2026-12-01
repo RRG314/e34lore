@@ -1,0 +1,38 @@
+[
+  {
+    "kind": "cone",
+    "file": "/driving/traffic-cone.glb",
+    "bytes": 129368,
+    "sha256": "baae2988be36ac2cfff1782657b47045a828ef5fd66b3cd4e79b7d3a1cd1b83a",
+    "title": "Traffic Cone",
+    "creator": "Andersta Studios",
+    "source": "https://sketchfab.com/3d-models/traffic-cone-b33cb56cc0854bc2ab2dbab95fd887b7",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "changes": "Meshopt compression; textures reduced to 192px WebP; placement normalized at runtime."
+  },
+  {
+    "kind": "barrier",
+    "file": "/driving/jersey-barrier.glb",
+    "bytes": 18096,
+    "sha256": "340e041320ae50ee0bbd3b182a8bb38a065f1ce64a03c67bc477bb563e58ce80",
+    "title": "Jersey Barrier",
+    "creator": "FelixArgyle",
+    "source": "https://sketchfab.com/3d-models/jersey-barrier-c840433e71b5400484fdc1b1943dadc3",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "changes": "Meshopt compression; placement normalized at runtime. Rendered with a gray concrete finish."
+  },
+  {
+    "kind": "barrel",
+    "file": "/driving/traffic-barrel.glb",
+    "bytes": 41056,
+    "sha256": "ffa19d5f93b7f5cf77bfd60d8cb49fbcfcbceb74a8a6df2db4cad7dd2191520f",
+    "title": "Traffic Barrel",
+    "creator": "Logan Smith",
+    "source": "https://sketchfab.com/3d-models/traffic-barrel-cd119ab91bb44438bb6ee6a297fd1671",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "changes": "Meshopt compression; textures reduced to 192px WebP; specular-gloss material converted to metallic-roughness; placement normalized at runtime. Red painted areas rendered orange; reflector areas retained."
+  }
+]

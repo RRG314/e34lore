@@ -21,3 +21,5 @@ Partner administration covers program applications, retailers, product matching,
 Provider credentials belong in runtime secret storage. Database records hold references to those secrets. Feed imports use the normalization tools and the same review workflow as manually entered offers.
 
 Operators configure the programs and advertising services available in their deployment. See [API and data](api-and-data.md) and [local development and releases](local-development-and-release.md).
+
+Business requests, reference-specific campaigns and sponsor account reporting are described in [Sponsorships](sponsorships.md).

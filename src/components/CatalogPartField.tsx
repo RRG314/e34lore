@@ -21,9 +21,13 @@ export function CatalogPartField({
   onSelect,
   catalogOnly=false,
   contextId,
+  disabled=false,
+  label="Manufacturer / OEM number or catalog search",
 }: {
   catalogOnly?: boolean;
   contextId?: string;
+  disabled?: boolean;
+  label?: string;
   value: string;
   selected: PartIdentity | null;
   onChange: (value: string) => void;
@@ -53,17 +57,18 @@ export function CatalogPartField({
     }).slice(0,8).map(part=>({
       id:part.part_id,name:part.name,number_normalized:part.number_normalized,
     }));
-  },{enabled:query.length>=2&&!selected,delayMs:250,failureMessage:catalogOnly?"Catalog lookup is unavailable. Retry, or add a custom research item for now.":"Catalog lookup is unavailable. The entered number can still be recorded."});
+  },{enabled:query.length>=2&&!selected&&!disabled,delayMs:250,failureMessage:"Catalog lookup is unavailable. Check your connection and retry."});
   const hits=resource.data||[],error=resource.error,loading=resource.loading;
   return (
     <div className="catalog-part-field">
       <label>
-        Manufacturer / OEM number or catalog search
+        {label}
         <input
-          aria-label="Manufacturer / OEM number or catalog search"
+          aria-label={label}
           name="number"
           maxLength={60}
           value={value}
+          disabled={disabled}
           onChange={(e) => onChange(e.target.value)}
         />
       </label>
@@ -88,6 +93,7 @@ export function CatalogPartField({
                 <button
                   key={part.id}
                   type="button"
+                  disabled={disabled}
                   onClick={() => onSelect(part)}
                 >
                   <code>{formatPartNumber(part.number_normalized)}</code>
@@ -101,6 +107,7 @@ export function CatalogPartField({
               {error} <button type="button" className="text-link" onClick={resource.retry}>Retry lookup</button>
             </p>
           )}
+          {!disabled&&!loading&&!error&&query.length>=2&&hits.length===0&&<p role="status" className="small muted">No matching catalog records. Try a part name or the complete BMW number.</p>}
 
         </>
       )}

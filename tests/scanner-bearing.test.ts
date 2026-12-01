@@ -1,13 +1,23 @@
 import {describe,it,expect,vi,afterEach} from 'vitest';
 import vectors from '../src/scanner/family-vectors.json';
-import {componentFamilies} from '../src/scanner/families';
+import {componentFamilies,componentFamilySystem} from '../src/scanner/families';
 import {compareFamilies,comparisonImages,distinctPhotoBlobs,familyVectorsSchema} from '../src/scanner/family-comparison';
 import {parseBearingInspection,inspectionCheckIds} from '../src/repair/bearing-inspection';
 import {LocalInference} from '../src/scanner/inference';
 import {featuresFor,heldRoute} from '../src/release/features';
+import {readFileSync} from 'node:fs';
+import {hasReleasePack,releasePublic} from './release-content';
+import e34 from '../data/digital-twin/525i-service-release.json';
+import e30 from '../data/digital-twin/e30-candidate.json';
 afterEach(()=>{vi.unstubAllGlobals();vi.useRealTimers()});
 const vector=(id:string)=>vectors.records.find(r=>r.id===id)!.embedding;
 describe('number-free family comparison boundaries',()=>{
+ it.skipIf(!hasReleasePack)('links each component type to a system present on both complete cars',()=>{
+  for(const release of [e34,e30]){
+   const model=JSON.parse(readFileSync(releasePublic+release.manifestUrl,'utf8'));
+   for(const family of componentFamilies.filter(f=>!f.negative))expect(model.nodes.some((node:{id:string})=>node.id==='system:'+componentFamilySystem(family.id))).toBe(true);
+  }
+ });
  it('covers the bearing and plausible confusables without a vehicle or expected-answer parameter',()=>{
   expect(familyVectorsSchema.parse(vectors).records).toHaveLength(componentFamilies.length);
   for(const id of ['center-support-bearing','ball-bearing','flex-disc','engine-mount','wheel-hub','packaging','unusable'])expect(vectors.records.some(r=>r.id===id)).toBe(true);

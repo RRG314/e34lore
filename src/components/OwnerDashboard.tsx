@@ -15,6 +15,7 @@ import { db, useApp } from "./context";
 import { Empty, Modal, Notice, PageIntro, Tag } from "./common";
 import { PhotoImage, PhotoLightbox, type CarPhoto } from "./CarPhotos";
 import { GuestSubmissions } from "./GuestAccess";
+import { OwnerDataStatus } from "./OwnerDataStatus";
 import {DocumentLink} from "./DocumentLink";
 import {
   ownerDashboardSchema,
@@ -183,15 +184,18 @@ export function OwnerDashboard() {
     <div className="page owner-dashboard">
       <PageIntro
         eyebrow="E34 LORE / SITE MANAGEMENT"
-        title="Owner dashboard."
-        description="Activity, car features and moderation in one place. Staff actions require your assigned permission and a verified authenticator session."
+        title="Site management."
+        description="Reports, member activity, contributions and website operations. Protected actions require your assigned permission and authenticator."
       >
+        {state&&<DocumentLink className="button outline" href="/manage/maintenance">Maintenance schedules & reminders</DocumentLink>}
         {state&&<DocumentLink className="button outline" href="/manage/support">Support inbox <ArrowUpRight size={15}/></DocumentLink>}
-        {state&&<DocumentLink className="button outline" href="/community?q=BMW%20specialist">Specialist recommendations <ArrowUpRight size={15}/></DocumentLink>}
-        {state&&analyticsAccess?.scope===scope&&analyticsAccess.allowed&&<DocumentLink className="button outline" href="/manage/analytics">Website analytics <BarChart3 size={15}/></DocumentLink>}
+        {state&&<DocumentLink className="button outline" href="/manage/specialists">Directory review desk <ArrowUpRight size={15}/></DocumentLink>}
+        {state&&analyticsAccess?.scope===scope&&analyticsAccess.allowed&&<DocumentLink className="button outline" href="/manage/analytics">Analytics & reports <BarChart3 size={15}/></DocumentLink>}
         <DocumentLink className="button outline" href="/manage/scanner">Scanner corrections</DocumentLink>
         {state&&analyticsAccess?.scope===scope&&analyticsAccess.allowed&&<DocumentLink className="button outline" href="/manage/security">Security status <Shield size={15}/></DocumentLink>}
         <DocumentLink className="button outline" href="/manage/partners">Affiliate & advertising <ArrowUpRight size={15}/></DocumentLink>
+        <DocumentLink className="button outline" href="/manage/sponsors">Sponsorships</DocumentLink>
+        {state&&<DocumentLink className="button outline" href="/manage/driving">Driving rewards</DocumentLink>}
         {state&&<DocumentLink className="button outline" href="/manage/models">Model sources <ArrowUpRight size={15}/></DocumentLink>}
         <button
           className="button outline"
@@ -256,6 +260,7 @@ export function OwnerDashboard() {
           {tab === "guests" && <GuestSubmissions review />}
           {tab === "overview" ? (
             <>
+              <OwnerDataStatus key={scope} refreshKey={JSON.stringify([scope, revision])} />
               <div className="owner-stat-grid">
                 {Object.entries(state.counts).map(([name, value]) => (
                   <div key={name}>
@@ -265,12 +270,11 @@ export function OwnerDashboard() {
                 ))}
               </div>
               <section>
-                <h2>Anonymous page counts</h2>
+                <h2>Public activity</h2>
                 <p>
-                  Last 30 days. These are optional section opens, not unique
-                  visitors. Members must opt in; private routes, search text,
-                  account IDs and IP addresses are excluded. Counts can include
-                  automated traffic.
+                  Section opens and recorded actions over the last 30 days.
+                  These totals are not unique visitors. Private routes, search
+                  text, account IDs and IP addresses are excluded.
                 </p>
                 <div className="usage-area-bars">
                   {Object.entries(usageTotals).map(([area, total]) => (
@@ -288,7 +292,7 @@ export function OwnerDashboard() {
                 </div>
                 {!state.usage.length && (
                   <p className="muted">
-                    No optional page counts have been recorded yet.
+                    No public activity has been recorded in this period.
                   </p>
                 )}
                 <details>
@@ -593,6 +597,7 @@ export function OwnerDashboard() {
             {tab === "members" && (
               <section>
                 <h2>Members</h2>
+                <p>{state.counts.members.toLocaleString()} confirmed accounts. A community profile is optional until someone contributes.</p>
                 <p>
                   Private email addresses and garage records are excluded. Use a
                   recorded reason for every restriction.
@@ -605,7 +610,7 @@ export function OwnerDashboard() {
                 {state.members.map((m) => (
                   <article className="dashboard-record" key={m.id}>
                     <div>
-                      <h3>{m.display_name || "Member"}</h3>
+                      <h3>{m.display_name || m.username || "Member without a community profile"}</h3>
                       <p>
                         Joined {new Date(m.created_at).toLocaleDateString()}
                       </p>

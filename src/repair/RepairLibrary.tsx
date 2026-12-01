@@ -1,4 +1,5 @@
 "use client";
+import {SponsorPlacements} from '../sponsorship/Placements';
 import { useState } from 'react';
 import { ArrowLeft, ArrowUpRight, BookOpen, Box, Camera, Search } from 'lucide-react';
 import { DocumentLink } from '../components/DocumentLink';
@@ -57,7 +58,7 @@ export function RepairLibrary({ initialQuery = '', initialSystem = '', track }: 
       <DocumentLink className="button outline" href="/repairs#repair-jobs">Find a repair guide <Search size={17}/></DocumentLink>
       <DocumentLink className="button outline" href="/diagnostics">Diagnose a symptom <ArrowUpRight size={17}/></DocumentLink>
     </PageIntro>
-    <p className="repair-library-summary">{browseRepairTopics({series}).length} repair & service topics · {sourced} topics with linked photo guides · {(series==='e30'?e30ManualGroups:manualChapters).length} manual chapters</p>
+    <p className="repair-library-summary">{browseRepairTopics({series}).length} repair & service topics · {sourced} topics with linked photo guides · {series==='e36'?'BMW factory service index':(series==='e30'?e30ManualGroups:manualChapters).length+' manual chapters'}</p>
     <div className="repair-library-note"><BookOpen size={23}/><p>Every job has a place for owner walkthroughs, comments and questions. A <strong>manual reference</strong> locates a procedure in your copy; <strong>linked DIY guides</strong> open the original write-up and pictures. Tools and time appear where the source provides them.</p></div>
     <nav className="qr-nav" aria-label="Repair library sections">
       <button className={view === 'repairs' ? 'selected' : ''} aria-pressed={view === 'repairs'} onClick={() => { setView('repairs'); setPage(1); }}>Repairs & maintenance</button>
@@ -65,7 +66,7 @@ export function RepairLibrary({ initialQuery = '', initialSystem = '', track }: 
       <DocumentLink href="/manual">Full manual index ↗</DocumentLink>
     </nav>
     <section id="repair-jobs" aria-label="Find a repair">
-      <form className="filter-bar repair-job-filters" onSubmit={event => { event.preventDefault(); setPage(1); }}>
+      <form method="get" className="filter-bar repair-job-filters" onSubmit={event => { event.preventDefault(); setPage(1); }}>
         <div className="input-icon"><Search size={17}/><input aria-label="Search repair jobs" placeholder="Water pump, brake pads, window regulator…" value={query} onChange={event => { setQuery(event.target.value); setPage(1); }}/></div>
         <select aria-label="Filter repairs by system" value={system} onChange={event => { setSystem(event.target.value); setPage(1); }}><option value="">All systems</option>{systems.map(s => <option value={s.id} key={s.id}>{s.name}</option>)}</select>
         <select aria-label="Filter repairs by engine" value={engine} onChange={event => { setEngine(event.target.value); setPage(1); }}><option value="">All engines</option>{[...new Set(seriesDefinitions[series].models.flatMap(model => [...model.engines]))].sort().map(code => <option key={code}>{code}</option>)}</select>
@@ -121,6 +122,7 @@ export function RepairJobPage({ id, component={}, initialScan }: { id: string; c
     <Coverage topic={topic}/>
     <section id="job-procedures" className="repair-procedures" aria-label="Procedures and sources">
       <h2>Procedures & illustrated guides</h2>
+      {topic.reference&&<article className="repair-manual-card"><BookOpen size={25}/><div><h3>{topic.reference.title}</h3><p>Read the complete procedure, illustrations and hardware-specific specifications for this configuration.</p><a className="button outline" href={topic.reference.href} target="_blank" rel="noreferrer">Open the factory procedure</a></div></article>}
       {specs.map(job=><RepairSpecCard key={job.id} job={job} entry="topic" component={component} navigation={navigation}/>)}
       {topic.manual && <article className="repair-manual-card"><BookOpen size={25}/><div><span className="eyebrow">SERVICE MANUAL REFERENCE</span><h3>{manualSource.publisher} · {chapter?.title}</h3><p>Printed <strong>{topic.manual.chapter}-{topic.manual.page}</strong> · PDF <strong>{topic.manual.pdfPage}</strong> · section start for {topic.title.toLowerCase()}.</p><p className="small muted">Use the complete procedure, figures, tools and specifications in your copy. {manualSource.coverage.map(c => c.model).join(', ')} U.S. source coverage; confirm production date, engine and equipment. The private scan is not displayed here.</p><DocumentLink className="button outline" href={manualTopicHref(topic)}>Open this manual reference <ArrowUpRight size={15}/></DocumentLink></div></article>}
       {topic.factory ? <article className="repair-manual-card">
@@ -150,6 +152,7 @@ export function RepairJobPage({ id, component={}, initialScan }: { id: string; c
       {!guide && !specs.length && !guided.length && <p className="small muted">Tools, job time and process pictures are supplied by the full sources above where available. They have not been independently indexed for this manual topic.</p>}
     </section>
     {guide && <GuideSupport guide={guide} series={series} specsShown={!!specs.length}/>}
+    <SponsorPlacements context={{kind:'repairs',series,repair_id:topic.id,systems:topic.systems}}/>
     <RepairCommunity topic={topic}/>
     {related.length > 0 && <section className="repair-related"><h2>Related jobs in this chapter</h2><div className="related-links">{related.map(t => <DocumentLink key={t.id} href={'/repairs/' + t.id}>{t.title}<ArrowUpRight size={15}/></DocumentLink>)}</div></section>}
   </div>;

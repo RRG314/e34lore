@@ -1,0 +1,468 @@
+{
+  "schemaVersion": 1,
+  "units": "mm",
+  "shapeBasis": "Catalog-shaped reference components fitted to the current coupe's assembly datums. Contours, thicknesses and mounting coordinates are authoring dimensions, not BMW manufacturing measurements.",
+  "sources": [
+    {
+      "title": "BMW front axle support and wishbone",
+      "url": "https://www.realoem.com/bmw/enUS/showparts?diagId=31_0242&id=CB43-USA---E36-BMW-325i"
+    },
+    {
+      "title": "BMW rear axle support and wheel suspension",
+      "url": "https://www.bmwpartsdeal.com/parts-list/1995-bmw-325is-coupe_e36/front_rear_axle/rear_axle_support_wheel_suspension.html"
+    },
+    {
+      "title": "BMW front wheelhouse sections",
+      "url": "https://www.bmwpartsdeal.com/parts-list/1995-bmw-325is-coupe_e36/bodywork/wheel_arch_front.html"
+    }
+  ],
+  "parts": [
+    {
+      "id": "front-wishbone",
+      "object": "FrontWishbone",
+      "kind": "wishbone",
+      "frame": "vehicle-right",
+      "ballJoints": [
+        [
+          1270,
+          214,
+          250
+        ],
+        [
+          1350,
+          248,
+          639
+        ]
+      ],
+      "rearStem": [
+        910,
+        231,
+        420
+      ],
+      "outline": [
+        [
+          965,
+          404
+        ],
+        [
+          1060,
+          365
+        ],
+        [
+          1195,
+          245
+        ],
+        [
+          1250,
+          217
+        ],
+        [
+          1290,
+          221
+        ],
+        [
+          1310,
+          255
+        ],
+        [
+          1294,
+          295
+        ],
+        [
+          1290,
+          325
+        ],
+        [
+          1302,
+          380
+        ],
+        [
+          1320,
+          445
+        ],
+        [
+          1346,
+          515
+        ],
+        [
+          1372,
+          590
+        ],
+        [
+          1380,
+          625
+        ],
+        [
+          1365,
+          655
+        ],
+        [
+          1330,
+          658
+        ],
+        [
+          1315,
+          630
+        ],
+        [
+          1290,
+          570
+        ],
+        [
+          1265,
+          505
+        ],
+        [
+          1240,
+          430
+        ],
+        [
+          1212,
+          355
+        ],
+        [
+          1210,
+          320
+        ],
+        [
+          1170,
+          340
+        ],
+        [
+          1100,
+          395
+        ],
+        [
+          1010,
+          440
+        ],
+        [
+          965,
+          440
+        ]
+      ],
+      "reliefs": [
+        [
+          1254,
+          330,
+          7
+        ],
+        [
+          1273,
+          395,
+          9
+        ],
+        [
+          1295,
+          465,
+          9
+        ],
+        [
+          1320,
+          535,
+          8
+        ],
+        [
+          1120,
+          342,
+          7
+        ],
+        [
+          1055,
+          389,
+          6
+        ]
+      ]
+    },
+    {
+      "id": "front-strut",
+      "object": "FrontStrutHousing",
+      "kind": "strut",
+      "frame": "strut-axis",
+      "profile": [
+        [
+          22,
+          0
+        ],
+        [
+          26,
+          0
+        ],
+        [
+          26,
+          225
+        ],
+        [
+          45,
+          231
+        ],
+        [
+          87,
+          239
+        ],
+        [
+          94,
+          243
+        ],
+        [
+          94,
+          249
+        ],
+        [
+          91,
+          249
+        ],
+        [
+          88,
+          243
+        ],
+        [
+          86,
+          242
+        ],
+        [
+          32,
+          242
+        ],
+        [
+          26,
+          240
+        ],
+        [
+          26,
+          310
+        ],
+        [
+          22,
+          310
+        ]
+      ]
+    },
+    {
+      "id": "rear-upper-arm",
+      "object": "RearUpperWishbone",
+      "kind": "upper",
+      "frame": "vehicle-right",
+      "springSeat": [
+        -1360,
+        213,
+        466
+      ],
+      "mounts": [
+        [
+          -1350,
+          315,
+          230
+        ],
+        [
+          -1370,
+          360,
+          630
+        ]
+      ],
+      "sections": [
+        [
+          205,
+          -1350,
+          315,
+          25
+        ],
+        [
+          250,
+          -1351,
+          310,
+          25
+        ],
+        [
+          310,
+          -1355,
+          275,
+          32
+        ],
+        [
+          370,
+          -1358,
+          230,
+          55
+        ],
+        [
+          420,
+          -1360,
+          209,
+          78
+        ],
+        [
+          466,
+          -1360,
+          209,
+          87
+        ],
+        [
+          510,
+          -1361,
+          209,
+          78
+        ],
+        [
+          555,
+          -1364,
+          263,
+          50
+        ],
+        [
+          610,
+          -1368,
+          345,
+          25
+        ],
+        [
+          655,
+          -1370,
+          360,
+          25
+        ]
+      ]
+    },
+    {
+      "id": "rear-lower-arm",
+      "object": "RearLowerWishbone",
+      "kind": "lower",
+      "frame": "vehicle-right",
+      "mounts": [
+        [
+          -1510,
+          179,
+          230
+        ],
+        [
+          -1430,
+          220,
+          630
+        ]
+      ],
+      "sections": [
+        [
+          205,
+          -1515,
+          179,
+          25
+        ],
+        [
+          270,
+          -1502,
+          183,
+          15
+        ],
+        [
+          390,
+          -1478,
+          195,
+          15
+        ],
+        [
+          466,
+          -1463,
+          203,
+          15
+        ],
+        [
+          540,
+          -1448,
+          211,
+          15
+        ],
+        [
+          605,
+          -1435,
+          218,
+          15
+        ],
+        [
+          655,
+          -1425,
+          220,
+          25
+        ]
+      ]
+    },
+    {
+      "id": "front-tower",
+      "object": "FrontStrutTower",
+      "kind": "tower",
+      "frame": "strut-axis",
+      "profile": [
+        [
+          136,
+          300
+        ],
+        [
+          136,
+          308
+        ],
+        [
+          130,
+          350
+        ],
+        [
+          110,
+          410
+        ],
+        [
+          87,
+          470
+        ],
+        [
+          77,
+          493.2895489445211
+        ],
+        [
+          26,
+          493.2895489445211
+        ],
+        [
+          26,
+          497.2895489445211
+        ],
+        [
+          80,
+          497.2895489445211
+        ],
+        [
+          91,
+          472
+        ],
+        [
+          114,
+          412
+        ],
+        [
+          134,
+          352
+        ],
+        [
+          140,
+          309
+        ],
+        [
+          140,
+          300
+        ]
+      ],
+      "mountPlane": 498.2895489445211,
+      "studCircleRadius": 49,
+      "studHoleRadius": 4.5
+    }
+  ],
+  "frontStrutMounts": {
+    "lower": [
+      1350,
+      300,
+      650
+    ],
+    "upper": [
+      1250,
+      775,
+      568
+    ]
+  }
+}
