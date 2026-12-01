@@ -1,5 +1,5 @@
 "use client";
-import { lazy, Suspense, useEffect, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useState } from "react";
 import { CircleHelp } from "lucide-react";
 import { useApp } from "../components/context";
 import { isGuideId } from "./tasks";
@@ -12,6 +12,29 @@ export function GuidanceAccess({ route }: { route: string }) {
   const account = user && !user.is_anonymous ? user.id : "";
   const [loaded, setLoaded] = useState(false),
     [menu, setMenu] = useState(false);
+  const closeMenu = useCallback(() => {
+    setMenu(false);
+    saveMenu(account, false);
+    requestAnimationFrame(() =>
+      document
+        .querySelector<HTMLElement>("[data-guide-help-button]")
+        ?.focus({ preventScroll: true }),
+    );
+  }, [account]);
+  useEffect(() => {
+    if (!menu) return;
+    const cancelOpening = (event: KeyboardEvent) => {
+      if (
+        event.key !== "Escape" ||
+        document.querySelector('dialog[open], [aria-modal="true"]')
+      )
+        return;
+      event.preventDefault();
+      closeMenu();
+    };
+    window.addEventListener("keydown", cancelOpening, true);
+    return () => window.removeEventListener("keydown", cancelOpening, true);
+  }, [menu, closeMenu]);
   useEffect(() => {
     if (!authReady) return;
     const query = new URLSearchParams(location.search);
@@ -56,21 +79,24 @@ export function GuidanceAccess({ route }: { route: string }) {
         <span>Help</span>
       </button>
       {loaded && authReady && (
-        <Suspense fallback={menu ? <aside className="guidance-card" role="status">Opening Help… <button className="button outline" onClick={()=>{setMenu(false);saveMenu(account,false);}}>Cancel</button></aside> : null}>
+        <Suspense
+          fallback={
+            menu ? (
+              <aside className="guidance-card" role="status">
+                Opening Help…{" "}
+                <button className="button outline" onClick={closeMenu}>
+                  Cancel
+                </button>
+              </aside>
+            ) : null
+          }
+        >
           <Guidance
             key={account}
             account={account}
             route={route}
             menu={menu}
-            onCloseMenu={() => {
-              setMenu(false);
-              saveMenu(account, false);
-              requestAnimationFrame(() =>
-                document
-                  .querySelector<HTMLElement>("[data-guide-help-button]")
-                  ?.focus({ preventScroll: true }),
-              );
-            }}
+            onCloseMenu={closeMenu}
           />
         </Suspense>
       )}

@@ -240,8 +240,8 @@
   .site-identity { grid-column: 1 / -1; grid-row: 1; display: flex; align-items: baseline; gap: 12px; padding: 6px 0 0; }
   .site-identity strong { font-size: 22px; white-space: nowrap; }
   .site-identity span { font-size: 11px; }
-  .generation-brands { grid-row: 2; }
-  .site-header > .header-actions { grid-row: 3; }
+  .generation-brands { grid-row: 2; gap: 8px 12px; }
+  .site-header > .header-actions { grid-column: 1 / -1; grid-row: 3; justify-self: stretch; justify-content: space-between; gap: 0; }
   .generation-brands a { min-height: 58px; gap: 4px; font-size: 14px; padding-inline: 3px; }
   .generation-brands img { width: 76px; }
   .hero-gallery-toolbar { gap: 8px 4px; padding: 10px; }

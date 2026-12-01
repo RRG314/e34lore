@@ -9,7 +9,7 @@ export type PageRoute = {
 };
 
 export function drivingSessionId() {
-  return Array.from(crypto.getRandomValues(new Uint32Array(4)), value =>
+  return Array.from(crypto.getRandomValues(new Uint32Array(4)), (value) =>
     value.toString(16).padStart(8, "0"),
   ).join("");
 }

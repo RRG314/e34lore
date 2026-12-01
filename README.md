@@ -22,7 +22,7 @@ Open the doors, hood, trunk, sunroof and other supported panels. Separate the ca
 
 | Exploded E30 | E36 with opening panels |
 | --- | --- |
-| ![E30 325i with body panels, glass and assemblies separated](docs/screenshots/e30-workshop.jpg) | ![E36 325i Coupe with the hood and driver's door open](docs/screenshots/e36-panels.jpg) |
+| ![E30 325i with body panels, glass and assemblies separated](docs/screenshots/e30-workshop.jpg) | ![E36 325i Coupe with the hood and a front door open](docs/screenshots/e36-panels.jpg) |
 
 **Repair** takes the model beyond an exploded view. Supported jobs show what must come off first, then let you remove and refit the parts in sequence. Tools, torque values and manual links accompany the steps where the sources establish them. Jobs include brakes, suspension, driveline, cooling and transmission service; availability depends on the selected reference.
 
