@@ -17,6 +17,8 @@ import { ComponentPartReference } from './ComponentPartReference';
 import { CatalogSearchMatches, WorkshopCatalogBrowser } from './WorkshopCatalogBrowser';
 import { catalogModelMatches, findCatalogNode, bindingFor } from './catalog';
 import { PageIntro } from '../../components/common';
+import { ShareControls } from '../../components/ShareControls';
+import { seriesHref } from '../../series/registry';
 import { useApp } from '../../components/context';
 import { useFullscreen } from '../../components/useFullscreen';
 import { automaticGearboxScope, manualGearboxScope, isGearboxInspection, bodyTrimScope, isCabinTrimInspection, engineInspectionScopes, isEngineInspection, engineBayScope, frontSuspensionScope, rearSuspensionScope, defaultView, canOpenPanels, toggleOpening, hasCabinOpening, findNode, matches, members, visibleNodes, resolveInitial, savedView, mergeReferenceViews, type OpeningPanel, type ReferenceModel, type ReaderView, type Viewpoint } from './model';
@@ -178,11 +180,13 @@ export function ReferenceWorkshop({embedded=false,referenceControls,buildAppeara
         choice.side && choice.side!==procedure.side && choice.title===procedure.title);
     const serviceStep = progress ? procedure?.steps[progress.completed] : undefined;
     const serviceFocus = progress ? assemblyScene(progress).focus[0] : undefined;
+    useEffect(() => {
+        if (progress?.id) frame.current?.scrollIntoView({block:'start'});
+    }, [progress?.id]);
     function startAssemblyService(choice: AssemblyProcedure) {
         featureActivity('repair_job');
         setView(serviceView(choice));
         setDetails(false);
-        frame.current?.scrollIntoView({block:'start'});
         setCameraAction(action => ({ seq: action.seq + 1, preset: 'underbody' }));
     }
     function advanceAssemblyService(direction: -1 | 1) {
@@ -331,7 +335,12 @@ export function ReferenceWorkshop({embedded=false,referenceControls,buildAppeara
     return <div className={'page reference-workshop'+(guidedRepair?' workshop-repair-mode':'')}>
  {!embedded&&<PageIntro eyebrow={"BMW "+series.toUpperCase()+" / WORKSHOP"}
    title={guidedRepair?'Repair your '+series.toUpperCase():'Explore the '+series.toUpperCase()+'.'}
-   description={guidedRepair?'Remove and refit parts in the 3D model.':"Select a system or part to explore its catalog records and service information."}/>}
+   description={guidedRepair?'Remove and refit parts in the 3D model.':"Select a system or part to explore its catalog records and service information."}
+   share={!guidedRepair}>
+   {guidedRepair&&<ShareControls title={procedure?.title??'Guided repairs'} href={seriesHref(procedure
+     ? guidedRepairHref(procedure,release.revision)
+     : '/workshop?'+new URLSearchParams({mode:'repair',reference:release.id,model_revision:String(release.revision)}),series)}/>}
+ </PageIntro>}
  {guidedRepair&&referenceControls}
  {guidedRepair&&!progress&&<GuidedRepairs choices={serviceChoices} loading={!!status&&!failed} onStart={startAssemblyService}
    workLog={previewFeatures.interactiveRepairs&&release.id==='e34-525i-sedan-automatic'
@@ -357,7 +366,7 @@ export function ReferenceWorkshop({embedded=false,referenceControls,buildAppeara
          ? <DocumentLink className="button primary" href={garageIdentificationHref(repairNavigation)}>View saved part in My Garage</DocumentLink>
          : repairPart && !journey.scanLoading && <DocumentLink className="button outline" href={componentScannerHref(repairPart,{vehicle:journey.activeId})}>Save this part to My Garage</DocumentLink>}
        {serviceSide && !journey.scanLoading && <DocumentLink className="button outline" href={guidedRepairHref(serviceSide,release.revision,repairNavigation,repairPart)}>Switch to {serviceSide.side} side</DocumentLink>}
-       <button type="button" className="button outline" onClick={exitAssemblyService}>All guided repairs</button>
+       <button type="button" className="button outline" disabled={!!status} onClick={exitAssemblyService}>All guided repairs</button>
      </nav>
    </div>
    <RepairAccess key={procedure.id} model={model} procedure={procedure} completed={progress.completed} onInspect={inspectServicePart}/>
@@ -433,10 +442,10 @@ export function ReferenceWorkshop({embedded=false,referenceControls,buildAppeara
      {serviceStep?.tools && <p><strong>Tools</strong> · {serviceStep.tools}</p>}
    </div>
    <div className="reference-assembly-actions">
-     <button type="button" className="button outline" disabled={progress.completed === 0} onClick={() => advanceAssemblyService(-1)}>Back</button>
-     {serviceStep && <button type="button" className="button primary" onClick={() => advanceAssemblyService(1)}>{serviceStep.action}</button>}
-     {serviceFocus && <button type="button" className="button outline" onClick={() => inspectServicePart(serviceFocus)}>Inspect part</button>}
-     <button type="button" className="button outline" onClick={fitAssemblyService}>Fit service view</button>
+     <button type="button" className="button outline" disabled={!!status || progress.completed === 0} onClick={() => advanceAssemblyService(-1)}>Back</button>
+     {serviceStep && <button type="button" className="button primary" disabled={!!status} onClick={() => advanceAssemblyService(1)}>{serviceStep.action}</button>}
+     {serviceFocus && <button type="button" className="button outline" disabled={!!status} onClick={() => inspectServicePart(serviceFocus)}>Inspect part</button>}
+     <button type="button" className="button outline" disabled={!!status} onClick={fitAssemblyService}>Fit service view</button>
    </div>
    <div className="reference-assembly-sources">
      {[...new Map([...(serviceStep?.manual ? [serviceStep.manual] : []), ...procedure.manuals]

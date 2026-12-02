@@ -3,7 +3,7 @@ import {spawn} from 'node:child_process';
 import path from 'node:path';
 import assert from 'node:assert/strict';
 import {pathToFileURL} from 'node:url';
-import {siteContent} from '../site-content.mjs';
+import {siteContent,applicationAssetOverrides} from '../site-content.mjs';
 import {assetFiles} from './asset-boundary.mjs';
 import {e30ReleaseEnabled} from '../vite/e30-release-plugin.mjs';
 import {immutableAssetAliases} from './immutable-asset-aliases.mjs';
@@ -33,7 +33,7 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(path.resolve(process.argv[1]
    const aliases=immutableAssetAliases(content.publicDir);
    const {compressed, omitted} = modelAssetPackage(aliases);
    const result=await copyPublicAssetPackage(content.publicDir,'dist/client',{
-     aliases,omitted,compressed:new Set([...releaseManifestPaths(),...compressed]),
+     aliases,omitted,compressed:new Set([...releaseManifestPaths(),...compressed]),overrides:applicationAssetOverrides(content),
    });
    console.log('Packaged '+result.files+' public assets once; omitted '+result.skipped+' duplicate or preview assets and saved '+result.saved+' bytes by compression.');
  }
@@ -50,11 +50,11 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(path.resolve(process.argv[1]
 
 // Apply the release plan before copying, so archived and duplicate raw models
 // never occupy temporary output. Source files remain byte-for-byte unchanged.
-export async function copyPublicAssetPackage(sourceDir,destinationDir,{aliases={},omitted=new Set(),compressed=new Set()}={}){
+export async function copyPublicAssetPackage(sourceDir,destinationDir,{aliases={},omitted=new Set(),compressed=new Set(),overrides={}}={}){
  let files=0,skipped=0,saved=0;
- for(const name of await assetFiles(sourceDir)){
+ for(const name of [...new Set([...await assetFiles(sourceDir),...Object.keys(overrides)])]){
   const url='/'+name;if(aliases[url]||omitted.has(url)){skipped++;continue;}
-  const source=path.join(sourceDir,name),destination=path.join(destinationDir,name);
+  const source=overrides[name]??path.join(sourceDir,name),destination=path.join(destinationDir,name);
   await fs.mkdir(path.dirname(destination),{recursive:true});
   if(compressed.has(url)){
    const raw=await fs.readFile(source),packed=compressModelAsset(raw);

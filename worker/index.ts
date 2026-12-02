@@ -2,13 +2,15 @@ import handler from "vinext/server/fetch-handler";
 import { secureResponse } from "./security";
 import { runWithConnectorBinding } from "../lib/connector-context";
 import type { ConnectorBinding } from "../lib/connector-contract.mjs";
+import { expandAssetAliases, type AssetAliasGroup } from "../lib/immutable-asset-aliases";
 
-declare const __IMMUTABLE_ASSET_ALIASES__: Readonly<Record<string, string>>;
+declare const __IMMUTABLE_ASSET_ALIAS_GROUPS__: readonly AssetAliasGroup[];
+const assetAliases = expandAssetAliases(__IMMUTABLE_ASSET_ALIAS_GROUPS__);
 
 const worker = {
   async fetch(request: Request, env: Cloudflare.Env, ctx: ExecutionContext<{ CONNECTORS?: ConnectorBinding }>) {
     const pathname = new URL(request.url).pathname;
-    const asset = __IMMUTABLE_ASSET_ALIASES__[pathname];
+    const asset = assetAliases[pathname];
     if (asset && (request.method === "GET" || request.method === "HEAD")) {
       return secureResponse(request, new Response(null, {
         status: 308,
