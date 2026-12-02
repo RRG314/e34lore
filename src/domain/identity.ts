@@ -76,9 +76,9 @@ export function publicShareUrl(input: string, previewOrigin?: string): string | 
     }
   }
   if (workshop && url.searchParams.get('mode')==='repair') {
+    out.searchParams.set('mode','repair');
     const service = url.searchParams.get('service');
     if (service && /^e(?:30|34|36)-[a-z0-9-]{1,55}$/.test(service)) {
-      out.searchParams.set('mode','repair');
       out.searchParams.set('service',service);
     }
   }

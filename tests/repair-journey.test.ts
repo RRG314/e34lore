@@ -35,6 +35,20 @@ describe('private car and repair navigation', () => {
     const share = publicShareUrl(journeyHref('/parts/catalog?part=bmw-11517527799', { vehicle: car, scan }));
     expect(share).toBe('https://e34lore.com/parts/catalog?part=bmw-11517527799');
   });
+  it('shares the repair list or the selected job without private garage context',()=>{
+    for(const series of ['e30','e34','e36']){
+      const path=series==='e34'?'/workshop':'/'+series+'/workshop';
+      const list=new URL(publicShareUrl(path+'?mode=repair&vehicle='+car+'&scan='+scan)!);
+      expect(list.searchParams.get('mode')).toBe('repair');
+      expect(list.searchParams.has('service')).toBe(false);
+      expect(list.searchParams.has('vehicle')).toBe(false);
+      expect(list.searchParams.has('scan')).toBe(false);
+      const job=new URL(publicShareUrl(path+'?mode=repair&service='+series+'-water-pump&vehicle='+car)!);
+      expect(job.searchParams.get('service')).toBe(series+'-water-pump');
+      expect(job.searchParams.has('vehicle')).toBe(false);
+      expect(publicShareUrl(path+'?mode=repair&service=invalid/service')).not.toContain('service=');
+    }
+  });
   it('uses both timestamp and id to avoid losing older identifications with tied timestamps', () => {
     expect(scanCursor({ created_at: '2026-11-08T08:00:00+00:00', id: scan })).toContain(`and(created_at.eq.2026-11-08T08:00:00+00:00,id.lt.${scan})`);
     expect(() => scanCursor({ created_at: '2026-11-08),id.gt.bad', id: scan })).toThrow();
