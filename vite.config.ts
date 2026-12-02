@@ -12,6 +12,7 @@ import { configureToolEnvironment } from "./scripts/tool-environment.mjs";
 import { sites } from "./scripts/vite/sites-vite-plugin";
 import { connectorPreview } from "./scripts/vite/connector-preview-plugin.mjs";
 import { immutableAssetAliases } from "./scripts/ip/immutable-asset-aliases.mjs";
+import { groupAssetAliases } from "./lib/immutable-asset-aliases";
 import { siteBackend, siteContent } from "./scripts/site-content.mjs";
 
 const SITE_CREATOR_PLACEHOLDER_DATABASE_ID =
@@ -88,15 +89,15 @@ export default defineConfig(async ({ command, mode }) => {
     publicDir: content.publicDir,
     // Package released public assets once, after Vite has built all environments.
     // Copying this tree into every server build multiplies temporary disk use.
-    build: {minify: true, copyPublicDir: !(content.release && process.env.E34_E30_BUILD === '1')},
+    build: {copyPublicDir: !(content.release && process.env.E34_E30_BUILD === '1')},
     cacheDir: "work/vite-cache",
     define: {
       __E34_BROWSER_BACKEND__: JSON.stringify(browserBackend),
       __E34_DEMO_ASSETS__: JSON.stringify(!content.release),
       "import.meta.env.E34_E36_BUILD": JSON.stringify(e36ReleaseEnabled()),
       ...(!content.release ? {"import.meta.env.E34_E30_BUILD": "true"} : {}),
-      __IMMUTABLE_ASSET_ALIASES__: JSON.stringify(command === "build" && content.release && process.env.E34_E30_BUILD === "1"
-        ? immutableAssetAliases(content.publicDir) : {}),
+      __IMMUTABLE_ASSET_ALIAS_GROUPS__: JSON.stringify(command === "build" && content.release && process.env.E34_E30_BUILD === "1"
+        ? groupAssetAliases(immutableAssetAliases(content.publicDir)) : []),
     },
     server: {
       fs: {

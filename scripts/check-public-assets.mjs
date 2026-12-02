@@ -7,10 +7,11 @@ import { assetFiles, privateAssetReason, reviewedAssetPayload } from './ip/asset
 
 /** @param {string} [root] */
 export async function checkPublicAssets(root) {
-const { publicDir, assetIndex } = root === undefined ? siteContent() : {
+const content = root === undefined ? siteContent() : {
   publicDir: path.join(root, "public"),
   assetIndex: path.join(root, "data/ip/public-assets.json"),
 };
+const { publicDir, assetIndex } = content;
 const lock = JSON.parse(await fs.readFile(assetIndex, 'utf8'));
 const actual = await assetFiles(publicDir);
 const expected = Object.keys(lock.files).sort();
@@ -22,7 +23,7 @@ for (const filename of actual) {
   const sha = createHash('sha256').update(reviewedAssetPayload(filename, bytes)).digest('hex');
   if (sha !== lock.files[filename]) throw new Error(`Public asset changed without provenance review: ${filename}`);
 }
-return actual.length;
+return actual.length + (root === undefined && content.release ? await checkPublicAssets(process.cwd()) : 0);
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
   const count = await checkPublicAssets();
