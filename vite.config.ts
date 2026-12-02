@@ -88,7 +88,7 @@ export default defineConfig(async ({ command, mode }) => {
     publicDir: content.publicDir,
     // Package released public assets once, after Vite has built all environments.
     // Copying this tree into every server build multiplies temporary disk use.
-    build: {copyPublicDir: !(content.release && process.env.E34_E30_BUILD === '1')},
+    build: {minify: true, copyPublicDir: !(content.release && process.env.E34_E30_BUILD === '1')},
     cacheDir: "work/vite-cache",
     define: {
       __E34_BROWSER_BACKEND__: JSON.stringify(browserBackend),
