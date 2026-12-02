@@ -2,7 +2,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { siteContent } from './site-content.mjs';
+import { siteContent, applicationAssets } from './site-content.mjs';
 import { privateAssetReason, reviewedAssetPayload } from './ip/asset-boundary.mjs';
 import { immutableAssetAliases } from './ip/immutable-asset-aliases.mjs';
 import { e30ReleaseEnabled } from './vite/e30-release-plugin.mjs';
@@ -27,6 +27,13 @@ async function inspect(directory){
 await inspect('dist/client');
 const content=siteContent(), fullRelease=content.release && e30ReleaseEnabled();
 const release = JSON.parse(await fs.readFile(content.assetIndex, 'utf8'));
+if (fullRelease) {
+ const source = JSON.parse(await fs.readFile('data/ip/public-assets.json', 'utf8'));
+ for (const name of applicationAssets) {
+  assert.ok(source.files[name], 'Application asset is missing from its reviewed inventory: '+name);
+  release.files[name] = source.files[name];
+ }
+}
 const aliases = fullRelease ? immutableAssetAliases(content.publicDir) : {};
 const compressedManifests = fullRelease ? releaseManifestPaths() : new Set();
 const { compressed, omitted } = fullRelease ? modelAssetPackage(aliases) : { compressed: new Set(), omitted: new Set() };

@@ -6,11 +6,54 @@ import path from 'node:path';
 import {createHash} from 'node:crypto';
 import {gzipSync,gunzipSync} from 'node:zlib';
 import {assetFiles,privateAssetReason} from '../scripts/ip/asset-boundary.mjs';
-import {checkPublicAssets} from '../scripts/check-public-assets.mjs';
+import {checkPublicAssets,checkApplicationAssets} from '../scripts/check-public-assets.mjs';
 import {copyPublicAssetPackage,prepareDeploymentAssets,archiveUnusedBrowserAssets,checkDeploymentBudget} from '../scripts/ip/prepare-deployment-assets.mjs';
 import {checkedE36Reference,e36ReleasePlugin} from '../scripts/vite/e36-release-plugin.mjs';
+import {groupAssetAliases,expandAssetAliases} from '../lib/immutable-asset-aliases';
+import {immutableAssetAliases} from '../scripts/ip/immutable-asset-aliases.mjs';
+import {applicationAssetOverrides} from '../scripts/site-content.mjs';
 
 describe('asset release boundaries',()=>{
+  it('keeps exact immutable URLs while grouping repeated revision directories',()=>{
+    const aliases={'/models/car/r2/a.glb':'/models/car/r1/a.glb','/models/car/r2/b.glb':'/models/car/r1/b.glb','/catalog/r3/c.json':'/catalog/r1/c.json'};
+    expect(expandAssetAliases(groupAssetAliases(aliases))).toEqual(aliases);
+    expect(expandAssetAliases([])['/missing']).toBeUndefined();
+    expect(()=>groupAssetAliases({'/a/file.glb':'/b/different.glb'})).toThrow('retain their filename');
+  });
+  it.skipIf(!hasReleasePack)('round-trips every released immutable alias',()=>{
+    const aliases=immutableAssetAliases(releasePublic);
+    expect(expandAssetAliases(groupAssetAliases(aliases))).toEqual(aliases);
+    expect(JSON.stringify(groupAssetAliases(aliases)).length).toBeLessThan(JSON.stringify(aliases).length);
+  });
+  it('uses the current app update files without replacing release-pack branding or models',async()=>{
+    const root=await fs.mkdtemp(path.join(os.tmpdir(),'e34-app-assets-')),source=path.join(root,'pack'),dest=path.join(root,'client');
+    try{
+      await fs.mkdir(source);await fs.writeFile(path.join(source,'sw.js'),'old worker');
+      await fs.writeFile(path.join(source,'favicon.svg'),'release branding');
+      const worker=path.join(root,'current-sw.js');await fs.writeFile(worker,'current worker');
+      await copyPublicAssetPackage(source,dest,{overrides:{'sw.js':worker}});
+      expect(await fs.readFile(path.join(dest,'sw.js'),'utf8')).toBe('current worker');
+      expect(await fs.readFile(path.join(source,'sw.js'),'utf8')).toBe('old worker');
+      expect(await fs.readFile(path.join(dest,'favicon.svg'),'utf8')).toBe('release branding');
+      expect(Object.keys(applicationAssetOverrides({release:true}))).toEqual(['sw.js','manifest.webmanifest','offline.html']);
+      expect(applicationAssetOverrides({release:false})).toEqual({});
+    }finally{await fs.rm(root,{recursive:true,force:true});}
+  });
+  it('validates source app files independently of scanner assets generated into the release pack',async()=>{
+    const root=await fs.mkdtemp(path.join(os.tmpdir(),'e34-app-inventory-'));
+    try{
+      await fs.mkdir(path.join(root,'public'));await fs.mkdir(path.join(root,'data/ip'),{recursive:true});
+      const files:Record<string,string>={'scanner-runtime/generated.js':'not present in source checkout'};
+      for(const name of ['sw.js','manifest.webmanifest','offline.html']){
+        await fs.writeFile(path.join(root,'public',name),name);
+        files[name]=createHash('sha256').update(name).digest('hex');
+      }
+      await fs.writeFile(path.join(root,'data/ip/public-assets.json'),JSON.stringify({files}));
+      expect(await checkApplicationAssets(root)).toBe(3);
+      await fs.writeFile(path.join(root,'public/sw.js'),'unreviewed worker');
+      await expect(checkApplicationAssets(root)).rejects.toThrow('without provenance');
+    }finally{await fs.rm(root,{recursive:true,force:true});}
+  });
   it('applies the public asset plan before copying without modifying source bytes',async()=>{
     const root=await fs.mkdtemp(path.join(os.tmpdir(),'e34-public-package-')),source=path.join(root,'source'),dest=path.join(root,'client');
     try{

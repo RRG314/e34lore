@@ -1,4 +1,4 @@
-import {assemblyProcedures,availableAssemblyServices} from '../src/digital-twin/public/assembly-service';
+import {assemblyProcedures,assemblyScene,availableAssemblyServices} from '../src/digital-twin/public/assembly-service';
 import { releasePublic } from './release-content';
 import {createElement} from 'react';
 import {renderToStaticMarkup} from 'react-dom/server';
@@ -12,6 +12,7 @@ import {Box3,Matrix4,Vector3} from 'three';
 import variants from '../data/digital-twin/vehicle-references.json';
 import automatic525i from '../data/digital-twin/525i-automatic-reference.json';
 import e30 from '../data/digital-twin/e30-candidate.json';
+import e36 from '../data/digital-twin/e36-reference.json';
 import e30Variants from '../data/digital-twin/e30-vehicle-references.json';
 import {referenceVehicle, resolveVehicleReference} from '../src/vehicle/reference-context';
 import service525i from '../data/digital-twin/525i-service-release.json';
@@ -24,7 +25,7 @@ import type {CatalogPage} from '../src/digital-twin/public/catalog';
 import {componentPlan} from '../src/digital-twin/public/component-separation';
 import {wiringAsset,wiringScope,wiringReferences,wiringFor,wiringWorkshopHref} from '../src/data/wiring-routes';
 import {withWiring,wiringGeometry} from '../src/digital-twin/public/wiring-model';
-import {offsets} from '../src/digital-twin/public/layout';
+import {offsets,openingPose,referenceFrame} from '../src/digital-twin/public/layout';
 const releases=[...variants,automatic525i];
 const models=releases.map(r=>parseReference(JSON.parse(fs.readFileSync(releasePublic +r.manifestUrl,'utf8'))));
 const digest=(b:Uint8Array)=>createHash('sha256').update(b).digest('hex');
@@ -98,7 +99,15 @@ describe('native workshop model switching',()=>{
    expect(get('sill').at(-1)).toEqual(get('rear-seat').at(-1));
    expect(get('trunk')[0]).toEqual(get('rear-seat').at(-1));
  });
- it('exposes all model choices in the same native workshop control',()=>{const html=renderToStaticMarkup(createElement(AppProvider,null,createElement(VehicleReferenceSelector,{reference:'e34-540i-sedan-automatic'})));expect(html).toContain('aria-label="Car model"');expect((html.match(/<option /g)||[]).length).toBe(10);expect(html).toContain('value="e34-540i-sedan-automatic" selected=""');});
+ it('exposes the available references and disables upcoming models in the same native control',()=>{
+  const html=renderToStaticMarkup(createElement(AppProvider,null,createElement(VehicleReferenceSelector,{reference:'e34-540i-sedan-automatic'})));
+  expect(html).toContain('aria-label="Car model"');
+  const options=html.match(/<option\b[^>]*>/g)||[];
+  expect(options.filter(option=>!option.includes('disabled'))).toHaveLength(vehicleReferences.length);
+  expect(options.some(option=>option.includes('disabled'))).toBe(true);
+  for(const reference of vehicleReferences)expect(html).toContain('value="'+reference.id+'"');
+  expect(html).toContain('value="e34-540i-sedan-automatic" selected=""');
+ });
  it('retains the original 525i release and eight distinct configurations',()=>{
   expect(vehicleReferences).toHaveLength(10);expect(new Set(vehicleReferences.map(r=>r.revision)).size).toBe(10);
   expect(referenceRelease()).toEqual(current);
@@ -278,15 +287,76 @@ describe('center console references', () => {
  });
 });
 
-it.each([service525i,e30])('publishes guided repairs with all their modeled parts for $id', pin => {
+it.each([service525i,e30,e36])('publishes guided repairs with all their modeled parts for $id', pin => {
  const model=parseReference(JSON.parse(fs.readFileSync(releasePublic+pin.manifestUrl,'utf8')));
  const ids=availableAssemblyServices(model).map(service=>service.id);
  const published=Object.values(assemblyProcedures)
   .filter(job=>job.modelId===pin.id && pin.revision>=(job.minimumRevision??0))
   .map(job=>job.id);
  expect(ids.sort()).toEqual(published.sort());
- const series=pin.id.startsWith('e30')?'e30':'e34';
- expect(ids).toEqual(expect.arrayContaining([
-  series+'-water-pump',series+'-thermostat',series+'-rear-brakes',series+'-cooling-fan',
- ]));
+ if(pin.id!==e36.id){
+  const series=pin.id.startsWith('e30')?'e30':'e34';
+  expect(ids).toEqual(expect.arrayContaining([
+   series+'-water-pump',series+'-thermostat',series+'-rear-brakes',series+'-cooling-fan',
+  ]));
+ }
+});
+
+describe.each([service525i,e30,e36])('guided repair state for $id',pin=>{
+ const model=readModel(pin);
+ const jobs=availableAssemblyServices(model);
+ it('binds every service part to geometry in its actual model file',()=>{
+  const names=new Map(model.assets.map(asset=>{
+   const bytes=fs.readFileSync(releasePublic+asset.url);
+   const gltf=JSON.parse(bytes.toString('utf8',20,20+bytes.readUInt32LE(12)));
+   return [asset.id,new Set<string>(gltf.nodes.map((node:{name?:string})=>node.name).filter(Boolean))];
+  }));
+  for(const job of jobs)for(const id of assemblyScene({id:job.id,completed:0}).parts){
+   const node=model.nodes.find(node=>node.id===id)!;
+   expect(node.meshNames.length,job.id+' '+id).toBeGreaterThan(0);
+   for(const mesh of node.meshNames)expect(names.get(node.assetId!)!.has(mesh),job.id+' '+id+' '+mesh).toBe(true);
+  }
+ });
+ it('keeps every step drawable and refits every moved, turned and compressed part',()=>{
+  for(const job of jobs){
+   const initial=JSON.stringify(model);
+   for(let completed=0;completed<=job.steps.length;completed++){
+    const progress={id:job.id,completed},scene=assemblyScene(progress);
+    const view={...defaultView(),scope:job.scope,assemblyService:progress,openPanels:scene.openPanels};
+    const visible=visibleNodes(model,view);
+    expect(visible.length,job.id).toBe(scene.parts.size);
+    expect(scene.focus.every(id=>scene.parts.has(id)),job.id).toBe(true);
+    const frame=referenceFrame(model,view,job.entryView,.65,42);
+    expect(frame,job.id+' step '+completed).not.toBeNull();
+    expect([...frame!.position,...frame!.target].every(Number.isFinite),job.id).toBe(true);
+    for(const values of scene.offsets.values())expect(values.every(Number.isFinite),job.id).toBe(true);
+    if(completed===job.steps.length){
+     const support=job.id.startsWith('e30-')?'e30assembly:propeller:center-mount':'e34sys:center-bearing';
+     const preloaded=/^e(?:30|34)-(?:center-bearing|flex-disc)$/.test(job.id);
+     for(const [id,offset] of scene.offsets)expect(offset,job.id+' '+id)
+      .toEqual(preloaded&&id===support?[job.id.startsWith('e30-')?.005:.003,0,0]:[0,0,0]);
+     expect([...scene.rotations.values(),...scene.rotationsX.values()].every(angle=>angle===0),job.id).toBe(true);
+     expect([...scene.scaleY.values()].every(scale=>scale===1),job.id).toBe(true);
+     expect(scene.pivots.size,job.id).toBe(0);
+     expect(scene.openPanels,job.id).toEqual([]);
+    }
+   }
+   expect(JSON.stringify(model),job.id).toBe(initial);
+  }
+ });
+ it('fits opened access panels at their actual repair pose',()=>{
+  for(const job of jobs)for(let completed=1;completed<=job.steps.length;completed++){
+   const progress={id:job.id,completed},scene=assemblyScene(progress);
+   for(const id of scene.openPanels){
+    const panel=model.openingPanels!.find(panel=>panel.id===id)!;
+    const node=model.nodes.find(node=>node.id===id)!;
+    const bounds=new Box3(new Vector3(...node.bounds!.min),new Vector3(...node.bounds!.max))
+     .applyMatrix4(new Matrix4().fromArray(node.matrix)).applyMatrix4(openingPose(panel,1).transform);
+    const view={...defaultView(),scope:job.scope,assemblyService:progress,openPanels:scene.openPanels};
+    const frame=referenceFrame(model,view,job.entryView,1,42,id)!;
+    const target=new Vector3(...frame.target);
+    expect(target.distanceTo(bounds.getCenter(new Vector3())),job.id+' '+id).toBeLessThan(.001);
+   }
+  }
+ });
 });

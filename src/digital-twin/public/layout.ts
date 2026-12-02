@@ -22,7 +22,7 @@ export function openingTransformForNode(node:Pick<ReferenceNode,'id'|'parentId'>
 }
 function openingBoundsTransforms(model:ReferenceModel,view:ReaderView){
     const result=new Map<string,Matrix4>();
-    if(!canOpenPanels(view)||!view.openPanels?.length)return result;
+    if((!canOpenPanels(view)&&!view.assemblyService)||!view.openPanels?.length)return result;
     const nodes=new Map(model.nodes.map(node=>[node.id,node]));
     const poses=new Map((model.openingPanels??[]).filter(panel=>view.openPanels!.includes(panel.id)&&(!panel.requires||view.openPanels!.includes(panel.requires))).map(panel=>[panel.id,openingPose(panel,1).transform]));
     for(const node of model.nodes){

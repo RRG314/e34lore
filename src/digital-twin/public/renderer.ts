@@ -451,6 +451,7 @@ export class ReferenceRenderer {
         const highlights=new Set(view.highlights);
         const highlightGhost = highlights.size>0 && view.shell==='ghost';
         const inspectServicePart = !!service && !!view.selected;
+        const serviceFocus = !!service && highlights.size > 0;
         const cutaway = gearboxCutaway(view), engineSection=engineCutaway(view);
         this.renderer.localClippingEnabled = cutaway||engineSection;
         const visible = new Set(visibleNodes(this.model, animate && view.explosion === 0 ? {...view,explosion:previous.explosion} : view).map(n => n.id)), spread = offsets(this.model, view);
@@ -529,7 +530,7 @@ export class ReferenceRenderer {
                 const active = view.selected === id || !inspectServicePart && highlights.has(id);
                 const section = cutaway&&n.gearbox?.section ? this.gearboxSectionPlanes
                     : engineSection&&n.engine==='section' ? this.engineSectionPlanes : null;
-                const ghost = !section && (inspectServicePart || highlightGhost ? !active : (
+                const ghost = !section && (inspectServicePart || highlightGhost || serviceFocus ? !active : (
                     containers.has(id) || (this.procedureFocus&&!!view.selected&&id!==view.selected) || (view.shell === 'ghost' && isExteriorNode(n))
                     || (view.internals && /^(?:m50|m60b30|m60b40|m30b35):(?:block|cylinder-head(?::[12])?|valve-cover(?::[12])?|coil-cover(?::[12])?|oil-pan|upper-oil-pan|lower-oil-pan|lower-timing-cover|timing-cover|upper-timing-cover:[12]|intake-cover)$/.test(id))
                     || (view.internals && !isGearboxInspection(view.scope) && /^e34auto:(?:case|bellhousing|adapter-case|extension|pan-main|pan-secondary|converter)$/.test(id))

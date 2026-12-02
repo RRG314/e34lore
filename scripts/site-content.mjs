@@ -1,6 +1,13 @@
 import { existsSync } from "node:fs";
 import { resolve } from "node:path";
 
+// Application update files follow the checked-in source, while licensed media
+// and immutable models continue to come from the reviewed release pack.
+export const applicationAssets = ['sw.js', 'manifest.webmanifest', 'offline.html'];
+export function applicationAssetOverrides(content) {
+  return content.release ? Object.fromEntries(applicationAssets.map(name => [name, resolve('public', name)])) : {};
+}
+
 export function siteContent() {
   const configured = process.env.E34_ASSET_PACK;
   if (!configured) return { publicDir: resolve("public"), assetIndex: resolve("data/ip/public-assets.json"), release: false };

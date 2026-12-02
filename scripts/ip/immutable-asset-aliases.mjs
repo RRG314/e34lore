@@ -7,6 +7,7 @@ const roots = ['models/e34-lore', 'models/e30-lore', 'models/e36-lore', 'catalog
 const immutable = /^[a-f0-9]{64}\.(?:glb|json|png)$/;
 
 export function immutableAssetAliases(publicDir) {
+  /** @type {Record<string, string>} */
   const aliases = {};
   for (const root of roots) {
     if (!existsSync(path.join(publicDir,root))) continue;
