@@ -8,6 +8,7 @@ import fullReview from '../data/catalog-applicability.json';
 import fs from 'node:fs';
 import {createHash} from 'node:crypto';
 import catalog from '../data/digital-twin/component-catalog.json';
+import {rankCatalogSuggestions} from '../src/domain/catalog';
 describe('catalog position integrity',()=>{
  it('resolves only exact number-based aliases for older canonical identities',()=>{
   expect(catalogNumberIdentity('bmw-11531265084')).toBe('11531265084');
@@ -36,6 +37,17 @@ describe('catalog position integrity',()=>{
 });
 
 describe('scanner catalog scope',()=>{
+ it('ranks the requested part before adjacent seals and similarly named tools without claiming fitment',()=>{
+  const rows=[{id:'seal',name:'O-ring',number_normalized:'11511711484'},{id:'aux',name:'Additional Water Pump',number_normalized:'64118390063'},{id:'tool',name:'Water pump pliers',number_normalized:'71111179522'},{id:'pump',name:'Coolant pump, mechanical',number_normalized:'11517527799'}];
+  expect(rankCatalogSuggestions(rows,'water pump').map(row=>row.id)).toEqual(['pump','aux','tool','seal']);
+  expect(rankCatalogSuggestions(rows,'water pump pliers')[0]).toBe(rows[2]);
+  expect(rankCatalogSuggestions(rows,'11 51 1 711 484')[0]).toBe(rows[0]);
+  expect(rows[0].id).toBe('seal');
+ });
+ it('keeps the preferred source first and preserves independent source positions',()=>{
+  const rows=[{name:'Coolant pump',context_id:'other',position_id:'other'},{name:'Pump seal',context_id:'selected',position_id:'selected'}];
+  expect(rankCatalogSuggestions(rows,'coolant pump','selected').map(row=>row.position_id)).toEqual(['selected','other']);
+ });
  it('keeps source-scoped searches inside the requested model while allowing deliberate series-wide searches',async()=>{
   const own={part_id:'compact-pump',position_id:'compact-position',number_normalized:'11510393338',name:'Water pump',assembly_id:'compact-assembly',context_id:'compact',context_name:'1995 318ti Compact'};
   const other={...own,part_id:'coupe-pump',position_id:'coupe-position',context_id:'coupe',context_name:'1995 325i Coupe'};

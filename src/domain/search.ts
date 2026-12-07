@@ -34,6 +34,7 @@ export function componentSearchScore(text:string,query:string,number?:string|nul
  let score=0;
  for(const term of variants){
   if(value===term)score=Math.max(score,100);
+  else if(value.startsWith(term+' '))score=Math.max(score,80);
   else if(value.includes(term))score=Math.max(score,60);
   else if(term.split(' ').every(word=>value.includes(word)))score=Math.max(score,30);
  }
