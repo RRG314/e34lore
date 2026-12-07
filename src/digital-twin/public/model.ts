@@ -4,7 +4,9 @@ import { z } from 'zod';
 import {catalogIndexSchema} from './catalog';
 import {isWiringScope, wiringAsset} from '../../data/wiring-routes';
 import { isModelAssetPath, minimumModelSchemaVersion } from '../../graphics/model-asset-path';
+import {componentSearchScore} from '../../domain/search';
 const vec = z.tuple([z.number().finite(), z.number().finite(), z.number().finite()]);
+const linkageSchema=z.object({panelId:z.string().max(240),fixed:vec,moving:vec,kind:z.enum(['barrel','rod']),barrelLength:z.number().positive().max(1),overlap:z.number().nonnegative().max(.2)});
 export const automaticGearboxScope = 'system:automatic-gearbox';
 export const manualGearboxScope = 'system:manual-gearbox';
 export const isGearboxInspection = (scope: string) => scope === automaticGearboxScope || scope === manualGearboxScope;
@@ -17,19 +19,19 @@ const hvacServiceScopes = ['system:hvac-box','system:hvac-blower','system:hvac-v
 export const isHvacServiceScope = (scope: string) => hvacServiceScopes.some(id=>id===scope);
 export const isHvacInspection = (scope: string) => scope==='system:hvac' || isHvacServiceScope(scope);
 export const isCabinTrimInspection = (scope: string) => isHvacInspection(scope) || /^system:(?:luggage-trim|rear-seat-trim|front-seat-(?:left|right)|dashboard-trim|door-trim-(?:front|rear)-(?:left|right)|headliner-trim|pillar-trim|sunroof-trim|carpet-trim|center-console|(?:front|rear)-seat-belts)$/.test(scope);
-export const engineInspectionScopes = ['system:m50-engine','system:m50-short-block','system:m50-head','system:m50-timing','system:m50-oil'];
+export const engineInspectionScopes = ['m20','m42','m50'].flatMap(engine=>['engine','short-block','head','timing','oil'].map(section=>'system:'+engine+'-'+section));
 export const isEngineInspection = (scope:string) => engineInspectionScopes.includes(scope);
-const nodeSchema = z.object({ id: z.string().min(1).max(240), previousIds: z.array(z.string().min(1).max(240)).max(10).optional(), name: z.string().max(300), parentId: z.string().nullable(), kind: z.string(), systemIds: z.array(z.string()), assetId: z.string().nullable(), meshNames: z.array(z.string()), matrix: z.array(z.number().finite()).length(16), bounds: z.object({ min: vec, max: vec }).nullable(), internal: z.boolean(), canonicalId: z.string().nullable(), oem: z.string().nullable(), guideIds: z.array(z.string()), thumbnail: z.string().nullable(), displayDirection:vec.optional(),exterior:z.boolean().optional(),paintSurface:z.boolean().optional(), sourceContext:z.object({contextId:z.string(),assemblyId:z.string(),positionId:z.string().optional()}).optional(),gearbox:z.object({section:z.boolean(),spread:vec,hideInCutaway:z.literal(true).optional()}).optional(), engine:z.enum(['section','cover']).optional(),trimCover:z.literal(true).optional(), behindTrim:z.literal(true).optional(), cabinVisible:z.literal(true).optional(), cabinGlazing:z.literal(true).optional() });
+const nodeSchema = z.object({ id: z.string().min(1).max(240), previousIds: z.array(z.string().min(1).max(240)).max(10).optional(), name: z.string().max(300), parentId: z.string().nullable(), kind: z.string(), systemIds: z.array(z.string()), assetId: z.string().nullable(), meshNames: z.array(z.string()), matrix: z.array(z.number().finite()).length(16), bounds: z.object({ min: vec, max: vec }).nullable(), internal: z.boolean(), canonicalId: z.string().nullable(), oem: z.string().nullable(), guideIds: z.array(z.string()), thumbnail: z.string().nullable(), displayDirection:vec.optional(),exterior:z.boolean().optional(),paintSurface:z.boolean().optional(), sourceContext:z.object({contextId:z.string(),assemblyId:z.string(),positionId:z.string().optional()}).optional(),gearbox:z.object({section:z.boolean(),spread:vec,hideInCutaway:z.literal(true).optional()}).optional(), engine:z.enum(['section','cover']).optional(),trimCover:z.literal(true).optional(), behindTrim:z.literal(true).optional(), cabinVisible:z.literal(true).optional(), cabinGlazing:z.literal(true).optional(),linkage:linkageSchema.optional() });
 const cabinPose = z.object({position:vec,target:vec});
 const cabinSchema = z.object({
     driver:cabinPose, rear:cabinPose, movement:z.object({min:vec,max:vec}),
 });
 const panelSchema = z.object({
-    id:z.string().max(240), label:z.string().max(60), requires:z.string().max(240).optional(),
+    id:z.string().max(240), label:z.string().max(60), requires:z.string().max(240).optional(), follows:z.string().max(240).optional(),
     pivot:vec, axis:vec, dropBeforeSlide:z.literal(true).optional(), angle:z.number().finite().min(-180).max(180), slide:vec,
     camera:cabinPose.optional(),
 });
-export const referenceSchema = z.object({ schemaVersion: z.union([z.literal(1),z.literal(2)]), units:z.literal('m').optional(), id: z.string(), revision: z.number().int().positive(), reference: z.string(), mechanicalExplosion:z.boolean().optional(), exteriorOnly:z.literal(true).optional(), studioLighting:z.literal(true).optional(), cabin:cabinSchema.optional(), openingPanels: z.array(panelSchema).max(14).optional(), assets: z.array(z.object({ id: z.string(), url: z.string().refine(value => isModelAssetPath(value, 'glb'), 'Invalid model asset path'), bytes: z.number().int().positive().max(8 * 1024 * 1024), sha256: z.string().regex(/^[a-f0-9]{64}$/) })).max(10), catalog:catalogIndexSchema.optional(), vehicleReference:z.object({id:z.string(),year:z.number(),model:z.string(),body:z.string(),engine:z.string(),transmission:z.string()}).optional(), credits:z.array(z.object({author:z.string(),url:z.string().url(),license:z.string(),licenseUrl:z.string().url()})).max(3).optional(), nodes: z.array(nodeSchema).max(1500), credit: z.object({ author: z.string(), url: z.string().url(), license: z.string(), licenseUrl: z.string().url() }), limits: z.string() });
+export const referenceSchema = z.object({ schemaVersion: z.union([z.literal(1),z.literal(2)]), units:z.literal('m').optional(), id: z.string(), revision: z.number().int().positive(), reference: z.string(), mechanicalExplosion:z.boolean().optional(), explosionLayout:z.literal('components').optional(), exteriorOnly:z.literal(true).optional(), studioLighting:z.literal(true).optional(), cabin:cabinSchema.optional(), openingPanels: z.array(panelSchema).max(20).optional(), assets: z.array(z.object({ id: z.string(), url: z.string().refine(value => isModelAssetPath(value, 'glb'), 'Invalid model asset path'), bytes: z.number().int().positive().max(8 * 1024 * 1024), sha256: z.string().regex(/^[a-f0-9]{64}$/) })).max(10), catalog:catalogIndexSchema.optional(), vehicleReference:z.object({id:z.string(),year:z.number(),model:z.string(),body:z.string(),engine:z.string(),transmission:z.string()}).optional(), credits:z.array(z.object({author:z.string(),url:z.string().url(),license:z.string(),licenseUrl:z.string().url()})).max(3).optional(), nodes: z.array(nodeSchema).max(1500), credit: z.object({ author: z.string(), url: z.string().url(), license: z.string(), licenseUrl: z.string().url() }), limits: z.string() });
 export type ReferenceModel = z.infer<typeof referenceSchema>;
 export type OpeningPanel = z.infer<typeof panelSchema>;
 export type ReferenceNode = ReferenceModel['nodes'][number];
@@ -51,24 +53,34 @@ export type ReaderView = {
     assemblyService?: AssemblyProgress;
     highlights?: readonly string[];
     highlightViewpoint?: Viewpoint;
+    isolated?: string | null;
+    assemblyExplosions?: Record<string,number>;
 };
 export const defaultView = (): ReaderView => ({ scope: 'vehicle', selected: null, hidden: [], explosion: 0, shell: 'solid', internals: false, cabin: null });
+export const scopedExplosion=(view:ReaderView,id=view.scope)=>view.assemblyExplosions?.[id]??(id===view.scope?view.explosion:0);
+export const hasExplosion=(view:ReaderView)=>view.explosion>0||Object.values(view.assemblyExplosions??{}).some(amount=>amount>0);
 export function canOpenPanels(view:ReaderView) {
-    return view.scope==='vehicle'&&view.explosion===0&&view.shell==='solid'&&!view.internals;
+    return view.scope==='vehicle'&&!hasExplosion(view)&&view.shell==='solid'&&!view.internals&&!view.isolated;
 }
 export function toggleOpening(model:ReferenceModel,view:ReaderView,id:string):ReaderView {
     const panel=model.openingPanels?.find(entry=>entry.id===id);
     if(!panel||!canOpenPanels(view)) return view;
+    if(panel.follows)return toggleOpening(model,view,panel.follows);
     const open=view.openPanels??[];
     return {...view,openPanels:open.includes(id)
         ? open.filter(part=>part!==id&&model.openingPanels?.find(entry=>entry.id===part)?.requires!==id)
         : [...new Set([...open,...(panel.requires?[panel.requires]:[]),id])]};
 }
+/** Linked fittings follow their driver without adding another saved control state. */
+export function openingIsActive(model:ReferenceModel,panel:OpeningPanel,open:readonly string[]):boolean {
+    const driver=panel.follows?model.openingPanels?.find(entry=>entry.id===panel.follows):undefined;
+    return driver?openingIsActive(model,driver,open):open.includes(panel.id)&&(!panel.requires||open.includes(panel.requires));
+}
 export function gearboxCutaway(view: ReaderView) {
-    return !view.assemblyService && isGearboxInspection(view.scope) && view.internals && view.explosion === 0;
+    return !view.assemblyService && isGearboxInspection(view.scope) && view.internals && scopedExplosion(view) === 0;
 }
 export function engineCutaway(view:ReaderView) {
-    return isEngineInspection(view.scope) && view.internals && view.explosion === 0;
+    return isEngineInspection(view.scope) && view.internals && scopedExplosion(view) === 0;
 }
 export function members(m: ReferenceModel, id: string) { const found = new Set([id,...companionIds(id)]); if (id.startsWith('system:'))
     for (const n of m.nodes)
@@ -83,6 +95,7 @@ export function members(m: ReferenceModel, id: string) { const found = new Set([
 } return found; }
 export function hasCabinOpening(model:ReferenceModel,id:string) {
     const attached=members(model,id);
+    for(const panel of model.openingPanels??[])if(panel.follows===id)for(const child of members(model,panel.id))attached.add(child);
     return model.nodes.some(node=>attached.has(node.id)&&node.cabinVisible);
 }
 export function isExteriorNode(n:ReferenceNode){return n.exterior ?? (n.id.startsWith('e34body:')||(n.id.startsWith('e30body:')&&!n.systemIds.includes('system:interior'))||(!!n.assetId?.startsWith('assembled:body-')&&!n.systemIds.includes('system:interior')));}
@@ -101,8 +114,9 @@ function visibleInCabin(model:ReferenceModel,node:ReferenceNode) {
     return node.assetId?.startsWith('assembled:body-') || node.id.startsWith('wheel:')
         || (node.assetId?.startsWith('authored:') && node.systemIds.includes('system:interior'));
 }
-export function visibleNodes(m: ReferenceModel, v: ReaderView) { const scope = members(m, v.scope), hidden = new Set(v.hidden.flatMap(id => [...members(m, id)])), focusedComponent=!!m.nodes.find(s=>s.id===v.scope)?.assetId,
-    section=engineCutaway(v), sectionGearbox=gearboxCutaway(v), exposedTrim=(v.scope===bodyTrimScope||isCabinTrimInspection(v.scope))&&v.internals&&!v.explosion;
+export function visibleNodes(m: ReferenceModel, v: ReaderView) { const scope = members(m, v.isolated||v.scope), hidden = new Set(v.hidden.flatMap(id => [...members(m, id)])), focusedComponent=!!m.nodes.find(s=>s.id===(v.isolated||v.scope))?.assetId,
+    section=engineCutaway(v), sectionGearbox=gearboxCutaway(v), exposedTrim=(v.scope===bodyTrimScope||isCabinTrimInspection(v.scope))&&v.internals&&!scopedExplosion(v);
+    const expanded=new Set(Object.entries(v.assemblyExplosions??{}).filter(([,amount])=>amount>0).flatMap(([id])=>[...members(m,id)]));
     if (v.assemblyService) {
         const { parts } = assemblyScene(v.assemblyService);
         return m.nodes.filter(node => node.assetId && parts.has(node.id));
@@ -119,11 +133,13 @@ export function visibleNodes(m: ReferenceModel, v: ReaderView) { const scope = m
             if(parent)task.add(parent);
         }
     }
-    const trimExposed = focusedComponent || v.internals || v.explosion>0;
-    return m.nodes.filter(n => n.assetId && n.assetId!==wiringAsset && scope.has(n.id) && !hidden.has(n.id) && (!task||task.has(n.id)||isExteriorNode(n)) && !(section&&n.engine==='cover') && !(sectionGearbox&&n.gearbox?.hideInCutaway) && !(exposedTrim&&n.trimCover) && (!n.internal || v.internals || focusedComponent || (m.revision >= 14 && v.explosion > 0)) && (!n.behindTrim || trimExposed || v.selected===n.id || v.highlights?.includes(n.id)) && !(v.shell === 'hidden' && isExteriorNode(n)) && (!v.cabin || visibleInCabin(m,n))); }
+    const openFittings=new Set<string>();
+    if(canOpenPanels(v))for(const panel of m.openingPanels??[])if(panel.follows&&openingIsActive(m,panel,v.openPanels??[]))for(const id of members(m,panel.id))openFittings.add(id);
+    const trimExposed = focusedComponent || v.internals || v.explosion>0 || isHvacInspection(v.scope) || v.scope==='system:sunroof-trim';
+    return m.nodes.filter(n => n.assetId && n.assetId!==wiringAsset && scope.has(n.id) && !hidden.has(n.id) && (!task||task.has(n.id)||isExteriorNode(n)) && !(section&&n.engine==='cover') && !(sectionGearbox&&n.gearbox?.hideInCutaway) && !(exposedTrim&&n.trimCover) && (!n.internal || v.internals || focusedComponent || expanded.has(n.id) || ((m.mechanicalExplosion || m.revision >= 14) && v.explosion > 0)) && (!n.behindTrim || trimExposed || expanded.has(n.id) || openFittings.has(n.id) || v.selected===n.id || v.highlights?.includes(n.id)) && !(v.shell === 'hidden' && isExteriorNode(n)) && (!v.cabin || openFittings.has(n.id) || visibleInCabin(m,n))); }
 export function findNode(m: ReferenceModel, value?: string) { if (!value)
     return null; const normalized = value.replaceAll(/[^a-z0-9]/gi, '').toLowerCase(); return m.nodes.find(n => n.id === value) || m.nodes.find(n => n.previousIds?.includes(value)) || m.nodes.find(n => n.canonicalId === value) || m.nodes.find(n => n.oem && n.oem.replaceAll(/\D/g, '') === (normalized.startsWith('bmw') ? normalized.slice(3) : normalized)) || m.nodes.find(n => n.canonicalId && n.canonicalId.replaceAll(/[^a-z0-9]/gi, '').toLowerCase() === normalized) || null; }
-export function matches(n: ReferenceNode, q: string) { const clean = (s: string) => s.toLowerCase().replaceAll(/[^a-z0-9]+/g, ' ').trim(); const text=clean([n.name,n.id,n.oem,n.canonicalId].filter(Boolean).join(' ')),query=clean(q);return text.includes(query)||text.replaceAll(' ','').includes(query.replaceAll(' ','')); }
+export function matches(n: ReferenceNode, q: string) {return componentSearchScore([n.name,n.id,n.canonicalId].filter(Boolean).join(' '),q,n.oem)>0;}
 export function resolveInitial(m: ReferenceModel, part?: string, node?: string, system?: string): ReaderView { const aliases: Record<string, string> = { engine: 'system:engine', cooling: 'system:cooling', interior: 'system:interior', exterior: 'system:exterior', 'body-shell': 'e34body:assembly', wheels: 'system:suspension', 'pump-reference': 'm50:water-pump' }; const found = findNode(m, node) || findNode(m, part), requestedScope = system && (m.nodes.some(n => n.id === system) ? system : aliases[system]) || node && aliases[node], scope = requestedScope && m.nodes.some(n=>n.id===requestedScope) ? requestedScope : 'vehicle'; return { ...defaultView(), scope, internals: isGearboxInspection(scope) || isEngineInspection(scope), selected: found?.assetId ? found.id : null }; }
 export function partHref(n: ReferenceNode) {
     if (n.sourceContext) return '/parts/catalog?' + new URLSearchParams({
@@ -158,21 +174,26 @@ export function parseReference(value: unknown) { const m = referenceSchema.parse
     const panelIds = new Set(m.openingPanels?.map(panel=>panel.id));
     if(panelIds.size!==(m.openingPanels?.length??0)) throw Error('Duplicate opening panel');
     for(const panel of m.openingPanels??[]){
-        if(!m.nodes.some(node=>node.id===panel.id&&node.assetId)
+        if(!m.nodes.some(node=>node.id===panel.id&&(node.assetId||(panel.follows&&node.kind==='assembly')))
             || (panel.angle!==0&&!panel.axis.some(value=>value!==0))
             || (panel.requires&&(!panelIds.has(panel.requires)||m.openingPanels?.find(entry=>entry.id===panel.requires)?.requires)))
             throw Error('Invalid opening panel');
+        if(panel.follows&&(!panelIds.has(panel.follows)||panel.follows===panel.id||m.openingPanels?.find(entry=>entry.id===panel.follows)?.follows))throw Error('Invalid opening driver');
+    }
+    for(const node of m.nodes)if(node.linkage){
+        const link=node.linkage,length=Math.hypot(...link.fixed.map((v,i)=>v-link.moving[i]));
+        if(!node.assetId||!panelIds.has(link.panelId)||link.overlap>=link.barrelLength||length<=link.barrelLength)throw Error('Invalid telescopic linkage');
     }
     return m;
 }
 const cameraSchema = z.object({ position: vec.refine(v => v.every(n => Math.abs(n) <= 200)), target: vec.refine(v => v.every(n => Math.abs(n) <= 200)), fov: z.number().min(20).max(100) });
-const viewSchema = z.object({ scope: z.string(), selected: z.string().nullable(), hidden: z.array(z.string()).max(500), explosion: z.number().finite().min(0).max(4), shell: z.enum(['solid', 'ghost', 'hidden']), internals: z.boolean(), cabin: z.enum(['driver', 'rear']).nullable(), openPanels:z.array(z.string().max(240)).max(14).optional() });
+const viewSchema = z.object({ scope: z.string(), selected: z.string().nullable(), hidden: z.array(z.string()).max(500), explosion: z.number().finite().min(0).max(4), shell: z.enum(['solid', 'ghost', 'hidden']), internals: z.boolean(), cabin: z.enum(['driver', 'rear']).nullable(), openPanels:z.array(z.string().max(240)).max(14).optional(),highlights:z.array(z.string().max(240)).max(500).readonly().optional(),highlightViewpoint:z.enum(['overview','front','rear','left','right','top','underbody','driver','rear-seat']).optional(),isolated:z.string().max(240).nullable().optional(),assemblyExplosions:z.record(z.string().regex(/^[a-z0-9:_.-]{1,240}$/i),z.number().finite().min(0).max(4)).refine(rows=>Object.keys(rows).length<=40).optional() });
 export const savedViewSchema = z.object({ name: z.string().trim().min(1).max(80), view: viewSchema, camera: cameraSchema.nullable(), revision: z.number().int().positive() });
 export function savedView(value: unknown, m?: ReferenceModel) { const result = savedViewSchema.safeParse(value); if (!result.success)
     return null; const s = result.data; if (m) {
     const ids = new Set(m.nodes.map(n => n.id));
     if (s.revision !== m.revision || !ids.has(s.view.scope) || s.view.selected && !ids.has(s.view.selected) || s.view.hidden.some(id => !ids.has(id))
-        || s.view.openPanels?.some(id=>!m.openingPanels?.some(panel=>panel.id===id)))
+        || s.view.openPanels?.some(id=>!m.openingPanels?.some(panel=>panel.id===id)) || s.view.isolated&&!ids.has(s.view.isolated) || Object.keys(s.view.assemblyExplosions??{}).some(id=>!ids.has(id)) || s.view.highlights?.some(id=>!ids.has(id)))
         return null;
 } return s; }
 /** Keep earlier device views when saving or deleting views in the current model. */

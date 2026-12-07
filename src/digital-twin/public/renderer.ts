@@ -3,6 +3,7 @@ import { boundedModelBytes } from "../../graphics/bounded-model-bytes";
 import type {BuildAppearance}from'../../build-studio/schema';
 import{appearanceRole,applyBuildMaterial}from'../../build-studio/appearance';
 import {splitPaintSurfaces} from '../../build-studio/paint-surfaces';
+import {isRoadWheel,wheelFrames,wheelOriginOffset,type WheelFrame} from '../../build-studio/wheel-transform';
 import wheelPackages from'../../../data/build-studio/wheel-packages.json';
 import {localWheelPackages, type WheelAsset, type WheelPackage} from '../../build-studio/local-wheel-packages';
 import {sha256Hex} from "../../graphics/sha256";
@@ -12,13 +13,11 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { isGearboxInspection, bodyTrimScope, brakeHydraulicsScope, engineCutaway, isEngineInspection, engineBayScope, frontSuspensionScope, rearSuspensionScope, gearboxCutaway, visibleNodes, isExteriorNode,enclosingParts, canOpenPanels, type ReferenceModel, type ReaderView, type Viewpoint, type Vec } from './model';
-import { installedBounds, offsets, referenceFrame, servicePivotTransforms, openingPose } from './layout';
+import { isGearboxInspection, bodyTrimScope, brakeHydraulicsScope, engineCutaway, isEngineInspection, engineBayScope, frontSuspensionScope, rearSuspensionScope, gearboxCutaway, visibleNodes, isExteriorNode,enclosingParts, canOpenPanels, openingIsActive,hasExplosion,scopedExplosion, type ReferenceModel, type ReaderView, type Viewpoint, type Vec } from './model';
+import { installedBounds, offsets, referenceFrame, servicePivotTransforms, openingPose,linkageTransform } from './layout';
 import { isWiringNode, isWiringScope, wiringAsset } from '../../data/wiring-routes';
 import { wiringGeometry } from './wiring-model';
 import {configureCameraControls,setCameraTouchCount,cabinFieldOfView,moveCamera as translateCamera,lookCamera,type CameraMode,type CameraMove} from '../../graphics/camera-navigation';
-const isE30RoadWheel=(id:string)=>/^e30assembly:(front|rear)-(left|right):wheel$/.test(id);
-const isRoadWheel=(id:string)=>id.startsWith('wheel:')||isE30RoadWheel(id);
 function coupeStudio(lowerReflectors: boolean) {
     const scene = new T.Scene();
     scene.background = new T.Color(.16, .17, .18);
@@ -137,8 +136,16 @@ export class ReferenceRenderer {
     private paintNodes='[]';
     private baseWheels=new Map<string,T.Object3D[]>();
     private installedWheelScales=new Map<string,T.Vector3>();
+    private wheelFrames:Map<string,WheelFrame>;
+    private tyreRadius:number;
     constructor(private host: HTMLElement, private model: ReferenceModel, view: ReaderView, private select: (id: string, isolate: boolean) => void, private status: (message: string, failed?: boolean) => void,private appearanceStatus:(message:string)=>void=()=>{},private openPanel?:(id:string)=>void) {
         this.view = view;
+        this.wheelFrames=wheelFrames(model);
+        this.tyreRadius=this.wheelFrames.values().next().value?.radius??.32375;
+        if(model.nodes.some(node=>node.id==='system:m20-engine')){
+            const normal=new T.Vector3(0,0,-1).applyAxisAngle(new T.Vector3(1,0,0),-20*Math.PI/180);
+            this.engineSectionPlanes=[new T.Plane().setFromNormalAndCoplanarPoint(normal,new T.Vector3(1.3,.457,0))];
+        }
         const nodes=new Map(model.nodes.map(node=>[node.id,node]));
         for (const panel of model.openingPanels ?? []) {
             this.openingMembers.set(panel.id, []);
@@ -256,7 +263,7 @@ export class ReferenceRenderer {
                     const matrix = new T.Matrix4().fromArray(node.matrix);
                     matrix.decompose(wrapper.position, wrapper.quaternion, wrapper.scale);
                     this.closedRotations.set(node.id,wrapper.quaternion.clone());
-                    if(isRoadWheel(node.id))this.installedWheelScales.set(node.id,wrapper.scale.clone());
+                    if(this.wheelFrames.has(node.id))this.installedWheelScales.set(node.id,wrapper.scale.clone());
                     gltf.scene.traverse(o => { if (!(o instanceof T.Mesh))
                         return; let p: T.Object3D | null = o, matched = false; while (p) {
                         if (node.meshNames.includes(p.name)) {
@@ -441,7 +448,7 @@ export class ReferenceRenderer {
         const service = view.assemblyService;
         const serviceChanged = previous.assemblyService?.id !== service?.id
             || previous.assemblyService?.completed !== service?.completed;
-        const animate = this.loaded && previous.scope === view.scope && !view.cabin && !previous.cabin && !reducedMotion && (this.partsMoving || previous.explosion !== view.explosion || (serviceChanged && !!service));
+        const animate = this.loaded && previous.scope === view.scope && !view.cabin && !previous.cabin && !reducedMotion && (this.partsMoving || previous.explosion !== view.explosion || JSON.stringify(previous.assemblyExplosions)!==JSON.stringify(view.assemblyExplosions) || (serviceChanged && !!service));
         if (serviceChanged || !animate) this.partWaypoints.clear();
         this.view = view;
         if(previous.cabin&&!view.cabin){this.cabinFov=undefined;this.camera.fov=42;this.camera.updateProjectionMatrix();}
@@ -454,7 +461,7 @@ export class ReferenceRenderer {
         const serviceFocus = !!service && highlights.size > 0;
         const cutaway = gearboxCutaway(view), engineSection=engineCutaway(view);
         this.renderer.localClippingEnabled = cutaway||engineSection;
-        const visible = new Set(visibleNodes(this.model, animate && view.explosion === 0 ? {...view,explosion:previous.explosion} : view).map(n => n.id)), spread = offsets(this.model, view);
+        const visible = new Set([...visibleNodes(this.model,view),...(animate?visibleNodes(this.model,previous):[])].map(n=>n.id)), spread = offsets(this.model,view);
         const assembly = service ? assemblyScene(service) : null;
         const pivotTransforms = assembly && servicePivotTransforms(this.model, assembly.pivots);
         const axisX = new T.Vector3(1,0,0);
@@ -488,12 +495,14 @@ export class ReferenceRenderer {
             const installedScale=this.installedWheelScales.get(id);
             if(installedScale){
                 object.scale.copy(installedScale);
-                if(appearance)object.scale.multiply(new T.Vector3(appearance.wheels.scale,appearance.wheels.scale,appearance.wheels.widthScale));
+                if(appearance){
+                    object.scale.multiply(new T.Vector3(appearance.wheels.scale,appearance.wheels.scale,appearance.wheels.widthScale));
+                    target.add(new T.Vector3(...wheelOriginOffset(n,this.wheelFrames.get(id)!,appearance.wheels.scale,appearance.wheels.widthScale)));
+                }
             }
             if(appearance){
-                const e30=this.model.id.startsWith('e30-');
-                target.y+=(e30?.300:.32375)*(appearance.wheels.scale-1);
-                if(!installedScale&&/^(?:e34body|e34sys|e34trim|e34bay|e34brake|e34chassis|e34hvac|touring|e30body|e30trim|e30hvac):|^e30assembly:(?:cabin(?:-floor)?|cockpit|front-seats|rear-seats|headlining|luggage):/.test(id))
+                target.y+=this.tyreRadius*(appearance.wheels.scale-1);
+                if(!installedScale&&/^(?:e34body|e34sys|e34trim|e34bay|e34brake|e34chassis|e34hvac|touring|e30body|e30trim|e30hvac|e36body|e36cabin|e36climate|e36roof|e36luggage):|^e30assembly:(?:cabin(?:-floor)?|cockpit|front-seats|rear-seats|headlining|luggage):/.test(id))
                     target.y+=appearance.rideHeight*.045;
             }
             if (animate && serviceChanged && service && !pivot && !this.memberPanels.has(id)) {
@@ -568,7 +577,7 @@ export class ReferenceRenderer {
         const selected=this.model.nodes.find(n=>n.id===view.selected),delta=selected&&spread.get(selected.id);
         this.originLine.visible=!!selected&&visible.has(selected.id)&&!!delta&&delta.some(c=>Math.abs(c)>.00001);
         if(this.originLine.visible&&selected&&delta){const origin=installedBounds(selected).getCenter(new T.Vector3());this.originLine.geometry.dispose();this.originLine.geometry=new T.BufferGeometry().setFromPoints([origin,origin.clone().add(new T.Vector3(...delta))]);this.originLine.computeLineDistances();}
-        this.floor.visible = !view.assemblyService && view.explosion === 0 && !view.cabin && !this.partsMoving;
+        this.floor.visible = !view.assemblyService && !hasExplosion(view) && !view.cabin && !this.partsMoving;
         this.invalidate();
     }
     viewpoint(preset: Viewpoint) { if (preset === 'driver' || preset === 'rear-seat') {
@@ -609,6 +618,9 @@ export class ReferenceRenderer {
                     'system:m50-head':[.65,1.5,1.3],
                     'system:m50-timing':[1.8,.38,.50],
                     'system:m50-oil':[.72,.50,1.6],
+                    'system:m20-head':[.65,1.5,1.3],
+                    'system:m20-timing':[1.8,.38,.50],
+                    'system:m20-oil':[.72,.50,1.6],
                 };
                 direction.set(...(engineAngles[this.view.scope]||[.37,.52,1.75])).normalize();
             }
@@ -623,7 +635,7 @@ export class ReferenceRenderer {
         if(!frame)return;
         this.destination={position:new T.Vector3(...frame.position),target:new T.Vector3(...frame.target)};this.invalidate();
     }
-    cameraPose(): ModelCamera { return { position: this.camera.position.toArray() as Vec, target: this.controls.target.toArray() as Vec, fov: this.cabinFov??this.camera.fov }; }
+    cameraPose(): ModelCamera { return { position: (this.destination?.position||this.camera.position).toArray() as Vec, target: (this.destination?.target||this.controls.target).toArray() as Vec, fov: this.cabinFov??this.camera.fov }; }
     setCameraMode(mode:CameraMode){
         if(this.cameraMode===mode)return;
         this.cameraMode=mode;this.destination=null;this.keys.clear();this.cameraMoves.clear();this.gestures.clear();this.activePointers.clear();
@@ -710,7 +722,7 @@ export class ReferenceRenderer {
         const transforms = new Map<string, T.Matrix4>();
         const panels = this.model.openingPanels ?? [];
         for (const panel of panels) {
-            const target = active && open.includes(panel.id) && (!panel.requires || open.includes(panel.requires)) ? 1 : 0;
+            const target = active && openingIsActive(this.model,panel,open) ? 1 : 0;
             const previous = this.openingProgress.get(panel.id) ?? 0;
             const next = immediate ? target : T.MathUtils.damp(previous, target, 16, dt);
             const progress = Math.abs(next - target) < .001 ? target : next;
@@ -734,6 +746,18 @@ export class ReferenceRenderer {
                 if (!object || !base || !closed) continue;
                 object.quaternion.copy(closed).premultiply(rotation);
                 if (applyPositions) object.position.copy(base).applyMatrix4(transform);
+            }
+        }
+        for(const node of this.model.nodes){
+            if(!node.linkage)continue;
+            const object=this.objects.get(node.id),base=this.partTargets.get(node.id);
+            if(!object||!base)continue;
+            const progress=this.openingProgress.get(node.linkage.panelId)??0;
+            object.matrixAutoUpdate=!(active&&progress>0);
+            if(object.matrixAutoUpdate){if(applyPositions)object.position.copy(base);continue;}
+            if(applyPositions){
+                object.matrix.copy(linkageTransform(node.linkage,transforms.get(node.linkage.panelId)!)).multiply(new T.Matrix4().fromArray(node.matrix));
+                object.matrixWorldNeedsUpdate=true;
             }
         }
         return moving;
@@ -784,7 +808,7 @@ export class ReferenceRenderer {
             if (!unsettled) { const visible = new Set(visibleNodes(this.model,this.view).map(n=>n.id)); for (const [id,object] of this.objects) object.visible = visible.has(id); }
             this.partsMoving = unsettled;
             if (!unsettled) this.updateContactShadows();
-            this.floor.visible = !this.view.assemblyService && !unsettled && this.view.explosion === 0 && !this.view.cabin;
+            this.floor.visible = !this.view.assemblyService && !unsettled && !hasExplosion(this.view) && !this.view.cabin;
             moving ||= unsettled;
         }
         if(this.openingsMoving&&(!this.partsMoving||openingForAccess)) {
@@ -825,7 +849,8 @@ export class ReferenceRenderer {
         d.cameraPosition = this.camera.position.toArray().map(n => n.toFixed(5)).join(',');
         d.cameraTarget = this.controls.target.toArray().map(n => n.toFixed(5)).join(',');
         d.cameraNavigation=this.cameraMode;
-        d.explosion = String(this.view.explosion);
+        d.explosion = String(scopedExplosion(this.view));
+        d.assemblyExplosions=JSON.stringify(this.view.assemblyExplosions??{});
         if(this.view.highlights?.length) d.highlightedParts = this.view.highlights.filter(id=>this.objects.get(id)?.visible).join(',');
         else delete d.highlightedParts;
         d.gearboxCutaway = String(gearboxCutaway(this.view));

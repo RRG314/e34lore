@@ -9,7 +9,10 @@ import {bodyMaterials,hoodPoint,trunkPoint} from './e36-325i-body.mjs';
 import {buildE36Cabin} from './e36-325i-cabin.mjs';
 import {fit as cabinFit} from './e36-cabin-surfaces.mjs';
 import {buildE36Mechanical} from './e36-325i-mechanical.mjs';
-import {compactPart} from '../geometry/local-cabin-glb.mjs';
+import {buildE36ServiceParts,replacedE36ServiceParts} from './e36-service-parts.mjs';
+import {configureE36ClimateRoof,removedE36ClimateParts} from './e36-climate-roof-bindings.mjs';
+import {bindE36ServiceGuides,bindE36M50TUPlugs} from './e36-service-bindings.mjs';
+import {compactPart,compactPositionedPart} from '../geometry/local-cabin-glb.mjs';
 import {compressGeometryGlb} from '../geometry/compress-glb.mjs';
 import {box,tube,cylinder} from '../geometry/525i-visual-details.mjs';
 import {patch} from '../geometry/vehicle-surfaces.mjs';
@@ -21,10 +24,8 @@ const root='work/e36/model',id='e36-325i-coupe-manual',folder='/models/e36-lore/
 const hash=data=>createHash('sha256').update(data).digest('hex');
 const stable=(prefix,value)=>prefix+'-'+hash(value).slice(0,24);
 const read=async file=>JSON.parse(await fs.readFile(file,'utf8'));
-const {parseReference,canonicalParts,assemblyProcedures,assemblyCatalogParts,e36Guides}=await localReferenceTools();
-const canonicalByNumber=new Map();
-for(const part of canonicalParts){const number=String(part.number||'').replaceAll(/\D/g,'');if(number.length===11&&!canonicalByNumber.has(number))canonicalByNumber.set(number,part.id);}
-const partIdentity=number=>canonicalByNumber.get(number)||'bmw-'+number;
+const {parseReference,canonicalParts,catalogPartIdentity,assemblyProcedures,assemblyCatalogParts,e36Guides,specsForNode}=await localReferenceTools();
+const partIdentity=catalogPartIdentity(canonicalParts);
 const identity=new Matrix4().toArray();
 const facts=(await fs.readFile('work/e36/catalog/facts/assemblies.jsonl','utf8')).trim().split('\n').map(row=>JSON.parse(row));
 const context=(await read('work/e36/catalog/sql/load-plan.json')).context;
@@ -112,6 +113,7 @@ for(const [key,name]of [['m50-engine','M50TU engine internals'],['m50-short-bloc
 for(const [key,name]of [['body-trim','Interior trim and fasteners'],['dashboard-trim','Dashboard and footwell trim'],['center-console','Centre console and shifter'],['front-seat-left','Driver seat trim and frame'],['front-seat-right','Passenger seat trim and frame'],['carpet-trim','Carpet, mats and sill covers'],['front-seat-belts','Front seat belts and guides'],['pillar-trim','Pillar trim'],['headliner-trim','Headlining and roof fittings'],['door-trim-front-left','Left door trim and regulator'],['door-trim-front-right','Right door trim and regulator']])nodes.push({...nodes[0],id:'system:'+key,name,parentId:'system:interior',kind:'system'});
 const scenes={body:new Group(),cabin:new Group(),wheels:new Group(),axles:new Group(),gearbox:new Group(),mechanical:new Group(),engine:new Group()};
 const bindings={},seen=new Set(nodes.map(n=>n.id));
+const geometryCache=new Map();
 function scope(key,name,systems,parent='vehicle'){
   const nodeId='e36assembly:'+key;if(seen.has(nodeId))return nodeId;seen.add(nodeId);
   nodes.push({...nodes[0],id:nodeId,name,parentId:parent,kind:'assembly',systemIds:systems.map(s=>'system:'+s)});return nodeId;
@@ -131,8 +133,9 @@ function add(nodeId,name,parentId,systems,draw,options={}){
   if(seen.has(nodeId))throw Error('Duplicate model identity: '+nodeId);seen.add(nodeId);
   const group=new Group();group.name=nodeId.replaceAll(/[^a-zA-Z0-9_-]/g,'_');draw(group);
   if(!group.children.length)throw Error('Empty E36 part: '+nodeId);
-  compactPart(group);
-  const matrix=options.localFrame??identity;
+  let matrix;
+  if(options.centered&&!options.localFrame)matrix=compactPositionedPart(group,geometryCache);
+  else {compactPart(group);matrix=options.localFrame??identity;}
   if(options.localFrame){
     const inverse=new Matrix4().fromArray(matrix).invert();
     group.traverse(object=>{if(object.isMesh)object.geometry.applyMatrix4(inverse);});
@@ -141,7 +144,7 @@ function add(nodeId,name,parentId,systems,draw,options={}){
   if(bounds.isEmpty()||!bounds.min.toArray().every(Number.isFinite)||!bounds.max.toArray().every(Number.isFinite))throw Error('Invalid E36 geometry: '+nodeId);
   const asset=options.exterior?'body':options.cabin||nodeId.startsWith('e36cabin:')?'cabin':nodeId.startsWith('wheel:')?'wheels':nodeId.startsWith('e36axle:')?'axles':nodeId.startsWith('e36gearbox:')?'gearbox':'mechanical';scenes[asset].add(group);
   const node={...nodes[0],id:nodeId,name,parentId,kind:'part',matrix,systemIds:systems.map(s=>'system:'+s),assetId:'e36:'+asset,meshNames:[group.name],bounds:{min:bounds.min.toArray(),max:bounds.max.toArray()},exterior:!!options.exterior,paintSurface:!!options.paint,displayDirection:options.direction||[0,.25,0],internal:!!options.internal,
-    ...(options.cabin||options.glazing?{cabinVisible:true}:{}),...(options.glazing?{cabinGlazing:true}:{}),...(options.behindTrim?{behindTrim:true}:{}),
+    ...(options.cabin||options.glazing?{cabinVisible:true}:{}),...(options.glazing?{cabinGlazing:true}:{}),...(options.behindTrim?{behindTrim:true}:{}),...(options.trimCover?{trimCover:true}:{}),
     ...(options.gearbox?{gearbox:options.gearbox}:nodeId.startsWith('e36gearbox:')?{gearbox:{section:false,spread:options.direction??[0,-.4,.2]}}:{})};
   nodes.push(node);bind(node,sourcePage(options.page),options.number);return node;
 }
@@ -273,10 +276,18 @@ add('e36body:fuel-neck','Filler recess, cap and tether','e36assembly:body',['fue
   tube(g,[[-1.81,.79,.773],[-1.83,.765,.774],[-1.78,.750,.775]],.002,bodyMaterials.rubber);
 },{page:'plastic_fuel_tank',direction:[0,0,.5]});
 
+for(const id of [...replacedE36ServiceParts,...removedE36ClimateParts]){
+  const index=nodes.findIndex(node=>node.id===id);if(index<0)throw Error('Missing service component to replace: '+id);
+  const [old]=nodes.splice(index,1);seen.delete(id);delete bindings[id];
+  for(const scene of Object.values(scenes))for(const name of old.meshNames){const object=scene.getObjectByName(name);if(object)object.removeFromParent();}
+}
+buildE36ServiceParts(add);
+
 const installed=id=>{
-  const bounds=nodes.find(node=>node.id===id)?.bounds;
+  const node=nodes.find(node=>node.id===id),bounds=node?.bounds;
   if(!bounds)throw Error('Missing installed component: '+id);
-  return bounds;
+  const world=new Box3(new Vector3(...bounds.min),new Vector3(...bounds.max)).applyMatrix4(new Matrix4().fromArray(node.matrix));
+  return {min:world.min.toArray(),max:world.max.toArray()};
 };
 if(installed('m50:block').min[0]<.65)throw Error('The M50 block is outside the front engine bay');
 if(installed('e36luggage:well').min[1]<.270)throw Error('The spare-wheel well projects below its rear body envelope');
@@ -336,7 +347,7 @@ const artistHash=hash(artistBytes),artistUrl=folder+artistHash+'.glb';
 await fs.writeFile(root+artistUrl,artistBytes);
 const assets=[{id:'e36:exterior',url:artistUrl,sha256:artistHash,bytes:artistBytes.length}];
 for(const[key,scene]of Object.entries(scenes)){
-  const bytes=await compressGeometryGlb(Buffer.from(await new GLTFExporter().parseAsync(scene,{binary:true})));
+  const bytes=await compressGeometryGlb(Buffer.from(await new GLTFExporter().parseAsync(scene,{binary:true})),{normalBits:12});
   if(bytes.length>8*1024*1024)throw Error('E36 '+key+' asset exceeds the viewer budget: '+bytes.length+' bytes');
   const loaded=await loader.parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength),'');
   const names=new Set();loaded.scene.traverse(object=>names.add(object.name));
@@ -373,6 +384,10 @@ const openingPanels=[
   ]),
 ];
 const manifest={schemaVersion:2,units:'m',id,revision,reference:'1995 BMW 325i Coupe · US 325is · M50TU · Getrag S5D 250G',mechanicalExplosion:true,studioLighting:true,vehicleReference:configuration,openingPanels,cabin:{driver:{position:[-.50,1.045,-.36],target:[.25,.79,-.11]},rear:{position:[-1.22,1.08,0],target:[.25,.77,0]},movement:{min:[-1.40,.48,-.58],max:[.19,1.18,.58]}},assets,nodes,catalog,credit:{author:'E34 Lore contributors / Ricy / UVZZZ / Silbergrau',url:'https://github.com/RRG314/e34lore',license:'CC BY 4.0',licenseUrl:'https://creativecommons.org/licenses/by/4.0/'},credits:[artist.credit,donor.credit],limits:'Attributed Ricy coupe body, adapted to the published envelope and axle locations, with authored cabin and chassis details and shared M50 reference components. Published dimensions are recorded separately from photo-matched surfaces. Castings, interior contours, clearances and installed mounting coordinates remain reference geometry; this is not manufacturing CAD or a verified removal procedure.'};
+const ignitionAssembly=Object.values(catalog.assemblies).find(assembly=>assembly.key==='ignition_coil_spark_plug');
+configureE36ClimateRoof(manifest);
+bindE36M50TUPlugs(manifest,ignitionAssembly,JSON.parse(await fs.readFile(root+ignitionAssembly.url,'utf8')));
+bindE36ServiceGuides(manifest,{assemblyProcedures,assemblyCatalogParts,e36Guides,specsForNode});
 try{parseReference(manifest);}catch(error){throw Error('E36 reference validation failed: '+error.message);}
 const bytes=Buffer.from(JSON.stringify(manifest)),sha256=hash(bytes),manifestUrl=folder+'manifest.'+sha256+'.json';await fs.writeFile(root+manifestUrl,bytes);
 const release={...configuration,revision,guidedRepairs:true,label:'325i Coupe · Manual · US 325is',contextId:context.id,manifestUrl,sha256,renderableCount:nodes.filter(n=>n.assetId).length,assetBytes:assets.reduce((sum,a)=>sum+a.bytes,0)};

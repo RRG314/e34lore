@@ -4,6 +4,8 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { siteContent, applicationAssets } from './site-content.mjs';
 import { assetFiles, privateAssetReason, reviewedAssetPayload } from './ip/asset-boundary.mjs';
+import siteUse from '../data/site-use.json' with {type:'json'};
+import {validateCompactPublication} from './vite/e36-compact-preview-plugin.mjs';
 
 /** @param {string} [root] */
 export async function checkPublicAssets(root) {
@@ -15,6 +17,15 @@ const { publicDir, assetIndex } = content;
 const lock = JSON.parse(await fs.readFile(assetIndex, 'utf8'));
 const actual = await assetFiles(publicDir);
 const expected = Object.keys(lock.files).sort();
+if (root === undefined && content.release) {
+  const receiptPath = path.resolve(publicDir, '..', 'e36-compact-release.json');
+  try { validateCompactPublication(JSON.parse(await fs.readFile(receiptPath, 'utf8'))); }
+  catch (error) { if (error.code !== 'ENOENT') throw error; }
+  if (siteUse.mode === 'noncommercial-reference' && actual.includes('ads.txt')) {
+    const sellers = (await fs.readFile(path.join(publicDir, 'ads.txt'), 'utf8')).split(/\r?\n/).filter(line => line.trim() && !line.trim().startsWith('#'));
+    if (sellers.length) throw new Error('Advertising sellers must be removed from a noncommercial reference build');
+  }
+}
 if (JSON.stringify(actual) !== JSON.stringify(expected)) throw new Error('Public assets changed. Review provenance and run npm run ip:inventory; do not copy unpublished models or masters into public.');
 await checkInventoryFiles(publicDir, actual, lock);
 return actual.length + (root === undefined && content.release ? await checkApplicationAssets() : 0);

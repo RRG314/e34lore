@@ -4,20 +4,26 @@ import { track } from "../analytics/client";
 import { useState } from "react";
 import { ArrowRight, ArrowLeft, RotateCcw, ClipboardList, ArrowUpRight } from "lucide-react";
 import { DocumentLink } from "./DocumentLink";
-import { e30DiagnosticFlows } from "../series/e30-diagnostics";
-import { diagnosticFlows } from "../domain/diagnostics";
+import { diagnosticFlowsFor } from "../domain/diagnostic-flows";
 import { manualChapters } from "../data/manual";
 import { quickSymptoms } from "../data/catalog";
 import { useApp } from "./context";
 import { PageIntro, Tag, Notice, Icon } from "./common";
 import { RelatedDiscussions } from "./RelatedDiscussions";
-function ExistingDiagnosticPage({
+import { diagnosticDiscussionHref, diagnosticHandoff, diagnosticHandoffKey } from '../community/diagnostic-handoff';
+import {useReferenceSelection} from '../vehicle/use-reference-selection';
+import {compactSelection} from '../series/e36-compact-quick-reference';
+import {e36CompactId} from '../series/e36-compact';
+function SymptomDiagnosticPage({
   initialSymptom,
+  initialReference,
 }: {
   initialSymptom?: string;
+  initialReference?:string;
 }) {
   const { vehicle, series } = useApp();
-  const flows = series === "e30" ? e30DiagnosticFlows : diagnosticFlows;
+  const selection=useReferenceSelection(initialReference),compact=series==='e36'&&compactSelection(vehicle.model,selection.selected?.id??initialReference);
+  const flows = diagnosticFlowsFor(series,compact?e36CompactId:selection.selected?.id);
   const [symptom, setSymptom] = useState(
       initialSymptom && flows[initialSymptom]
         ? initialSymptom
@@ -25,6 +31,7 @@ function ExistingDiagnosticPage({
     ),
     [history, setHistory] = useState<{ id: string; answer: string }[]>([]),
     [note, setNote] = useState("");
+  const [handoffError, setHandoffError] = useState(false);
   const flow = flows[symptom],
     current = history.length
       ? flow.find((n) => n.id === history[history.length - 1].id)!
@@ -38,7 +45,7 @@ function ExistingDiagnosticPage({
     answer: h.answer,
   }));
   const summary =
-    "Symptom: " +
+    (compact?'Reference: 1995 318ti Compact · M42B18\n':'')+"Symptom: " +
     quickSymptoms.find((s) => s.id === symptom)?.title +
     "\n" +
     path.map((x) => x.question + "\nObservation: " + x.answer).join("\n\n") +
@@ -49,7 +56,7 @@ function ExistingDiagnosticPage({
   return (
     <div className="page">
       <PageIntro
-        eyebrow="THE DIAGNOSTIC WORKBENCH"
+        eyebrow={"BMW "+series.toUpperCase()+" / DIAGNOSIS"}
         title="Symptom diagnosis."
         description="Select a symptom, record test observations and attach the results to a technical discussion."
       />
@@ -79,14 +86,12 @@ function ExistingDiagnosticPage({
               {s.title}
             </button>
           ))}
-          <p className="small muted">
-            {series === "e30" ? "Record the symptoms and check the manual for your configuration." : "Cooling is a sourced triage flow. Other branches help record observations for further assessment."}
-          </p>
+
         </aside>
         <section data-guide="diagnostic-answers" className="diagnostic-main">
           <div className="diagnostic-heading">
             <Tag>
-              {vehicle.model
+              {compact?'318ti Compact / M42B18':vehicle.model
                 ? [vehicle.model, vehicle.engine].filter(Boolean).join(" / ")
                 : "VEHICLE NOT YET SELECTED"}
             </Tag>
@@ -118,7 +123,9 @@ function ExistingDiagnosticPage({
           ) : (
             <div className="diagnostic-outcome">
               <span className="eyebrow">YOUR NEXT STEP</span>
-              <p>{current.outcome}</p><DocumentLink className="button outline" href={specialistFinderHref(series,specialistServiceForSystem(symptom),vehicle.engine)}>Find local diagnostic help</DocumentLink>
+              <p>{current.outcome}</p>
+              <div className="form-actions">
+              {current.links?.map(link=><DocumentLink key={link.href} className="button outline" href={link.href}>{link.label}<ArrowUpRight size={17}/></DocumentLink>)}
               {current.assembly && (
                 <DocumentLink
                   className="button outline"
@@ -128,6 +135,8 @@ function ExistingDiagnosticPage({
                   <ArrowUpRight size={17} />
                 </DocumentLink>
               )}
+              <DocumentLink className="button quiet" href={specialistFinderHref(series,specialistServiceForSystem(symptom),vehicle.engine)}>Find local diagnostic help</DocumentLink>
+              </div>
             </div>
           )}
           <div className="source-line">
@@ -158,18 +167,11 @@ function ExistingDiagnosticPage({
           <div className="form-actions">
             <a
               className="button primary"
-              href={
-                "/community/new?symptom=" +
-                symptom +
-                "&component=" +
-                quickSymptoms.find((s) => s.id === symptom)!.system + "&series=" + series
-              }
-              onClick={() =>
-                sessionStorage.setItem(
-                  "e34.diagnostic.handoff.v1",
-                  JSON.stringify({ symptom, summary, observations: path }),
-                )
-              }
+              href={diagnosticDiscussionHref(series, symptom, quickSymptoms.find(s => s.id === symptom)!.system)}
+              onClick={event => {
+                try { sessionStorage.setItem(diagnosticHandoffKey, JSON.stringify(diagnosticHandoff(series, symptom, summary, path))); }
+                catch { event.preventDefault(); setHandoffError(true); }
+              }}
             >
               Ask with this evidence
               <ArrowUpRight size={17} />
@@ -181,7 +183,7 @@ function ExistingDiagnosticPage({
                 const url = URL.createObjectURL(blob);
                 const a = document.createElement("a");
                 a.href = url;
-                a.download = "e34-" + symptom + "-observations.txt";
+                a.download = series + "-" + symptom + "-observations.txt";
                 a.click();
                 setTimeout(() => URL.revokeObjectURL(url), 1000);
               }}
@@ -189,6 +191,7 @@ function ExistingDiagnosticPage({
               Download notes
             </button>
           </div>
+          {handoffError && <Notice tone="warning">Your browser could not keep the draft. Download your notes before opening a discussion.</Notice>}
         </section>
         <aside className="investigation-record">
           <ClipboardList size={23} />
@@ -220,17 +223,7 @@ function ExistingDiagnosticPage({
   );
 }
 
-export function DiagnosticPage(props:{initialSymptom?:string}){
+export function DiagnosticPage(props:{initialSymptom?:string;initialReference?:string}){
   const {series}=useApp();
-  return series==='e36'?<E36DiagnosticPage initialSymptom={props.initialSymptom}/>:<ExistingDiagnosticPage {...props}/>;
-}
-function E36DiagnosticPage({initialSymptom}:{initialSymptom?:string}){
-  const [symptom,setSymptom]=useState(quickSymptoms.some(item=>item.id===initialSymptom)?initialSymptom!:'overheating');
-  const [note,setNote]=useState('');
-  const selected=quickSymptoms.find(item=>item.id===symptom)!;
-  return <div className="page"><PageIntro eyebrow="BMW E36 / DIAGNOSIS" title="Record a symptom." description="Start with what happened, then use the matching BMW test procedure."/>
-    <div className="diagnostic-layout"><aside className="filter-sidebar">{quickSymptoms.map(item=><button key={item.id} className={symptom===item.id?'selected':''} onClick={()=>setSymptom(item.id)}>{item.title}</button>)}</aside>
-    <section className="diagnostic-main"><h2>{selected.title}</h2><Notice tone="warning">Keep the car parked if it overheated, lost braking, has damaged wiring or fuel leaks, or developed severe vibration. Let the engine cool before inspecting the cooling system.</Notice>
-    <label>What happened?<textarea rows={6} maxLength={6000} value={note} onChange={event=>setNote(event.target.value)} placeholder="When it happens, warning lights, sounds and recent work"/></label>
-    <div className="form-actions"><DocumentLink className="button primary" href={'/manual?q='+encodeURIComponent(selected.system)}>Open BMW service information <ArrowUpRight size={16}/></DocumentLink><DocumentLink className="button outline" href={'/workshop?mode=explore&system='+encodeURIComponent('system:'+selected.system)}>Locate the system in 3D</DocumentLink><DocumentLink className="button outline" href={'/community/new?title='+encodeURIComponent(selected.title)+'&body='+encodeURIComponent(note)}>Ask the community</DocumentLink></div></section></div></div>;
+  return <SymptomDiagnosticPage key={series} {...props}/>;
 }

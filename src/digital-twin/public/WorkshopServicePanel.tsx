@@ -20,11 +20,11 @@ export function WorkshopServicePanel({series,node,binding,referenceId,navigation
   component:Partial<ComponentContext>;
 }) {
   const service=workshopPartService(series,node,referenceId);
-  const specifications=specsForNode(series,node.id);
+  const specifications=specsForNode(series,node.id,referenceId);
   const guideIds=[...new Set([...(binding?.guideIds||[]),...node.guideIds])];
   const guide=guideIds.map(id=>workshopGuide(series,id)).find(Boolean);
   const reference=binding?.manual[0];
-  const linkedManual=reference?{label:reference.title+' · '+reference.printed,href:reference.href}:workshopManualForSystem(series,node);
+  const linkedManual=reference?{label:reference.title+' · '+reference.printed,href:reference.href}:workshopManualForSystem(series,node,referenceId);
   const jobs=specifications.length
     ? (service?.jobs ?? []).filter(job=>job.title==='Check cold tire pressure')
     : service?.jobs ?? [{title:guide?.title,tools:guide?.tools,guide:guide?.slug,manual:linkedManual}];

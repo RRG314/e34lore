@@ -504,6 +504,14 @@
 .guide-steps > section {
   scroll-margin-top: 30px;
 }
+.repair-procedure-reading { border: 1px solid var(--line); margin-block: 1rem; min-width: 0; }
+.repair-procedure-reading > summary { padding: 1rem; cursor: pointer; font-weight: 600; }
+.repair-procedure-reading > summary > span { margin-left: .6rem; color: var(--muted); font-weight: 400; }
+.repair-procedure-reading > div { padding: 0 1.2rem 1.2rem; }
+.repair-procedure-reading ol { padding-left: 1.4rem; }
+.repair-procedure-reading ol > li { padding-block: .8rem; border-bottom: 1px solid var(--line); }
+.repair-procedure-reading li > h4 { margin-block: .25rem; }
+.repair-procedure-reading a { overflow-wrap: anywhere; }
 .hero-copy h1 {
   font-size: clamp(50px, 5.4vw, 78px);
 }
@@ -788,6 +796,33 @@
 .progress-sync select {
   width: 100%;
 }
+.guide-progress-panel {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 16px;
+  margin-bottom: 16px;
+}
+.guide-progress-checklist ol {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+}
+.guide-progress-checklist li {
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+.guide-progress-checklist .check {
+  min-height: 44px;
+  align-items: flex-start;
+  line-height: 1.5;
+}
+.guide-progress-checklist input[type="checkbox"] {
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+.guide-progress-checklist .text-link {
+  display: inline-block;
+  min-height: 32px;
+}
 .step-actions {
   display: flex;
   flex-wrap: wrap;
@@ -827,6 +862,7 @@
   }
 }
 @media print {
+  .guide-progress-panel,
   .progress-sync,
   .step-actions,
   .hero-carousel-controls {
@@ -1395,7 +1431,34 @@
   text-underline-offset: 3px;
 }
 .reference-assembly-sources a svg { flex: none; }
+.reference-assembly-sources details { width: 100%; }
+.reference-assembly-sources summary { cursor: pointer; font-size: .85rem; padding-block: .3rem; }
+.reference-assembly-sources details > div { display: grid; gap: .6rem; padding-block: .5rem; }
+.reference-expanded.reference-service-active {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 370px);
+  grid-template-rows: auto auto auto minmax(0, 1fr);
+  grid-template-areas: "toolbar preparation" "camera preparation" "notice preparation" "model steps";
+}
+.reference-expanded.reference-service-active > .reference-toolbar { grid-area: toolbar; }
+.reference-expanded.reference-service-active > .camera-navigation { grid-area: camera; }
+.reference-expanded.reference-service-active > .repair-service-header { grid-area: preparation; max-height: 38dvh; overflow: auto; padding-bottom: .6rem; }
+.reference-expanded.reference-service-active > .reference-comparison-note { grid-area: notice; margin: 0; }
+.reference-expanded.reference-service-active > .reference-stage { grid-area: model; min-height: 0; }
+.reference-expanded.reference-service-active > .reference-assembly-service { grid-area: steps; display: flex; flex-direction: column; overflow: auto; min-height: 0; border-left: 1px solid var(--line); }
+.reference-expanded.reference-service-active .reference-assembly-actions { align-items: stretch; }
 @media (max-width: 700px) {
+  .reference-expanded.reference-service-active {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto minmax(180px, 1fr) minmax(160px, 40dvh);
+    grid-template-areas: "toolbar" "camera" "notice" "model" "steps";
+  }
+  .reference-expanded.reference-service-active > .repair-service-header,
+  .reference-expanded.reference-service-active .reference-toolbar :is(.reference-system, .reference-search) { display: none; }
+  .reference-expanded.reference-service-active .reference-toolbar { justify-content: space-between; }
+  .reference-expanded.reference-service-active .reference-stage { overflow: auto; }
+  .reference-expanded.reference-service-active .reference-stage:not(.has-details) .reference-viewport { height: 100%; min-height: 0; }
+  .reference-expanded.reference-service-active > .reference-assembly-service { padding: .7rem; border-left: 0; }
   .reference-frame.reference-service-active:not(.reference-expanded) {
     --model-height: clamp(185px, 39svh, 300px);
   }

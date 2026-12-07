@@ -7,6 +7,7 @@ export type DiagnosticNode = {
   assembly?: string;
   source: string;
   sourceHref?: string;
+  links?: {label:string;href:string}[];
 };
 export const diagnosticFlows: Record<string, DiagnosticNode[]> = {
   overheating: [

@@ -6,7 +6,7 @@ import {buildE36GearTrain} from './e36-gear-train.mjs';
 import {boltGeometry,fastenerFrame} from './e36-fasteners.mjs';
 
 // Installed contours follow the S5D catalog drawings; diameters without published dimensions remain reference shapes.
-export function buildE36ManualGearbox(add,parent,M){
+export function buildE36ManualGearbox(add,parent,M,{clutchDiameter=228}={}){
  const flywheelFace=.730,discThickness=.008,discCenter=flywheelFace-discThickness/2,pressureFace=flywheelFace-discThickness;
  const lining=new MeshStandardMaterial({name:'E36_Clutch_Friction',color:0x494037,roughness:.95});
  const diaphragm=M.machined.clone();diaphragm.name='E36_Diaphragm_Spring';diaphragm.side=DoubleSide;
@@ -16,7 +16,8 @@ export function buildE36ManualGearbox(add,parent,M){
   return add('e36gearbox:'+key,name,parent,['transmission','manual-gearbox'],g=>{
    if(!aligned){draw(g);return;}
    const f=new Group(),slope=.026/.780;
-   f.applyMatrix4(new Matrix4().set(1,0,0,0,slope,1,0,-slope*.738,0,0,1,0,0,0,0,1));g.add(f);draw(f);
+   f.applyMatrix4(new Matrix4().makeTranslation(.738,.329,0).multiply(new Matrix4().makeRotationZ(Math.atan(slope))).multiply(new Matrix4().makeTranslation(-.738,-.329,0)));g.add(f);
+   if(/^(?:clutch-|pressure-plate)/.test(key)&&clutchDiameter!==228){const scale=clutchDiameter/228,parts=new Group();parts.position.y=.329*(1-scale);parts.scale.set(1,scale,scale);f.add(parts);draw(parts);}else draw(f);
   },{
    page:'housing_mounting_parts_s5d',...options,direction,
    gearbox:{section:false,spread:direction,...options.gearbox},
@@ -75,7 +76,7 @@ export function buildE36ManualGearbox(add,parent,M){
   ring(g,.016,.0075,.010,[.746,.329,0],M.machined,'x',48);
   for(let i=0;i<10;i++){const a=i*Math.PI/5;cylinder(g,.002,.007,[.746,.329+Math.sin(a)*.0116,Math.cos(a)*.0116],M.machined,'x',12);}
  },{page:'flywheel',number:'11211720310',internal:true,direction:[.38,.10,.18]});
- addPart('clutch-disc','228 mm clutch disc and splined hub',g=>{
+ addPart('clutch-disc',clutchDiameter+' mm clutch disc and splined hub',g=>{
   ring(g,.114,.061,discThickness,[discCenter,.329,0],lining,'x',80);
   ring(g,.075,.017,.003,[discCenter,.329,0],M.iron,'x',64);
   ring(g,.023,.013,.026,[discCenter,.329,0],M.machined,'x',36);

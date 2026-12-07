@@ -10,6 +10,8 @@ export function ModelReference({initialReference, initialFocus=""}:{initialRefer
   const {series} = useApp();
   const [focus,setFocus] = useState(initialFocus);
   const topic = quickReferenceModelTopic(focus,series);
+  const lookup=topic?new URL(topic.lookup.href,'https://e34lore.com'):undefined;
+  if(lookup&&initialReference)lookup.searchParams.set('reference',initialReference);
   return <>
     <div className="qr-model-topic">
     <label className="reference-model-choice">
@@ -24,7 +26,7 @@ export function ModelReference({initialReference, initialFocus=""}:{initialRefer
         {quickReferenceModelTopics(series).map(item=><option key={item.id} value={item.id}>{item.label}</option>)}
       </select>
     </label>
-    {topic&&<DocumentLink className="qr-text-link" href={topic.lookup.href}>{topic.lookup.label}<ArrowUpRight size={14}/></DocumentLink>}
+    {topic&&lookup&&<DocumentLink className="qr-text-link" href={lookup.pathname+lookup.search+lookup.hash}>{topic.lookup.label}<ArrowUpRight size={14}/></DocumentLink>}
     </div>
     <Suspense fallback={<p role="status">Loading the 3D view…</p>}>
       <WorkshopExplorer quickReference initialReference={initialReference} referenceFocus={topic ? focus : ""}/>

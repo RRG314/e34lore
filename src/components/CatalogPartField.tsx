@@ -21,11 +21,13 @@ export function CatalogPartField({
   onSelect,
   catalogOnly=false,
   contextId,
+  contextOnly=false,
   disabled=false,
   label="Manufacturer / OEM number or catalog search",
 }: {
   catalogOnly?: boolean;
   contextId?: string;
+  contextOnly?: boolean;
   disabled?: boolean;
   label?: string;
   value: string;
@@ -35,12 +37,13 @@ export function CatalogPartField({
 }) {
   const {series, seriesEnabled} = useApp();
   const query=value.trim();
-  const resource=useKeyedResource<PartIdentity[]>(JSON.stringify([series,query,selected?.id,catalogOnly,contextId]),async signal=>{
+  const resource=useKeyedResource<PartIdentity[]>(JSON.stringify([series,query,selected?.id,catalogOnly,contextId,contextOnly]),async signal=>{
+    if(contextOnly&&!contextId)return [];
     const number=query.replace(/[\s-]/g,"");
     if (seriesEnabled) {
-      return findSeriesCatalogParts(series, query, contextId, 8, signal);
+      return findSeriesCatalogParts(series, query, contextId, 8, signal,contextOnly?'context':'series');
     }
-    if(/^\d{11}$/.test(number)){
+    if(!contextOnly&&/^\d{11}$/.test(number)){
       const r=await db.from("parts").select("id,name,number_normalized").eq("number_normalized",number).abortSignal(signal).maybeSingle();
       if(r.error)throw r.error;return r.data?[r.data]:[];
     }

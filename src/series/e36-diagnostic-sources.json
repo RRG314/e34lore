@@ -1,0 +1,22 @@
+{
+  "starter": {
+    "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Starting%20and%20Charging/Starting%20System/Starter%20Motor/Testing%20and%20Inspection/Functional%20Tests/",
+    "sha256": "f1b291f5b59685c16ef9de6bcba8b427e370504f9c2158f04817812160b946c7"
+  },
+  "brakes": {
+    "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Brakes%20and%20Traction%20Control/Testing%20and%20Inspection/Symptom%20Related%20Diagnostic%20Procedures/",
+    "sha256": "0b8b545825f83c7013fdaf004c0354082cf8b9391f2c0d3d850423e6b407f1d4"
+  },
+  "battery": {
+    "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Starting%20and%20Charging/Battery/Testing%20and%20Inspection/Component%20Tests%20and%20General%20Diagnostics/",
+    "sha256": "849b742dc0cdab9803860f48702e1add6855e9d2d8608aa03f576b2941226245"
+  },
+  "tires": {
+    "href": "https://workshop-manuals.com/bmw/3_series_e36/325i_m50_coupe/2_repair_instructions/0__maintenance_and_general_data/58_ra__tyres__checking_inflation_pressure_correcting_if_necessary_(incl/",
+    "sha256": "09cdb60056259b49e5782101b927a6efe69ebf37c44ed0ca492ead41471eacda"
+  },
+  "driveshaft": {
+    "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Drive%2FPropeller%20Shafts%2C%20Bearings%20and%20Joints/Drive%2FPropeller%20Shaft/Service%20and%20Repair/Version%20with%20Slide/",
+    "sha256": "0dd479f24f6b489e38dc4820c36e96d0502c1ff5f52de5116c127d234b463de2"
+  }
+}

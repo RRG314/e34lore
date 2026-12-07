@@ -1,9 +1,18 @@
 import{describe,expect,it}from'vitest';
-import{scanReferenceFields,savedComponentContext}from'../src/scanner/saved-context';
+import{scanReferenceFields,savedComponentContext,scanVehicleContext}from'../src/scanner/saved-context';
+import {emptyVehicle} from '../src/data/catalog';
+import compact from '../data/digital-twin/e36-compact-reference.json';
 import{componentHref}from'../src/servicing/context';
 import{emptyPhotoDraft,restorePhotoDraft}from'../src/scanner/photo-session';
 import accepted from'../data/digital-twin/525i-automatic-reference.json';
 describe('saved scanner reference provenance',()=>{
+ it('uses the linked Compact reference instead of a remembered coupe, while preserving an explicitly selected garage car',()=>{
+  const coupe={...emptyVehicle,model:'325i',year:'1995',engine:'M50TU',body:'Coupe',transmission:'Manual'};
+  expect(scanVehicleContext('e36',coupe,compact)).toMatchObject({model:'318ti',engine:'M42',body:'Compact',year:'1995'});
+  expect(scanVehicleContext('e36',coupe,compact,coupe)).toEqual(coupe);
+  expect(scanVehicleContext('e30',coupe,compact)).toBe(coupe);
+  expect(scanVehicleContext('e36',coupe,null)).toBe(coupe);
+ });
  it('reopens the precise source occurrence and immutable model rather than an automatic current default',()=>{
   const pinned=scanReferenceFields('exact-source-position',accepted.id,accepted.revision);
   expect(pinned).toEqual({catalog_position_id:'exact-source-position',reference_id:accepted.id,model_revision:accepted.revision,model_manifest_sha256:accepted.sha256});

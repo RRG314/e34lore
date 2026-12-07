@@ -1,5 +1,6 @@
 /** Public editorial identities only. No member/user IDs are exported. */
 import fs from "node:fs";
+import {build} from 'esbuild';
 import { siteContent } from "./site-content.mjs";
 import { manualGuides, manualChapters } from "../src/data/manual.ts";
 import { models, articles, assemblies } from "../src/data/catalog.ts";
@@ -77,6 +78,16 @@ for (const id of ['workshop','catalog','repair','scanner','build','maintenance',
   add('guide:' + id, '/help', id, 'guidance');
 for (const x of manualGuides)
   add("/guides/" + x.slug, "/guides/" + x.slug, x.title, "guide");
+const bundled = await build({stdin:{contents:"export {guidesForSeries,repairTopicsFor} from './src/repair/library.ts';",resolveDir:process.cwd()},bundle:true,platform:'node',format:'esm',write:false,logLevel:'silent'});
+const {guidesForSeries,repairTopicsFor} = await import('data:text/javascript;base64,' + Buffer.from(bundled.outputFiles[0].text).toString('base64'));
+for (const chassis of ['e30','e34','e36']) for (const guide of guidesForSeries(chassis)) {
+  const path = (chassis === 'e34' ? '' : '/' + chassis) + '/guides/' + guide.slug;
+  add(path, path, chassis.toUpperCase() + ' · ' + guide.title, 'guide');
+}
+for (const chassis of ['e30','e34','e36']) for (const topic of repairTopicsFor(chassis)) {
+  const path=(chassis==='e34'?'':'/'+chassis)+'/repairs/'+topic.id;
+  add(path,path,chassis.toUpperCase()+' · '+topic.title,'page');
+}
 for (const x of manualChapters)
   add("/manual/" + x.id, "/manual/" + x.id, x.title, "manual");
 for (const x of models)

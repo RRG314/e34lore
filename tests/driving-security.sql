@@ -21,6 +21,10 @@ select pg_temp.driving_assert(e34_private.valid_driving_preferences((select valu
 select pg_temp.driving_assert(not e34_private.valid_driving_preferences((select value from driving_test_settings)||'{"pageTravel":"false"}', 'e34d0000-0000-4000-8000-000000000001'),'page switching rejects text');
 select pg_temp.driving_assert(not e34_private.valid_driving_preferences((select value from driving_test_settings)||'{"pageTravel":null}', 'e34d0000-0000-4000-8000-000000000001'),'page switching rejects null');
 update driving_test_settings set value=value||'{"pageTravel":false}';
+update driving_test_settings set value=value||'{"tracks":[{"key":"e36:1","road":"none","snap":true,"pieces":[{"id":"takeoff","kind":"ramp","x":0.8,"y":3.5,"angle":1.5707963,"ramp":{"type":"bank-left","angle":25,"length":6}}]},{"key":"e36:2","road":"none","snap":true,"pieces":[{"id":"landing","kind":"road-start","x":0.2,"y":3.5,"angle":1.5707963}]}]}';
+select pg_temp.driving_assert(e34_private.valid_driving_preferences((select value from driving_test_settings),'e34d0000-0000-4000-8000-000000000001'),'bounded page tracks and ramp settings are accepted');
+select pg_temp.driving_assert(not e34_private.valid_driving_preferences(jsonb_set((select value from driving_test_settings),'{tracks,0,key}','"https://example.invalid"'),'e34d0000-0000-4000-8000-000000000001'),'track keys cannot contain destinations');
+select pg_temp.driving_assert(not e34_private.valid_driving_preferences(jsonb_set((select value from driving_test_settings),'{tracks,0,pieces,0,ramp,angle}','90'),'e34d0000-0000-4000-8000-000000000001'),'unsupported ramp angles are rejected');
 grant select on driving_test_settings to authenticated;
 select set_config('request.jwt.claims','{"sub":"e34d0000-0000-4000-8000-000000000001","session_id":"e34d0000-0000-4000-9000-000000000001","aal":"aal1","role":"authenticated"}',true);
 set local role authenticated;
@@ -28,6 +32,7 @@ select pg_temp.driving_denied('select * from e34_private.driving_preferences','p
 select pg_temp.driving_denied('select * from e34_private.accepted_vehicle_contributions','contribution ledger has no client table access');
 select pg_temp.driving_assert((public.driving_account('save',jsonb_build_object('preferences',(select value from driving_test_settings),'expected_revision',0))->>'revision')::int=1,'owner can save settings');
 select pg_temp.driving_assert(public.driving_account('read')->'preferences'->'pageTravel'='false'::jsonb,'page switching choice round trips through account storage');
+select pg_temp.driving_assert(public.driving_account('read')->'preferences'->'tracks'->0->'pieces'->0->>'id'='takeoff','page placement round trips with account settings');
 select pg_temp.driving_denied($q$select public.driving_account('save',jsonb_build_object('preferences',(select value from driving_test_settings),'expected_revision',0))$q$,'stale saves rejected');
 select pg_temp.driving_denied($q$select public.driving_account('save',jsonb_build_object('preferences',jsonb_set((select value from driving_test_settings),'{version}','null'),'expected_revision',1))$q$,'null schema version rejected');
 select pg_temp.driving_denied($q$select public.driving_account('credit','{"username":"driving_owner_test","kind":"model","source_url":"https://github.com/RRG314/e34lore/pull/999999","accepted_and_reviewed":true}')$q$,'ordinary member cannot award credit');
@@ -54,6 +59,7 @@ grant select,update on driver_test_token to authenticated;
 select set_config('request.jwt.claims','{"sub":"e34d0000-0000-4000-8000-000000000001","session_id":"e34d0000-0000-4000-9000-000000000001","aal":"aal1","role":"authenticated"}',true);
 set local role authenticated;
 select pg_temp.driving_assert(public.driver_progression('join')->>'xp'='0','new profile begins without fabricated XP');
+select pg_temp.driving_assert(public.driver_progression('layout',jsonb_build_object('slot',1,'name','Two-page track','preferences',(select value from driving_test_settings)))->'layouts'->0->'layout'->>'version'='2','named track stores all page layouts');
 select pg_temp.driving_denied('select * from e34_private.driver_profiles','progression profiles stay private');
 select pg_temp.driving_denied($q$select public.driver_admin('rule','{"id":"engine","xp":150}')$q$,'member cannot edit award rules');
 update driver_test_token set value=public.driver_progression('begin','{"rule":"engine","reference":"e30"}');

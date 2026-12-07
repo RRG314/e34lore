@@ -1,5 +1,6 @@
 "use client";
 import {DocumentLink} from "./DocumentLink";
+import {countPublicActivity} from '../analytics/activity';
 import { useEffect, useState } from "react";
 import { Camera, Plus, ZoomIn, ZoomOut, RotateCw } from "lucide-react";
 import { db, useApp } from "./context";
@@ -340,6 +341,7 @@ function AccountCarPhotoManager({
             body.set("alt", String(f.get("alt") || ""));
             body.set("rights", f.get("rights") ? "true" : "false");
             await invokeMedia(body);
+            countPublicActivity('photo_save');
             setFile(null);
             form.reset();
             toast("Photo saved privately.");

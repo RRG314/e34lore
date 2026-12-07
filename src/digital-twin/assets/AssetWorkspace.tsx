@@ -1,4 +1,5 @@
 "use client";
+import { randomId } from "../../lib/id";
 import { DocumentLink } from "../../components/DocumentLink";
 
 import { useState } from "react";
@@ -186,7 +187,7 @@ export function AssetWorkspace({
                 }
                 if (file?.size) {
                   uploaded =
-                    user.id + "/" + jobId + "/" + crypto.randomUUID() + ".glb";
+                    user.id + "/" + jobId + "/" + randomId() + ".glb";
                   const u = await db.storage
                     .from("e34-twin-submissions")
                     .upload(uploaded, file, {

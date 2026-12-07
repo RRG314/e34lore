@@ -3,14 +3,14 @@ import { describe, it, expect, vi, afterEach } from 'vitest';
 import fs from 'node:fs';
 import { createHash } from 'node:crypto';
 import { gzipSync } from 'node:zlib';
-import { loadReference } from '../src/digital-twin/public/load-reference';
+import { loadReference,clearReferenceCache } from '../src/digital-twin/public/load-reference';
 import { boundedModelBytes } from '../src/graphics/bounded-model-bytes';
 import release from '../data/digital-twin/public-reference.json';
 import photos from '../src/data/hero-photos.json';
 import e30Photos from '../src/data/e30-hero-photos.json';
 import { modelChoices, photoReference, vehiclePhotos } from '../src/series/gallery';
 import { seriesDefinitions } from '../src/series/registry';
-afterEach(() => vi.unstubAllGlobals());
+afterEach(() => {clearReferenceCache();vi.unstubAllGlobals();});
 describe('shared homepage workshop reference', () => {
     it('has twelve independently credited photos for every chassis', () => {
         for (const [series, reel] of Object.entries(vehiclePhotos)) {
@@ -54,6 +54,7 @@ describe('shared homepage workshop reference', () => {
         await expect(boundedModelBytes(new Response(packed), payload.length - 1)).rejects.toThrow('too large');
     });
     it.skipIf(!hasReleasePack)('loads the exact same pinned model as the full reader', async () => { const bytes = fs.readFileSync(releasePublic + release.manifestUrl); expect(createHash('sha256').update(bytes).digest('hex')).toBe(release.sha256); vi.stubGlobal('fetch', vi.fn(async () => new Response(bytes))); const m = await loadReference(new AbortController().signal); expect(m.revision).toBe(release.revision); expect(m.nodes.filter(n => n.assetId)).toHaveLength(release.renderableCount); });
+    it.skipIf(!hasReleasePack)('reuses a validated manifest without a second request',async()=>{const bytes=fs.readFileSync(releasePublic+release.manifestUrl);const fetcher=vi.fn(async()=>new Response(bytes));vi.stubGlobal('fetch',fetcher);const first=await loadReference(new AbortController().signal),second=await loadReference(new AbortController().signal);expect(second).toBe(first);expect(fetcher).toHaveBeenCalledTimes(1);});
     it.skipIf(!hasReleasePack)('rejects changed manifest bytes even when the claimed ID/revision stays the same', async () => { const bytes = fs.readFileSync(releasePublic + release.manifestUrl, 'utf8') + ' '; vi.stubGlobal('fetch', vi.fn(async () => new Response(bytes))); await expect(loadReference(new AbortController().signal)).rejects.toThrow('version'); });
     it('retains real licensed image sources for the expanded reel', () => { expect(photos.length).toBeGreaterThanOrEqual(6); expect(new Set(photos.map(p => p.id)).size).toBe(photos.length); for (const p of photos) {
         expect(fs.statSync(releasePublic + p.localPath).size).toBeGreaterThan(10000);

@@ -1,6 +1,7 @@
 import vinext from "vinext";
 import {scannerRuntimeDev} from "./scripts/vite/scanner-runtime-plugin";
 import {e30ReleasePlugin} from "./scripts/vite/e30-release-plugin.mjs";
+import {e36CompactPreviewPlugin} from "./scripts/vite/e36-compact-preview-plugin.mjs";
 import {e36ReleasePlugin,e36ReleaseEnabled} from "./scripts/vite/e36-release-plugin.mjs";
 import {local525iFit} from "./scripts/vite/525i-fit-preview-plugin.mjs";
 import{buildReview}from"./scripts/vite/build-review-plugin.mjs";
@@ -81,6 +82,7 @@ export default defineConfig(async ({ command, mode }) => {
   const env = loadEnv(mode, process.cwd(), ["NEXT_PUBLIC_SUPABASE_", "E34_SITE_MODE"]);
   const content = siteContent();
   const browserBackend = siteBackend(env, content, command);
+  const snapshotPreview = command === 'serve' && process.env.E34_PREVIEW_SNAPSHOT === '1';
 
   // Wrangler snapshots its log path while the Cloudflare plugin is imported.
   const { cloudflare } = await import("@cloudflare/vite-plugin");
@@ -111,9 +113,11 @@ export default defineConfig(async ({ command, mode }) => {
       ...(managedLinux
         ? { host: "0.0.0.0", allowedHosts: ["terminal.local"] }
         : {}),
-      ...(isCodexSeatbeltSandbox
-        ? { watch: { useFsEvents: false, usePolling: true } }
-        : {}),
+      watch: snapshotPreview ? null : {
+        ignored: ["**/work/**", "**/dist/**", "**/.wrangler/**", "**/.sites-runtime/**"],
+        ...(isCodexSeatbeltSandbox ? {useFsEvents: false, usePolling: true} : {}),
+      },
+      ...(snapshotPreview ? {hmr:false} : {}),
     },
     // Scanner is capture-and-analyze on WASM; exclude unused WebGPU/WebNN variants
     // (their 25.6 MiB assets exceed the existing Workers asset limit).
@@ -153,7 +157,7 @@ export default defineConfig(async ({ command, mode }) => {
         },
       ],
     },
-    plugins: [localManagementOnly, buildReview(command), content.release && local525iFit(command), content.release && e30ReleasePlugin(command, content.publicDir), e36ReleasePlugin(command,content),
+    plugins: [localManagementOnly, buildReview(command), content.release && local525iFit(command), content.release && e30ReleasePlugin(command, content.publicDir), e36ReleasePlugin(command,content), e36CompactPreviewPlugin(command,content),
       scannerRuntimeDev(content.publicDir, content.release),
       vinext(),
       sites({ mockAuth: !managedLinux && browserBackend.mode !== "demo" }),
@@ -163,6 +167,7 @@ export default defineConfig(async ({ command, mode }) => {
         inspectorPort: false,
         config: {
           ...localBindingConfig,
+          assets: {binding:'ASSETS',run_worker_first:['/models/*','/catalog/workshop/*']},
           ...(command === "serve" && browserBackend.mode !== "demo"
             ? {
                 services: [

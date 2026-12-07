@@ -1,3 +1,5 @@
+import {wheelFrames,wheelOriginOffset,isRoadWheel} from '../src/build-studio/wheel-transform';
+import type {ReferenceModel,ReferenceNode} from '../src/digital-twin/public/model';
 import { releasePublic, hasReleasePack } from './release-content';
 import{describe,it,expect,vi}from'vitest';import{buildId}from'../src/build-studio/id';
 import{readFileSync}from'node:fs';import{createHash}from'node:crypto';import*as T from'three';import{z}from'zod';import{newBuild,newTask,newComponent,buildStateKey,buildStateSchema,buildTotals,defaultAppearance}from'../src/build-studio/schema';import{duplicateState}from'../src/build-studio/service';import{publicProjection,publicTextContainsVin}from'../src/build-studio/public';import{buildCompatibility}from'../src/build-studio/compatibility';import{dependencyTasks,canVerifyTask}from'../src/build-studio/dependencies';import{appearanceRole,applyBuildMaterial}from'../src/build-studio/appearance';import contract from'../data/build-studio/state-contract.json';import targets from'../data/build-studio/appearance-targets.json';import packages from'../data/build-studio/wheel-packages.json';import{validEvent}from'../supabase/functions/_shared/analytics-contract.mjs';
@@ -46,3 +48,38 @@ describe('Real material isolation and immutable optional assets',()=>{
 describe('Aggregate-only build measurements',()=>{it('accepts only predefined actions and categories without project payloads',()=>{const event={v:1,id:'e34a0000-0000-4000-8000-000000000001',page:'e34a0000-0000-4000-8000-000000000002',name:'build_customize',resource:'/workshop',at:Date.now(),seq:1,topic:'appearance'};expect(validEvent(event)).toBe(true);expect(validEvent({...event,topic:'private project'})).toBe(false);expect(validEvent({...event,model:'525i'})).toBe(false);expect(validEvent({...event,target:'part:coolant-pump'})).toBe(false);expect(validEvent({...event,resource:'/workshop?project=private'})).toBe(false);});});
 
 describe('Local phone identifiers and factory materials',()=>{it('creates random v4 identifiers without secure-context randomUUID',()=>{const source=globalThis.crypto;vi.stubGlobal('crypto',{getRandomValues:source.getRandomValues.bind(source)});try{expect(buildId()).toMatch(/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/);}finally{vi.unstubAllGlobals();}});it('preserves factory wheel finish until a custom finish is enabled',()=>{const source=new T.MeshStandardMaterial({color:'#353d42'}),clone=source.clone();clone.userData={source,buildRole:'wheelFinish'};const a=structuredClone(defaultAppearance);applyBuildMaterial(clone,a);expect(clone.color.equals(source.color)).toBe(true);a.wheels.finishEnabled=true;a.wheels.color='#aa8877';applyBuildMaterial(clone,a);expect(clone.color.getHexString()).toBe('aa8877');a.wheels.finishEnabled=false;applyBuildMaterial(clone,a);expect(clone.color.equals(source.color)).toBe(true);});});
+
+describe('E36 appearance bindings',()=>{
+ it('targets upholstery, console trim and alloy faces without recoloring instruments or hardware',()=>{
+  const binding=(nodeId:string,name:string,assetId='e36:cabin')=>({assetId,sha256:'a'.repeat(64),nodeId,materialIndex:0,name});
+  expect(appearanceRole(binding('e36cabin:seat-left','E36_Montana_Leather'))).toBe('seatUpholstery');
+  expect(appearanceRole(binding('e36cabin:console:shift-surround','E36_Trim_Black'))).toBe('interiorTrim');
+  expect(appearanceRole(binding('e36cabin:instrument-cluster','E36_Trim_Black'))).toBeNull();
+  expect(appearanceRole(binding('e36cabin:console:mount-1','E36_Zinc_Fasteners'))).toBeNull();
+  expect(appearanceRole(binding('wheel:front-left','BMW_Style18_Silver','e36:wheels'))).toBe('wheelFinish');
+  expect(appearanceRole(binding('wheel:front-left','BMW_Style18_Silver','e30:cabin'))).toBeNull();
+ });
+ it('restores E36 reference paint and clearcoat after a custom finish is removed',()=>{
+  const source=new T.MeshPhysicalMaterial({name:'E36_Body_Paint',color:'#a82227',metalness:.1,roughness:.19,clearcoat:.9,clearcoatRoughness:.12});
+  const material=source.clone();material.userData={source,buildRole:'paint'};const appearance=structuredClone(defaultAppearance);appearance.paint={...appearance.paint,enabled:true,color:'#141414',finish:'matte'};
+  applyBuildMaterial(material,appearance);expect(material.clearcoat).toBe(0);
+  applyBuildMaterial(material,null);expect(material.color.getHex()).toBe(source.color.getHex());expect(material.clearcoat).toBe(.9);expect(material.clearcoatRoughness).toBe(.12);
+ });
+});
+
+
+describe('wheel preview pivots',()=>{
+ it('keeps a vehicle-baked wheel and its separate tyre and bolts around one centre',()=>{
+  const center=[1.4,.3135,-.74],matrix=new T.Matrix4().toArray();
+  const part=(id:string,parentId:string|null,r:number):ReferenceNode=>({id,name:id,parentId,kind:'part',systemIds:[],assetId:'e36:wheels',meshNames:[id],internal:false,canonicalId:null,oem:null,guideIds:[],thumbnail:null,bounds:{min:center.map((n,i)=>n-(i===2?.103:r)) as [number,number,number],max:center.map((n,i)=>n+(i===2?.103:r)) as [number,number,number]},matrix});
+  const wheel=part('wheel:front-left',null,.198),tyre=part('wheel:front-left:tire',wheel.id,.3135),bolt=part('wheel:front-left:bolt-1',wheel.id,.01);
+  const frames=wheelFrames({nodes:[wheel,tyre,bolt]} as ReferenceModel),frame=frames.get(wheel.id)!;
+  expect([...frames.keys()]).toEqual([wheel.id,tyre.id,bolt.id]);expect(frame.radius).toBeCloseTo(.3135);
+  expect(isRoadWheel(tyre.id)).toBe(false);expect(isRoadWheel(wheel.id)).toBe(true);
+  for(const node of [wheel,tyre,bolt]){
+   const p=new T.Vector3(...center).multiply(new T.Vector3(1.2,1.2,1.1)).add(new T.Vector3(...wheelOriginOffset(node,frame,1.2,1.1)));
+   p.toArray().forEach((n,i)=>expect(n).toBeCloseTo(center[i]));
+   wheelOriginOffset(node,frame,1,1).forEach(n=>expect(Math.abs(n)).toBe(0));
+  }
+ });
+});

@@ -1,5 +1,6 @@
 import { commercialRpc } from "../../../src/lib/commercial-api";
 import { publicHttpsUrl } from "../../../src/domain/affiliates";
+import { commercialFeaturesEnabled, commercialUnavailableResponse } from "../../../src/site/site-use";
 const headers = {
   "Cache-Control": "no-store",
   "Referrer-Policy": "no-referrer",
@@ -9,6 +10,7 @@ export async function GET(
   request: Request,
   context: { params: Promise<{ id: string }> },
 ) {
+  if (!commercialFeaturesEnabled) return commercialUnavailableResponse();
   const { id } = await context.params;
   if (
     !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id)

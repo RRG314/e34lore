@@ -19,6 +19,9 @@ import { ReferenceLocationMap } from "./ReferenceLocationMap";
 import { quickReferenceModelHref, quickReferenceModelTopic, quickReferenceModelTopics } from "../data/quick-reference-model";
 import {ModelReference} from './QuickReferenceModel';
 import {E36QuickReference} from './E36QuickReference';
+import {e36ServiceLocations} from '../series/e36-quick-reference';
+import {compactServiceLocations,compactSelection} from '../series/e36-compact-quick-reference';
+import {useReferenceSelection} from '../vehicle/use-reference-selection';
 
 const base = "/quick-reference";
 const sectionIcons = { fluids: Droplet, fuses: Zap, locations: MapPin, model: Layers };
@@ -46,36 +49,43 @@ export function QuickReference({ section, query }: {
   section?: string;
   query: Record<string, string | undefined>;
 }) {
-  const { series } = useApp();
-  if(series==='e36')return <E36QuickReference section={section} query={query}/>;
+  const { series,vehicle } = useApp(),selection=useReferenceSelection(query.reference);
+  const reference=selection.selected?.id??query.reference;
+  const compact=series==='e36'&&compactSelection(vehicle.model,reference);
+  const href=(path:string)=>{
+    if(!reference)return path;
+    const url=new URL(path,'https://e34lore.com');url.searchParams.set('reference',reference);
+    return url.pathname+url.search+url.hash;
+  };
   const current = referenceSections.find((item) => item.id === section);
   return (
     <div className="page qr-page">
       <PageIntro eyebrow={series.toUpperCase() + " LORE / SERVICE DESK"} title={current?.title || "Quick reference"}
         description={current?.detail || "Find the right fluid, identify a fuse, or locate a component at the car."} share={section !== "model"}>
-        {section !== "model" && <DocumentLink className="button outline" href={section==="fuses"?"/electrical":"/manual"}><BookOpen size={17} /> {section==="fuses"?"Wiring & Electrical":"Service manual"}</DocumentLink>}
-        {!section&&<DocumentLink className="button outline" href="/repairs">Repair walkthroughs <ArrowUpRight size={16}/></DocumentLink>}
+        {section !== "model" && <DocumentLink className="button outline" href={href(section==="fuses"?"/electrical":"/manual")}><BookOpen size={17} /> {section==="fuses"?"Wiring & Electrical":"Service manual"}</DocumentLink>}
+        {!section&&<DocumentLink className="button outline" href={href('/repairs')}>Repair walkthroughs <ArrowUpRight size={16}/></DocumentLink>}
       </PageIntro>
       <nav className="qr-nav" aria-label="Quick reference sections">
         {!current ? referenceSections.map((item) => {
           const Icon = sectionIcons[item.id];
           return (
-            <DocumentLink className="qr-nav-card" key={item.id} href={base + "/" + item.id}>
+            <DocumentLink className="qr-nav-card" key={item.id} href={href(base + "/" + item.id)}>
               <Icon size={23} />
               <div><strong>{item.title}</strong><span>{item.detail}</span></div>
               <ArrowUpRight size={17} />
             </DocumentLink>
           );
         }) : <>
-          <DocumentLink href={base}>Overview</DocumentLink>
+          <DocumentLink href={href(base)}>Overview</DocumentLink>
           {referenceSections.map((item) => (
-            <DocumentLink key={item.id} href={base + "/" + item.id}
+            <DocumentLink key={item.id} href={href(base + "/" + item.id)}
               aria-current={section === item.id ? "page" : undefined}>{item.title}</DocumentLink>
           ))}
         </>}
       </nav>
       {!current && <div className="qr-home-tools">
         <form className="qr-field-guide" action={seriesHref(base + "/fuses", series)}>
+          {reference&&<input type="hidden" name="reference" value={reference}/>}
           <span className="eyebrow">ELECTRICAL LOOKUP</span>
           <h2>Which fuse?</h2>
           <p>Try a fuse number, wipers, horn or 12 V socket.</p>
@@ -86,17 +96,18 @@ export function QuickReference({ section, query }: {
           <span className="eyebrow">FREQUENT LOOKUPS</span>
           <h2>At the car</h2>
           <div className="qr-links">
-            <DocumentLink href={base + "/fluids#engine-oil"}>Engine oil capacity <ArrowUpRight size={14} /></DocumentLink>
-            <DocumentLink href={base + "/locations?point=battery-rear"}>Battery location <ArrowUpRight size={14} /></DocumentLink>
-            <DocumentLink href={base + "/locations?point=tires"}>Cold tire pressure placard <ArrowUpRight size={14} /></DocumentLink>
-            <DocumentLink href="/electrical">Wiring diagrams <ArrowUpRight size={14} /></DocumentLink>
+            <DocumentLink href={href(base + "/fluids#engine-oil")}>Engine oil capacity <ArrowUpRight size={14} /></DocumentLink>
+            <DocumentLink href={href(base + "/locations?point=battery-rear")}>Battery location <ArrowUpRight size={14} /></DocumentLink>
+            <DocumentLink href={href(base + "/locations?point=tires")}>Cold tire pressure placard <ArrowUpRight size={14} /></DocumentLink>
+            <DocumentLink href={href('/electrical')}>Wiring diagrams <ArrowUpRight size={14} /></DocumentLink>
           </div>
         </div>
       </div>}
-      {section !== "model" && <p className="qr-scope"><strong>Manual coverage</strong> {series === "e30" ? "U.S. 325i / 325is handbook and 1989 wiring manual. The component map shows the late 325i coupe." : referenceScope + ". Check the installed equipment and labels, particularly on imports, engine swaps and cars with modified wiring."}</p>}
-      {section === "fluids" && (series === "e30" ? <E30Fluids /> : <FluidReference initialModel={query.model} />)}
-      {section === "fuses" && <FuseReference initialPanel={query.panel} initialFuse={query.fuse} initialQuery={query.q} />}
-      {section === "locations" && <LocationReference initialPoint={query.point} />}
+      {section !== "model" && <p className="qr-scope"><strong>Manual coverage</strong> {series === "e30" ? "U.S. 325i / 325is handbook and 1989 wiring manual. The component map shows the late 325i coupe." : series === 'e36' ? compact?'1995 318ti Compact · M42 service information and factory circuit diagrams. Check the production date and fitted equipment.':'1995 325i coupe / US 325is · M50TU service information and 1995 wiring manual. Check the installed engine, production date and equipment.' : referenceScope + ". Check the installed equipment and labels, particularly on imports, engine swaps and cars with modified wiring."}</p>}
+      {series==='e36'&&<E36QuickReference section={section} query={query}/>}
+      {section === "fluids" && series!=='e36' && (series === "e30" ? <E30Fluids /> : <FluidReference initialModel={query.model} />)}
+      {section === "fuses" && series!=='e36' && <FuseReference initialPanel={query.panel} initialFuse={query.fuse} initialQuery={query.q} />}
+      {section === "locations" && <LocationReference key={series+':'+(query.point??'')} initialPoint={query.point} reference={query.reference} />}
       {section === "model" && <ModelReference initialReference={query.reference} initialFocus={query.focus} />}
     </div>
   );
@@ -236,16 +247,18 @@ function FluidCard({ id, title, badge, point, chapter, source, children }: {
   );
 }
 
-function LocationReference({ initialPoint }: { initialPoint?: string }) {
-  const { series } = useApp();
-  const locations = series === "e30" ? e30Locations : serviceLocations;
+function LocationReference({ initialPoint,reference }: { initialPoint?: string;reference?:string }) {
+  const { series,vehicle } = useApp();
+  const selection=useReferenceSelection(reference);
+  const locations = series === "e30" ? e30Locations : series === 'e36' ? compactSelection(vehicle.model,selection.selected?.id??reference)?compactServiceLocations:e36ServiceLocations : serviceLocations;
   const initial = locations.find((point) => point.id === initialPoint) ?? locations[0];
-  const [selected, setSelected] = useState(initial);
+  const [selectedId, setSelected] = useState(initial.id);
+  const selected=locations.find(point=>point.id===selectedId)??locations[0];
   const points = locations.filter((point) => point.group === selected.group);
   const choose = (id: string) => {
     const point = locations.find((point) => point.id === id);
     if (!point) return;
-    setSelected(point);
+    setSelected(point.id);
     updateQuery({ point: id });
   };
   return <>

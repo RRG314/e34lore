@@ -59,7 +59,7 @@ export function serviceGuide(slug:string,revision?:string){
  return {guide,revision:current.revision,tools:toolList(guide),operations:slug===repairPlan.guide?repairPlan.operations:[]};
 }
 export function serviceApplicability(guide:ManualGuide,vehicle:Vehicle):{status:'conditional'|'incompatible'|'unknown';message:string}{
- if(vehicle.engine&&!guide.engines.includes(vehicle.engine))return{status:'incompatible',message:'This procedure does not cover the selected engine.'};
+ if(vehicle.engine&&guide.engines.length&&!guide.engines.includes(vehicle.engine))return{status:'incompatible',message:'This procedure does not cover the selected engine.'};
  if(vehicle.market&&vehicle.market!=='USA')return{status:'unknown',message:'Confirm that this reference covers the selected market.'};
  if(!vehicle.engine||!vehicle.year||!vehicle.model)return{status:'unknown',message:'Select the engine, model and year, then confirm the installed hardware against the procedure.'};
  if(guide.slug===repairPlan.guide&&(vehicle.model!=='525i'||!/^199[1-5]$/.test(vehicle.year)))return{status:'incompatible',message:'This pump sequence covers the U.S. 1991–95 525i M50/M50TU installation.'};

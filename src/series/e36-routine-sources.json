@@ -1,0 +1,226 @@
+{
+  "tis-spark": {
+    "href": "https://workshop-manuals.com/bmw/3_series_e36/325i_m50_coupe/2_repair_instructions/12__engine_electrical_system_(m50)/12__ignition_wires_spark_plugs/1_ra__replacing_spark_plugs_(m50)/",
+    "sha256": "5d0cc730c29dc5d33e59058bf56b3cd44425d19e367864290d410f941e7e8f56"
+  },
+  "tis-spark-2": {
+    "href": "https://workshop-manuals.com/bmw/3_series_e36/325i_m50_coupe/2_repair_instructions/12__engine_electrical_system_(m50)/12__ignition_wires_spark_plugs/1_ra__replacing_spark_plugs_(m50)/page_577/",
+    "sha256": "b437b408fb8944edc02fba617dc8a3c8fdf781deab3c0ee747d118650357dffe"
+  },
+  "tis-spark-torque": {
+    "href": "https://workshop-manuals.com/bmw/3_series_e36/325i_m50_coupe/4_tightening_torques/12__engine_electrical_system_(m50)/12__ignition_wires_spark_plugs/1_azd__spark_plugs/",
+    "sha256": "6af9063b30f14f7a38812f9a832b04baa5cb4af7cf0e28919ea19ddd51c66719"
+  },
+  "spark-torque": {
+    "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Maintenance/Tune-up%20and%20Engine%20Performance%20Checks/Spark%20Plug/Specifications/Torque%20Specifications/",
+    "sha256": "ac51a23906d376e5a35be3ebe3433cb6290fa1618cb5f4ee294a697e3a1cd123"
+  },
+  "brake-standard": {
+    "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Maintenance/Brake%20Bleeding/Service%20and%20Repair/Standard%20Bleeding%20Procedures/",
+    "sha256": "0cb7020d9380251b47c2ba7a088aeca4719d9212cc0f62f53cf65e098d76e8a5"
+  },
+  "bleed-abs": {
+    "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Maintenance/Brake%20Bleeding/Service%20and%20Repair/Models%20With%20ABS/",
+    "sha256": "1303ad723c269bc3166802708cca8d4703410973aba7ca57e0cfb1d4a4ed4ba8"
+  },
+  "bleed-asc": {
+    "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Maintenance/Brake%20Bleeding/Service%20and%20Repair/Models%20With%20ABS%2FASC%20%2B%20T/",
+    "sha256": "ac5d854c6f3248541fb7b03d5e937f1a4c8e1a103e19202f542f21240ee01548"
+  },
+  "brake-bleeder-torque": {
+    "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Brakes%20and%20Traction%20Control/Specifications/Tightening/Brake%20Bleeding%2C%20Fitting%20Torque/",
+    "sha256": "ede40fb02d390650823ef00dadb1428652e1ec90e0c4db4a57b310fdd206dcea"
+  },
+  "tis-clutch-bleed": {
+    "href": "https://workshop-manuals.com/bmw/3_series_e36/325i_m50_coupe/2_repair_instructions/21__clutch/0__maintenance_and_inspections/3_ra__bleeding_clutch_hydraulic_system/",
+    "sha256": "237dbc11c264c735b4e3d166d355f09ff640af305c1b795a21e25e1c2401d6ff"
+  },
+  "tis-clutch-bleed-2": {
+    "href": "https://workshop-manuals.com/bmw/3_series_e36/325i_m50_coupe/2_repair_instructions/21__clutch/0__maintenance_and_inspections/3_ra__bleeding_clutch_hydraulic_system/page_843/",
+    "sha256": "cfb7af1e4da890e640881d10aa9072168d28415713bfdd1fc282d33ef2b35467"
+  },
+  "tis-clutch-bleed-3": {
+    "href": "https://workshop-manuals.com/bmw/3_series_e36/325i_m50_coupe/2_repair_instructions/21__clutch/0__maintenance_and_inspections/3_ra__bleeding_clutch_hydraulic_system/page_844/",
+    "sha256": "723323f281774684ba4d8ab9cf95bf8f1c095f453763351906148238a8fe0cbd"
+  },
+  "tis-clutch-torque-2": {
+    "href": "https://workshop-manuals.com/bmw/3_series_e36/325i_m50_coupe/4_tightening_torques/21__clutch/52__clutch_operation_(hydraulic)/1_azd__clutch_operation_(hydraulic)/page_3647/",
+    "sha256": "be61b49bb8f48d95382e1a6c08d161253ea5ce71ed4e0da4eb3dfe656c1d231f"
+  },
+  "wiper-replace": {
+    "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Wiper%20and%20Washer%20Systems/Wiper%20Blade/Service%20and%20Repair/",
+    "sha256": "c56fa061341ff827511b258e6ffb8a09378522e26fd2d9042a8d2de00a646fcb"
+  },
+  "tis-belt-inspect": {
+    "href": "https://workshop-manuals.com/bmw/3_series_e36/325i_m50_coupe/2_repair_instructions/0__maintenance_and_general_data/25_ra__checking_condition_(visual_inspection)_of_all_v-belts_replacing_if_necessary/",
+    "sha256": "a6bf572ede5fc899abb5dfef054b746cecff8b47f5f4a271db4890ced687efcf"
+  },
+  "tis-steering-bleed": {
+    "href": "https://workshop-manuals.com/bmw/3_series_e36/325i_m50_coupe/2_repair_instructions/32__steering_and_wheel_alignment/41__pump_and_oil_supply/1_ra__bleeding_power_steering_unit/",
+    "sha256": "224b58605e172f70339b3f69b58632c2c399274f05aba1b3dbb3e9a59d3aec48"
+  },
+  "tis-steering-bleed-2": {
+    "href": "https://workshop-manuals.com/bmw/3_series_e36/325i_m50_coupe/2_repair_instructions/32__steering_and_wheel_alignment/41__pump_and_oil_supply/1_ra__bleeding_power_steering_unit/page_1505/",
+    "sha256": "cd32e5fb1cdf27e75cee40dfe0df90d8f60503a55ae284f27d77c01cb0a3e4d2"
+  },
+  "taillamp-replace": {
+    "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Lighting%20and%20Horns/Tail%20Lamp/Service%20and%20Repair/",
+    "sha256": "062ceff371d77ca8589885b16a89626718be53a80ae890624be35dfd7a526377"
+  },
+  "headlamp-bulb": {
+    "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Lighting%20and%20Horns/Headlamp/Headlamp%20Bulb/Service%20and%20Repair/",
+    "sha256": "a18066c592ab70f431775c9a90ddeca740c79e4e8ae44a0fba535fb03c249691"
+  },
+  "fog-bulb": {
+    "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Lighting%20and%20Horns/Fog%2FDriving%20Lamp/Service%20and%20Repair/Halogen%20Bulb%20Replacement/",
+    "sha256": "a36fc917675ed5726bcd8c7e8a99d92292b09842b667fc6d5e141fe9ddfd9f5d"
+  },
+  "tis-wheel-bolts": {
+    "href": "https://workshop-manuals.com/bmw/3_series_e36/325i_m50_coupe/4_tightening_torques/36__wheels_with_tyres/10__wheels/1_azd__wheels/",
+    "sha256": "f772279d58519a4ff5bfb1f67f9ea5e4f942f6c86cad71a6c1bbb45eaac6291e"
+  },
+  "tis-microfilter": {
+    "href": "https://workshop-manuals.com/bmw/3_series_e36/325i_m50_coupe/2_repair_instructions/64__heating_and_air_conditioning/31__microfilter/2_ra__replacing_microfilter_for_air-conditioning_system/",
+    "sha256": "060f41d2dad7f5838a6ee020a34d43ef84e1a96a8bf5e5594199fd2e747e590b"
+  },
+  "tis-microfilter-2": {
+    "href": "https://workshop-manuals.com/bmw/3_series_e36/325i_m50_coupe/2_repair_instructions/64__heating_and_air_conditioning/31__microfilter/2_ra__replacing_microfilter_for_air-conditioning_system/page_2790/",
+    "sha256": "89ae4773f79579992ffab86fe736d1c4b2d28f1c15bd65d0c3a5dc53227e0e8d"
+  },
+  "tis-glovebox": {
+    "href": "https://workshop-manuals.com/bmw/3_series_e36/325i_m50_coupe/2_repair_instructions/51__body_equipment_(coupe)/16__mirrors-covers-ashtrays-shelves-trays/9_ra__removing_and_installing_right_glove_box/",
+    "sha256": "bea89a1cfbc6bdf1cbe57cda33622c2b7cf39e35aaa6bd0944eca528150ebc81"
+  },
+  "tis-glovebox-2": {
+    "href": "https://workshop-manuals.com/bmw/3_series_e36/325i_m50_coupe/2_repair_instructions/51__body_equipment_(coupe)/16__mirrors-covers-ashtrays-shelves-trays/9_ra__removing_and_installing_right_glove_box/page_2188/",
+    "sha256": "c87a1fa0d740078eca77728b0d9f9dfab6f2d301428bbcd83393845693ba538b"
+  },
+  "blower-resistor": {
+    "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Heating%20and%20Air%20Conditioning/Blower%20Motor%20Resistor/Service%20and%20Repair/",
+    "sha256": "4adc0f8f6bae7af7f086ea3d6e076774048f7a9f3c7d848508c49a4bb992b1e3"
+  },
+  "tis-front-bar-torque": {
+    "href": "https://workshop-manuals.com/bmw/3_series_e36/325i_m50_coupe/4_tightening_torques/31__front_axle/35__stabiliser_bar/1_azd__stabilizer_bar/",
+    "sha256": "74dba7bc25407f5ce1ebf6d4ff05791e3e5d989ba92396e62e7fc40995f66a64"
+  },
+  "tis-front-bar-torque-2": {
+    "href": "https://workshop-manuals.com/bmw/3_series_e36/325i_m50_coupe/4_tightening_torques/31__front_axle/35__stabiliser_bar/1_azd__stabilizer_bar/page_3747/",
+    "sha256": "468820175335fe5645e27198508900e6831fe3a4d4a6bb3b083c38dee51a675d"
+  },
+  "tis-stabilizer": {
+    "href": "https://workshop-manuals.com/bmw/3_series_e36/325i_m50_coupe/2_repair_instructions/31__front_axle/35__stabiliser_bar/1_ra__removing_and_installing_or_replacing_front_stabilizer/",
+    "sha256": "c9d8c7e297d10425ade18818355984d9559e3ac942573f0b12fd4b8af4bae0e7"
+  },
+  "tis-camcover": {
+    "href": "https://workshop-manuals.com/bmw/3_series_e36/325i_m50_coupe/2_repair_instructions/11__engine_(m50)/0__engine_general/29_ra__removing_cylinder_head_cover_(m50_vanos)/",
+    "sha256": "e85c44ba9f11b93f0ed1862554176926cb91c47baaec605097696d77d94d9e51"
+  },
+  "tis-camcover-2": {
+    "href": "https://workshop-manuals.com/bmw/3_series_e36/325i_m50_coupe/2_repair_instructions/11__engine_(m50)/0__engine_general/29_ra__removing_cylinder_head_cover_(m50_vanos)/page_418/",
+    "sha256": "4cef9feae4123ed264c9ce5b901b67df63d16d7ddfcc218e36a7ead9c18c5612"
+  },
+  "tis-camcover-torque": {
+    "href": "https://workshop-manuals.com/bmw/3_series_e36/325i_m50_coupe/4_tightening_torques/11__engine_(m50)/12__cylinder_head_with_cover/2_azd__cylinder_head_with_cover/",
+    "sha256": "9edd9dbb7901e505d7480f38841d499dde6f24a6c14b3cb03b8da94f96b81a25"
+  },
+  "tis-tires": {
+    "href": "https://workshop-manuals.com/bmw/3_series_e36/325i_m50_coupe/2_repair_instructions/0__maintenance_and_general_data/58_ra__tyres__checking_inflation_pressure_correcting_if_necessary_(incl/",
+    "sha256": "09cdb60056259b49e5782101b927a6efe69ebf37c44ed0ca492ead41471eacda"
+  },
+  "blower-ac": {
+    "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Heating%20and%20Air%20Conditioning/Blower%20Motor/Service%20and%20Repair/With%20Air%20Conditioning/",
+    "sha256": "322cc7b45056239cdff00acbec4757f8b8d43334c616fe539a4489a83df66fbc"
+  },
+  "battery-safety": {
+    "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Starting%20and%20Charging/Battery/Service%20Precautions/Vehicle%20Damage%20Warnings/Disconnecting%20Battery/",
+    "sha256": "f8654bab15fde69e685b1e0e24a65045b8f72e5dc69b31357bec44277cd03afa"
+  },
+  "tis-wiper-console": {
+    "href": "https://workshop-manuals.com/bmw/3_series_e36/325i_m50_coupe/2_repair_instructions/61__general_electrical_system/61__windscreen_wipers/7_ra__removing_and_installing_complete_mounting_bracket_for_windshield_wiper_system_wi/",
+    "sha256": "2fcb76b3d1155d4a90b36871e7374ef002d8fa384046487a189b11615e0bdb7b"
+  },
+  "tis-wiper-console-2652": {
+    "href": "https://workshop-manuals.com/bmw/3_series_e36/325i_m50_coupe/2_repair_instructions/61__general_electrical_system/61__windscreen_wipers/7_ra__removing_and_installing_complete_mounting_bracket_for_windshield_wiper_system_wi/page_2652/",
+    "sha256": "c6ff6a84488729d299682b704a4afdd8d804308a1d782546022cbff9b1910b99"
+  },
+  "tis-wiper-console-2653": {
+    "href": "https://workshop-manuals.com/bmw/3_series_e36/325i_m50_coupe/2_repair_instructions/61__general_electrical_system/61__windscreen_wipers/7_ra__removing_and_installing_complete_mounting_bracket_for_windshield_wiper_system_wi/page_2653/",
+    "sha256": "f598a50a3fbe677bf29547289892f7196d59cbb0dc0726bcf4f6ba1fcd8ce00f"
+  },
+  "tis-wiper-console-2654": {
+    "href": "https://workshop-manuals.com/bmw/3_series_e36/325i_m50_coupe/2_repair_instructions/61__general_electrical_system/61__windscreen_wipers/7_ra__removing_and_installing_complete_mounting_bracket_for_windshield_wiper_system_wi/page_2654/",
+    "sha256": "bfb9f2bef849ded6236f4aa3bd5f018b23244b0f8d5cbc5c8f877a6326f0fdb4"
+  },
+  "tis-wiper-console-2655": {
+    "href": "https://workshop-manuals.com/bmw/3_series_e36/325i_m50_coupe/2_repair_instructions/61__general_electrical_system/61__windscreen_wipers/7_ra__removing_and_installing_complete_mounting_bracket_for_windshield_wiper_system_wi/page_2655/",
+    "sha256": "b28fc07cad36b876cd1043db07e20491145adf18a6ea18dd6173d8504a550273"
+  },
+  "tis-wiper-console-2656": {
+    "href": "https://workshop-manuals.com/bmw/3_series_e36/325i_m50_coupe/2_repair_instructions/61__general_electrical_system/61__windscreen_wipers/7_ra__removing_and_installing_complete_mounting_bracket_for_windshield_wiper_system_wi/page_2656/",
+    "sha256": "998256c53fb69c1c226efd1aedb47c097d6671665bec6f236273588d7f5e1b1c"
+  },
+  "tis-wiper-torque": {
+    "href": "https://workshop-manuals.com/bmw/3_series_e36/325i_m50_coupe/4_tightening_torques/61__general_electrical_system/61__windscreen_wipers/1_azd__windshield_wipers/",
+    "sha256": "7d79776f921ec926511af8fb7109d0b08927d3804ce539467a69e0eced296ddd"
+  },
+  "tis-wiper-arms": {
+    "href": "https://workshop-manuals.com/bmw/3_series_e36/325i_m50_coupe/2_repair_instructions/61__general_electrical_system/61__windscreen_wipers/5_ra__removing_and_installing_replacing_both_windshield_wiper_arms/",
+    "sha256": "50486c3dd867d98d3c1c71aa6f5add2e3eab5300754b20524df7618ef8e862e5"
+  },
+  "tis-wiper-arms-2": {
+    "href": "https://workshop-manuals.com/bmw/3_series_e36/325i_m50_coupe/2_repair_instructions/61__general_electrical_system/61__windscreen_wipers/5_ra__removing_and_installing_replacing_both_windshield_wiper_arms/page_2648/",
+    "sha256": "7425cdb4bb26adc5dc9809a3f1ba772d96f0ad1d5e0be7a5685a550e2a506327"
+  },
+  "tis-wiper-torque-2": {
+    "href": "https://workshop-manuals.com/bmw/3_series_e36/325i_m50_coupe/4_tightening_torques/61__general_electrical_system/61__windscreen_wipers/1_azd__windshield_wipers/page_3908/",
+    "sha256": "b74a6175b18414ccf3a8007717df603d8f33053dda5de45cee1d0935b5e8d5f9"
+  },
+  "heater-core-ac": {
+    "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Heating%20and%20Air%20Conditioning/Heater%20Core/Service%20and%20Repair/With%20Air%20Conditioning/",
+    "sha256": "6cfcefee079cbc516dbd5d409ae8ecdf74175f32c387ee25c320a303d62352e2"
+  },
+  "heater-case-ac": {
+    "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Heating%20and%20Air%20Conditioning/Heater%20Core%20Case/Service%20and%20Repair/With%20Integrated%20Air%20Conditioning/",
+    "sha256": "4677bc5e52dbfae2d6a8a9a69509e62f9d9f156573a14d226b9d7fc5be6f5f1e"
+  },
+  "roof-lid": {
+    "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Body%20and%20Frame/Roof%20and%20Associated%20Components/Sunroof%20%2F%20Moonroof/Service%20and%20Repair/Removing%20and%20Installing%20Sun%20Roof%20Lid/",
+    "sha256": "8269be4667a649ebb58ca9e68084c4f2da347aec5e4e0c471f78b2d7a108081e"
+  },
+  "roof-adjust": {
+    "href": "https://workshop-manuals.com/bmw/3_series_e36/325is_m50_coupe/2_repair_instructions/54__slide-tilt_sunroof_and_convertible_top_%28coupe%29/12__mechanical_sun_roof_components/2_ra__adjusting_sun_roof/",
+    "sha256": "196bc04939715ae71b56dd81ab17267eaf2d52482fcd0c2690cc75d57518c676"
+  },
+  "roof-adjust-2": {
+    "href": "https://workshop-manuals.com/bmw/3_series_e36/325is_m50_coupe/2_repair_instructions/54__slide-tilt_sunroof_and_convertible_top_%28coupe%29/12__mechanical_sun_roof_components/2_ra__adjusting_sun_roof/page_2424/",
+    "sha256": "d27a1274d64b8a0d47249ed07818282a0175f6e5ffebe9d34835cdf530bfec28"
+  },
+  "roof-adjust-3": {
+    "href": "https://workshop-manuals.com/bmw/3_series_e36/325is_m50_coupe/2_repair_instructions/54__slide-tilt_sunroof_and_convertible_top_%28coupe%29/12__mechanical_sun_roof_components/2_ra__adjusting_sun_roof/page_2425/",
+    "sha256": "419e0f068c35024bc9743f3abe8e057f4ea3cbf35be375ec45e866ba7b7d5b6b"
+  },
+  "roof-adjust-4": {
+    "href": "https://workshop-manuals.com/bmw/3_series_e36/325is_m50_coupe/2_repair_instructions/54__slide-tilt_sunroof_and_convertible_top_%28coupe%29/12__mechanical_sun_roof_components/2_ra__adjusting_sun_roof/page_2426/",
+    "sha256": "2e0b915bddd0fda9400a87718556278bbd874fe024077cff5c37a00ec3ffe444"
+  },
+  "roof-lid-torque": {
+    "href": "https://workshop-manuals.com/bmw/3_series_e36/325i_m50_coupe/4_tightening_torques/54__slide-tilt_sunroof_and_convertible_top_(coupe)/12__mechanical_sun_roof_components/2_azd__mechanical_sun_roof_components/",
+    "sha256": "57becb599463861a47bee6490245255141abbcf3837f650a0ea1aa15716c402c"
+  },
+  "roof-motor-torque": {
+    "href": "https://workshop-manuals.com/bmw/3_series_e36/325i_m50_coupe/4_tightening_torques/54__slide-tilt_sunroof_and_convertible_top_(coupe)/13__electrical_sun_roof_components/1_azd__electric_sun_roof_components/",
+    "sha256": "4411831f6c2fd2445fd434ae43f072bc7b72b28887ba096f71da7ed0073b6bab"
+  },
+  "console-service": {
+    "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Body%20and%20Frame/Interior%20Moulding%20%2F%20Trim/Console/Service%20and%20Repair/Center%20Console/",
+    "sha256": "0daf4cc657b980e0092fa375cabd61c658531949754b91ab5b9a8a9a7214c73d"
+  },
+  "heater-controls": {
+    "href": "https://workshop-manuals.com/bmw/3_series_e36/325i_m50_coupe/2_repair_instructions/64__heating_and_air_conditioning/11__heater_with_operation/15_ra__removing_and_installing_heater_controls_(heating_or_a_c_control)/",
+    "sha256": "4044be7fc0c20f936bc53036444a51adb512b33b07e06c46e11fa2fe9647f5c7"
+  },
+  "dashboard-service": {
+    "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Body%20and%20Frame/Interior%20Moulding%20%2F%20Trim/Dashboard%20%2F%20Instrument%20Panel/Service%20and%20Repair/Replacing%20Instrument%20Panel%20Trim%2C%20Dash%20Board/",
+    "sha256": "926c4f7647453073a94375cf2f9fd8ab9c9609d7b23733ea7ce1316b4804c6ab"
+  }
+}

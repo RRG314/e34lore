@@ -25,6 +25,8 @@ import {
   businessMetrics,
   activityBreakdown,
   type Report,
+  siteActivitySchema,
+  type SiteActivity,
 } from "./report";
 import "./analytics.css";
 type Row = Record<string, string | number | null>;
@@ -120,6 +122,7 @@ function Table({
 }
 const tabs = [
   "Overview",
+  "Pages & accounts",
   "Activity",
   "Opt-in visits",
   "Search",
@@ -132,6 +135,40 @@ const tabs = [
   "Opportunities",
   "Collection & privacy",
 ];
+function PageActivity({traffic}: {traffic:SiteActivity}) {
+  const pages = new Map<string,{title:string;resource:string;views:number;engaged:number;actions:number}>();
+  for (const row of traffic.rows) {
+    const key=row.resource, page=pages.get(key)||{title:row.title,resource:key,views:0,engaged:0,actions:0};
+    if(row.action==='page_view')page.views+=row.events;
+    else if(row.action==='engagement')page.engaged+=row.events;
+    else page.actions+=row.events;
+    pages.set(key,page);
+  }
+  const total=traffic.daily.reduce((sum,row)=>sum+row.views,0);
+  return <section>
+    <h2>Pages & accounts</h2>
+    <p>Automatic page counts since {new Date(traffic.started_at).toLocaleDateString()}. Returning to a page counts again, including navigation with the car. No account or browser identifiers are collected with these counts.</p>
+    {traffic.limited>0&&<Notice>{traffic.limited} observations were excluded by collection limits. This period is incomplete.</Notice>}
+    <p>{total.toLocaleString()} page views · {comparison(total,traffic.previous_views,traffic.previous_complete&&!traffic.limited)}</p>
+    <Table rows={[...pages.values()].sort((a,b)=>b.views-a.views)} columns={[["title","Page"],["resource","Section address"],["views","Views"],["engaged","15-second visits"],["actions","Feature actions"]]}/>
+    <h3>Devices, installed app and repair use</h3>
+    <Table rows={traffic.rows.filter(row=>row.action==='page_view')} columns={[["title","Page"],["chassis","Chassis"],["view_mode","Mode"],["device","Device"],["app","Browser or app"],["events","Views"]]}/>
+    <h3>Feature use and failures</h3>
+    <Table rows={traffic.rows.filter(row=>!['page_view','engagement'].includes(row.action)).map(row=>({...row,action:row.action.replaceAll('_',' ')}))} columns={[["title","Page"],["chassis","Chassis"],["action","Action"],["device","Device"],["events","Count"]]}/>
+    <h3>Accounts now</h3>
+    <dl className="analytics-sources">
+      <div><dt>Confirmed members</dt><dd>{traffic.accounts.confirmed} · the same rule used by the public member count.</dd></div>
+      <div><dt>Awaiting confirmation</dt><dd>{traffic.accounts.unconfirmed}</dd></div>
+      <div><dt>Legacy guest accounts</dt><dd>{traffic.accounts.legacy_guests} · excluded from the public member count. New anonymous sign-ins are disabled.</dd></div>
+      <div><dt>Test accounts</dt><dd>{traffic.accounts.test_accounts} registered accounts are test records, included in the account totals above.</dd></div>
+      <div><dt>Signed in during the last 30 days</dt><dd>{traffic.accounts.active_30d} registered accounts. This is a current snapshot, independent of the report dates.</dd></div>
+    </dl>
+    <h3>Signup cohorts</h3>
+    <p>Retained accounts grouped by signup date. Confirmed means they have confirmed by the report date; it does not mean they confirmed on the signup day.</p>
+    <Table rows={traffic.signup_daily} columns={[["day","Signup day (UTC)"],["registrations","Registrations"],["confirmed","Now confirmed"]]}/>
+    <p className="analytics-caption">Counts are retained for 90 days. Collection uses {(traffic.storage_bytes/1048576).toFixed(2)} MiB, capped at 16 MiB. Browser blocking, offline use and automated requests can affect totals. Counts do not identify unique visitors or prove a person completed a repair. Private pages are grouped as Account, My Garage, Maintenance or Management; record addresses, photos and text are excluded.</p>
+  </section>;
+}
 function PrintableReport({report}: {report: Report}) {
   return <section className="analytics-print-report" aria-label="Printable website report">
     <h1>E34 Lore · Website performance</h1>
@@ -150,11 +187,12 @@ function PrintableReport({report}: {report: Report}) {
         <td>{row.label}</td><td>{row.e30}</td><td>{row.e34}</td><td>{row.e36}</td>
       </tr>)}</tbody>
     </table>
+    {report.traffic && <PageActivity traffic={report.traffic}/>}
     <h2>Report notes</h2>
     <p>Visitors, traffic sources and countries are reported separately in Cloudflare Web Analytics.
       Supabase API requests are not visitors. Basic activity counts are automatic; detailed session observations are an opt-in sample.
       No historical traffic is reconstructed.</p>
-    <p>Actions count once per page load. Page-open and E36 action counters begin with this update.
+    <p>Historical section counters are separate from the newer page-level report.
       Operational totals describe retained records created within the selected period; deleted records are excluded.</p>
     {report.current.available && <>
       <h2>Optional browser sample</h2>
@@ -195,22 +233,24 @@ export function AnalyticsDashboard() {
     let live = true;
     const abort = new AbortController(),
       timer = setTimeout(() => abort.abort(), 15000);
-    Promise.resolve(
-      db
+    Promise.all([
+      Promise.resolve(db
         .rpc("analytics_report", {
           first_day: range.first,
           last_day: range.last,
           resource_kind: kind || null,
         })
-        .abortSignal(abort.signal),
-    )
-      .then(({ data, error }) => {
+        .abortSignal(abort.signal)),
+      Promise.resolve(db.rpc('site_activity_report',{first_day:range.first,last_day:range.last}).abortSignal(abort.signal)),
+    ])
+      .then(([{ data, error }, activity]) => {
         if (!live) return;
         if (error) {
           setError(error.message);
           return;
         }
-        const parsed = reportSchema.safeParse(data);
+        const traffic = !activity.error ? siteActivitySchema.safeParse(activity.data) : null;
+        const parsed = reportSchema.safeParse({...data,traffic:traffic?.success?traffic.data:null});
         if (!parsed.success) {
           setError("The analytics report was incomplete. Please refresh.");
           return;
@@ -425,7 +465,7 @@ export function AnalyticsDashboard() {
               Backend health in Supabase
             </a>
           </div>
-          {!["Overview", "Activity"].includes(tab) && <div
+          {!["Overview", "Activity", "Pages & accounts"].includes(tab) && <div
             className={"analytics-status " + (report.enabled ? "active" : "")}
           >
             <Shield size={17} />
@@ -461,10 +501,12 @@ export function AnalyticsDashboard() {
             <h2>Website performance</h2>
             <p>Application activity and retained account, Garage and community records for the selected period.</p>
             <div className="analytics-business-cards">{businessMetrics(report).map(metric=><article key={metric.label}><span>{metric.label}</span><strong>{metric.value === null ? 'Not recorded' : metric.value.toLocaleString()}</strong><small>{metric.source}</small></article>)}</div>
+            {report.traffic ? <button className="button outline" onClick={()=>setTab('Pages & accounts')}>View pages, feature use and account health</button> : <Notice>Page-level collection is unavailable. Historical counters below remain available; refresh after the reporting update is installed.</Notice>}
             <div className="analytics-sources"><h3>Where to find each report</h3><dl><div><dt>Visitors, page views, countries and traffic sources</dt><dd>Cloudflare Web Analytics. Its cookie-free traffic report runs automatically on eligible public pages. Longer date ranges can use sampling; visits are not unique people.</dd></div><div><dt>Feature use, registrations and community activity</dt><dd>This dashboard. Basic action counts are automatic across E30, E34 and E36; account and community figures come from retained records.</dd></div><div><dt>Database, authentication, storage and API requests</dt><dd>Supabase. These describe backend usage and health; they do not count website visitors.</dd></div><div><dt>Detailed journeys and performance samples</dt><dd>The optional browser sample in the other tabs. Its figures do not represent every visitor.</dd></div></dl></div>
-            <p className="analytics-caption">Page-open and E36 action counters begin with this update; earlier traffic is unavailable. Actions count once per page load, not once per person. Private content and identities are excluded.</p>
+            <p className="analytics-caption">Page-level counts and historical section counts have different start dates and are reported separately. Private content and identities are excluded.</p>
             <DocumentLink className="text-link" href="/manage/partners">Advertising and affiliate status</DocumentLink>
           </section>}
+          {tab === 'Pages & accounts' && (report.traffic ? <PageActivity traffic={report.traffic}/> : <Notice>The page-level report could not load. Refresh or check the reporting service.</Notice>)}
           {tab === "Activity" && (
             <>
               <h2>Public activity</h2>

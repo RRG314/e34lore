@@ -243,4 +243,8 @@
   .analytics-print-report table { border-collapse:collapse; width:100%; font-size:9pt; }
   .analytics-print-report th, .analytics-print-report td { text-align:left; border-bottom:1px solid #bbb; padding:7pt 5pt; }
   .analytics-print-report tr { break-inside:avoid; }
+  .analytics-print-report .analytics-table-filter { display:none; }
+  .analytics-print-report .analytics-table-scroll { overflow:visible; }
+  .analytics-print-report th button { border:0; background:none; padding:0; color:black; font:inherit; text-align:left; }
+  .analytics-print-report thead { display:table-header-group; }
 }

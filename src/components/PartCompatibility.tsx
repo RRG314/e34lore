@@ -49,9 +49,11 @@ const fitmentLabels = {
 export function PartCompatibility({
   partId,
   vehicleOverride,
+  catalogSource,
 }: {
   partId: string;
   vehicleOverride?: import("../data/catalog").Vehicle;
+  catalogSource?: {title:string;url:string;configuration:string;restrictions:string};
 }) {
   const { vehicle: globalVehicle, series } = useApp();
   const vehicle = vehicleOverride || globalVehicle;
@@ -156,7 +158,14 @@ export function PartCompatibility({
               <dt>Still to check</dt><dd>{!source && "Find the original supporting source. "}{questions.join(" ")} Check gearbox, factory options and changes to the car against its installed parts.</dd>
             </dl>
           </article>;
-        }) : <p>No application source is linked to this number. A photograph or catalog listing alone does not establish fitment.</p>}
+        }) : catalogSource ? <article>
+          <dl>
+            <dt>Catalog source</dt><dd><DocumentLink href={catalogSource.url} target="_blank" rel="noopener noreferrer">{catalogSource.title} ↗</DocumentLink></dd>
+            <dt>Source configuration</dt><dd>{catalogSource.configuration}</dd>
+            <dt>Restrictions</dt><dd>{catalogSource.restrictions}</dd>
+            <dt>Still to check</dt><dd>No separately reviewed fitment record is linked. Confirm the build date, gearbox, equipment and installed hardware against this source before ordering.</dd>
+          </dl>
+        </article> : <p>No application source is linked to this number. A photograph or catalog listing alone does not establish fitment.</p>}
         {summary.rows.length > 0 && summary.rows.every(row => row.scope === "outside") && <p>None of the recorded applications matches your selected configuration. Open the source records below to compare the differences.</p>}
       </div>
       {summary.rows.length > 0 && (

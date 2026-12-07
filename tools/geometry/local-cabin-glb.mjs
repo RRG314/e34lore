@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict';
-import { Mesh } from 'three';
+import { Mesh,Box3,Matrix4,Vector3,BufferAttribute } from 'three';
+import {MeshoptEncoder} from 'meshoptimizer/encoder';
 import { mergeGeometries, mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 import { sha } from './local-reference-review.mjs';
+await MeshoptEncoder.ready;
 
 export function compactPart(group) {
   group.updateMatrixWorld(true);
@@ -17,6 +19,40 @@ export function compactPart(group) {
   });
   group.clear();
   for (const [material,list] of byMaterial) group.add(new Mesh(mergeVertices(mergeGeometries(list)),material));
+}
+
+export function compactPositionedPart(group,cache){
+ let frame=new Matrix4();
+ if(group.children.length===1&&group.children[0].isGroup){
+  const child=group.children[0];child.updateMatrix();frame=child.matrix.clone();
+  const children=[...child.children];group.clear();for(const object of children)group.add(object);
+ }
+ compactPart(group);
+ return frame.multiply(new Matrix4().fromArray(centerPart(group,cache))).toArray();
+}
+
+/** Local coordinates let repeated hardware share glTF accessors instead of copying world-space vertices. */
+export function centerPart(group,cache){
+ const center=new Box3().setFromObject(group,true).getCenter(new Vector3());
+ group.traverse(object=>{
+  if(!object.isMesh)return;
+  const geometry=object.geometry;geometry.translate(-center.x,-center.y,-center.z);
+  for(const name of ['position','normal']){
+   const attribute=geometry.getAttribute(name),precision=name==='position'?1e6:1e5;
+   for(let i=0;i<attribute.array.length;i++)attribute.array[i]=Math.round(attribute.array[i]*precision)/precision;
+  }
+  const indices=new Uint32Array(geometry.index.array),[remap,count]=MeshoptEncoder.reorderMesh(indices,true,true);
+  for(const [name,attribute]of Object.entries(geometry.attributes)){
+   const packed=new attribute.array.constructor(count*attribute.itemSize);
+   for(let i=0;i<remap.length;i++)if(remap[i]!==0xffffffff)for(let j=0;j<attribute.itemSize;j++)packed[remap[i]*attribute.itemSize+j]=attribute.array[i*attribute.itemSize+j];
+   geometry.setAttribute(name,new BufferAttribute(packed,attribute.itemSize,attribute.normalized));
+  }
+  geometry.setIndex(Array.from(indices));
+  const arrays=[geometry.getAttribute('position').array,geometry.getAttribute('normal').array,geometry.index.array];
+  const key=sha(Buffer.concat(arrays.map(array=>Buffer.from(array.buffer,array.byteOffset,array.byteLength))));
+  if(cache.has(key)){object.geometry=cache.get(key);geometry.dispose();}else cache.set(key,geometry);
+ });
+ return new Matrix4().makeTranslation(center.x,center.y,center.z).toArray();
 }
 
 // Preserve the previous small asset and reuse repeated hardware meshes.

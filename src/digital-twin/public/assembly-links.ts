@@ -10,9 +10,11 @@ export function guidedRepairHref(job: AssemblyProcedure, revision: number, navig
 }
 
 export function guidedRepairsForTopic(topic: string, series: Series) {
-  return Object.values(assemblyProcedures).flatMap(job => {
-    if (job.side==='right' || !job.modelId.startsWith(series+'-') ||
-        (job.topic!==topic && !job.relatedTopics?.includes(topic))) return [];
+  const jobs=Object.values(assemblyProcedures);
+  return jobs.flatMap(job => {
+    if (!job.modelId.startsWith(series+'-') ||
+        (job.topic!==topic && job.guide!==topic && !job.relatedTopics?.includes(topic))) return [];
+    if(topic===job.topic&&job.side==='right'&&jobs.some(other=>other.side==='left'&&other.modelId===job.modelId&&other.topic===job.topic&&other.title===job.title))return [];
     const pin=referenceRelease(undefined,job.modelId);
     if (!pin || pin.revision < (job.minimumRevision ?? 0)) return [];
     return [{job,revision:pin.revision}];

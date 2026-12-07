@@ -3,8 +3,42 @@ import { emptyVehicle } from "../src/data/catalog";
 import { filterFuses, findFuseNumber, fusePositions, listedFuseCount } from "../src/data/fuse-reference";
 import { quickReferenceSearch, referenceModelForVehicle, serviceLocations } from "../src/data/quick-reference";
 import { publicShareUrl } from "../src/domain/identity";
+import {e36FuseDrawing,e36FusePositions,e36FuseCircuits,filterE36Fuses,e36ServiceLocations} from '../src/series/e36-quick-reference';
+import {quickReferenceModelTopic} from '../src/data/quick-reference-model';
+import {guidesForSeries} from '../src/repair/library';
 
 describe("manual quick reference", () => {
+  it('connects every E36 location to the model and valid E36 guides',()=>{
+    const guides=new Set(guidesForSeries('e36').map(guide=>guide.slug));
+    expect(new Set(e36ServiceLocations.map(point=>point.id)).size).toBe(e36ServiceLocations.length);
+    expect(new Set(e36ServiceLocations.map(point=>point.group))).toEqual(new Set(['Engine bay','Cabin & luggage','Underbody']));
+    for(const point of e36ServiceLocations){
+      expect(quickReferenceModelTopic(point.id,'e36')).not.toBeNull();
+      for(const link of point.links){
+        if(link.href.startsWith('/guides/'))expect(guides.has(link.href.slice(8)),link.href).toBe(true);
+        expect(link.href).not.toMatch(/(?:e30-|e34sys:|\?circuit=)/);
+      }
+    }
+  });
+  it('uses the E36 box arrangement without moving under-dash fuses into it',()=>{
+    const physical=e36FuseDrawing.banks.flatMap(bank=>bank.numbers);
+    expect(physical).toHaveLength(46);expect(new Set(physical).size).toBe(46);
+    expect(physical.sort((a,b)=>a-b)).toEqual(Array.from({length:46},(_,i)=>i+1));
+    expect(e36FusePositions.filter(fuse=>fuse.panel==='dash').map(fuse=>fuse.number)).toEqual([47,48]);
+    expect(e36FusePositions.find(fuse=>fuse.number===48)?.amps).toBeNull();
+    expect(e36FusePositions.find(fuse=>fuse.number===48)?.circuits).toContain('20 A');
+    expect(e36FusePositions.find(fuse=>fuse.number===48)?.circuits).toContain('40 A');
+    expect(e36FuseCircuits.find(c=>c.section==='6160.1')?.fuses).toEqual([36,44,45]);
+    expect(e36FuseCircuits.every(c=>c.fuses.every(n=>e36FusePositions.some(f=>f.number===n)))).toBe(true);
+  });
+  it('finds E36 circuits by number and familiar names without guessing a new rating',()=>{
+    expect(filterE36Fuses('F48')).toEqual([e36FusePositions[47]]);
+    expect(filterE36Fuses('wiper').map(f=>f.number)).toEqual([36,44,45]);
+    expect(filterE36Fuses('12v socket').map(f=>f.number)).toContain(32);
+    expect(filterE36Fuses('cigarette lighter').map(f=>f.number)).toContain(32);
+    expect(filterE36Fuses('rear demister').map(f=>f.number)).toEqual([6,23]);
+    expect(filterE36Fuses('F99')).toEqual([]);
+  });
   it("keeps documented, vacant and unlisted fuse positions distinct", () => {
     expect(listedFuseCount).toBe(44);
     expect(new Set(fusePositions.map((position) => position.number)).size).toBe(fusePositions.length);

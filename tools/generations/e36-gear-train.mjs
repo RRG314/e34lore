@@ -57,7 +57,7 @@ export function buildE36GearTrain(add,parent,M){
   }
   if(name==='third'||name==='fourth')part('counter-'+name+'-gear',name+' speed countershaft gear',x,-.061,.047,g=>helical(g,counterRadius,.024,M,-1),'countershaft_reverse_gear_s5d',[0,-.25,.38]);
  }
- for(const [name,x,dy,z,page]of [['first-second',.140,0,0,'drive_shaft_output_shaft_s5d'],['third-fourth',.285,-.061,.047,'countershaft_reverse_gear_s5d'],['fifth-reverse',.425,0,0,'drive_shaft_output_shaft_s5d']]){
+ for(const [name,x,dy,z,page,railY]of [['first-second',.140,0,0,'drive_shaft_output_shaft_s5d',.369],['third-fourth',.285,-.061,.047,'countershaft_reverse_gear_s5d',.386],['fifth-reverse',.425,0,0,'drive_shaft_output_shaft_s5d',.403]]){
   part('sleeve-'+name,name.replaceAll('-',' / ')+' synchronizer hub and sliding sleeve',x,dy,z,g=>{
    ring(g,.038,.016,.026,[0,0,0],M.iron,'x',48);
    for(const offset of [-.009,.009])ring(g,.040,.035,.004,[offset,0,0],M.machined,'x',48);
@@ -69,11 +69,12 @@ export function buildE36GearTrain(add,parent,M){
   },page,[0,.32,dy?.35:-.35]);
   part('fork-'+name,name.replaceAll('-',' / ')+' selector fork',x,dy,z,g=>{
    const points=[];for(let i=0;i<=24;i++){const a=Math.PI*.12+i/24*Math.PI*1.76;points.push([0,Math.cos(a)*.043,Math.sin(a)*.043]);}
-   tube(g,points,.0045,M.alloy,32);tube(g,[[0,.040,0],[0,.082,0],[0,.091,0]],.006,M.alloy);
-   cylinder(g,.010,.024,[0,.091,0],M.alloy,'x',24);
+   const railLocalY=railY+(.220+.022)*Math.tan(tilt)-axisY(.220)-dy,railLocalZ=.050-z;
+   tube(g,points,.0045,M.alloy,32);tube(g,[[0,.040,0],[0,railLocalY-.012,railLocalZ],[0,railLocalY,railLocalZ]],.006,M.alloy);
+   ring(g,.010,.005,.024,[0,railLocalY,railLocalZ],M.alloy,'x',24);
   },'inner_gear_shifting_parts_s5d',[0,.45,dy?.25:-.25]);
-  part('selector-rail-'+name,name.replaceAll('-',' / ')+' selector rail',.220,dy+.091,z,g=>{
-   cylinder(g,.005,.490,[0,0,0],M.machined,'x',24);
+  part('selector-rail-'+name,name.replaceAll('-',' / ')+' selector rail',.275,railY+(.275+.022)*Math.tan(tilt)-axisY(.275),.050,g=>{
+   cylinder(g,.0035,.390,[0,0,0],M.machined,'x',24);
   },'inner_gear_shifting_parts_s5d',[0,.55,dy?.35:-.35]);
  }
  for(const [name,x,dy,z,r]of [['output',.395,0,0,.024],['counter',.395,-.061,.047,.024],['idler',.395,-.050,-.002,.026]])part('reverse-'+name,'Reverse '+name+' gear',x,dy,z,g=>helical(g,r,.020,M,0),'countershaft_reverse_gear_s5d',[0,-.45,z<0?-.25:.25]);

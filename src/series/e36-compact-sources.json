@@ -1,0 +1,295 @@
+{
+  "sha256": "328e774610cf0a164a233790e4c99c1397694ba55c1233c9d79db4c2d6bf42f8",
+  "links": [
+    {
+      "path": "Brakes and Traction Control/Disc Brake System/Brake Caliper/",
+      "url": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Brakes%20and%20Traction%20Control/Disc%20Brake%20System/Brake%20Caliper/",
+      "sha256": "71a7f52ec6b39ad1131e348d2c02fd48c13b86058140cf5de23a35e95f0af7b4"
+    },
+    {
+      "url": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Brakes%20and%20Traction%20Control/Disc%20Brake%20System/Brake%20Caliper/Service%20and%20Repair/Replacement/Front/",
+      "path": "Brakes and Traction Control/Disc Brake System/Brake Caliper/Service and Repair/Replacement/Front/"
+    },
+    {
+      "url": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Brakes%20and%20Traction%20Control/Disc%20Brake%20System/Brake%20Caliper/Service%20and%20Repair/Replacement/Rear/",
+      "path": "Brakes and Traction Control/Disc Brake System/Brake Caliper/Service and Repair/Replacement/Rear/"
+    },
+    {
+      "url": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Brakes%20and%20Traction%20Control/Disc%20Brake%20System/Brake%20Caliper/Specifications/Front%20Caliper/",
+      "path": "Brakes and Traction Control/Disc Brake System/Brake Caliper/Specifications/Front Caliper/"
+    },
+    {
+      "url": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Brakes%20and%20Traction%20Control/Disc%20Brake%20System/Brake%20Caliper/Specifications/Rear%20Caliper/",
+      "path": "Brakes and Traction Control/Disc Brake System/Brake Caliper/Specifications/Rear Caliper/"
+    },
+    {
+      "path": "Brakes and Traction Control/Disc Brake System/Brake Pad/Service and Repair/Front/",
+      "url": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Brakes%20and%20Traction%20Control/Disc%20Brake%20System/Brake%20Pad/Service%20and%20Repair/Front/",
+      "sha256": "b0e5ddd9801319d9907960e1b989dde7031a9676aba82debfdfbfbfbe99c5fe3"
+    },
+    {
+      "path": "Brakes and Traction Control/Disc Brake System/Brake Pad/Service and Repair/Rear/",
+      "url": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Brakes%20and%20Traction%20Control/Disc%20Brake%20System/Brake%20Pad/Service%20and%20Repair/Rear/",
+      "sha256": "a8593da2b411b54e3c5fe097016512a63c5732627221cba1004f19dfe5a43e7c"
+    },
+    {
+      "url": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Brakes%20and%20Traction%20Control/Parking%20Brake%20System/Adjustments/",
+      "path": "Brakes and Traction Control/Parking Brake System/Adjustments/"
+    },
+    {
+      "path": "Brakes and Traction Control/Parking Brake System/Parking Brake Shoe/",
+      "url": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Brakes%20and%20Traction%20Control/Parking%20Brake%20System/Parking%20Brake%20Shoe/",
+      "sha256": "220f7eafe75cb40ab730702f9cd73172ed4160996b77e0ebbc70a44c36a37f29"
+    },
+    {
+      "url": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Brakes%20and%20Traction%20Control/Parking%20Brake%20System/Parking%20Brake%20Shoe/Service%20and%20Repair/Parking%20Brake%20Shoe/",
+      "path": "Brakes and Traction Control/Parking Brake System/Parking Brake Shoe/Service and Repair/Parking Brake Shoe/"
+    },
+    {
+      "path": "Brakes and Traction Control/Specifications/Tightening/Front Wheel Brakes/",
+      "url": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Brakes%20and%20Traction%20Control/Specifications/Tightening/Front%20Wheel%20Brakes/",
+      "sha256": "f42a11637c76c7b5b91c90eb2db521255d2a0ad359e121e6e67ba816ed2baf84"
+    },
+    {
+      "path": "Brakes and Traction Control/Specifications/Tightening/Rear Wheel Brakes/",
+      "url": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Brakes%20and%20Traction%20Control/Specifications/Tightening/Rear%20Wheel%20Brakes/",
+      "sha256": "2b8a1ef015194d046a44f299cca5f0039112a921bece41a91641871d5f6494ca"
+    },
+    {
+      "url": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Cooling%20System/Service%20and%20Repair/Draining%20and%20Topping%20Up%20Coolant/",
+      "path": "Engine, Cooling and Exhaust/Cooling System/Service and Repair/Draining and Topping Up Coolant/"
+    },
+    {
+      "path": "Engine, Cooling and Exhaust/Cooling System/Thermostat Housing/",
+      "url": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Cooling%20System/Thermostat%20Housing/",
+      "sha256": "d45653711f4ceee79e081c37a7751908a429a37f15d5771e488e51d78c605e5a"
+    },
+    {
+      "path": "Engine, Cooling and Exhaust/Cooling System/Thermostat/",
+      "url": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Cooling%20System/Thermostat/",
+      "sha256": "5f10d6e1d2ecf8f3c48a5529ac96ed46c1d273365900f0bcb7e2ec738831d714"
+    },
+    {
+      "path": "Engine, Cooling and Exhaust/Cooling System/Thermostat/Service and Repair/",
+      "url": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Cooling%20System/Thermostat/Service%20and%20Repair/",
+      "sha256": "d75921594d8974aa0462a263d9e241acecaf17970ec4e95cab70d8a7aff38176"
+    },
+    {
+      "path": "Engine, Cooling and Exhaust/Cooling System/Water Pump/Description and Operation/",
+      "url": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Cooling%20System/Water%20Pump/Description%20and%20Operation/",
+      "sha256": "91d6b0e22e12ac5558184d37ed90f8def70dfec1f8ea56c96dcfc69caa769739"
+    },
+    {
+      "path": "Engine, Cooling and Exhaust/Engine/Engine Lubrication/Oil Filter/",
+      "url": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Engine%20Lubrication/Oil%20Filter/",
+      "sha256": "3ff8173b4c130eeb290673e591c3fd68502b1a741ce082197bfaabf7511b1b21"
+    },
+    {
+      "path": "Engine, Cooling and Exhaust/Engine/Engine Lubrication/Oil Filter/Service and Repair/",
+      "url": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Engine%20Lubrication/Oil%20Filter/Service%20and%20Repair/",
+      "sha256": "e4c466102495b5a71ec9e272ff0adb5b6f2c30daae1c8056d0fe5cd7d1123805"
+    },
+    {
+      "path": "Engine, Cooling and Exhaust/Engine/Specifications/Engine Torque Specification/",
+      "url": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Specifications/Engine%20Torque%20Specification/",
+      "sha256": "0ca96fe1257525c98498150b88269a737608311cd01a52b91425fe0db95bae6f"
+    },
+    {
+      "path": "Heating and Air Conditioning/Blower Motor/",
+      "url": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Heating%20and%20Air%20Conditioning/Blower%20Motor/",
+      "sha256": "f2ddfc82958a2978be2736e41379ab7f4c24660be3d004e132eb5cc70bb555c7"
+    },
+    {
+      "path": "Heating and Air Conditioning/Blower Motor/Service and Repair/With Air Conditioning/",
+      "url": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Heating%20and%20Air%20Conditioning/Blower%20Motor/Service%20and%20Repair/With%20Air%20Conditioning/",
+      "sha256": "b104bb9900172318fa74014f7b7fdc2c1ed320e7d00d732a43345048eaf4b760"
+    },
+    {
+      "path": "Heating and Air Conditioning/Cabin Air Filter / Purifier/",
+      "url": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Heating%20and%20Air%20Conditioning/Cabin%20Air%20Filter%20%2F%20Purifier/",
+      "sha256": "e22331ebdb4d61d45c0c4477c317b0ce8eee614ac94468c90f217d485f974088"
+    },
+    {
+      "path": "Heating and Air Conditioning/Cabin Air Filter / Purifier/Service and Repair/Air Conditioning Microfilter/",
+      "url": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Heating%20and%20Air%20Conditioning/Cabin%20Air%20Filter%20%2F%20Purifier/Service%20and%20Repair/Air%20Conditioning%20Microfilter/",
+      "sha256": "564ccf70dadd8155124cbe3713b435d0de1c25952986c65b959b9e300c18633c"
+    },
+    {
+      "path": "Heating and Air Conditioning/Heater Core Case/",
+      "url": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Heating%20and%20Air%20Conditioning/Heater%20Core%20Case/",
+      "sha256": "5c41335ff511ebdbd571aab261a88b4e56ab972b40878177eb406330d32278da"
+    },
+    {
+      "path": "Heating and Air Conditioning/Heater Core/",
+      "url": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Heating%20and%20Air%20Conditioning/Heater%20Core/",
+      "sha256": "2ae32bb4de54442063220ad39c1ea887a08b0674186b6e5d57426482c73ecabc"
+    },
+    {
+      "path": "Heating and Air Conditioning/Heater Core/Service and Repair/With Air Conditioning/",
+      "url": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Heating%20and%20Air%20Conditioning/Heater%20Core/Service%20and%20Repair/With%20Air%20Conditioning/",
+      "sha256": "c507e19dda1c74238a12699b153b9b31f0258379cadbf2b61a097e55dce17949"
+    },
+    {
+      "url": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Specifications/Capacity%20Specifications/Coolant/",
+      "path": "Specifications/Capacity Specifications/Coolant/"
+    },
+    {
+      "url": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Specifications/Fluid%20Type%20Specifications/Coolant/",
+      "path": "Specifications/Fluid Type Specifications/Coolant/"
+    },
+    {
+      "url": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Specifications/Fluid%20Type%20Specifications/Fluid%20-%20Differential/",
+      "path": "Specifications/Fluid Type Specifications/Fluid - Differential/"
+    },
+    {
+      "url": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Specifications/Mechanical%20Specifications/Brakes%20and%20Traction%20Control/Brake%20Rotor%2FDisc/Front/Torque/",
+      "path": "Specifications/Mechanical Specifications/Brakes and Traction Control/Brake Rotor/Disc/Front/Torque/"
+    },
+    {
+      "url": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Specifications/Mechanical%20Specifications/Fan%20Clutch/",
+      "path": "Specifications/Mechanical Specifications/Fan Clutch/"
+    },
+    {
+      "url": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Specifications/Mechanical%20Specifications/Suspension/Control%20Arm/Front/",
+      "path": "Specifications/Mechanical Specifications/Suspension/Control Arm/Front/"
+    },
+    {
+      "url": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Specifications/Mechanical%20Specifications/Suspension/Suspension%20Strut%20%2F%20Shock%20Absorber/Shock%20Absorbers/",
+      "path": "Specifications/Mechanical Specifications/Suspension/Suspension Strut / Shock Absorber/Shock Absorbers/"
+    },
+    {
+      "url": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Specifications/Mechanical%20Specifications/Suspension/Suspension%20Strut%20%2F%20Shock%20Absorber/Suspension%20Strut/",
+      "path": "Specifications/Mechanical Specifications/Suspension/Suspension Strut / Shock Absorber/Suspension Strut/"
+    },
+    {
+      "url": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Specifications/Mechanical%20Specifications/Transmission%20and%20Drivetrain/Axle%20Shaft%20Assembly/",
+      "path": "Specifications/Mechanical Specifications/Transmission and Drivetrain/Axle Shaft Assembly/"
+    },
+    {
+      "url": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Specifications/Mechanical%20Specifications/Transmission%20and%20Drivetrain/Drive%2FPropeller%20Shaft/",
+      "path": "Specifications/Mechanical Specifications/Transmission and Drivetrain/Drive/Propeller Shaft/"
+    },
+    {
+      "url": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Specifications/Mechanical%20Specifications/Water%20Pump/Drive%20Pulley%2C%20Water%20Pump/",
+      "path": "Specifications/Mechanical Specifications/Water Pump/Drive Pulley, Water Pump/"
+    },
+    {
+      "url": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Steering%20and%20Suspension/Steering/Tie%20Rod/Service%20and%20Repair/",
+      "path": "Steering and Suspension/Steering/Tie Rod/Service and Repair/"
+    },
+    {
+      "url": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Steering%20and%20Suspension/Steering/Tie%20Rod/Specifications/",
+      "path": "Steering and Suspension/Steering/Tie Rod/Specifications/"
+    },
+    {
+      "path": "Steering and Suspension/Suspension/Control Arm/",
+      "url": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Steering%20and%20Suspension/Suspension/Control%20Arm/",
+      "sha256": "ddb29f10bc718f87e92b4f3a7be4ff13ae8508d7ce12e380d94061b76e0e1042"
+    },
+    {
+      "url": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Steering%20and%20Suspension/Suspension/Control%20Arm/Service%20and%20Repair/Front/",
+      "path": "Steering and Suspension/Suspension/Control Arm/Service and Repair/Front/"
+    },
+    {
+      "path": "Steering and Suspension/Suspension/Suspension Spring ( Coil / Leaf )/Service and Repair/Rear/",
+      "url": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Steering%20and%20Suspension/Suspension/Suspension%20Spring%20%28%20Coil%20%2F%20Leaf%20%29/Service%20and%20Repair/Rear/",
+      "sha256": "a479b16800f54fe49ca85d803027eb1ed3f209000a3ccac7325b10ecf9be415a"
+    },
+    {
+      "path": "Steering and Suspension/Suspension/Suspension Strut / Shock Absorber/",
+      "url": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Steering%20and%20Suspension/Suspension/Suspension%20Strut%20%2F%20Shock%20Absorber/",
+      "sha256": "06cf6fdf85526daf2928e9aa75f74ff1693bc2dab0b39fc373ace9212782a7be"
+    },
+    {
+      "path": "Steering and Suspension/Suspension/Suspension Strut / Shock Absorber/Service and Repair/Standard Shock Absorber/",
+      "url": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Steering%20and%20Suspension/Suspension/Suspension%20Strut%20%2F%20Shock%20Absorber/Service%20and%20Repair/Standard%20Shock%20Absorber/",
+      "sha256": "5a0c045dd098265ad5419df92f5d4dfb3d776de5cacb7b2fdae53d8c1f9e9593"
+    },
+    {
+      "url": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Steering%20and%20Suspension/Suspension/Suspension%20Strut%20%2F%20Shock%20Absorber/Service%20and%20Repair/Suspension%20Strut/",
+      "path": "Steering and Suspension/Suspension/Suspension Strut / Shock Absorber/Service and Repair/Suspension Strut/"
+    },
+    {
+      "path": "Steering and Suspension/Suspension/Suspension Strut / Shock Absorber/Specifications/Shock Absorbers/",
+      "url": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Steering%20and%20Suspension/Suspension/Suspension%20Strut%20%2F%20Shock%20Absorber/Specifications/Shock%20Absorbers/",
+      "sha256": "a633e840b9d8f241a51d6749adefd6631dd136ac4a3f1cef5a32c4fb44b2e889"
+    },
+    {
+      "path": "Steering and Suspension/Suspension/Trailing Arm/Service and Repair/",
+      "url": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Steering%20and%20Suspension/Suspension/Trailing%20Arm/Service%20and%20Repair/",
+      "sha256": "480c66fe5fc1d35e00c0f832dd92dceaad266efa8e8c438409b60cec2517f3dc"
+    },
+    {
+      "path": "Steering and Suspension/Suspension/Trailing Arm/Specifications/",
+      "url": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Steering%20and%20Suspension/Suspension/Trailing%20Arm/Specifications/",
+      "sha256": "366edca5121660935fcc3be7fc3586f47b4495744ece7e88fc29b61831d3f71c"
+    },
+    {
+      "path": "Steering and Suspension/Suspension/Wheel Bearing/",
+      "url": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Steering%20and%20Suspension/Suspension/Wheel%20Bearing/",
+      "sha256": "da54a90461d5459ca31958ad9ba8de7436fe0da85ebd93ac11b32796dceaafdd"
+    },
+    {
+      "url": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Steering%20and%20Suspension/Suspension/Wheel%20Bearing/Service%20and%20Repair/Rear%20Wheel%20Bearing%20Replacement/",
+      "path": "Steering and Suspension/Suspension/Wheel Bearing/Service and Repair/Rear Wheel Bearing Replacement/"
+    },
+    {
+      "path": "Steering and Suspension/Suspension/Wheel Hub/Axle Nut/",
+      "url": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Steering%20and%20Suspension/Suspension/Wheel%20Hub/Axle%20Nut/",
+      "sha256": "64ff49edb251a0f55b0fb21a45166b1b181da9fd82d2ca8edcb66da71fbffa4e"
+    },
+    {
+      "path": "Steering and Suspension/Suspension/Wheel Hub/Axle Nut/Specifications/",
+      "url": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Steering%20and%20Suspension/Suspension/Wheel%20Hub/Axle%20Nut/Specifications/",
+      "sha256": "01b55fb29e182ce0e646dd5382319aa7bc0ebf9168220aef6cb3473582b64287"
+    },
+    {
+      "url": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Steering%20and%20Suspension/Suspension/Wheel%20Hub/Service%20and%20Repair/",
+      "path": "Steering and Suspension/Suspension/Wheel Hub/Service and Repair/"
+    },
+    {
+      "path": "Transmission and Drivetrain/Clutch/Service and Repair/",
+      "url": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Clutch/Service%20and%20Repair/",
+      "sha256": "9b546d85de632452dd026aad80d09a818ed44272bd35d3a4f4c8ad7d7a02ae0a"
+    },
+    {
+      "path": "Transmission and Drivetrain/Clutch/Specifications/",
+      "url": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Clutch/Specifications/",
+      "sha256": "8a4ef1613426123d7a60f83fc323c6a300626d922e28f23fe101e9c5864e7a81"
+    },
+    {
+      "path": "Transmission and Drivetrain/Differential Assembly/Service and Repair/Removing and Installing or Replacing Final Drive/",
+      "url": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Differential%20Assembly/Service%20and%20Repair/Removing%20and%20Installing%20or%20Replacing%20Final%20Drive/",
+      "sha256": "315a5f3daca1cb9b9da80a41061a19dde8e441eaab2e4706fc4bf83426219eb9"
+    },
+    {
+      "path": "Transmission and Drivetrain/Differential Assembly/Specifications/",
+      "url": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Differential%20Assembly/Specifications/",
+      "sha256": "9aad49d3ff3cbc2ea7baf6b88abe1ff7cb921723eff047682ca1d584b687bf5c"
+    },
+    {
+      "path": "Transmission and Drivetrain/Drive Axles, Bearings and Joints/Axle Shaft Assembly/",
+      "url": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Drive%20Axles%2C%20Bearings%20and%20Joints/Axle%20Shaft%20Assembly/",
+      "sha256": "8e07e0b38975d3ab2b20ca2729b5f69906e0db8ce9030a083a59982f60d770e1"
+    },
+    {
+      "url": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Drive%20Axles%2C%20Bearings%20and%20Joints/Axle%20Shaft%20Assembly/Service%20and%20Repair/",
+      "path": "Transmission and Drivetrain/Drive Axles, Bearings and Joints/Axle Shaft Assembly/Service and Repair/"
+    },
+    {
+      "path": "Transmission and Drivetrain/Drive Axles, Bearings and Joints/Axle Shaft Assembly/Specifications/",
+      "url": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Drive%20Axles%2C%20Bearings%20and%20Joints/Axle%20Shaft%20Assembly/Specifications/",
+      "sha256": "7adb7b6781d7314267afc2d255d5c415e50ba29e71b3bdec79bfa0478ecd7007"
+    },
+    {
+      "path": "Transmission and Drivetrain/Manual Transmission/Transaxle/Service and Repair/",
+      "url": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Manual%20Transmission%2FTransaxle/Service%20and%20Repair/",
+      "sha256": "186f59bec51d088574877d25772ecb9682adcefd4f0478090c76f3e037d45f18"
+    },
+    {
+      "path": "Transmission and Drivetrain/Manual Transmission/Transaxle/Specifications/Manual Transmission Technical Data/S 5 D 200 G, S 5 D 250 G/",
+      "url": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Manual%20Transmission%2FTransaxle/Specifications/Manual%20Transmission%20Technical%20Data/S%205%20D%20200%20G%2C%20S%205%20D%20250%20G/",
+      "sha256": "64bb4bac5831292fd85901d76ac464ad58006e9b0e8b264b74807babb29b0356"
+    }
+  ]
+}

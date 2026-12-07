@@ -1,5 +1,6 @@
 "use client";
 import { DrivingSettingsLink } from "../driving/DrivingAccess";
+import {countPublicActivity} from '../analytics/activity';
 import { demoAssets, demoBackend } from "../lib/backend";
 import { displayModel, modelKey, seriesDefinitions, seriesForModel, seriesHref, seriesIds, type Series } from "../series/registry";
 import type { OwnedVehicle, ServiceRecord, Bookmark as SavedBookmark, MemberNotification, VehicleModification, InstalledPart } from "../domain/owner-records";
@@ -242,6 +243,7 @@ export function AccountPage({initialMethod}:{initialMethod?:string}) {
                   options: { emailRedirectTo: accountRedirect() },
                 }),15000,"Account creation could not be confirmed. Check your inbox before trying again.");
                 if (error) throw error;
+                countPublicActivity('account_signup');
                 if (!data.session)
                   setMessage(
                     "Check your email for the confirmation link. Once confirmed, return here to sign in.",
@@ -258,7 +260,7 @@ export function AccountPage({initialMethod}:{initialMethod?:string}) {
               } else if (mode === "link") {
                 const { error } = await withTimeout(db.auth.signInWithOtp({
                   email,
-                  options: { emailRedirectTo: accountRedirect() },
+                  options: { emailRedirectTo: accountRedirect(), shouldCreateUser: false },
                 }),15000,"The email request could not be confirmed. Check your inbox before trying again.");
                 if (error) throw error;
                 setMessage(
@@ -271,6 +273,7 @@ export function AccountPage({initialMethod}:{initialMethod?:string}) {
                 }),15000,"Sign-in is taking too long. Check your connection and try again.");
                 if (error) throw error;
                 if(!signedIn.user)throw new Error("Sign-in could not be confirmed. Please try again.");
+                countPublicActivity('account_signin');
                 const next = new URLSearchParams(location.search).get("next");
                 const { data: identity } = await withTimeout(db
                   .from("profiles")
@@ -283,6 +286,7 @@ export function AccountPage({initialMethod}:{initialMethod?:string}) {
                     encodeURIComponent(safeReturnPath(next, location.origin));
               }
             } catch (e) {
+              countPublicActivity('account_error');
               setMessage((e as Error).message);
             }
             setBusy(false);
@@ -1182,7 +1186,7 @@ function AccountGarage() {
               if (result.error) toast("The save could not be confirmed. Reload your garage before trying again.");
               else {
                 setModal("");
-                if (modal === "vehicle") owned.retry();
+                if (modal === "vehicle") { countPublicActivity('garage_save',carSeries); owned.retry(); }
                 if (modal === "installed") {
                   setRequestedPart("");
                   setInstallationPart(null);

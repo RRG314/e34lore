@@ -46,7 +46,7 @@ export function AppearancePanel({
   }
   const hasE34Appearance = series === "e34";
   const wheelGroups = series === "e36" ? [] : series === "e30" ? ["E30"] : ["E34", "M5", "525iX"];
-  const paints = hasE34Appearance ? paintReferences : paintReferences.filter(paint => ["181", "252"].includes(paint.code));
+  const paints = paintReferences;
   const wheelSource=localWheelPackages.find(wheel=>wheel.id===value.wheels.packageId);
   return (
     <section aria-label="Visual customization" className="build-fields">
@@ -252,6 +252,7 @@ export function AppearancePanel({
           <output>{Math.round(value.wheels.scale * 100)}%</output>
           <input
             type="range"
+            aria-label="Wheel and tire scale"
             min="0.9"
             max="1.12"
             step="0.01"
@@ -268,6 +269,7 @@ export function AppearancePanel({
           <output>{Math.round(value.wheels.widthScale * 100)}%</output>
           <input
             type="range"
+            aria-label="Tire width preview"
             min="0.85"
             max="1.15"
             step="0.01"
@@ -290,6 +292,7 @@ export function AppearancePanel({
           </output>
           <input
             type="range"
+            aria-label="Exterior stance"
             min="-1"
             max="1"
             step="0.1"

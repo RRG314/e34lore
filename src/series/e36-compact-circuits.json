@@ -1,0 +1,394 @@
+{
+  "power": {
+    "label": "BMW 1995 318ti \u00b7 Charging circuit",
+    "href": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Diagrams/Electrical%20Diagrams/Charging%20System/System%20Diagram/",
+    "group": "Power supply",
+    "title": "Charging circuit",
+    "keywords": "alternator battery generator",
+    "sha256": "5f37a92c4d2b4b38b4445ae9d0a1e7afd375242941da57a80af7589b79adc439"
+  },
+  "start": {
+    "label": "BMW 1995 318ti \u00b7 Starting circuit",
+    "href": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Diagrams/Electrical%20Diagrams/Starting%20System/System%20Diagram/",
+    "group": "Power supply",
+    "title": "Starting circuit",
+    "keywords": "starter crank interlock",
+    "sha256": "c68ed4963edd8d7dab0c052522f552fd3c9542a4c29ef6abac8ed999486756c4"
+  },
+  "lights": {
+    "label": "BMW 1995 318ti \u00b7 Park, tail and underhood lamps",
+    "href": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Diagrams/Electrical%20Diagrams/Lighting%20and%20Horns/System%20Diagram/Park%2FTail%2FUnderhood%20Lights/",
+    "group": "Lighting",
+    "title": "Park, tail and underhood lamps",
+    "keywords": "rear body lights",
+    "sha256": "e8aa3b659b55403b7d6b2b1bf4b59bd3ad515142f5677c24b5799331a845d35e"
+  },
+  "headlamps": {
+    "label": "BMW 1995 318ti \u00b7 Headlamps \u00b7 US equipment",
+    "href": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Diagrams/Electrical%20Diagrams/Lighting%20and%20Horns/Headlamp/System%20Diagram/USA/",
+    "group": "Lighting",
+    "title": "Headlamps \u00b7 US equipment",
+    "keywords": "high low beam lights",
+    "sha256": "26990eb6cb713a4a6994904c5f0e6401adbb0e23ceb7d2255df92e1349c13abb"
+  },
+  "injector": {
+    "label": "BMW 1995 318ti \u00b7 M42 injector circuits",
+    "href": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Diagrams/Electrical%20Diagrams/Powertrain%20Management/Fuel%20Delivery%20and%20Air%20Induction/Fuel%20Injector/",
+    "group": "Engine and brakes",
+    "title": "M42 injector circuits",
+    "keywords": "fuel injection injectors",
+    "sha256": "d05e9a75f6765d6d5f27fc23652928f6a52f6d2c98bba33ee0dbbcefd21c4dc9"
+  },
+  "ignition": {
+    "label": "BMW 1995 318ti \u00b7 M42 ignition and DME",
+    "href": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Diagrams/Electrical%20Diagrams/Powertrain%20Management/Ignition%20System/System%20Diagram/",
+    "group": "Engine and brakes",
+    "title": "M42 ignition and DME",
+    "keywords": "engine coil spark electronics",
+    "sha256": "34987ae92a0a2c17a39316aeb9831a0b250fca26c56febd5a7b166e93212d079"
+  },
+  "fuel": {
+    "label": "BMW 1995 318ti \u00b7 M42 fuel-pump circuit",
+    "href": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Diagrams/Electrical%20Diagrams/Powertrain%20Management/System%20Diagram/Fuel%20Pump/",
+    "group": "Engine and brakes",
+    "title": "M42 fuel-pump circuit",
+    "keywords": "fuel pump relay",
+    "sha256": "24f26195e24363f45690286fa6594298d7fabfe7b8d2559890231d62957d5921"
+  },
+  "windows": {
+    "label": "BMW 1995 318ti \u00b7 ZKE power windows",
+    "href": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Diagrams/Electrical%20Diagrams/Accessories%20and%20Optional%20Equipment/Central%20Control%20Module/ZKE%20Power%20Windows%20%28FH%29/",
+    "group": "Cabin and body",
+    "title": "ZKE power windows",
+    "keywords": "switches window regulator door",
+    "sha256": "65bbb5ac0879770cc27d30a91f37f8e1f9078cedc14f1e055f8073e2199622e5"
+  },
+  "doors": {
+    "label": "BMW 1995 318ti \u00b7 Hatch and door input signals",
+    "href": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Diagrams/Electrical%20Diagrams/Accessories%20and%20Optional%20Equipment/Central%20Control%20Module/Central%20Body%20Electronics%20%28ZKE%20IV%29/Trunk%20Lid%2C%20Driver%27s%20and%20Passenger%27s%20Door%20Input%20Signals/",
+    "group": "Cabin and body",
+    "title": "Hatch and door input signals",
+    "keywords": "central locking door jamb latch",
+    "sha256": "5d04bc2b2c11fb66b92526a8a5e6f50600756b5b7ba479f39e9572c49569e838"
+  },
+  "abs": {
+    "label": "BMW 1995 318ti \u00b7 Teves Mark IV/3 ABS",
+    "href": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Diagrams/Electrical%20Diagrams/Brakes%20and%20Traction%20Control/System%20Diagram/Teves%20Mark%20IV%2F3%20General%20System/",
+    "group": "Engine and brakes",
+    "title": "Teves Mark IV/3 ABS",
+    "keywords": "brake wheel speed sensors",
+    "sha256": "4d17045c51dfff10198a2570c388e10597a2bca26ccd07980df4ac7627499e6d"
+  },
+  "blower": {
+    "label": "BMW 1995 318ti \u00b7 Blower motor and controls",
+    "href": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Diagrams/Electrical%20Diagrams/Heating%20and%20Air%20Conditioning/Blower%20Motor/",
+    "group": "Cabin and body",
+    "title": "Blower motor and controls",
+    "keywords": "heater HVAC fan resistor",
+    "sha256": "01bf703546d201e3fdb5970856a527fc84fd3ff85bc67e185e4d929809786db0"
+  },
+  "defog": {
+    "label": "BMW 1995 318ti \u00b7 Rear-window defogger",
+    "href": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Diagrams/Electrical%20Diagrams/Rear%20Defogger/Sub-System%20Diagrams/",
+    "group": "Cabin and body",
+    "title": "Rear-window defogger",
+    "keywords": "hatch demister heater glass",
+    "sha256": "0a355ef29b88a6478e757712d8f073fec6bca4a96e4040f9942b871a245ffac5"
+  },
+  "luggage": {
+    "label": "BMW 1995 318ti \u00b7 License-plate and luggage lamps",
+    "href": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Diagrams/Electrical%20Diagrams/Lighting%20and%20Horns/System%20Diagram/License%20Plate%2FLuggage%20Compartment%20Lights/",
+    "group": "Lighting",
+    "title": "License-plate and luggage lamps",
+    "keywords": "hatch rear loom trunk",
+    "sha256": "7cfea0053aa857ce1daa415e04b70a1275d5ce10eeaf5728a6aa9d0741012582"
+  },
+  "distribution": {
+    "label": "BMW 1995 318ti \u00b7 Power distribution",
+    "href": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Diagrams/Electrical%20Diagrams/Power%20and%20Ground%20Distribution/System%20Diagram/Power%20Distribution/",
+    "group": "Power supply",
+    "title": "Power distribution",
+    "keywords": "power distribution",
+    "sha256": "72e075e4c2fd521d8751e243c347ae4b67801c1ae1474153540643ac359561d1"
+  },
+  "ground-X165": {
+    "label": "BMW 1995 318ti \u00b7 Ground X165",
+    "href": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Diagrams/Electrical%20Diagrams/Power%20and%20Ground%20Distribution/System%20Diagram/Ground%20Distribution/Ground%20X165/",
+    "group": "Power supply",
+    "title": "Ground X165",
+    "keywords": "ground x165",
+    "sha256": "1523bb635589f402d9fa45027d33e7defe32cd3c9bb549f76e68be1e2a473ede"
+  },
+  "ground-X173": {
+    "label": "BMW 1995 318ti \u00b7 Ground X173",
+    "href": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Diagrams/Electrical%20Diagrams/Power%20and%20Ground%20Distribution/System%20Diagram/Ground%20Distribution/Ground%20X173/",
+    "group": "Power supply",
+    "title": "Ground X173",
+    "keywords": "ground x173",
+    "sha256": "37e633fb2d29d6a3eb14627f6c77e48d2825f2f463cb96091aa4ceba96926711"
+  },
+  "ground-X494": {
+    "label": "BMW 1995 318ti \u00b7 Ground X494",
+    "href": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Diagrams/Electrical%20Diagrams/Power%20and%20Ground%20Distribution/System%20Diagram/Ground%20Distribution/Ground%20X494/",
+    "group": "Power supply",
+    "title": "Ground X494",
+    "keywords": "ground x494",
+    "sha256": "ac1e320f92fd15c12f768976be958d2ff26ad26f5b472108a4d949e31d7dfd05"
+  },
+  "ground-X495": {
+    "label": "BMW 1995 318ti \u00b7 Ground X495",
+    "href": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Diagrams/Electrical%20Diagrams/Power%20and%20Ground%20Distribution/System%20Diagram/Ground%20Distribution/Ground%20X495/",
+    "group": "Power supply",
+    "title": "Ground X495",
+    "keywords": "ground x495",
+    "sha256": "a564f2d28f4af9dd7587c950ff254ec8f615164dbf8af96cf5b14d261d3bdcfe"
+  },
+  "ground-X6454": {
+    "label": "BMW 1995 318ti \u00b7 Ground X6454",
+    "href": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Diagrams/Electrical%20Diagrams/Power%20and%20Ground%20Distribution/System%20Diagram/Ground%20Distribution/Ground%20X6454/",
+    "group": "Power supply",
+    "title": "Ground X6454",
+    "keywords": "ground x6454",
+    "sha256": "7fbe4c594b715ec85b66458d035ce85b0cff50739598e7136758cb79948c29e6"
+  },
+  "dme-overview": {
+    "label": "BMW 1995 318ti \u00b7 M42 DME block diagram",
+    "href": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Diagrams/Electrical%20Diagrams/Powertrain%20Management/System%20Diagram/Block%20Diagram/",
+    "group": "Engine and brakes",
+    "title": "M42 DME block diagram",
+    "keywords": "m42 dme block diagram",
+    "sha256": "b4ca5e1730935336d65685e449cd4b9e9ddfa8fe9357bb487a00cdcf448ed339"
+  },
+  "dme-pins": {
+    "label": "BMW 1995 318ti \u00b7 M42 DME connector pin assignments",
+    "href": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Diagrams/Electrical%20Diagrams/Powertrain%20Management/System%20Diagram/Pin%20Assignments/",
+    "group": "Engine and brakes",
+    "title": "M42 DME connector pin assignments",
+    "keywords": "m42 dme connector pin assignments",
+    "sha256": "266d673b2d3f84140b724523c902046ae143a1dfa1e3f8ff4f3fc4c4267f10d2"
+  },
+  "dme-supply": {
+    "label": "BMW 1995 318ti \u00b7 M42 DME supply and injector valves",
+    "href": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Diagrams/Electrical%20Diagrams/Powertrain%20Management/System%20Diagram/Power%2C%20Fuel%20Injection%20Valves/",
+    "group": "Engine and brakes",
+    "title": "M42 DME supply and injector valves",
+    "keywords": "m42 dme supply and injector valves",
+    "sha256": "d58cdf9c044850a0e3e551be025b1cbe51873c7644c89512b060c5a3b7b7e12d"
+  },
+  "dme-coils": {
+    "label": "BMW 1995 318ti \u00b7 M42 ignition-coil circuits",
+    "href": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Diagrams/Electrical%20Diagrams/Powertrain%20Management/System%20Diagram/Ignition%20Coils/",
+    "group": "Engine and brakes",
+    "title": "M42 ignition-coil circuits",
+    "keywords": "m42 ignition-coil circuits",
+    "sha256": "757673e52e1d1602cdecec87cffc5c6172f6f537eddcc0a95c73ad3ade006674"
+  },
+  "dme-sensors": {
+    "label": "BMW 1995 318ti \u00b7 Oxygen and crankshaft sensors",
+    "href": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Diagrams/Electrical%20Diagrams/Powertrain%20Management/System%20Diagram/Heated%20Oxygen%20Sensor%2C%20Crankshaft%20Sensors/",
+    "group": "Engine and brakes",
+    "title": "Oxygen and crankshaft sensors",
+    "keywords": "oxygen and crankshaft sensors",
+    "sha256": "959605b768caf1290cb03badf2edfeafe356f9a1a8c9744951cc7abbb4ac9493"
+  },
+  "dme-knock": {
+    "label": "BMW 1995 318ti \u00b7 Knock and coolant-temperature sensors",
+    "href": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Diagrams/Electrical%20Diagrams/Powertrain%20Management/System%20Diagram/Knock%20Sensor%20%26%20Engine%20Coolant%20Temperature%20Sensor/",
+    "group": "Engine and brakes",
+    "title": "Knock and coolant-temperature sensors",
+    "keywords": "knock and coolant-temperature sensors",
+    "sha256": "be7afb7c65a7b103ad0c7a3093984b724aca6de826816ecf4a14717da1dd661e"
+  },
+  "dme-data": {
+    "label": "BMW 1995 318ti \u00b7 M42 diagnostic data link",
+    "href": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Diagrams/Electrical%20Diagrams/Powertrain%20Management/System%20Diagram/Data%20Link/",
+    "group": "Engine and brakes",
+    "title": "M42 diagnostic data link",
+    "keywords": "m42 diagnostic data link",
+    "sha256": "83abeeb68423d2b957e23ac6f52eb7f7c4d01cfbd00f8d575680c445f18d5be8"
+  },
+  "dme-ews": {
+    "label": "BMW 1995 318ti \u00b7 M42 inputs and drive-away protection",
+    "href": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Diagrams/Electrical%20Diagrams/Powertrain%20Management/System%20Diagram/Inputs%2C%20Drive%20Away%20Protection/",
+    "group": "Engine and brakes",
+    "title": "M42 inputs and drive-away protection",
+    "keywords": "m42 inputs and drive-away protection",
+    "sha256": "57912d200ad08773abbd6f986d065a65ced4806d844dafef10356ffa3ffca38f"
+  },
+  "cluster-overview": {
+    "label": "BMW 1995 318ti \u00b7 Instrument-cluster block diagram",
+    "href": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Diagrams/Electrical%20Diagrams/Instrument%20Panel%2C%20Gauges%20and%20Warning%20Indicators/System%20Diagram/Block%20Diagram/",
+    "group": "Connector and component views",
+    "title": "Instrument-cluster block diagram",
+    "keywords": "instrument-cluster block diagram",
+    "sha256": "e6cbdd632c1128497e068c3fd9d1922fa299952e2d7059e766452710b6765fcb"
+  },
+  "cluster-pins": {
+    "label": "BMW 1995 318ti \u00b7 Instrument-cluster pin assignments",
+    "href": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Diagrams/Electrical%20Diagrams/Instrument%20Panel%2C%20Gauges%20and%20Warning%20Indicators/System%20Diagram/Pin%20Assignments/",
+    "group": "Connector and component views",
+    "title": "Instrument-cluster pin assignments",
+    "keywords": "instrument-cluster pin assignments",
+    "sha256": "a8e05d385bb519cea22e194fce6aa9c9e203ecf72e0676e40d0784be4e2ad2d3"
+  },
+  "cluster-indicators": {
+    "label": "BMW 1995 318ti \u00b7 Instrument warning indicators",
+    "href": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Diagrams/Electrical%20Diagrams/Instrument%20Panel%2C%20Gauges%20and%20Warning%20Indicators/System%20Diagram/Indicators/",
+    "group": "Connector and component views",
+    "title": "Instrument warning indicators",
+    "keywords": "instrument warning indicators",
+    "sha256": "aca1b121243c16f14a1fd412574f67e4df54fdbdc16e13969d0fba77f99f3c7d"
+  },
+  "cluster-speed": {
+    "label": "BMW 1995 318ti \u00b7 Speedometer signal output",
+    "href": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Diagrams/Electrical%20Diagrams/Instrument%20Panel%2C%20Gauges%20and%20Warning%20Indicators/System%20Diagram/Signal-Output%20Speedometer/",
+    "group": "Connector and component views",
+    "title": "Speedometer signal output",
+    "keywords": "speedometer signal output",
+    "sha256": "e05aca3ff883a43bc25658c48b1a6b962583373965cddb60ad43ab572975f5f2"
+  },
+  "wipers": {
+    "label": "BMW 1995 318ti \u00b7 Windshield wiper and washer module \u00b7 US",
+    "href": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Diagrams/Electrical%20Diagrams/Wiper%20and%20Washer%20Systems/System%20Diagram/Wiper%2FWasher%20Module/USA/",
+    "group": "Cabin and body",
+    "title": "Windshield wiper and washer module \u00b7 US",
+    "keywords": "windshield wiper and washer module \u00b7 us",
+    "sha256": "fae1167eeb47ca0d2fb3e3fc544c71fee434421f38d44fc36a89b3d9c86dfe4c"
+  },
+  "washer-jets": {
+    "label": "BMW 1995 318ti \u00b7 Heated windshield washer jets",
+    "href": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Diagrams/Electrical%20Diagrams/Wiper%20and%20Washer%20Systems/System%20Diagram/Windshield%20Washer%20Jet%20Heaters/",
+    "group": "Cabin and body",
+    "title": "Heated windshield washer jets",
+    "keywords": "heated windshield washer jets",
+    "sha256": "367b9ae9e1f0a80ceb571f66bce44fb6cd927e4fd4dab5fe609c0c492e0a12c3"
+  },
+  "headlamp-wash": {
+    "label": "BMW 1995 318ti \u00b7 Headlamp washer equipment",
+    "href": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Diagrams/Electrical%20Diagrams/Wiper%20and%20Washer%20Systems/System%20Diagram/Headlight%20Washer%20%28SRA%29/",
+    "group": "Cabin and body",
+    "title": "Headlamp washer equipment",
+    "keywords": "headlamp washer equipment",
+    "sha256": "6d5ac4937cf6ef9ec547f8702f01eff5bc8a9341dc707da410bb14f9a1b7fe92"
+  },
+  "horn": {
+    "label": "BMW 1995 318ti \u00b7 Horn circuit",
+    "href": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Diagrams/Electrical%20Diagrams/Lighting%20and%20Horns/System%20Diagram/Horn/",
+    "group": "Cabin and body",
+    "title": "Horn circuit",
+    "keywords": "horn circuit",
+    "sha256": "bf50275651888d8642915d58ba4801916a4877bf25656127801c687b3631dfac"
+  },
+  "stop-lamps": {
+    "label": "BMW 1995 318ti \u00b7 Brake lights",
+    "href": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Diagrams/Electrical%20Diagrams/Lighting%20and%20Horns/System%20Diagram/Brake%20Lights/",
+    "group": "Lighting",
+    "title": "Brake lights",
+    "keywords": "brake lights",
+    "sha256": "0a659c1dfdd882e35acfc2c3168e0f681dfedb5731a0c2fe105352333fe49c89"
+  },
+  "reverse-lamps": {
+    "label": "BMW 1995 318ti \u00b7 Reverse lights",
+    "href": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Diagrams/Electrical%20Diagrams/Lighting%20and%20Horns/System%20Diagram/Back%20Up%20Lights/",
+    "group": "Lighting",
+    "title": "Reverse lights",
+    "keywords": "reverse lights",
+    "sha256": "9ff055abc5691b79406ce457daa788b038f2ffce763630244beec156bd9d55b0"
+  },
+  "turn-signals": {
+    "label": "BMW 1995 318ti \u00b7 Turn signals and hazards",
+    "href": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Diagrams/Electrical%20Diagrams/Lighting%20and%20Horns/Turn%20Signals/",
+    "group": "Lighting",
+    "title": "Turn signals and hazards",
+    "keywords": "turn signals and hazards",
+    "sha256": "6d4faa587b3d6901d92062e34cc909148135af1794bddac39cc23f797551c9a2"
+  },
+  "fog-lamps": {
+    "label": "BMW 1995 318ti \u00b7 Front fog lights \u00b7 US",
+    "href": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Diagrams/Electrical%20Diagrams/Lighting%20and%20Horns/System%20Diagram/Headlights%2FFog%20Lights/USA/",
+    "group": "Lighting",
+    "title": "Front fog lights \u00b7 US",
+    "keywords": "front fog lights \u00b7 us",
+    "sha256": "10faedebc8d9b72146a7ce7c16caf28d50c1e84163aefe3f39ab808a4420a5f4"
+  },
+  "ews": {
+    "label": "BMW 1995 318ti \u00b7 EWS II drive-away protection",
+    "href": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Diagrams/Electrical%20Diagrams/Accessories%20and%20Optional%20Equipment/Antitheft%20and%20Alarm%20Systems/Drive-Away%20Protection%20%28EWS%20II%29/",
+    "group": "Cabin and body",
+    "title": "EWS II drive-away protection",
+    "keywords": "ews ii drive-away protection",
+    "sha256": "d77ac8c70ce1996195585bf6b5912e3ac3fa41579a1a3273b68a7306d7b8f8a3"
+  },
+  "alarm": {
+    "label": "BMW 1995 318ti \u00b7 Alpine anti-theft equipment",
+    "href": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Diagrams/Electrical%20Diagrams/Accessories%20and%20Optional%20Equipment/Antitheft%20and%20Alarm%20Systems/Anti-Theft%20System%20%28Alpine%29/",
+    "group": "Cabin and body",
+    "title": "Alpine anti-theft equipment",
+    "keywords": "alpine anti-theft equipment",
+    "sha256": "4c7192bd61c0cd83085b268e4bf59568fdc276c40d79df41e25190999235828c"
+  },
+  "roof": {
+    "label": "BMW 1995 318ti \u00b7 Sliding roof motor and switches",
+    "href": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Diagrams/Electrical%20Diagrams/Sunroof%20%2F%20Moonroof/System%20Diagram/",
+    "group": "Cabin and body",
+    "title": "Sliding roof motor and switches",
+    "keywords": "sliding roof motor and switches",
+    "sha256": "990f190a64cbe78c484838de4759c0cb2bd8dc37fbed74a97279e2760616fed3"
+  },
+  "srs": {
+    "label": "BMW 1995 318ti \u00b7 Airbags and restraint control",
+    "href": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Diagrams/Electrical%20Diagrams/Air%20Bag%20Systems/System%20Diagram/",
+    "group": "Cabin and body",
+    "title": "Airbags and restraint control",
+    "keywords": "airbags and restraint control",
+    "sha256": "65a4830261773f53e5b6d0311fd6c536ef5cad9360625d4ff715c7055fb4d43a"
+  },
+  "zke-pins": {
+    "label": "BMW 1995 318ti \u00b7 ZKE IV connector pin assignments",
+    "href": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Diagrams/Electrical%20Diagrams/Accessories%20and%20Optional%20Equipment/Central%20Control%20Module/Central%20Body%20Electronics%20%28ZKE%20IV%29/Pin%20Assignments/",
+    "group": "Connector and component views",
+    "title": "ZKE IV connector pin assignments",
+    "keywords": "zke iv connector pin assignments",
+    "sha256": "2d3f088c1a6f2ea7ee6fd50e0407d13cc079565d89440056bb7c70393de6ec9e"
+  },
+  "locking-early": {
+    "label": "BMW 1995 318ti \u00b7 Central locking \u00b7 early production",
+    "href": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Diagrams/Electrical%20Diagrams/Accessories%20and%20Optional%20Equipment/Central%20Control%20Module/ZKE%20Central%20Locking%20%28ZV%29/Drive-Away%20Protection/Early%20Production/",
+    "group": "Cabin and body",
+    "title": "Central locking \u00b7 early production",
+    "keywords": "central locking \u00b7 early production",
+    "sha256": "57c07d81e9a3fb8f182236994a80899918268dde56a6dd67be4ce6d33777e8c6"
+  },
+  "locking-late": {
+    "label": "BMW 1995 318ti \u00b7 Central locking \u00b7 late production",
+    "href": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Diagrams/Electrical%20Diagrams/Accessories%20and%20Optional%20Equipment/Central%20Control%20Module/ZKE%20Central%20Locking%20%28ZV%29/Drive-Away%20Protection/Late%20Production/",
+    "group": "Cabin and body",
+    "title": "Central locking \u00b7 late production",
+    "keywords": "central locking \u00b7 late production",
+    "sha256": "d3947629534f7d414c4a6c77027ad7cddd1234f04741b3d35a93340ce4b4a166"
+  },
+  "locking-inputs": {
+    "label": "BMW 1995 318ti \u00b7 Central-locking inputs",
+    "href": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Diagrams/Electrical%20Diagrams/Accessories%20and%20Optional%20Equipment/Central%20Control%20Module/ZKE%20Central%20Locking%20%28ZV%29/Input%20Details/",
+    "group": "Cabin and body",
+    "title": "Central-locking inputs",
+    "keywords": "central-locking inputs",
+    "sha256": "5525838f2cdd1d8bc87f62dafef8f40043feb9cf4fd8b356c356d523a8df75ad"
+  },
+  "locking-outputs": {
+    "label": "BMW 1995 318ti \u00b7 Central-locking outputs",
+    "href": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Diagrams/Electrical%20Diagrams/Accessories%20and%20Optional%20Equipment/Central%20Control%20Module/ZKE%20Central%20Locking%20%28ZV%29/Output%20Details/",
+    "group": "Cabin and body",
+    "title": "Central-locking outputs",
+    "keywords": "central-locking outputs",
+    "sha256": "b2c57dd0f0cc906b2c9d8e2d18f0e452ec41883661792479c4b656917a892df8"
+  },
+  "radio": {
+    "label": "BMW 1995 318ti \u00b7 Radio and CD provisions",
+    "href": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Diagrams/Electrical%20Diagrams/Accessories%20and%20Optional%20Equipment/Radio%2C%20Stereo%2C%20and%20Compact%20Disc/Radio%2FCD%20Player%20%28Provisions%29/",
+    "group": "Cabin and body",
+    "title": "Radio and CD provisions",
+    "keywords": "radio and cd provisions",
+    "sha256": "23b474e83f8f5801a60242130944e4cd6d3a0158fecf5161b46e9e1ff76784bc"
+  }
+}

@@ -12,6 +12,7 @@ import { formatPartNumber } from "../../src/domain/fitment";
 import { referenceSections } from "../../src/data/quick-reference";
 import { e30ManualGroups } from "../../src/series/e30-factory-index";
 import { socialImage } from "../../src/lib/site-metadata";
+import { commercialFeaturesEnabled } from "../../src/site/site-use";
 const titles: Record<string, string> = {
   help: "Help & guided tasks",
   terms: 'Terms of use', privacy: 'Privacy & your information', copyright: 'Copyright & permissions',
@@ -19,8 +20,8 @@ const titles: Record<string, string> = {
   vehicles: "Vehicle directory", library: "Technical library", specialists: "Find an automotive specialist",
   roadmap: "Roadmap",
   support: "Contact E34 Lore support",
-  partnerships: "Retailer links & advertising",
-  sponsors: "Sponsorships",
+  partnerships: commercialFeaturesEnabled ? "Retailer links & advertising" : "About this site",
+  sponsors: commercialFeaturesEnabled ? "Sponsorships" : "About this site",
   encyclopedia: "Technical encyclopedia",
   repairs: "Repair walkthroughs",
   parts: "OEM number & assembly reference",
@@ -92,7 +93,7 @@ export async function generateMetadata({
   const policyDescriptions:Record<string,string>={terms:'E34 Lore terms of use, contribution permissions, reference limitations and community responsibilities.',privacy:'How E34 Lore uses account and garage information, publication choices, optional measurements and deletion controls.',copyright:'Copyright, third-party credits, contribution rights and permission or removal requests for E34 Lore.'};
   const description = bmwNumber
     ? "BMW "+series.toUpperCase()+" catalog record for part " + formatPartNumber(bmwNumber) + ". Check source positions and application notes."
-    : guide?.summary || article?.summary || editorial?.summary || reference?.detail || policyDescriptions[path[0]] || (path[0]==="sponsors"?"Business sponsorships, relevant BMW part and repair placements, campaign reporting and private applications.":undefined) ||
+    : guide?.summary || article?.summary || editorial?.summary || reference?.detail || policyDescriptions[path[0]] || (!commercialFeaturesEnabled && ['partnerships','sponsors'].includes(path[0]) ? 'An independent, noncommercial BMW reference and community. Free vehicle references, owner records and credited sources.' : undefined) || (path[0]==="sponsors"?"Business sponsorships, relevant BMW part and repair placements, campaign reporting and private applications.":undefined) ||
       (path[0]==='community'&&path[1]==='specialists'?'Find sourced BMW workshop listings, owner recommendations and ways to suggest a specialist or listing correction.':undefined) ||
       (path[0]==="roadmap"?"The direction of E34 Lore: connected BMW references, owner knowledge, component identification and interactive repair tools.":path[0]==="support"?"Contact E34 Lore privately about your account, reference information or a website problem.":undefined) ||
       (["vehicles","library","roadmap"].includes(path[0]) ? "BMW E30, E34 and E36 workshops, service references, catalog coverage and development." : "BMW "+series.toUpperCase()+" repair references, OEM catalogs and owner projects.");

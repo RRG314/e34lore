@@ -25,7 +25,7 @@ import { E36ManualLibrary } from "./E36ManualLibrary";
 import type { Series } from "../series/registry";
 import { db, useApp } from "./context";
 import { Empty, Notice, PageIntro, Tag } from "./common";
-type ManualProps = { chapterId?: string; initialQuery?: string; pdfPage?: string };
+type ManualProps = { chapterId?: string; initialQuery?: string; pdfPage?: string; initialReference?:string };
 const manualLibraries = { e34: IndexedManualLibrary, e30: E30ManualLibrary, e36: E36ManualLibrary } satisfies Record<Series, ComponentType<ManualProps>>;
 export function ManualLibrary(props: ManualProps) {
   const { series } = useApp();

@@ -1,5 +1,9 @@
 import review from '../../data/catalog-position-exclusions.json';
 const excluded = new Set(review.excludedPositions);
+/** Number-based links can outlive an older, named canonical part ID. */
+export function catalogNumberIdentity(id:string):string|null {
+    return /^bmw-\d{11}$/.test(id)?id.slice(4):null;
+}
 /** Applicability notes describe a parent part; they are not ordering positions. */
 export function catalogPositionAllowed(id?: string | null) { return !id || !excluded.has(id); }
 export function catalogOrderingRows<T extends { position_id?: string | null; id?: string }>(rows: T[]): T[] {

@@ -102,3 +102,15 @@ export const demoFetch: typeof fetch = async (input, init) => {
   }
   return denied();
 };
+
+/** Read-only source catalogs in a disposable review; private requests keep their normal backend. */
+export function reviewCatalogFetch(fallback:typeof fetch):typeof fetch {
+  return async(input,init)=>{
+    const request=new Request(input,init),url=new URL(request.url),path=url.pathname.replace(/^\/__build-review/,'');
+    const table=path.startsWith('/rest/v1/')?path.slice(9):'';
+    const catalogRead=request.method==='GET'&&referenceTables.has(table);
+    const catalogSearch=request.method==='POST'&&path.startsWith('/rest/v1/rpc/')&&searches.has(path.slice(13));
+    if(!catalogRead&&!catalogSearch)return fallback(request);
+    return demoFetch(new Request('https://demo.invalid'+path+url.search,request));
+  };
+}

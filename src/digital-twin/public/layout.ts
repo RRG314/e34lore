@@ -1,7 +1,7 @@
 import { assemblyScene, type AssemblyPivot } from './assembly-service';
 import {planFor,separationOffset} from './explosion';
 import { Box3, Matrix4, Quaternion, Vector3 } from 'three';
-import { canOpenPanels, members, visibleNodes, type OpeningPanel, type ReferenceModel, type ReaderView, type ReferenceNode, type Vec } from './model';
+import { canOpenPanels, openingIsActive, members, visibleNodes, type OpeningPanel, type ReferenceModel, type ReaderView, type ReferenceNode, type Vec } from './model';
 export function openingPose(panel:OpeningPanel,progress:number,pivotShiftY=0){
     const slideProgress=panel.angle===0?progress:Math.min(progress*2.4,1);
     const turnProgress=panel.slide.some(Boolean)?Math.max(0,(progress-.22)/.78):progress;
@@ -12,6 +12,20 @@ export function openingPose(panel:OpeningPanel,progress:number,pivotShiftY=0){
     const transform=new Matrix4().makeRotationFromQuaternion(rotation);
     transform.setPosition(shift.add(pivot).sub(pivot.clone().applyQuaternion(rotation)));
     return {rotation,transform};
+}
+/** Keep a telescopic support connected to the body and its moving panel. */
+export function linkageTransform(link:NonNullable<ReferenceNode['linkage']>,panelTransform:Matrix4){
+    const fixed=new Vector3(...link.fixed),closedEnd=new Vector3(...link.moving),openedEnd=closedEnd.clone().applyMatrix4(panelTransform);
+    const closedAxis=closedEnd.clone().sub(fixed).normalize(),openedAxis=openedEnd.clone().sub(fixed).normalize();
+    const inset=link.barrelLength-link.overlap;
+    const closedStart=link.kind==='barrel'?fixed:fixed.clone().addScaledVector(closedAxis,inset);
+    const closedStop=link.kind==='barrel'?fixed.clone().addScaledVector(closedAxis,link.barrelLength):closedEnd;
+    const openedStart=link.kind==='barrel'?fixed:fixed.clone().addScaledVector(openedAxis,inset);
+    const openedStop=link.kind==='barrel'?fixed.clone().addScaledVector(openedAxis,link.barrelLength):openedEnd;
+    const ratio=openedStop.distanceTo(openedStart)/closedStop.distanceTo(closedStart);
+    const basis=new Quaternion().setFromUnitVectors(new Vector3(0,1,0),closedAxis);
+    const stretch=new Matrix4().makeRotationFromQuaternion(basis).multiply(new Matrix4().makeScale(1,ratio,1)).multiply(new Matrix4().makeRotationFromQuaternion(basis.clone().invert()));
+    return new Matrix4().makeTranslation(...openedStart.toArray()).multiply(new Matrix4().makeRotationFromQuaternion(new Quaternion().setFromUnitVectors(closedAxis,openedAxis))).multiply(stretch).multiply(new Matrix4().makeTranslation(...closedStart.negate().toArray()));
 }
 /** Compose child hinges before their parents in installed model coordinates. */
 export function openingTransformForNode(node:Pick<ReferenceNode,'id'|'parentId'>,nodes:ReadonlyMap<string,Pick<ReferenceNode,'id'|'parentId'>>,poses:ReadonlyMap<string,Matrix4>){
@@ -24,7 +38,7 @@ function openingBoundsTransforms(model:ReferenceModel,view:ReaderView){
     const result=new Map<string,Matrix4>();
     if((!canOpenPanels(view)&&!view.assemblyService)||!view.openPanels?.length)return result;
     const nodes=new Map(model.nodes.map(node=>[node.id,node]));
-    const poses=new Map((model.openingPanels??[]).filter(panel=>view.openPanels!.includes(panel.id)&&(!panel.requires||view.openPanels!.includes(panel.requires))).map(panel=>[panel.id,openingPose(panel,1).transform]));
+    const poses=new Map((model.openingPanels??[]).filter(panel=>openingIsActive(model,panel,view.openPanels!)).map(panel=>[panel.id,openingPose(panel,1).transform]));
     for(const node of model.nodes){
         const transform=openingTransformForNode(node,nodes,poses);
         if(transform)result.set(node.id,transform);
@@ -59,8 +73,17 @@ export function offsets(m:ReferenceModel,v:ReaderView){
         }
         return result;
     }
-    const ids=members(m,v.scope),result=new Map<string,Vec>();
-    for(const n of m.nodes.filter(n=>n.assetId&&ids.has(n.id)))result.set(n.id,separationOffset(planFor(m,v.scope,n),v.explosion));
+    const ids=members(m,v.isolated||v.scope),result=new Map<string,Vec>();
+    const scopes=Object.entries(v.assemblyExplosions??{}).filter(([,amount])=>amount>0).map(([id,amount])=>({id,amount,parts:members(m,id)}));
+    const legacy=v.assemblyExplosions?.[v.scope]===undefined?v.explosion:0;
+    for(const n of m.nodes.filter(n=>n.assetId&&ids.has(n.id))){
+      const offset=separationOffset(planFor(m,v.scope,n),legacy);
+      for(const group of scopes)if(group.parts.has(n.id)){
+        const local=separationOffset(planFor(m,group.id,n),group.amount);
+        local.forEach((value,axis)=>offset[axis]+=value);
+      }
+      result.set(n.id,offset);
+    }
     return result;
 }
 function partBounds(n: ReferenceNode, translation?: Vec, angleZ?: number, scaleY = 1, angleX?: number, pivot?: Quaternion) {

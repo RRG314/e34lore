@@ -6,9 +6,11 @@ import { guidesForSeries, repairTopicsFor } from '../../src/repair/library';
 import { seriesDefinitions, seriesHomeHref, seriesHref, seriesIds } from '../../src/series/registry';
 import { seriesAvailable } from '../../src/series/availability';
 import { e30ManualGroups } from '../../src/series/e30-factory-index';
+import { commercialFeaturesEnabled } from '../../src/site/site-use';
 export function GET() {
   const origin='https://e34lore.com';
   const paths=new Set(['/', '/vehicles', '/help', '/library', '/roadmap', '/support', '/terms', '/privacy', '/copyright', '/community/specialists', '/builds', '/app', '/community', '/community/cars', '/community/garages', '/community/topics', '/community/issues', '/community/policies', '/partnerships', '/sponsors', ...editorials.map(item=>editorialHref(item.slug)), ...articles.map(item=>'/articles/'+item.slug)]);
+  if (!commercialFeaturesEnabled) paths.delete('/sponsors');
   for(const series of seriesIds.filter(seriesAvailable)) {
     paths.add(seriesHomeHref(series));
     for(const path of ['/encyclopedia','/repairs','/parts/catalog','/parts/interchange','/workshop','/manual','/quick-reference','/electrical','/resources'])paths.add(seriesHref(path,series));

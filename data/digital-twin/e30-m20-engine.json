@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "engine": "M20B25",
+  "application": "1991 E30 325i Coupe, standard-bore reference with catalyst",
+  "units": "mm",
+  "shapeBasis": "BMW technical data controls the published bore, stroke, piston, pin and valve dimensions. Casting profiles, port paths, installed pose and remaining unlisted dimensions are photo-matched reference geometry.",
+  "dimensions": {
+    "bore": {"value": 84, "basis": "manufacturer", "source": "engine"},
+    "stroke": {"value": 75, "basis": "manufacturer", "source": "engine"},
+    "pistonDiameter": {"value": 83.98, "basis": "manufacturer", "source": "piston"},
+    "pinDiameter": {"value": 22, "basis": "manufacturer", "source": "rod"},
+    "intakeValveDiameter": {"value": 42, "basis": "manufacturer", "source": "valves"},
+    "exhaustValveDiameter": {"value": 36, "basis": "manufacturer", "source": "valves"},
+    "valveStemDiameter": {"value": 7, "basis": "manufacturer", "source": "valves"},
+    "mainJournalDiameter": {"value": 59.98, "basis": "nominal-reference", "source": "main-journals"},
+    "rodJournalDiameter": {"value": 45, "basis": "nominal-reference", "source": "rod-journals"},
+    "cylinderPitch": {"value": 91, "basis": "photo-matched"},
+    "rodCentres": {"value": 135, "basis": "photo-matched"},
+    "pistonCompressionHeight": {"value": 34.2, "basis": "photo-matched"},
+    "deckHeight": {"value": 206.7, "basis": "derived-reference"}
+  },
+  "installedPose": {"crankCentre": [1300, 457, 0], "inclinationDegrees": -20, "basis": "photo-matched"},
+  "sources": {
+    "engine": {"title": "BMW 11 00 · M20B25 technical data", "url": "https://workshop-manuals.com/bmw/3_series_e30/325i_m20_sal/3_technical_data/11__engine_(m20)/0__engine_general/2_td__engine_in_general_m20_b_25/"},
+    "piston": {"title": "BMW 11 25 · M20B25 pistons and pins", "url": "https://workshop-manuals.com/bmw/3_series_e30/325i_m20_sal/3_technical_data/11__engine_(m20)/25__piston_with_rings_and_pin/3_td__pistons_with_rings_and_pins_m20_b_25/"},
+    "rings": {"title": "BMW 11 25 · M20 ring clearances", "url": "https://workshop-manuals.com/bmw/3_series_e30/325i_m20_sal/3_technical_data/11__engine_(m20)/25__piston_with_rings_and_pin/2_td__pistons_with_rings_and_pins_m20_b_20_b_25/"},
+    "rod": {"title": "BMW 11 24 · M20 rod and small-end bush", "url": "https://workshop-manuals.com/bmw/3_series_e30/325i_m20_sal/3_technical_data/11__engine_(m20)/24__connecting_rod_with_bearing/1_td__connecting_rods_and_bearings_m20/"},
+    "main-journals": {"title": "BMW 11 21 · M20 main-journal grades", "url": "https://workshop-manuals.com/bmw/3_series_e30/325i_m20_sal/3_technical_data/11__engine_(m20)/21__crankshaft_with_bearing/2_td__crankshaft_and_bearings_m20_b_20_b_25/"},
+    "rod-journals": {"title": "BMW 11 21 · M20 crankpin grades", "url": "https://workshop-manuals.com/bmw/3_series_e30/325i_m20_sal/3_technical_data/11__engine_(m20)/21__crankshaft_with_bearing/3_td__crankshaft_and_bearings_m20_b_20_b_25/"},
+    "valves": {"title": "BMW 11 34 · M20B25 valves", "url": "https://workshop-manuals.com/bmw/3_series_e30/325i_m20_sal/3_technical_data/11__engine_(m20)/34__valves_with_springs/2_td__valves_with_springs_m20_b_25/"},
+    "pump": {"title": "BMW 11 41 · M20B25 gear-type oil pump", "url": "https://workshop-manuals.com/bmw/3_series_e30/325i_m20_tour/3_technical_data/11__engine_(m20)/41__oil_pump_with_filter_and_drive/2_td__oil_pump_with_strainer_and_drive_m20_b25/"}
+  },
+  "visualReferences": [
+    {"title": "MAHLE 8.8:1 M20B25 piston photographs", "url": "https://www.ebay.com/itm/296544238527", "use": "Shape reference only; photograph not redistributed"},
+    {"title": "M20 oil-pump dismantling photographs", "url": "https://www.r3vlimited.com/board/forum/e30-technical-forums/engine-drivetrain/m20/360368-m20-oil-pump", "use": "Shape reference only; photograph not redistributed"}
+  ]
+}
