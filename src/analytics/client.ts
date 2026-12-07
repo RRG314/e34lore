@@ -1,4 +1,5 @@
 "use client";
+import { randomId } from "../lib/id";
 import { featureActivity } from "../lib/feature-activity";
 import { db } from "../lib/supabase";
 import backend, { demoBackend } from "../lib/backend";
@@ -186,7 +187,7 @@ function browserId() {
       saved.expires <= Date.now() + 31 * 86400000
     )
       return saved.id as string;
-    const id = crypto.randomUUID();
+    const id = randomId();
     localStorage.setItem(
       visitorKey,
       JSON.stringify({ id, expires: Date.now() + 30 * 86400000 }),
@@ -210,6 +211,7 @@ export function track(name: EventName, resource?: string, fields: Fields = {}, s
   featureActivity(name, resource, fields.value);
   if (demoBackend) return;
   countPublicActivity(name, series);
+  if (name === 'search' && fields.results === 0) countPublicActivity('search_empty', series);
   if (
     !active ||
     !active.consent[categoryFor(name) as "traffic" | "search" | "performance"]
@@ -229,7 +231,7 @@ export function track(name: EventName, resource?: string, fields: Fields = {}, s
       engagedMs: 0,
       visitor,
       expires: browserExpiry(),
-      page: crypto.randomUUID(),
+      page: randomId(),
       seq: 0,
       started: Date.now(),
       last: Date.now(),
@@ -252,7 +254,7 @@ export function track(name: EventName, resource?: string, fields: Fields = {}, s
     return;
   const e: AnalyticsEvent = {
     v: 1,
-    id: crypto.randomUUID(),
+    id: randomId(),
     page: active.page,
     name,
     resource,
@@ -363,7 +365,7 @@ export async function flush(keepalive = false) {
                 .filter((e) => e.name === "engagement")
                 .reduce((n, e) => n + (e.value || 0), 0),
             ),
-            page: crypto.randomUUID(),
+            page: randomId(),
             seq: 0,
             started: Date.now(),
             last: Date.now(),
@@ -374,7 +376,7 @@ export async function flush(keepalive = false) {
             : Date.now();
           const view: AnalyticsEvent = {
             v: 1,
-            id: crypto.randomUUID(),
+            id: randomId(),
             page: active.page,
             name: "page_view",
             resource: active.resource,
@@ -450,7 +452,7 @@ export async function startRecording(path: string, allowed = true) {
     lastView?.resource === resource && lastView.visitor === visitor
       ? { ...lastView, consent, expires: browserExpiry() }
       : {
-          page: crypto.randomUUID(),
+          page: randomId(),
           resource,
           visitor,
           expires: browserExpiry(),

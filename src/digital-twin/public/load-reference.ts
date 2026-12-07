@@ -9,6 +9,7 @@ import automatic525i from '../../../data/digital-twin/525i-automatic-reference.j
 import localCandidate,{localReferenceArchives} from './local-reference-candidate';
 import localE30,{localE30Archives,localE30Variants} from './local-e30-reference';
 import localE36 from './local-e36-reference';
+import localE36Compact,{compactArchives} from './local-e36-compact';
 import e30Exterior from '../../../data/digital-twin/e30-exterior-reference.json';
 import type {VehicleReference} from '../../vehicle/reference-context';
 import type {Series} from '../../series/registry';
@@ -19,7 +20,7 @@ export const defaultVehicleReferenceId=automatic525i.id;
 const releasedVehicles=[localCandidate||releasedService,{...current,label:'525i Sedan · Manual',year:1995,model:'525i',body:'Sedan',engine:'M50TU',transmission:'Manual'},...variants].sort((a,b)=>a.model.localeCompare(b.model,undefined,{numeric:true})||(a.body==='Sedan'?0:1)-(b.body==='Sedan'?0:1)||(a.transmission==='Automatic'?0:1)-(b.transmission==='Automatic'?0:1));
 export const vehicleReferences = demoAssets ? [demoPins.e34] : releasedVehicles;
 const e30References = demoAssets ? [demoPins.e30] : localE30 ? [localE30,...localE30Variants] : [];
-const e36References = localE36 ? [localE36] : [];
+const e36References = [...(localE36 ? [localE36] : []),...(localE36Compact ? [localE36Compact] : [])];
 const seriesReferences = { e34: vehicleReferences, e30: e30References, e36: e36References } satisfies Record<Series, readonly VehicleReference[]>;
 export function referencesForSeries(series: Series): (VehicleReference & {label:string;revision:number;sha256:string})[] {
   return seriesReferences[series] ?? [];
@@ -35,6 +36,7 @@ export function referenceRelease(revision?:string|number,reference?:string){
  if(revision===undefined||revision==='')return chosen||(!reference?current:null);
  const key=String(revision);if(!/^[1-9]\d*$/.test(key))return null;
  if(chosen&&String(chosen.revision)===key)return chosen;
+ const compactArchive=compactArchives.find(pin=>pin.id===reference&&String(pin.revision)===key);if(compactArchive)return compactArchive;
  const publishedArchive=workshopPanelArchives.find(r=>(import.meta.env.DEV||!('previewOnly' in r&&r.previewOnly))&&(!reference||r.id===reference)&&String(r.revision)===key);
  if(publishedArchive)return publishedArchive;
  if(reference&&!chosen)return null;
@@ -51,10 +53,15 @@ export function referenceRelease(revision?:string|number,reference?:string){
 }
 /** The demo and full reader share pinned, immutable references. Earlier receipts
  * remain available so a geometry update never silently rebinds saved views. */
+const referenceCache=new Map<string,ReturnType<typeof parseReference>>();
+export function clearReferenceCache(){referenceCache.clear();}
 export async function loadReference(signal: AbortSignal, revision?: string | number,reference?:string) {
     const release = referenceRelease(revision,reference);
     if (!release)
         throw Error('That saved reference is not available.');
+    signal.throwIfAborted();
+    const key=[release.id,release.revision,release.sha256].join(':');
+    if(referenceCache.has(key))return referenceCache.get(key)!;
     const response = await fetch(release.manifestUrl, { signal: AbortSignal.any([signal, AbortSignal.timeout(20000)]) });
     if (!response.ok)
         throw Error('The vehicle reference could not load.');
@@ -65,5 +72,7 @@ export async function loadReference(signal: AbortSignal, revision?: string | num
     const m = parseReference(JSON.parse(new TextDecoder().decode(bytes)));
     if (m.id !== release.id || m.revision !== release.revision)
         throw Error('The vehicle reference version did not match.');
+    if(referenceCache.size>=4)referenceCache.delete(referenceCache.keys().next().value!);
+    referenceCache.set(key,m);
     return m;
 }

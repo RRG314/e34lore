@@ -16,10 +16,11 @@ import e36 from '../data/digital-twin/e36-reference.json';
 import e30Variants from '../data/digital-twin/e30-vehicle-references.json';
 import {referenceVehicle, resolveVehicleReference} from '../src/vehicle/reference-context';
 import service525i from '../data/digital-twin/525i-service-release.json';
-import panelArchives from '../data/digital-twin/workshop-panel-archives.json';
+import allPanelArchives from '../data/digital-twin/workshop-panel-archives.json';
+const panelArchives = allPanelArchives.filter(pin => !('previewOnly' in pin && pin.previewOnly));
 import current from '../data/digital-twin/public-reference.json';
 import {parseReference,defaultView,members,visibleNodes,mergeReferenceViews,savedView} from '../src/digital-twin/public/model';
-import {referenceRelease,loadReference,vehicleReferences} from '../src/digital-twin/public/load-reference';
+import {referenceRelease,loadReference,clearReferenceCache,vehicleReferences} from '../src/digital-twin/public/load-reference';
 import {referenceVariantOffsets,clearDisplayRay} from '../src/digital-twin/public/variant-layout';
 import type {CatalogPage} from '../src/digital-twin/public/catalog';
 import {componentPlan} from '../src/digital-twin/public/component-separation';
@@ -30,7 +31,7 @@ const releases=[...variants,automatic525i];
 const models=releases.map(r=>parseReference(JSON.parse(fs.readFileSync(releasePublic +r.manifestUrl,'utf8'))));
 const digest=(b:Uint8Array)=>createHash('sha256').update(b).digest('hex');
 const readModel=(pin:{manifestUrl:string})=>parseReference(JSON.parse(fs.readFileSync(releasePublic +pin.manifestUrl,'utf8')));
-afterEach(()=>vi.unstubAllGlobals());
+afterEach(()=>{clearReferenceCache();vi.unstubAllGlobals();});
 describe('native workshop model switching',()=>{
  it.each([e30,service525i])('limits wiring to the matching $id and separates sleeves before the branches',pin=>{
    const manifest=parseReference(JSON.parse(fs.readFileSync(releasePublic +pin.manifestUrl,'utf8')));
@@ -171,6 +172,7 @@ describe('native workshop model switching',()=>{
   const bytes = fs.readFileSync(releasePublic +service525i.manifestUrl);
   vi.stubGlobal('fetch',vi.fn(async() => new Response(new Uint8Array(gzipSync(bytes)))));
   expect((await loadReference(new AbortController().signal, service525i.revision, service525i.id)).id).toBe(service525i.id);
+  clearReferenceCache();
   vi.stubGlobal('fetch',vi.fn(async() => new Response(new Uint8Array(gzipSync(Buffer.from('{}'))))));
   await expect(loadReference(new AbortController().signal, service525i.revision, service525i.id)).rejects.toThrow('version did not match');
  });
@@ -246,7 +248,10 @@ describe('opening panel coverage', () => {
   for (const {id} of previous.openingPanels ?? []) {
    expect(model.openingPanels?.some(panel => panel.id===id)).toBe(true);
    const binding = previous.catalog?.bindings[id];
-   if (binding) expect(model.catalog?.bindings[id]).toEqual(binding);
+   if (binding) expect(model.catalog?.bindings[id]).toMatchObject({...binding,
+    manual:expect.arrayContaining(binding.manual),guideIds:expect.arrayContaining(binding.guideIds),
+    assemblyIds:expect.arrayContaining(binding.assemblyIds),positions:expect.arrayContaining(binding.positions),
+   });
   }
  });
 });

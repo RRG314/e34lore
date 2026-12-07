@@ -7,6 +7,7 @@ import { e34ElectricalManual } from './fuse-panel-layouts';
 import { wiringCircuits } from './wiring';
 import {e36WiringRoutes} from './e36-wiring-routes';
 import e36Release from '../../data/digital-twin/e36-reference.json';
+import {compactWiringReference} from './e36-compact-wiring';
 
 export const wiringScope = 'system:wiring-harness';
 export const wiringAsset = 'workshop:wiring-routes';
@@ -246,11 +247,11 @@ export const wiringReferences = {
 } satisfies Record<Series, RoutingReference|null>;
 
 export function wiringFor(model: { id: string; revision: number }) {
-  return Object.values(wiringReferences).find(ref => ref?.id === model.id && ref.revisions.includes(model.revision));
+  return [...Object.values(wiringReferences),compactWiringReference].find(ref => ref?.id === model.id && (ref.revisions as readonly number[]).includes(model.revision));
 }
 
-export function wiringWorkshopHref(series: Series) {
-  const ref = wiringReferences[series];
+export function wiringWorkshopHref(series: Series,referenceId?:string) {
+  const ref = series==='e36'&&referenceId===compactWiringReference.id?compactWiringReference:wiringReferences[series];
   if(!ref)return '/workshop';
   return '/workshop?' + new URLSearchParams({ reference: ref.id, model_revision: String(ref.revisions[0]), system: wiringScope });
 }

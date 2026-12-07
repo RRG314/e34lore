@@ -18,6 +18,8 @@ import { TireTrails } from "./trails";
 import { trackPath } from "./tracks";
 import { DrivingProps } from "./props";
 import { trackDressing, courseProp } from "./scenery";
+import { rampProp } from "./ramp-prop";
+import {emptyTrackPage,isRoad,placePiece,storePiece,replaceTrackPage,type TrackPage,type WorldPiece} from './track-world';
 
 type Particle = {
   x: number;
@@ -44,6 +46,9 @@ export type DrivingStatus = {
   loadingMs: number;
   cleanDistance: number;
   parking: number;
+  airborne: boolean;
+  lastJump: number;
+  lastTrick: number;
 };
 export class DrivingRenderer {
   readonly simulation;
@@ -74,6 +79,9 @@ export class DrivingRenderer {
   private sceneryKey = "";
   private asphalt: CanvasPattern | null = null;
   pageOffset = 0;
+  roads:WorldPiece[]=[];
+  private trackFloor=document.createElement('div');
+  private nextTrackPage:string|null=null;
   private guideSteering = 0;
   private guideSignals = new Map<string, number>();
   private signalGuide(name: string, now: number) {
@@ -89,7 +97,9 @@ export class DrivingRenderer {
   private fps = 0;
   private disposed = false;
   private running = false;
+  private stepping = false;
   pageTravel: {
+    key:()=>string|null;
     allowed: (side: DriveDirection) => boolean;
     prepare: (side: DriveDirection) => void;
     cross: (side: DriveDirection, signal: AbortSignal) => Promise<boolean>;
@@ -148,8 +158,13 @@ export class DrivingRenderer {
       height: number;
     }) => void,
     private notice: (message: string) => void = () => {},
+    public pageKey='e34:0',
+    private trackChanged:(patch:Pick<DrivingPreferences,'tracks'|'layout'|'track'>)=>void=()=>{},
   ) {
     this.simulation = new DrivingSimulation(vehicle.capabilities.dynamics);
+    this.trackFloor.setAttribute('aria-hidden','true');
+    this.trackFloor.className='driving-track-floor';
+    document.body.appendChild(this.trackFloor);
     this.props = new DrivingProps(
       () => {
         this.dirty = true;
@@ -225,22 +240,22 @@ export class DrivingRenderer {
   private resize() {
     this.width = Math.max(1, this.host.clientWidth);
     this.height = Math.max(1, this.host.clientHeight);
-    const ppm = (this.width < 600 ? 21 : 27) * this.prefs.scale;
     const oldW = this.worldWidth,
       oldH = this.worldHeight;
-    this.worldWidth = Math.max(12, this.width / ppm);
-    this.worldHeight = Math.max(12, this.height / ppm);
+    const positions=new Map(this.worldPieces().map(o=>[o.id,storePiece(o,oldW,oldH)]));
+    this.worldWidth=36/this.prefs.scale;
+    this.worldHeight=Math.max(12,this.height/this.width*this.worldWidth);
     const car = this.simulation.car,
       carX = car.x,
-      carY = car.y + (oldH - this.worldHeight) / 2;
+      carY = car.y+(oldH-this.worldHeight)/2;
     for (const o of this.simulation.obstacles) {
-      o.x = (o.x / oldW) * this.worldWidth;
-      o.y += (oldH - this.worldHeight) / 2;
+      const next=placePiece(positions.get(o.id)!,this.worldWidth,this.worldHeight);o.x=next.x;o.y=next.y;
     }
+    for(const o of this.roads){const next=placePiece(positions.get(o.id)!,this.worldWidth,this.worldHeight);o.x=next.x;o.y=next.y;}
     this.simulation.resize(this.worldWidth, this.worldHeight);
     const clearance = this.simulation.vehicle.length * 0.52;
     car.x = clamp(
-      (carX / oldW) * this.worldWidth,
+      carX,
       -this.worldWidth / 2 + clearance,
       this.worldWidth / 2 - clearance,
     );
@@ -267,6 +282,10 @@ export class DrivingRenderer {
       offset = window.scrollY / ppm,
       delta = offset - this.pageOffset;
     this.pageOffset = offset;
+    const lastPiece=this.worldPieces().reduce((end,p)=>Math.max(end,p.y+this.worldHeight/2+Math.max(8,this.worldHeight/2+3)),0);
+    const naturalHeight=document.documentElement.scrollHeight-this.trackFloor.offsetHeight;
+    const extra=Math.max(0,Math.ceil(lastPiece*ppm-naturalHeight));
+    if(this.trackFloor.style.height!==extra+'px')this.trackFloor.style.height=extra+'px';
     if (delta) {
       this.camera.position.z += delta;
       this.camera.updateMatrixWorld();
@@ -293,7 +312,7 @@ export class DrivingRenderer {
       Math.max(this.height, document.documentElement.scrollHeight) /
       (this.width / this.worldWidth);
     return trackPath(
-      this.prefs.track,
+      this.currentTrack().road,
       this.worldWidth,
       height,
       (height - this.worldHeight) / 2,
@@ -389,7 +408,7 @@ export class DrivingRenderer {
   }
   applyPreferences(prefs: DrivingPreferences, initial = false) {
     const layoutChanged =
-      JSON.stringify(this.prefs.layout) !== JSON.stringify(prefs.layout);
+      JSON.stringify(this.prefs.tracks) !== JSON.stringify(prefs.tracks) || JSON.stringify(this.prefs.layout)!==JSON.stringify(prefs.layout);
     const viewChanged = this.prefs.perspective !== prefs.perspective,
       scaleChanged = this.prefs.scale !== prefs.scale;
     this.prefs = prefs;
@@ -423,15 +442,57 @@ export class DrivingRenderer {
     this.updateAudio();
   }
   restoreLayout() {
-    this.simulation.obstacles = this.prefs.layout.map((o) => ({
-      ...o,
-      x: (o.x - 0.5) * this.worldWidth,
-      y: this.pageOffset + (o.y - 0.5) * this.worldHeight,
-      vx: 0,
-      vy: 0,
-    }));
+    if(!this.prefs.tracks){
+      const page:TrackPage={...emptyTrackPage(this.pageKey),road:this.prefs.track,pieces:this.prefs.layout.map(o=>storePiece({...o,x:(o.x-.5)*this.worldWidth,y:this.pageOffset+(o.y-.5)*this.worldHeight},this.worldWidth,this.worldHeight))};
+      this.prefs={...this.prefs,tracks:[page],layout:[],track:'none'};
+    }
+    const objects=this.currentTrack().pieces.map(o=>placePiece(o,this.worldWidth,this.worldHeight));
+    this.roads=objects.filter(o=>isRoad(o.kind));
+    this.simulation.obstacles=objects.filter(o=>!isRoad(o.kind)).map(o=>({...o,kind:o.kind as import('./physics').ObstacleKind,vx:0,vy:0}));
+    if (!this.running) this.simulation.settle();
+    this.syncPage();
     this.dirty = true;
     this.invalidate();
+  }
+  currentTrack():TrackPage{return this.prefs.tracks?.find(p=>p.key===this.pageKey)||emptyTrackPage(this.pageKey);}
+  worldPieces():WorldPiece[]{return [...this.simulation.obstacles,...this.roads].map(({id,kind,x,y,angle,ramp,anchor})=>({id,kind,x,y,angle,...(ramp?{ramp}: {}),...(anchor?{anchor}:{})}));}
+  updatePiece(id:string,patch:Partial<Pick<WorldPiece,'x'|'y'|'angle'|'ramp'>>){
+    return this.replacePieces(this.worldPieces().map(o=>o.id===id?{...o,...patch}:o));
+  }
+  replacePieces(pieces:WorldPiece[]){
+    return this.replaceTrack({...this.currentTrack(),pieces:pieces.map(o=>storePiece(o,this.worldWidth,this.worldHeight))});
+  }
+  startAtPiece(id:string){
+    const piece=this.worldPieces().find(p=>p.id===id);if(!piece)return;
+    const distance=piece.kind==='ramp'?(piece.ramp?.length||5.6)/2+3.5:isRoad(piece.kind)?1:5;
+    const c=this.simulation.car;
+    Object.assign(c,{x:clamp(piece.x-Math.sin(piece.angle)*distance,-this.worldWidth/2+2.5,this.worldWidth/2-2.5),y:piece.y+Math.cos(piece.angle)*distance,yaw:piece.angle-Math.PI/2,height:0,vertical:0,grounded:true});
+    this.simulation.settle();this.syncPage();
+    c.y=clamp(c.y,this.simulation.top+2.5,this.simulation.bottom-2.5);
+    const ppm=this.width/this.worldWidth;
+    window.scrollTo({top:Math.max(0,c.y*ppm),behavior:'instant'});
+    this.syncPage();this.invalidate();
+  }
+  trackPreferences():Pick<DrivingPreferences,'tracks'|'layout'|'track'>{
+    const page={...this.currentTrack(),pieces:this.worldPieces().map(o=>storePiece(o,this.worldWidth,this.worldHeight))};
+    return {tracks:replaceTrackPage(this.prefs.tracks||[],page),layout:[],track:'none'};
+  }
+  commitTrack(){const patch=this.trackPreferences();this.prefs={...this.prefs,...patch};this.trackChanged(patch);return patch;}
+  setTrackPage(key:string){
+    if(key===this.pageKey)return;
+    if(this.pagePending){this.nextTrackPage=key;return;}
+    this.commitTrack();this.pageKey=key;this.restoreLayout();this.sceneryKey='';
+  }
+  replaceTrack(page:TrackPage){
+    try{
+      const tracks=replaceTrackPage(this.prefs.tracks||[],page);
+      if(JSON.stringify(tracks).length>8500)throw Error('Track size');
+      this.prefs={...this.prefs,tracks};this.restoreLayout();this.commitTrack();return true;
+    }catch{this.notice('This track is full. Remove a few pieces before adding more.');return false;}
+  }
+  setTrackOptions(patch:Partial<Pick<TrackPage,'road'|'snap'>>){
+    this.prefs={...this.prefs,...this.trackPreferences()};
+    this.replaceTrack({...this.currentTrack(),...patch});
   }
   layout() {
     return this.simulation.obstacles.map((o) => ({
@@ -471,7 +532,8 @@ export class DrivingRenderer {
     )
       return;
     const c = this.simulation.car;
-    const screenFraction = this.project(c.x, c.y).y / this.height;
+    const entryScroll=window.scrollY;
+    const documentY=(c.y+this.worldHeight/2)/this.worldWidth;
     const entryX = pageEntryX(
       c.x,
       this.worldWidth,
@@ -479,6 +541,7 @@ export class DrivingRenderer {
       side,
     );
     this.pagePending = true;
+    this.commitTrack();
     const controller = new AbortController();
     this.pageAbort = controller;
     travel.peek(side, 1, true);
@@ -504,11 +567,15 @@ export class DrivingRenderer {
         this.syncPage();
         const margin = this.vehicle.capabilities.dynamics.length * 0.55;
         c.x = changed ? entryX : side * (this.worldWidth / 2 - margin);
-        c.y = this.pageOffset + (screenFraction - 0.5) * this.worldHeight;
+        c.y = documentY*this.worldWidth-this.worldHeight/2;
         if (!changed) {
           c.vx = c.vy = c.yawRate = 0;
         }
         if (changed) {
+          const key=this.nextTrackPage||travel.key();
+          if(key){this.pageKey=key;this.nextTrackPage=null;this.restoreLayout();}
+          window.scrollTo({top:entryScroll,behavior:'instant'});
+          this.syncPage();
           this.marks.clear();
           this.particles.length = 0;
           this.sceneryKey = "";
@@ -534,9 +601,15 @@ export class DrivingRenderer {
   }
   reset() {
     this.park();
-    this.simulation.car.x = 0;
-    this.simulation.car.y = this.pageOffset;
+    const radius=this.simulation.vehicle.length*.55;
+    const candidates=[{x:0,y:this.pageOffset}];
+    for(const x of [-.30,.30])for(const y of [0,-.27,.27])candidates.push({x:x*this.worldWidth,y:this.pageOffset+y*this.worldHeight});
+    const clear=candidates.find(p=>Math.abs(p.x)+radius<this.worldWidth/2&&Math.abs(p.y-this.pageOffset)+radius<this.worldHeight/2&&[...this.simulation.obstacles,...this.simulation.courseObstacles].every(o=>Math.hypot(p.x-o.x,p.y-o.y)>Math.max(...obstacleShape(o.kind).slice(0,2))+radius));
+    if(!clear){this.notice("Move a track piece to make a clear space for the car.");return;}
+    this.simulation.car.x = clear.x;
+    this.simulation.car.y = clear.y;
     this.simulation.car.yaw = -Math.PI / 2;
+    this.simulation.settle();
     this.dirty = true;
     this.invalidate();
   }
@@ -552,6 +625,20 @@ export class DrivingRenderer {
       x: ((p.x + 1) / 2) * this.width,
       y: ((1 - p.y) / 2) * this.height,
     };
+  }
+  private projectSurface(points:{x:number;y:number}[]){
+    const camera=this.camera as T.PerspectiveCamera|T.OrthographicCamera;
+    let vertices=points.map(p=>new T.Vector3(p.x,.02,p.y).applyMatrix4(this.camera.matrixWorldInverse));
+    for(const distance of [(p:T.Vector3)=>-camera.near-p.z,(p:T.Vector3)=>p.z+camera.far]){
+      const clipped:T.Vector3[]=[];
+      for(let i=0;i<vertices.length;i++){
+        const a=vertices[i],b=vertices[(i+1)%vertices.length],da=distance(a),db=distance(b);
+        if(da>=0)clipped.push(a);
+        if((da>=0)!==(db>=0))clipped.push(a.clone().lerp(b,da/(da-db)));
+      }
+      vertices=clipped;
+    }
+    return vertices.map(p=>{p.applyMatrix4(this.camera.projectionMatrix);return{x:(p.x+1)/2*this.width,y:(1-p.y)/2*this.height};});
   }
   unproject(x: number, y: number) {
     this.ray.setFromCamera(
@@ -573,8 +660,21 @@ export class DrivingRenderer {
     return hit?.object.userData.partId as string | null;
   }
   invalidate() {
-    if (!this.disposed && !this.raf)
+    if (!this.disposed && !this.raf && !this.stepping)
       this.raf = requestAnimationFrame(this.frame);
+  }
+  advanceTime(ms: number) {
+    if (!import.meta.env.DEV || this.disposed || !this.running) return;
+    cancelAnimationFrame(this.raf); this.raf = 0; this.stepping = true;
+    const step=1000/60, count=Math.ceil(clamp(Number.isFinite(ms)?ms:0,0,10000)/step);
+    let now=performance.now();
+    this.previous=now;this.lastFrame=now;this.effectAt=now;
+    try { for(let i=0;i<count;i++) this.frame(now+=step); }
+    finally {
+      this.stepping=false;this.previous=0;this.lastFrame=0;this.lastReport=0;
+      this.effectAt=performance.now();this.sample=this.effectAt;this.frames=0;
+      this.invalidate();
+    }
   }
   private makeSprite() {
     const car = this.simulation.car;
@@ -708,7 +808,13 @@ export class DrivingRenderer {
     for (const o of all) {
       let group = this.obstacleRoots.get(o.id);
       if (!group) {
-        if (o.id.startsWith("course-") || o.kind === "tires") {
+        if (o.kind === "ramp") {
+          group = rampProp(o.ramp);
+          group.userData.ramp=JSON.stringify(o.ramp);
+          this.scene.add(group);
+          this.obstacleRoots.set(o.id, group);
+          this.bakeProp(group,this.rampSpriteKey(o));
+        } else if (o.id.startsWith("course-") || o.kind === "tires") {
           const tree = o.id.startsWith("course-tree"),
             wall = o.id.startsWith("course-tires");
           group = courseProp(tree, wall);
@@ -739,49 +845,12 @@ export class DrivingRenderer {
           });
           const [w, h] = obstacleShape(o.kind),
             height = o.kind === "cone" ? 0.8 : o.kind === "cabinet" ? 1.3 : 0.6;
-          let geometry: T.BufferGeometry =
+          const geometry: T.BufferGeometry =
             o.kind === "cone"
               ? new T.ConeGeometry(0.32, height, 16)
               : new T.BoxGeometry(w * 2, height, h * 2);
           const mesh = new T.Mesh(geometry, material);
           mesh.position.y = height / 2;
-          if (o.kind === "ramp") {
-            geometry.dispose();
-            geometry = new T.BufferGeometry();
-            geometry.setAttribute(
-              "position",
-              new T.Float32BufferAttribute(
-                [
-                  -w,
-                  0,
-                  -h,
-                  -w,
-                  0.65,
-                  -h,
-                  -w,
-                  0,
-                  h,
-                  w,
-                  0,
-                  -h,
-                  w,
-                  0.65,
-                  -h,
-                  w,
-                  0,
-                  h,
-                ],
-                3,
-              ),
-            );
-            geometry.setIndex([
-              0, 2, 1, 3, 4, 5, 0, 1, 4, 0, 4, 3, 1, 2, 5, 1, 5, 4, 2, 0, 3, 2,
-              3, 5,
-            ]);
-            geometry.computeVertexNormals();
-            mesh.geometry = geometry;
-            mesh.position.y = 0;
-          }
           group.add(mesh);
           group.userData.resources = [geometry, material];
           if (o.kind === "gate") {
@@ -802,18 +871,22 @@ export class DrivingRenderer {
             stripeGeometry = new T.BoxGeometry(w * 1.9, 0.12, h * 2.02);
           const stripe = new T.Mesh(stripeGeometry, stripeMaterial);
           stripe.position.y = o.kind === "gate" ? 2.12 : height * 0.6;
-          if (o.kind !== "ramp") group.add(stripe);
+          group.add(stripe);
           group.userData.resources.push(stripeGeometry, stripeMaterial);
           this.scene.add(group);
           this.obstacleRoots.set(o.id, group);
-          if (o.kind === "ramp" && !this.propSprites.has("ramp"))
-            this.bakeProp(group, "ramp");
+
         }
+      }
+      if(o.kind==='ramp'&&group.userData.ramp!==JSON.stringify(o.ramp)){
+        group.removeFromParent();(group.userData.resources as (T.BufferGeometry|T.Material)[]).forEach(r=>r.dispose());
+        group=rampProp(o.ramp);group.userData.ramp=JSON.stringify(o.ramp);this.scene.add(group);this.obstacleRoots.set(o.id,group);this.bakeProp(group,this.rampSpriteKey(o));
       }
       group.position.set(o.x, 0, o.y);
       group.rotation.y = -o.angle;
     }
   }
+  private rampSpriteKey(o:{ramp?:import('./ramps').RampSetup}){return 'ramp:'+JSON.stringify(o.ramp||null);}
   private bakeProp(group: T.Group, kind: string) {
     const hidden: T.Object3D[] = [];
     for (const o of [this.vehicle.root, ...this.obstacleRoots.values()])
@@ -854,6 +927,11 @@ export class DrivingRenderer {
     sprite.dataset.worldWidth = String(size.x * 1.2);
     sprite.dataset.worldHeight = String(size.z * 1.2);
     this.propSprites.set(kind, sprite);
+    group.userData.spriteKey=kind;
+    if(this.propSprites.size>32){
+      const active=new Set([...this.obstacleRoots.values()].map(root=>root.userData.spriteKey));
+      for(const key of this.propSprites.keys())if(this.propSprites.size>32&&key.startsWith('ramp:')&&!active.has(key))this.propSprites.delete(key);
+    }
     hidden.forEach((o) => {
       o.visible = true;
     });
@@ -951,10 +1029,36 @@ export class DrivingRenderer {
             kind: i % 3 ? "spark" : "debris",
           });
   }
+  private paintRoadPieces(){
+    const ctx=this.ctx;
+    for(const road of this.roads){
+      const turn=road.kind==='road-left'?-1:road.kind==='road-right'?1:0;
+      const cs=Math.cos(road.angle),sn=Math.sin(road.angle);
+      const path=Array.from({length:33},(_,i)=>{
+        const u=i/32;
+        if(!turn)return{x:0,y:4-u*8,nx:1,ny:0};
+        const a=turn>0?Math.PI+u*Math.PI/2:-u*Math.PI/2;
+        return{x:turn*4+Math.cos(a)*4,y:4+Math.sin(a)*4,nx:turn>0?-Math.cos(a):Math.cos(a),ny:turn>0?-Math.sin(a):Math.sin(a)};
+      });
+      const polygon=(points:{x:number;y:number}[],color:string)=>{
+        const projected=this.projectSurface(points.map(p=>({x:road.x+cs*p.x-sn*p.y,y:road.y+sn*p.x+cs*p.y})));
+        if(projected.length<3)return;
+        ctx.beginPath();projected.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.closePath();ctx.fillStyle=color;ctx.fill();
+      };
+      const strip=(a:number,b:number,color:string,points=path)=>polygon([...points.map(p=>({x:p.x+p.nx*a,y:p.y+p.ny*a})),...points.map(p=>({x:p.x+p.nx*b,y:p.y+p.ny*b})).reverse()],color);
+      strip(-2.12,2.12,'#f0eee2');strip(-1.94,1.94,'#37413e');
+      for(let i=0;i<32;i+=2)for(const side of [-1,1])strip(side*2.12,side*1.98,(i/2)%2?'#f4eee4':'#b74d3c',path.slice(i,i+3));
+      if(road.kind==='road-start')for(let row=0;row<2;row++)for(let col=0;col<12;col++){
+        const x=-1.94+col*3.88/12,y=(row-1)*.32;
+        polygon([{x,y},{x:x+3.88/12,y},{x:x+3.88/12,y:y+.32},{x,y:y+.32}],(col+row)%2?'#25332d':'#faf7e9');
+      }
+    }
+  }
   private paintEffects() {
     const ctx = this.ctx;
     ctx.clearRect(0, 0, this.width, this.height);
     this.paintTrack();
+    this.paintRoadPieces();
     for (const trail of this.marks.trails) {
       const points = trail.points.map((p) => this.project(p.x, p.y));
       if (points.length < 2) continue;
@@ -1026,7 +1130,7 @@ export class DrivingRenderer {
             ? "tree"
             : o.id.startsWith("course-tires")
               ? "tirewall"
-              : o.kind,
+              : o.kind==='ramp'?this.rampSpriteKey(o):o.kind,
         );
         if (sprite) {
           const sw = Number(sprite.dataset.worldWidth) * ppm,
@@ -1313,7 +1417,7 @@ export class DrivingRenderer {
       this.prefs.quality === "low" || (this.fps > 0 && this.fps < 24)
         ? 1000 / 30
         : 1000 / 60;
-    if (this.previous && now - this.lastFrame < limit - 1) {
+    if (!this.stepping && this.previous && now - this.lastFrame < limit - 1) {
       this.invalidate();
       return;
     }
@@ -1328,13 +1432,14 @@ export class DrivingRenderer {
     const pageHeight =
       Math.max(this.height, document.documentElement.scrollHeight) /
       (this.width / this.worldWidth);
-    const sceneryKey = [this.prefs.track, this.worldWidth, pageHeight].join(
+    const road=this.currentTrack().road;
+    const sceneryKey = [road, this.worldWidth, pageHeight].join(
       ":",
     );
     if (sceneryKey !== this.sceneryKey) {
       this.sceneryKey = sceneryKey;
       this.simulation.courseObstacles = trackDressing(
-        this.prefs.track,
+        road,
         this.worldWidth,
         pageHeight,
         (pageHeight - this.worldHeight) / 2,
@@ -1387,9 +1492,14 @@ export class DrivingRenderer {
         !this.prefs.reducedMotion &&
         !this.inspecting
       ) {
-        const screen = this.project(c.x, c.y),
-          edge = Math.min(65, this.height * 0.1),
-          vy = c.vy;
+        const screen = this.project(c.x, c.y), cs=Math.cos(c.yaw), sn=Math.sin(c.yaw), v=this.simulation.vehicle;
+        let clearance=65;
+        for(const front of [-1,1])for(const side of [-1,1])for(const height of [.2,1.5]){
+          const x=front*v.length*.55,y=side*v.width*.55;
+          const point=this.project(c.x+cs*x-sn*y,c.y+sn*x+cs*y,c.height+height);
+          clearance=Math.max(clearance,Math.abs(point.y-screen.y)+18);
+        }
+        const edge=Math.min(this.height*.28,clearance),vy=c.vy;
         if (
           (screen.y < edge && vy < -0.3) ||
           (screen.y > this.height - edge && vy > 0.3)
@@ -1454,6 +1564,9 @@ export class DrivingRenderer {
         loadingMs: Math.round(this.loadedAt),
         cleanDistance: Math.round(c.cleanDistance),
         parking: c.parking,
+        airborne: !c.grounded,
+        lastJump: c.lastJump,
+        lastTrick:c.lastTrick,
       });
     }
     if (
@@ -1543,6 +1656,14 @@ export class DrivingRenderer {
         slip: +c.slip.toFixed(3),
         damage: c.damage,
         height: c.height,
+        vertical: +c.vertical.toFixed(3),
+        grounded: c.grounded,
+        pitch: +c.pitch.toFixed(3),
+        roll:+c.roll.toFixed(3),
+        lastJump:+c.lastJump.toFixed(2),
+        tricks:c.tricks,
+        jumps: c.jumps,
+        landings: c.landings,
       },
       obstacles: this.simulation.obstacles,
       open: [...this.vehicle.targets],
@@ -1556,11 +1677,14 @@ export class DrivingRenderer {
       pageBounds: [this.simulation.top, this.simulation.bottom],
       scenery: this.simulation.courseObstacles.length,
       props: this.props.status(),
-      track: this.prefs.track,
+      track: this.currentTrack().road,
+      page:this.pageKey,
+      roads:this.roads,
       limits: [this.worldWidth, this.worldHeight],
     });
   }
   dispose() {
+    this.trackFloor.remove();
     this.disposed = true;
     this.pageAbort?.abort();
     window.clearTimeout(this.blinkTimer);

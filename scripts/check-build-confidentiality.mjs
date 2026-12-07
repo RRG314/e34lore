@@ -6,7 +6,8 @@ import { siteContent, applicationAssets } from './site-content.mjs';
 import { privateAssetReason, reviewedAssetPayload } from './ip/asset-boundary.mjs';
 import { immutableAssetAliases } from './ip/immutable-asset-aliases.mjs';
 import { e30ReleaseEnabled } from './vite/e30-release-plugin.mjs';
-import { modelAssetPackage, releaseManifestPaths, unpackModelGeometry, unpackModelManifest } from './ip/compressed-model-manifests.mjs';
+import { modelAssetPackage, releaseManifestPaths, unpackModelGeometry, unpackModelManifest,transportEncodedAssets } from './ip/compressed-model-manifests.mjs';
+import {gunzipSync} from 'node:zlib';
 const manifest=JSON.parse(await fs.readFile('dist/server/vinext-server.json','utf8'));
 const secret=manifest.prerenderSecret;
 assert.ok(typeof secret==='string'&&/^[a-f0-9]{64}$/i.test(secret),'Expected server-only prerender configuration');
@@ -37,6 +38,7 @@ if (fullRelease) {
 const aliases = fullRelease ? immutableAssetAliases(content.publicDir) : {};
 const compressedManifests = fullRelease ? releaseManifestPaths() : new Set();
 const { compressed, omitted } = fullRelease ? modelAssetPackage(aliases) : { compressed: new Set(), omitted: new Set() };
+const transportEncoded=fullRelease?await transportEncodedAssets(content.publicDir):new Set();
 for (const [filename, expected] of Object.entries(release.files)) {
  if (omitted.has('/'+filename)) {
   await assert.rejects(fs.stat('dist/client/'+filename), {code:'ENOENT'}, 'Preview asset was packaged: '+filename);
@@ -44,7 +46,7 @@ for (const [filename, expected] of Object.entries(release.files)) {
  }
  const canonical = aliases['/'+filename] ?? '/'+filename;
  const bytes = await fs.readFile('dist/client'+canonical);
- const payload = compressedManifests.has(canonical) ? unpackModelManifest(bytes)
+ const payload = transportEncoded.has(canonical) ? gunzipSync(bytes,{maxOutputLength:64*1024*1024}) : compressedManifests.has(canonical) ? unpackModelManifest(bytes)
   : compressed.has(canonical) ? unpackModelGeometry(bytes) : reviewedAssetPayload(filename, bytes);
  assert.equal(createHash('sha256').update(payload).digest('hex'), expected, `Built public file differs from reviewed source: ${filename}`);
 }

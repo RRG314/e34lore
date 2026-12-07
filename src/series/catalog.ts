@@ -14,15 +14,20 @@ export function seriesInventory(series: Series) {
 export async function findSeriesCatalogParts(
   series: Series, query: string, contextId: string | undefined,
   limit: number, signal: AbortSignal,
+  scope: 'series' | 'context' = 'series',
 ) {
-  const { data, error } = await db.rpc("catalog_find_series_parts", {
+  if(scope==='context'&&!contextId)return [];
+  const lookup=scope==='context'?db.rpc('catalog_find_parts',{
+    search_query:catalogSearchQuery(query),context_filter:contextId,max_results:limit,
+  }):db.rpc("catalog_find_series_parts", {
     search_query: catalogSearchQuery(query),
     series_filter: series,
     context_preference: contextId || null,
     max_results: limit,
-  }).abortSignal(signal);
+  });
+  const {data,error}=await lookup.abortSignal(signal);
   if (error) throw error;
-  return catalogOrderingRows((data || []) as CatalogIdentityHit[]).map(row => ({
+  return catalogOrderingRows((data || []) as CatalogIdentityHit[]).filter(row=>scope!=='context'||row.context_id===contextId).map(row => ({
     id: row.part_id,
     name: row.name,
     number_normalized: row.number_normalized,

@@ -1,9 +1,11 @@
 begin;
-insert into auth.users(id,email,aud,role,created_at,updated_at,email_confirmed_at) values
- ('ed340000-0000-4000-8000-000000000701','garage-owner@example.invalid','authenticated','authenticated',now()-interval '2 days',now(),now()),
- ('ed340000-0000-4000-8000-000000000702','garage-other@example.invalid','authenticated','authenticated',now()-interval '2 days',now(),now()),
- ('ed340000-0000-4000-8000-000000000703','garage-mod@example.invalid','authenticated','authenticated',now()-interval '2 days',now(),now());
+insert into auth.users(id,email,aud,role,created_at,updated_at,email_confirmed_at,is_anonymous) values
+ ('ed340000-0000-4000-8000-000000000701','garage-owner@example.invalid','authenticated','authenticated',now()-interval '2 days',now(),now(),false),
+ ('ed340000-0000-4000-8000-000000000702','garage-other@example.invalid','authenticated','authenticated',now()-interval '2 days',now(),now(),false),
+ ('ed340000-0000-4000-8000-000000000703','garage-mod@example.invalid','authenticated','authenticated',now()-interval '2 days',now(),now(),false);
 insert into e34_private.staff_roles(user_id,role) values('ed340000-0000-4000-8000-000000000703','moderator');
+insert into auth.mfa_factors(user_id,status) values('ed340000-0000-4000-8000-000000000703','verified');
+insert into auth.sessions(id,user_id,aal) values('ed340000-0000-4000-8000-000000000704','ed340000-0000-4000-8000-000000000703','aal2');
 select set_config('request.jwt.claims','{"sub":"ed340000-0000-4000-8000-000000000701","role":"authenticated","aal":"aal1"}',true);
 set local role authenticated;
 insert into public.owned_vehicles(id,nickname,model_id,configuration,ownership_status,acquired_year,released_year) values
@@ -51,7 +53,7 @@ select set_config('request.jwt.claims','{"sub":"ed340000-0000-4000-8000-00000000
 do $$ begin
  begin perform public.moderate_community('hide-garage',(select id from public.garage_showcases where title='Garagefixture current'),'A test moderation reason'); raise exception 'TEST: garage moderation bypassed MFA'; exception when raise_exception then if sqlerrm<>'Moderator permission and MFA required' then raise; end if; end;
 end $$;
-select set_config('request.jwt.claims','{"sub":"ed340000-0000-4000-8000-000000000703","role":"authenticated","aal":"aal2"}',true);
+select set_config('request.jwt.claims','{"sub":"ed340000-0000-4000-8000-000000000703","role":"authenticated","aal":"aal2","session_id":"ed340000-0000-4000-8000-000000000704"}',true);
 select public.moderate_community('hide-garage',(select id from public.garage_showcases where title='Garagefixture current'),'A transaction-only hide of the public garage snapshot');
 select set_config('request.jwt.claims','{"sub":"ed340000-0000-4000-8000-000000000701","role":"authenticated","aal":"aal1"}',true);
 select public.publish_garage_vehicle('ed340000-0000-4000-8000-000000000710','Garagefixture current','An owner edit must not override the staff visibility decision.');

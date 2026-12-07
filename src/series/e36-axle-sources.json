@@ -1,0 +1,107 @@
+{
+  "tie-rods": {
+    "title": "BMW 1995 325is \u00b7 Tie Rod: Service and Repair",
+    "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Steering%20and%20Suspension/Steering/Tie%20Rod/Service%20and%20Repair/",
+    "sha256": "9647e00573a3f10440ac6f37f550e825810ee2e6f8e6160c21a5592e8cb179cc"
+  },
+  "tie-torque": {
+    "title": "BMW 1995 325is \u00b7 Tie Rod: Specifications",
+    "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Steering%20and%20Suspension/Steering/Tie%20Rod/Specifications/",
+    "sha256": "ba17f3a4e54293aa2ff4a6df7e5cd8a99eb90dc7203fb47b32f6d0d96fec6bf3"
+  },
+  "rear-arm": {
+    "title": "BMW 1995 325is \u00b7 Trailing Arm: Service and Repair",
+    "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Steering%20and%20Suspension/Suspension/Trailing%20Arm/Service%20and%20Repair/",
+    "sha256": "a9389cda2c8c1b21ad4e572345107a4f97fb8beae638b09990dcda4483066d14"
+  },
+  "trailing-arm-torque": {
+    "title": "BMW 1995 325is \u00b7 Trailing-arm torque specifications",
+    "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Steering%20and%20Suspension/Suspension/Trailing%20Arm/Specifications/",
+    "sha256": "b9fa4acf3b2bba5bcf8f84f7bca304a9c05e655304c5d6596049bdbe454e4af9"
+  },
+  "rear-arm-torque": {
+    "title": "BMW 1995 325is \u00b7 Rear lateral-link torque specifications",
+    "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Specifications/Mechanical%20Specifications/Suspension/Control%20Arm/Rear/",
+    "sha256": "ee396f13fc4dc81eff9f35dd43a00434de30c50ba22e6811d8b677f76d350af1"
+  },
+  "hubs": {
+    "title": "BMW 1995 325is \u00b7 Wheel Hub: Service and Repair",
+    "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Steering%20and%20Suspension/Suspension/Wheel%20Hub/Service%20and%20Repair/",
+    "sha256": "6917a2746f149618175bb4accdcc76b48e4f3a73ce162c7202c9a0aae791d59d"
+  },
+  "front-hub-torque": {
+    "title": "BMW 1995 325is \u00b7 Front wheel-bearing collar nut",
+    "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Steering%20and%20Suspension/Suspension/Wheel%20Hub/Axle%20Nut/Specifications/Front/",
+    "sha256": "d3f58e31cf8540c65fb143310803d8ed5356c82562b4fc7dbcfa38502eb02694"
+  },
+  "rear-bearing-procedure": {
+    "title": "BMW 1995 325is \u00b7 Rear Wheel Bearing Replacement",
+    "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Steering%20and%20Suspension/Suspension/Wheel%20Bearing/Service%20and%20Repair/Rear%20Wheel%20Bearing%20Replacement/",
+    "sha256": "78ab599b1fe3d44ce25f0babf512df46707a752c434bbf3cd572fe2cf2359416"
+  },
+  "halfshaft-procedure": {
+    "title": "BMW 1995 325is \u00b7 Axle Shaft Assembly: Service and Repair",
+    "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Drive%20Axles%2C%20Bearings%20and%20Joints/Axle%20Shaft%20Assembly/Service%20and%20Repair/",
+    "sha256": "a610f2cf3eab520add9573c82611a945554a55bd2afbaccd9fbf912e004e32db"
+  },
+  "halfshaft-torque": {
+    "title": "BMW 1995 325is \u00b7 Output-shaft torque specifications",
+    "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Specifications/Mechanical%20Specifications/Transmission%20and%20Drivetrain/Axle%20Shaft%20Assembly/",
+    "sha256": "45a9e0d06704179bbcd172e7042fcdd93580d02f9eba86517b3e87ee82c810ff"
+  },
+  "rear-spring-procedure": {
+    "title": "BMW 1995 325is \u00b7 Rear barrel spring replacement",
+    "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Steering%20and%20Suspension/Suspension/Suspension%20Spring%20%28%20Coil%20%2F%20Leaf%20%29/Service%20and%20Repair/Rear/",
+    "sha256": "955eb76900b1b564fa06620056b1c6ddce942ae12dcbf15456453a5c738984ae"
+  },
+  "parking-procedure": {
+    "title": "BMW 1995 325is \u00b7 Parking Brake Shoe",
+    "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Brakes%20and%20Traction%20Control/Parking%20Brake%20System/Parking%20Brake%20Shoe/Service%20and%20Repair/Parking%20Brake%20Shoe/",
+    "sha256": "b9f3958c2cb768ed2606bc822cc886a7182eedb127be1c3d434bbe747daed77d"
+  },
+  "parking-adjust": {
+    "title": "BMW 1995 325is \u00b7 Parking-brake adjustment",
+    "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Brakes%20and%20Traction%20Control/Parking%20Brake%20System/Adjustments/",
+    "sha256": "9d5ddd9c30b34c5d14940aad783c573b732d0cf31115ef6362dd38fd7536bf2e"
+  },
+  "propeller-procedure": {
+    "title": "BMW 1995 325is \u00b7 Version with Slide",
+    "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Drive%2FPropeller%20Shafts%2C%20Bearings%20and%20Joints/Drive%2FPropeller%20Shaft/Service%20and%20Repair/Version%20with%20Slide/",
+    "sha256": "0dd479f24f6b489e38dc4820c36e96d0502c1ff5f52de5116c127d234b463de2"
+  },
+  "propeller-torque": {
+    "title": "BMW 1995 325is \u00b7 Propeller-shaft torque specifications",
+    "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Specifications/Mechanical%20Specifications/Transmission%20and%20Drivetrain/Drive%2FPropeller%20Shaft/",
+    "sha256": "11cffec93ac7ce55888ee986bdbaa0824c9805a682501c926be548fbc086ba52"
+  },
+  "differential": {
+    "title": "BMW 1995 325is \u00b7 Removing and Installing or Replacing Final Drive",
+    "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Differential%20Assembly/Service%20and%20Repair/Removing%20and%20Installing%20or%20Replacing%20Final%20Drive/",
+    "sha256": "788676e51c31d56ed0ff0932d01cdc56bee4c554660ceeb0f56a17dd6ba4427f"
+  },
+  "diff-torque": {
+    "title": "BMW 1995 325is \u00b7 Differential Assembly",
+    "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Differential%20Assembly/Specifications/",
+    "sha256": "621daf7d38e18fc0b89b71b93ac55ae56497015b4f6bc862b5de2c36c5a7a453"
+  },
+  "center-replacement": {
+    "title": "BMW TIS \u00b7 Centre mount replacement \u00b7 sliding shaft",
+    "href": "https://workshop-manuals.com/bmw/3_series_e36/325is_m50_coupe/2_repair_instructions/26__propeller_shaft/12__centre_console_assembly/1_ra__replacing_complete_propeller_shaft_center_bearing_version_with_slide/",
+    "sha256": "50a237f505c0828140f5d9ca56850cdb924d9aebbf646e52495c0364882e82e5"
+  },
+  "center-puller": {
+    "title": "BMW TIS \u00b7 Centre mount extraction",
+    "href": "https://workshop-manuals.com/bmw/3_series_e36/325is_m50_coupe/2_repair_instructions/26__propeller_shaft/12__centre_console_assembly/1_ra__replacing_complete_propeller_shaft_center_bearing_version_with_slide/page_1290/",
+    "sha256": "f9ed6153a039544b8580d4d1d25377c83be6bc2ededd57cb7f460126736ba5a0"
+  },
+  "center-bearing-press": {
+    "title": "BMW TIS \u00b7 Centre-mount bearing pressing",
+    "href": "https://workshop-manuals.com/bmw/3_series_e36/325is_m50_coupe/2_repair_instructions/26__propeller_shaft/12__centre_console_assembly/3_ra__replacing_grooved_ball_bearing_in_centre_mount_of_propeller_shaft/",
+    "sha256": "f6bbf05a8902775cf050ab641a57012c6fad147542336779be5fd05df739dd56"
+  },
+  "flex-orientation": {
+    "title": "BMW TIS \u00b7 Flexible coupling \u00b7 arrow orientation",
+    "href": "https://workshop-manuals.com/bmw/3_series_e36/325is_m50_coupe/2_repair_instructions/26__propeller_shaft/11__propeller_shaft_assembly/4_ra__replacing_flexible_disk_for_propeller_shaft/page_1280/",
+    "sha256": "01f2c9eff72a1622d67694de93c5f68f054393494799d47204485671f669efb7"
+  }
+}

@@ -15,7 +15,7 @@ import { track } from "../analytics/client";
 import { assemblyInTransmission, assemblyTransmission, catalogForModel, catalogBrowseHref, transmissionView, type TransmissionView } from "../domain/catalog-variants";
 import { useRepairJourney } from "../repair/use-journey";
 import { JourneyBar } from "../repair/JourneyBar";
-import { catalogPositionAllowed, catalogOrderingRows, correctedCatalogInventory } from "../lib/catalog-integrity";
+import { catalogPositionAllowed, catalogOrderingRows, correctedCatalogInventory, catalogNumberIdentity } from "../lib/catalog-integrity";
 import { catalogSearchQuery } from "../domain/catalog";
 import { RelatedJournalEntries } from "./Journals";
 import { RelatedDiscussions } from "./RelatedDiscussions";
@@ -103,10 +103,15 @@ export function CatalogBrowser({
           assembly = params.get("assembly") || "",
           position = initialPosition || params.get("position") || "";
         const part = initialPart || params.get("part") || journey.scan?.part_id;
-        const preferred=preferredCatalogContext(list,vehicle);
+        const release=params.get('reference')?referenceRelease(params.get('model_revision')||undefined,params.get('reference')!):null;
+        const referenceContext=release&&'contextId' in release?list.find(c=>c.id===release.contextId):undefined;
+        const preferred=referenceContext||preferredCatalogContext(list,vehicle);
         if (params.get('workspace') === 'part' && part) {
           if (position && !catalogPositionAllowed(position)) throw new Error('This source entry is an applicability note, not an ordering position.');
-          const canonical = await db.from('parts').select('id,name,number_normalized,detail,sources(title,url)').eq('id',part).abortSignal(signal).maybeSingle();
+          let canonical = await db.from('parts').select('id,name,number_normalized,detail,sources(title,url)').eq('id',part).abortSignal(signal).maybeSingle();
+          const number=catalogNumberIdentity(part);
+          if(!canonical.error&&!canonical.data&&number&&!signal.aborted)
+            canonical=await db.from('parts').select('id,name,number_normalized,detail,sources(title,url)').eq('number_normalized',number).abortSignal(signal).maybeSingle();
           if (canonical.error || !canonical.data) throw new Error('This catalog identity could not load.');
           if (signal.aborted) return;
           setIdentity(canonical.data as unknown as typeof identity);
@@ -157,7 +162,7 @@ export function CatalogBrowser({
             const saved = JSON.parse(localStorage.getItem(series+".vehicle.v1") || "null");
             if (!journey.selected && saved && typeof saved === "object") savedVehicle = sanitizeVehicle(saved);
           } catch {}
-          context = preferredCatalogContext(list, savedVehicle, preference)?.id || "";
+          context = referenceContext?.id || preferredCatalogContext(list, savedVehicle, preference)?.id || "";
         }
         setContextId(context);
         setAssemblyId(assembly);
@@ -417,14 +422,14 @@ export function CatalogBrowser({
             <p>
               Compare the source records and restrictions with the hardware in your car.
             </p>
-            {identity.sources?.url && (
+            {(selected?.source_url||identity.sources?.url) && (
               <DocumentLink
                 className="text-link"
-                href={identity.sources.url}
+                href={selected?.source_url||identity.sources!.url}
                 target="_blank"
                 rel="noreferrer"
               >
-                {identity.sources.title}
+                {selected?.source_url?([context?.name,assembly?.title].filter(Boolean).join(' · ')||'Selected catalog source'):identity.sources!.title}
                 <ExternalLink size={14} />
               </DocumentLink>
             )}
@@ -517,7 +522,7 @@ export function CatalogBrowser({
           </div>}
           {!seriesSearchActive && <>
           <nav className="catalog-model-choices" aria-label={series.toUpperCase() + " model diagrams"}>
-            {[...new Set(contexts.map(c => c.model_id))].map(model => <button key={model} aria-pressed={context?.model_id === model} onClick={() => { const next = catalogForModel(contexts, model, context); if (next) chooseContext(next.id); }}>{model}</button>)}
+            {[...new Set(contexts.map(c => c.model_id))].map(model => <button key={model} aria-pressed={context?.model_id === model} onClick={() => { const next = catalogForModel(contexts, model, context); if (next) chooseContext(next.id); }}>{model.replace(/^e(?:30|34|36)-/,'')}</button>)}
           </nav>
           <div className="catalog-context-bar">
             <label>

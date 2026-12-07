@@ -28,8 +28,8 @@ export function switchReferenceHref(href:string,next:VehicleReference,destinatio
   return destination+'?'+p;
  }
  if(old.searchParams.get('tab')==='diagrams')p.set('tab','diagrams');
- for(const key of ['part','system']){const value=old.searchParams.get(key);if(value&&value.length<=160)p.set(key,value);}
- // Node, source position/revision and private garage/scan IDs belong to the old selection.
+ for(const key of ['system']){const value=old.searchParams.get(key);if(value&&value.length<=160)p.set(key,value);}
+ // Component, source position/revision and private Garage/scan IDs belong to the old vehicle selection.
  if(old.searchParams.get('tab')==='diagrams'&&next.contextId){p.set('context',next.contextId);p.set('transmission',next.transmission.toLowerCase());}
  return destination+'?'+p;
 }

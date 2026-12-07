@@ -9,6 +9,7 @@ const drainPlugSpecification = "https://media.swg.de/Marketing/Katalog/KFZ_KAT_E
 const oilDrainSocket = "17 mm six-point socket for the listed BMW 11 13 1 273 093 plug";
 const oilFilterTool = "Strap-type oil filter wrench that fits the installed canister (76 mm outside diameter for MANN W 719/15)";
 const oilManual = {printed:"00-15",pdf:22,href:"/manual/00?pdf=22"};
+const oilTorque={printed:'BMW TIS 11 13 1AZ · M12 × 1.5 drain plug',href:'https://workshop-manuals.com/bmw/3_series_e30/325i_m20_sal/4_tightening_torques/11__engine_(m20)/13__oil_sump/1_azd__oil_pan/'};
 const airManual = {printed:"13-39",pdf:272,href:"/manual/13?pdf=272"};
 
 export const e30FactoryGuides: ManualGuide[] = [
@@ -47,37 +48,44 @@ export const e30FactoryGuides: ManualGuide[] = [
     },
   },
   {
-    slug: "e30-oil-service", title: "M20 oil and filter change preparation", system: "engine",
-    engines:["M20"], level:"Beginner", kind:"reference",
-    duration:"15–25 min preparation", durationBasis:"Time to identify the fitted hardware and gather supplies. Drain and refill time varies.",
-    summary:"Match the filter and drain hardware, then find the factory fill quantities and service checks.",
+    slug: "e30-oil-service", title: "Change the M20 engine oil and filter", system: "engine",
+    engines:["M20"], level:"Beginner", kind:"replacement",
+    duration:"45–75 min", durationBasis:"Planning estimate for a standard sump and accessible spin-on filter, including level and leak checks.",
+    summary:"Drain the oil, replace the spin-on filter and drain seal, then check oil pressure, level and leaks.",
     reviewStatus:"draft", sourceChecked:true,
-    applicability:"US 325i / 325is M20 handbook figures. Identify the installed sump and filter, especially on a swapped engine.",
+    applicability:"US E30 325i / 325is with the M20, a spin-on filter and original M12 × 1.5 sump plug. This sequence uses BMW TIS 11 13 1AZ for that plug. Check replacement plugs and modified sumps separately.",
     source:{id:"e30-factory-repair-upload",title:"BMW E30 Repair Manual",section:"00-15 · Engine oil service, operation 00 00 249",pdfPages:[22]},
     evidence:[
+      {label:oilTorque.printed,href:oilTorque.href},
       {label:"BMW 325i handbook · filling capacities, p. 84",href:e30Handbook+"#page=85"},
       {label:"BMW 1991 325i oil filter diagram",href:"https://www.bmwpartsdeal.com/parts-list/1991-bmw-325i-coupe_e30/engine/lubrication_system_oil_filter.html"},
       {label:"Oil pan and original drain plug diagram",href:oilPanDiagram},
       {label:"Find the oil filter and sump in Workshop",href:"/quick-reference/model?focus=oil-change"},
       {label:"Oil filler location",href:"/quick-reference/locations?point=oil"},
     ],
-    tools:[oilDrainSocket,oilFilterTool,"Torque wrench that covers the installed plug specification","Drain pan of at least 5 L","Funnel","Gloves and eye protection"],
-    cautions:["Use level ground for the final oil reading and rated supports if access requires lifting.", "Avoid hot oil. Check plug thread and tightening specification against the installed sump."],
+    tools:[oilDrainSocket,oilFilterTool,"Torque wrench covering 25 Nm","Drain pan of at least 5 L","Funnel","Clean lint-free cloth","Gloves and eye protection","Wheel chocks and rated vehicle supports if lifting is needed"],
+    cautions:["Use level ground for the final oil reading and rated supports if access requires lifting. Never work underneath a car supported only by a jack.", "Avoid hot oil. Check plug thread and tightening specification against the installed sump.","Stop the engine immediately if the oil-pressure warning does not go out after starting."],
     steps:[
       {title:"Identify the service parts",body:"Compare the fitted filter, drain plug and seal against the two catalog drawings. The listed M12 × 1.5 BMW plug takes a 17 mm socket. Check replacement plug heads and filter canister dimensions before choosing a tool.",check:"The socket seats fully and the filter, drain plug and new seal match the installed parts."},
-      {title:"Check the handbook fill amount",body:"The 325i handbook lists 4.25 L with the filter changed, or 4.0 L without. Confirm the procedure for the installed sump and use the dipstick for the final level.",check:"You have enough oil and a way to verify the level."},
-      {title:"Plan the final checks",body:"After following the service procedure, check for leaks at the filter and drain plug. On level ground, allow oil to drain back and recheck the dipstick. Take used oil and the filter to an approved collection point.",check:"The level is in range and the filter and drain plug stay dry."},
+      {title:"Drain and inspect the oil",body:"Warm the oil only enough to flow, stop the engine and let hot surfaces cool to a safe working temperature. Chock the car and support it if access requires lifting. Place the drain pan beneath the sump, remove the filler cap and release the drain plug with the fully seated socket. Let the sump drain. Inspect the oil, plug threads and sealing face; stop for damaged threads or large metal debris.",check:"The engine oil is caught, the plug threads are sound and the old seal is removed."},
+      {title:"Fit the new drain seal and plug",body:"Fit the new A12 × 17 sealing washer to the source-matched M12 × 1.5 plug. Start the plug by hand and tighten it to 25 Nm using BMW TIS 11 13 1AZ. This value does not apply to M18 or M22 plugs. Clean the surrounding sump so a new leak will be visible.",check:"The M12 plug started freely, the new washer is seated and the plug reached 25 Nm."},
+      {title:"Replace the spin-on filter",body:"Move the pan beneath the filter and use the strap wrench to loosen the old canister. Remove it and check that its rubber sealing ring came away. Clean the filter seating face, lightly oil the new filter seal and install the replacement by hand. Follow the filter maker’s seal-contact and turn instruction; do not use the removal wrench to tighten it.",check:"Only the new filter seal remains, the canister is seated and no removal tool was used for tightening."},
+      {title:"Refill and check the dipstick",body:"With the car level, add suitable engine oil gradually. The 325i handbook lists 4.25 L with a filter change, or 4.0 L without, as reference quantities. Allow the oil to settle and use the dipstick to finish within its marks rather than adding the nominal amount blindly. Refit the filler cap and dipstick.",check:"The cap is fitted, the dipstick is seated and the oil level is within the marks before starting."},
+      {title:"Check pressure, leaks and the final level",body:"Start from the driver’s seat and watch the oil-pressure warning. Stop immediately if it stays on. Once pressure is indicated normally, inspect from a safe position for fresh leaks at the filter and drain. Stop the engine, allow the oil to settle and recheck the dipstick on level ground. Correct the level in small amounts, record the service and take the oil and filter to an appropriate collection point.",check:"The pressure warning clears normally, both service joints stay dry and the final level is within the dipstick marks."},
     ],
     jobSupport:{
-      reviewedOn:"2026-11-14", sourceSha256:e30FactorySourceHash,
+      reviewedOn:"2026-12-04", sourceSha256:e30FactorySourceHash,
       requiredParts:["Engine oil to the applicable BMW specification","Matched spin-on oil filter","New drain plug sealing washer"],
       conditionalParts:["Replacement plug if the head, threads or sealing face are damaged"],
       stopConditions:["The sump or drain plug differs from the catalog and you cannot establish the matching specification.","The plug turns without tightening, or the old filter seal has not come off with the old filter."],
       additionalSources:[{title:"SWG catalog · 17 mm hex for BMW 11 13 1 273 093",url:drainPlugSpecification},{title:"MANN W 719/15 size and fitment",url:filterSpecification}],
       steps:[
         {number:1,tools:[oilDrainSocket,oilFilterTool],source:oilManual},
-        {number:2,tools:["Drain pan of at least 5 L","Funnel"],source:{printed:"Handbook p. 84",pdf:85,href:e30Handbook+"#page=85"}},
-        {number:3,tools:["Gloves and eye protection"],source:oilManual},
+        {number:2,tools:[oilDrainSocket,"Drain pan of at least 5 L","Gloves and eye protection","Wheel chocks and rated vehicle supports if lifting is needed"],source:oilManual},
+        {number:3,tools:[oilDrainSocket,"Torque wrench covering 25 Nm","Clean lint-free cloth"],source:oilTorque},
+        {number:4,tools:[oilFilterTool,"Drain pan of at least 5 L","Clean lint-free cloth"],source:oilManual},
+        {number:5,tools:["Funnel"],source:{printed:"Handbook p. 84",pdf:85,href:e30Handbook+"#page=85"}},
+        {number:6,tools:["Clean lint-free cloth"],source:oilManual},
       ],
     },
   },

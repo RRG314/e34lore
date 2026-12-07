@@ -1,4 +1,10 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
+vi.mock('../src/digital-twin/public/local-e30-reference',async()=>({default:(await import('../data/digital-twin/e30-candidate.json')).default,localE30Variants:[],localE30Archives:[]}));
+vi.mock('../src/digital-twin/public/local-e36-reference',async()=>({default:(await import('../data/digital-twin/e36-reference.json')).default}));
+vi.mock('../src/digital-twin/public/local-e36-compact',()=>({default:{id:'e36-318ti-compact-manual',revision:1,label:'318ti Compact · Manual',year:1995,model:'318ti',body:'Hatchback',engine:'M42B18',transmission:'Manual',manifestUrl:'/models/e36-lore/r1/manifest.'+'0'.repeat(64)+'.json',sha256:'0'.repeat(64)}}));
+vi.mock('../src/digital-twin/public/local-reference-candidate',async()=>({default:(await import('../data/digital-twin/525i-service-release.json')).default,localReferenceArchives:[],localGeometryChecks:[]}));
+import {assemblyProcedures} from '../src/digital-twin/public/assembly-service';
+import {guidedRepairsForTopic} from '../src/digital-twin/public/assembly-links';
 import { manualChapters, manualGuides } from '../src/data/manual';
 import { manualJobs } from '../src/data/manual-jobs';
 import { browseRepairTopics, manualTopicHref, repairTopic, repairTopics, topicForGuide, topicGuide } from '../src/repair/library';
@@ -11,6 +17,21 @@ import sources from '../src/references/starter-sources.json';
 import { externalReferenceUrl } from '../supabase/functions/_shared/external-reference.mjs';
 
 describe('job-based repair library', () => {
+  it('connects every guided procedure to a discoverable repair page and its original instructions',()=>{
+    for(const job of Object.values(assemblyProcedures)){
+      const series=job.modelId.startsWith('e30-')?'e30':job.modelId.startsWith('e36-')?'e36':'e34';
+      expect(job.topic,job.id).toBeTruthy();
+      expect(repairTopic(job.topic,series),job.id).toBeDefined();
+      const links=guidedRepairsForTopic(job.topic!,series);
+      expect(links.some(link=>link.job.id===job.id||(job.side==='right'&&link.job.side==='left'&&link.job.title===job.title)),job.id).toBe(true);
+      expect(job.steps.every(step=>step.description.length>10),job.id).toBe(true);
+      expect(job.manuals[0]?.href,job.id).toBeTruthy();
+    }
+    expect(guidedRepairsForTopic('e30-front-control-arm','e30')[0].job.side).toBe('right');
+    expect(guidedRepairsForTopic('e36-control-arm','e36')[0].job.side).toBe('left');
+    expect(browseRepairTopics({series:'e30',query:'water pump'}).some(topic=>topic.id==='e30-water-pump')).toBe(true);
+    expect(browseRepairTopics({series:'e34',query:'water pump'}).some(topic=>topic.id==='e34-water-pump')).toBe(true);
+  });
   it('makes every manual job discoverable without a search and preserves exact page locators', () => {
     const jobs = browseRepairTopics();
     expect(jobs.length).toBeGreaterThan(280);
@@ -120,4 +141,20 @@ describe('repair comments and owner walkthroughs', () => {
     expect(new TextEncoder().encode(JSON.stringify(attached.observations)).length).toBeLessThanOrEqual(15000);
     expect(repairFromObservations(attached.observations)?.id).toBe(topic.id);
   });
+});
+
+describe('guided repair documents',()=>{
+ it('keeps every animated job on the same registered written steps and manual references',async()=>{
+  const {guidesForSeries}=await import('../src/repair/library');
+  const {serviceGuide}=await import('../src/servicing/service');
+  for(const job of Object.values(assemblyProcedures)){
+   const series=job.modelId.split('-')[0] as 'e30'|'e34'|'e36';
+   const guide=guidesForSeries(series).find(g=>g.slug===job.guide);
+   expect(guide,job.id).toBeDefined();
+   expect(guide!.steps.map(step=>[step.title,step.body]),job.id).toEqual(job.steps.map(step=>[step.action,step.description]));
+   expect(guide!.jobSupport!.steps.map(step=>step.source.href),job.id).toEqual(job.steps.map(step=>(step.manual??job.manuals[0]).href));
+   expect(serviceGuide(guide!.slug)?.revision,job.id).toMatch(/^[a-f0-9]{24}$/);
+   expect(guidedRepairsForTopic(guide!.slug,series).some(row=>row.job.modelId===job.modelId&&row.job.guide===job.guide&&(job.guide===job.topic||row.job.id===job.id)),job.id).toBe(true);
+  }
+ });
 });

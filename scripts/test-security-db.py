@@ -65,6 +65,7 @@ try:
  sql(repo/'tests/scanner-pipeline.sql')
  sql(repo/'tests/scanner-reference-context.sql')
  sql(repo/'tests/member-count.sql')
+ sql(repo/'tests/site-activity.sql')
  sql(repo/'tests/catalog-quarantine.sql')
  sql(repo/'tests/analytics-pipeline.sql')
  sql(repo/'tests/security-policies.sql')

@@ -1,4 +1,5 @@
 import backend, { demoBackend } from "../lib/backend";
+import {activityPage} from './routes';
 
 export const publicActivityLabels: Readonly<Record<string, string>> = {
   guidance_first_action: "First useful action after opening a guide",
@@ -17,7 +18,26 @@ export const publicActivityLabels: Readonly<Record<string, string>> = {
   driving_guest: "Drove as a guest",
   driving_member: "Drove as a member",
   driving_tune: "Changed a miniature setup",
-  page_view: "Opened a public page",
+  page_view: "Opened a page",
+  scanner_reject: "Rejected scanner candidates",
+  scanner_error: "Scanner failure",
+  model_loaded: "Loaded a 3D model",
+  model_error: "3D model failure",
+  render_error: "3D rendering failure",
+  api_error: "Request failure",
+  asset_error: "Page asset failure",
+  js_error: "Page script failure",
+  link_open: "Opened a reference link",
+  isolate: "Isolated a component",
+  search_empty: "Search returned no results",
+  guide_save: "Saved repair progress",
+  build_save: "Saved a build",
+  account_signup: "Submitted a signup",
+  account_signin: "Signed in",
+  account_error: "Account request failure",
+  garage_save: "Saved a car",
+  photo_save: "Saved a Garage photo",
+  engagement: "Spent 15 seconds on a page",
   scanner_open: "Opened Part Scanner",
   scanner_capture: "Added a scanner photo",
   scanner_result: "Reached scanner results",
@@ -31,28 +51,39 @@ export const publicActivityLabels: Readonly<Record<string, string>> = {
   diagnostic_complete: "Finished a diagnostic flow",
 };
 
-const counted = new Set<string>();
+const counted = new Map<string, number>();
+let view = '';
 
-/** One increment per action and document, without sending an identity or page URL. */
+export function beginActivityView() {
+  if (typeof location === 'undefined') return;
+  const next = activityPage(location.href || location.pathname + location.search, location.origin);
+  const key = next && JSON.stringify(next);
+  // React effect replay is the same view. Returning to a route later is a new view.
+  if (!key || view === key) return;
+  view = key; counted.clear();
+}
+
+/** Anonymous daily counts. Actions are rate limited locally; there is no stored browser identifier. */
 export function countPublicActivity(action: string, selectedSeries?: string) {
   if (demoBackend || typeof window === "undefined" || location.hostname !== "e34lore.com" || !location.pathname ||
       navigator.webdriver || !Object.hasOwn(publicActivityLabels, action)) return;
-  const path = location.pathname.replace(/\/$/, "") || "/";
-  const prefix = path.match(/^\/(e(?:30|34|36))(?=\/|$)/)?.[1];
-  const series = selectedSeries && ["e30", "e34", "e36"].includes(selectedSeries) ? selectedSeries : prefix || "e34";
-  const page = prefix ? path.slice(4) || "/" : path;
-  const guidance = action.startsWith("guidance_");
-  if (!guidance && !/^(?:\/|\/(?:vehicles|library|roadmap|help|scanner|workshop|quick-reference(?:\/[a-z0-9-]+)?|parts(?:\/(?:catalog|reference|interchange))?|search|diagnostics|electrical|manual(?:\/[a-z0-9-]+)?|encyclopedia|resources|app|community(?:\/(?:topics|garages|specialists|threads|cars|issues|policies)\/?(?:[a-z0-9-]+)?)?|(?:guides|repairs|models|articles)(?:\/[a-z0-9-]+)?))$/.test(page)) return;
-  const parameters = new URLSearchParams(location.search);
-  if (!guidance && (["configuration_revision", "scan", "vehicle", "progress_vehicle"].some((key) => parameters.has(key)) || parameters.get("mode") === "build")) return;
-  if (action.startsWith("scanner_") && page !== "/scanner") return;
-  const key = series + ":" + action;
-  if (counted.has(key)) return;
-  counted.add(key);
-  void fetch(backend.url + "/rest/v1/rpc/record_usage", {
+  const page = activityPage(location.href || location.pathname + location.search, location.origin);
+  if (!page) return;
+  if (selectedSeries && ['e30','e34','e36'].includes(selectedSeries)) page.series = selectedSeries;
+  const key = JSON.stringify(page) + ':' + action;
+  const now = Date.now();
+  const once = action === 'page_view' || action === 'engagement' || action === 'scanner_open';
+  const last = counted.get(key);
+  if (last !== undefined && (once || now - last < 1000)) return;
+  counted.set(key, now);
+  if (counted.size > 100) counted.delete(counted.keys().next().value!);
+  const mobile = /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent);
+  const installed = typeof window.matchMedia === 'function' && window.matchMedia('(display-mode: standalone)').matches;
+  void fetch(backend.url + "/rest/v1/rpc/record_site_activity", {
     method: "POST",
     headers: { apikey: backend.publishableKey, "Content-Type": "application/json" },
-    body: JSON.stringify({ area_name: key }),
+    body: JSON.stringify({ resource_name: page.resource, chassis: page.series, view_mode: page.mode,
+      device_kind: mobile ? 'mobile' : 'desktop', app_kind: installed ? 'installed' : 'browser', action_name: action }),
     credentials: "omit",
     referrerPolicy: "no-referrer",
     keepalive: true,

@@ -9,6 +9,7 @@ import {
 import { Check, ChevronDown, CircleHelp, X } from "lucide-react";
 import { db, useApp } from "../components/context";
 import { DocumentLink } from "../components/DocumentLink";
+import { commercialFeaturesEnabled } from "../site/site-use";
 import { Modal, PageIntro } from "../components/common";
 import {
   featureActivityEvent,
@@ -724,7 +725,7 @@ export function HelpPage() {
             Notification settings and push devices
           </DocumentLink>
           <DocumentLink href="/app">Install the browser app</DocumentLink>
-          <DocumentLink href="/sponsors">Business sponsorships</DocumentLink>
+          {commercialFeaturesEnabled && <DocumentLink href="/sponsors">Business sponsorships</DocumentLink>}
           <DocumentLink href="/roadmap">
             Current coverage and what comes next
           </DocumentLink>

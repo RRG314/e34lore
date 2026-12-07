@@ -9,7 +9,7 @@ export async function registerPinnedReviewReferences(sql) {
   const content=siteContent();
   if(!content.release)return 0;
   const releases=[];
-  for(const name of ['public-reference','vehicle-references','525i-service-release','e30-candidate','e30-vehicle-references','e36-reference']) {
+  for(const name of ['public-reference','vehicle-references','525i-service-release','e30-candidate','e30-vehicle-references','e36-reference',...(process.env.E34_E36_COMPACT_BUILD==='1'||process.env.E34_E36_COMPACT_PREVIEW==='1'?['e36-compact-reference','e36-compact-archives']:[])]) {
     const value=JSON.parse(await readFile('data/digital-twin/'+name+'.json','utf8'));
     for(const r of Array.isArray(value)?value:[value]) {
       if(!/^[a-z0-9-]{1,100}$/.test(r.id)||!Number.isSafeInteger(r.revision)||r.revision<1||!/^[a-f0-9]{64}$/.test(r.sha256)||!/^\/models\/[a-z0-9/_-]+\/(?:manifest\.)?[a-f0-9]{64}\.json$/.test(r.manifestUrl))throw Error('Invalid asset-pack review pin');
@@ -58,6 +58,23 @@ export async function registerE36ReviewReferences(sql){
   catch(error){if(error.code==='ENOENT')return 0;throw error;}
   checkedE36Reference(root,receipt.release);
   return pinReferences(sql,[receipt.release]);
+}
+
+export async function registerCompactReviewReferences(sql){
+  const root=resolve('work/e36-compact/preview');
+  let receipt;
+  try{receipt=JSON.parse(await readFile(root+'/review.json','utf8'));}
+  catch(error){if(error.code==='ENOENT')return 0;throw error;}
+  if(receipt.publication!=='local-only'||!Array.isArray(receipt.archives||[])||(receipt.archives||[]).length>100)throw Error('Invalid Compact review archive');
+  const releases=[receipt.release,...(receipt.archives||[])];
+  for(const r of releases){
+    if(r?.id!=='e36-318ti-compact-manual'||!Number.isSafeInteger(r.revision)||r.revision<1||!/^[a-f0-9]{64}$/.test(r.sha256)||r.manifestUrl!==`/models/e36-lore/r${r.revision}/manifest.${r.sha256}.json`)throw Error('Invalid Compact review reference');
+    const bytes=await readFile(root+r.manifestUrl);
+    if(createHash('sha256').update(bytes).digest('hex')!==r.sha256)throw Error('Compact review manifest hash mismatch');
+    const model=JSON.parse(bytes);
+    if(model.id!==r.id||model.revision!==r.revision||model.catalog?.modelRevision!==r.revision)throw Error('Compact review identity mismatch');
+  }
+  return pinReferences(sql,releases);
 }
 
 export async function registerE30ReviewReferences(sql) {

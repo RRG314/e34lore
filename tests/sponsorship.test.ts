@@ -1,4 +1,5 @@
 import { describe, it, expect, vi } from "vitest";
+import {commercialFeaturesEnabled,noncommercialResponse} from '../src/site/site-use';
 import {
   catalogSponsorSystem,
   campaignTotals,
@@ -10,6 +11,20 @@ import {
   sponsorshipUtc,
 } from "../src/sponsorship/domain";
 describe("sponsorship reference context and reports", () => {
+  it('disables monetized entry points without blocking reference or private records',async()=>{
+    expect(commercialFeaturesEnabled).toBe(false);
+    for(const prefix of ['', '/e30', '/e34', '/e36']){
+      const response=noncommercialResponse(new Request('https://example.invalid'+prefix+'/sponsors/account'))!;
+      expect(response.status).toBe(307);
+      expect(response.headers.get('location')).toBe('https://example.invalid/partnerships');
+      expect(noncommercialResponse(new Request('https://example.invalid'+prefix+'/go/offer'))!.status).toBe(410);
+    }
+    expect(noncommercialResponse(new Request('https://example.invalid/sponsors',{method:'POST'}))!.status).toBe(410);
+    const sellers=noncommercialResponse(new Request('https://example.invalid/ads.txt'))!;
+    expect(await sellers.text()).toBe('# This site does not serve advertising.\n');
+    for(const path of ['/garage','/account','/scanner','/e36/workshop','/e30/parts/catalog','/community/specialists','/manage/sponsors','/resources'])
+      expect(noncommercialResponse(new Request('https://example.invalid'+path))).toBeNull();
+  });
   it("normalizes campaign dates and editor values to UTC across offsets", () => {
     expect(sponsorshipUtc("2026-12-01T04:30:00-05:00").slice(0, 16)).toBe(
       "2026-12-01T09:30",

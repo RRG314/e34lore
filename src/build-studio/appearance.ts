@@ -11,6 +11,11 @@ export type MaterialBinding = {
 export function appearanceRole(
   b: MaterialBinding,
 ): keyof typeof targets.targets | null {
+  if(b.assetId==='e36:cabin'){
+    if(['E36_Montana_Leather','E36_Leather_Center_Panels'].includes(b.name))return 'seatUpholstery';
+    if(b.name==='E36_Trim_Black'&&(/^(?:e36cabin:console(?::(?:rear-shell|shift-surround|front-ashtray))?|e36cabin:rear-console)$/.test(b.nodeId)||/^e36body:door-(?:left|right):door-card$/.test(b.nodeId)))return 'interiorTrim';
+  }
+  if(b.assetId==='e36:wheels'&&b.name==='BMW_Style18_Silver')return 'wheelFinish';
   if (b.assetId === "e30:cabin") {
     if (b.name === "E30_Seat_Upholstery") return "seatUpholstery";
     if (b.name === "E30_Cabin_Trim") return "interiorTrim";
@@ -44,9 +49,9 @@ export function applyBuildMaterial(
   mat.roughness = source.roughness;
   mat.metalness = source.metalness;
   mat.map = source.map;
-  const e30Paint = mat instanceof T.MeshPhysicalMaterial
-    && source instanceof T.MeshPhysicalMaterial && source.name === "E30_Body_Paint";
-  if (e30Paint) {
+  const coatedPaint = mat instanceof T.MeshPhysicalMaterial
+    && source instanceof T.MeshPhysicalMaterial && /^(?:E30|E36)_Body_Paint$/.test(source.name);
+  if (coatedPaint) {
     mat.clearcoat = source.clearcoat;
     mat.clearcoatRoughness = source.clearcoatRoughness;
     mat.needsUpdate = true;
@@ -64,7 +69,7 @@ export function applyBuildMaterial(
       metallic: [0.28, 0.65],
     };
     [mat.roughness, mat.metalness] = finishes[appearance.paint.finish];
-    if (e30Paint) {
+    if (coatedPaint) {
       const coatings = {
         gloss: [0.78, 0.16],
         satin: [0.27, 0.48],

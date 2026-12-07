@@ -7,7 +7,7 @@ import { journeyHref, type Journey } from '../domain/repair-journey';
 import { previewFeatures } from '../release/features';
 import { seriesDefinitions } from '../series/registry';
 import { componentHref, componentGuideHref, componentRepairHref, componentWorkshopHref, type ComponentContext } from './context';
-import { repairModelNode, type RepairSource, type RepairSpecs } from './repair-specs';
+import { repairModelNode, repairPartContext, type RepairSource, type RepairSpecs } from './repair-specs';
 
 export function RepairSpecCard({job, compact=false, entry, component={}, navigation={}}: {
   job: RepairSpecs;
@@ -37,12 +37,9 @@ export function RepairSpecCard({job, compact=false, entry, component={}, navigat
         {spec.source && <small>{linkTo(spec.source)}</small>}
       </dd></div>)}</dl></> : null}
     {job.parts?.length ? <><h4>BMW catalog parts</h4><ul>{job.parts.map(part=>
-      <li key={part.number}><DocumentLink series={job.series} href={componentHref({
-        partId:'bmw-'+part.number,catalogContextId:component.catalogContextId,
-        referenceId:selectedComponent.referenceId,modelRevision:selectedComponent.modelRevision,
-        ...(component.partId==='bmw-'+part.number ? component :
-          (component.nodeId && job.nodes?.test(component.nodeId) && repairModelNode(job,{partId:'bmw-'+part.number})===component.nodeId ? {nodeId:component.nodeId} : {})),
-      },navigation)}>{part.name} · {formatPartNumber(part.number)}</DocumentLink>
+      <li key={part.number}><DocumentLink series={job.series} href={componentHref(repairPartContext(job,part.number,{
+        ...component,referenceId:selectedComponent.referenceId,modelRevision:selectedComponent.modelRevision,
+      }),navigation)}>{part.name} · {formatPartNumber(part.number)}</DocumentLink>
         {part.condition && <small>{part.condition}</small>}</li>,
     )}</ul></> : null}
     {job.catalog && <p>{linkTo(job.catalog)}</p>}

@@ -18,6 +18,27 @@ const synonyms: Record<string, string[]> = {
   braking: ["brake", "disc"],
   fuse: ["electrical"],
 };
+const componentNames=[
+ ['water pump','waterpump','coolant pump'],['center support bearing','centre support bearing','center bearing','centre bearing','driveshaft support'],
+ ['flex disc','flexible disc','guibo','flexible coupling'],['control arm','wishbone'],['brake disc','brake rotor'],
+ ['shock absorber','damper'],['hood','bonnet'],['trunk','boot'],['fender','wing'],['tire','tyre'],['air filter','air cleaner'],
+ ['gearbox','transmission'],['wiring harness','wire harness','loom'],
+];
+const componentText=(text:string)=>text.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+/** Matching terms share vocabulary without turning a symptom into a part diagnosis. */
+export function componentSearchScore(text:string,query:string,number?:string|null){
+ const q=componentText(query),value=componentText(text);if(!q)return 0;
+ const digits=q.replace(/\bbmw\b/g,'').replace(/\s/g,'');if(number&&/^\d{5,11}$/.test(digits))return number.replace(/\D/g,'').includes(digits)?digits.length===11?120:70:0;
+ const variants=new Set([q]);
+ for(const names of componentNames)for(const name of names)if(q.includes(name))for(const replacement of names)variants.add(q.replace(name,replacement));
+ let score=0;
+ for(const term of variants){
+  if(value===term)score=Math.max(score,100);
+  else if(value.includes(term))score=Math.max(score,60);
+  else if(term.split(' ').every(word=>value.includes(word)))score=Math.max(score,30);
+ }
+ return score;
+}
 export function getSearchTerms(query: string) {
   return [
     ...new Set(
@@ -98,6 +119,7 @@ export function searchRecords(
       )
         score = 100;
       else {
+        score += componentSearchScore(r.title,query,r.number);
         if (title.includes(raw)) score += 20;
         for (const term of terms) {
           if (title.includes(term)) score += 4;

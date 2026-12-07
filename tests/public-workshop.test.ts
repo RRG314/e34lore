@@ -1,5 +1,5 @@
 import { releasePublic } from './release-content';
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect,vi } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
@@ -618,4 +618,45 @@ it('frames an open panel and its trim together, and restores closed framing',()=
  expect(closed.max.x).toBeCloseTo(2);expect(open.min.z).toBeCloseTo(-2);expect(open.min.x).toBeCloseTo(-.05);
  expect(referenceFrame(model,{...defaultView(),openPanels:['door']},[1,0,0],1.5,42)).not.toEqual(referenceFrame(model,defaultView(),[1,0,0],1.5,42));
  expect(viewBounds(model,{...defaultView(),openPanels:[]})).toEqual(closed);
+});
+
+describe('connected assembly inspection',()=>{
+    const load=(pin:{manifestUrl:string})=>parseReference(JSON.parse(fs.readFileSync(releasePublic+pin.manifestUrl,'utf8')));
+    it('separates one assembly without moving another and retains separation when browsing parents',async()=>{
+        const {browseAssembly,setAssemblyExplosion,assemblyPath}=await import('../src/digital-twin/public/workspace');
+        const model=load(serviceRelease),before=JSON.stringify(model);
+        const engine=setAssemblyExplosion(defaultView(),'system:engine',2);
+        const gearbox=setAssemblyExplosion(engine,'system:automatic-gearbox',3);
+        const restored=setAssemblyExplosion(gearbox,'system:engine',0);
+        expect(offsets(model,engine).get('e34auto:pan-main')).toEqual([0,0,0]);
+        expect(offsets(model,restored).get('e34auto:pan-main')).toEqual(offsets(model,setAssemblyExplosion(defaultView(),'system:automatic-gearbox',3)).get('e34auto:pan-main'));
+        expect(browseAssembly(model,{...gearbox,hidden:['e34body:hood']},'system:engine').assemblyExplosions).toEqual(gearbox.assemblyExplosions);
+        expect(browseAssembly(model,{...gearbox,hidden:['e34body:hood']},'system:engine').hidden).toEqual(['e34body:hood']);
+        expect(assemblyPath(model,'m50:water-pump').map(n=>n.id)).toContain('vehicle');
+        expect(JSON.stringify(model)).toBe(before);
+    });
+    it('resolves each vehicle’s catalog positions without accepting a foreign context or inventing a mesh',async()=>{
+        const {componentSelection,nodeComponentContext}=await import('../src/digital-twin/public/workspace');
+        const pins=[serviceRelease,JSON.parse(fs.readFileSync('data/digital-twin/e30-candidate.json','utf8')),JSON.parse(fs.readFileSync('data/digital-twin/e36-reference.json','utf8'))];
+        for(const pin of pins){
+            const model=load(pin),bound=model.nodes.find(node=>node.assetId&&model.catalog?.bindings[node.id]?.positions.length===1)!;
+            const request=nodeComponentContext(model,bound),resolved=componentSelection(model,request);
+            expect(resolved.node?.id,model.id).toBe(bound.id);
+            expect(componentSelection(model,{...request,catalogContextId:'foreign-context'}).node).toBeFalsy();
+            const absent=componentSelection(model,{partId:'bmw-00000000000',positionId:'unmodeled-source-row',assemblyId:request.assemblyId,catalogContextId:request.catalogContextId});
+            expect(absent.geometry).toBe('none');expect(absent.context.positionId).toBe('unmodeled-source-row');
+        }
+    });
+    it('restores only valid model state, including independent explosion and a supported repair step',async()=>{
+        const {setAssemblyExplosion,writeWorkshopInspection,readWorkshopInspection}=await import('../src/digital-twin/public/workspace');
+        const model=load(serviceRelease),job=availableAssemblyServices(model)[0];
+        const view={...setAssemblyExplosion(defaultView(),'system:engine',2),isolated:'m50:water-pump',highlights:['m50:water-pump'],assemblyService:{id:job.id,completed:1}};
+        const receipt={name:'Inspection',revision:model.revision,view,camera:null};
+        expect(savedView(receipt,model)?.view).toEqual({...view,assemblyService:undefined});
+        const storage=new Map<string,string>();vi.stubGlobal('sessionStorage',{getItem:(key:string)=>storage.get(key),setItem:(key:string,value:string)=>storage.set(key,value)});
+        try{writeWorkshopInspection('inspection',model,{view,camera:null,component:{nodeId:'m50:water-pump'}});expect(readWorkshopInspection('inspection',model)?.view).toEqual(view);storage.set('inspection',JSON.stringify({view:{...view,assemblyService:{id:'e36-water-pump',completed:1}},camera:null}));expect(readWorkshopInspection('inspection',model)).toBeNull();}finally{vi.unstubAllGlobals();}
+        expect(savedView({...receipt,view:{...view,assemblyExplosions:{missing:2}}},model)).toBeNull();
+
+
+    });
 });

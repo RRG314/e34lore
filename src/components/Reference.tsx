@@ -1,10 +1,15 @@
 "use client";
+import { randomId } from "../lib/id";
 import {SponsorPlacements} from '../sponsorship/Placements';
 import { useKeyedResource } from "../hooks/use-keyed-resource";
 import { DocumentLink } from "./DocumentLink";
+import { ModelCredits } from "./ModelCredits";
+import { commercialFeaturesEnabled } from "../site/site-use";
 import { ServiceOverview } from "../servicing/ServiceOverview";
 import { componentGuideHref, componentRepairHref, componentHref, componentWorkshopHref, type ComponentContext } from "../servicing/context";
 import { GuideSupport } from './GuideSupport';
+import { GuideProgress } from './WalkthroughProgress';
+import { guidedRepairHref,guidedRepairsForTopic } from '../digital-twin/public/assembly-links';
 import { guideKindLabels } from '../domain/guide-support';
 import { previewFeatures } from "../release/features";
 import { JourneyBar } from "../repair/JourneyBar";
@@ -428,6 +433,7 @@ export function GuidePage({
   const { vehicle, requireAuth, toast, series } = useApp();
   const journey = useRepairJourney();
   const topic = topicForGuide(slug);
+  const guided = source.archived ? [] : guidedRepairsForTopic(slug,series);
   const [outcome, setOutcome] = useState(false);
   if (!g)
     return (
@@ -452,6 +458,9 @@ export function GuidePage({
       >
         <div className="inline-tags">
           <SaveButton kind="guide" id={slug} title={g.title} />
+          {guided.map(({job,revision})=><DocumentLink key={job.id} className="button" href={guidedRepairHref(job,revision,{vehicle:journey.activeId,scan:journey.scanId},component)}>
+            Open 3D walkthrough{guided.length>1&&job.side?' · '+(job.side==='left'?'Left':'Right'):''} <ArrowUpRight size={16}/>
+          </DocumentLink>)}
           {previewFeatures.interactiveRepairs && slug === repairPlan.guide && source.revision === repairPlan.revision && (
             <DocumentLink className="button" href={journey.href("/workshop/repair")}>
               Open interactive repair <ArrowUpRight size={16} />
@@ -512,16 +521,8 @@ export function GuidePage({
       <GuideSupport guide={g} series={series} archived={source.archived} component={component} navigation={{vehicle:journey.activeId,scan:journey.scanId}}/>
       <div className="guide-layout">
         <aside className="guide-sidebar">
-          <h3>Before you start</h3>
-          <dl>
-            <dt>Scope</dt>
-            <dd>{g.kind}</dd>
-            <dt>Engine coverage</dt>
-            <dd>{g.engines.join(" / ")}</dd>
-
-          </dl>
+          <GuideProgress key={slug+source.revision} slug={slug} revision={source.revision} steps={g.steps}/>
           <ServiceOverview guideId={slug} revision={source.revision} navigation={{vehicle:journey.activeId,scan:journey.scanId}} component={component} compact/>
-          <p className="small muted">{g.durationBasis}</p>
           <GuideRevisionHistory slug={slug} revision={source.revision} />
           <DocumentLink href="#source">
             Source & applicability
@@ -563,9 +564,9 @@ export function GuidePage({
                     <DocumentLink href={g.jobSupport.steps[i].source.href}>Manual {g.jobSupport.steps[i].source.printed} ↗</DocumentLink>
                   </div>}
                   <p>{s.body}</p>
-                  <div className="completion-check">
+                  {s.check&&<div className="completion-check">
                     <span><strong>Check:</strong> {s.check}</span>
-                  </div>
+                  </div>}
                   <div className="step-actions">
                     <DocumentLink href="#source">Check cited manual pages ↗</DocumentLink>
                     <ShareControls
@@ -882,6 +883,7 @@ function IndexedResourcesPage({initialChapter}:{initialChapter:string}) {
         <h2>Credits & independence.</h2>
         <p><DocumentLink href="/copyright">Copyright and permissions</DocumentLink> · <DocumentLink href="/THIRD-PARTY-NOTICES.txt">Third-party software notices</DocumentLink></p>
         <p>Touring body surfaces also adapt <DocumentLink href="https://sketchfab.com/3d-models/bmw-5-series-e34-sedan-and-touring-e3d8d4f5cdd24a549b54d10f0f0ec8f8" target="_blank" rel="noreferrer">BMW 5 Series E34 Sedan and Touring by Nieve5677 / niev</DocumentLink>, under <DocumentLink href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</DocumentLink>. Changes include source selection, alignment, segmentation, cabin adaptation and web optimization. <DocumentLink href="/models/ATTRIBUTION.json">Model credits and license records</DocumentLink>.</p>
+        <ModelCredits referenceId="e36-318ti-compact-manual"/>
         <EnginePhotoCredits />
         <p>
           The reusable E34 model and reference image depict “BMW 525i e34 |
@@ -935,7 +937,7 @@ const referenceSearchRecords: SearchRecord[] = [
   {id:'account-data-controls',title:'Account data, export and deletion',summary:'Change your username, manage sign-in security, sign out devices, export garage records or delete your account.',kind:'Reference',href:'/privacy#control'},
   {id:'bmw-specialists',title:'BMW specialists and owner recommendations',summary:'Find a BMW mechanic, workshop, restoration business or recommend a specialist in your area.',kind:'Reference',href:'/community/specialists'},
   {id:'site-policies',title:'Terms, privacy and copyright',summary:'Site terms, contribution permissions, account privacy, contact and copyright concerns.',kind:'Reference',href:'/terms'},
-  {id:"retailer-links-disclosure",title:"Retailer links & advertising",summary:"Affiliate disclosure, independent parts matching, sponsor placements and optional anonymous commercial counts.",kind:"Reference",href:"/partnerships"},
+  {id:"retailer-links-disclosure",title:commercialFeaturesEnabled?"Retailer links & advertising":"About this site",summary:commercialFeaturesEnabled?"Affiliate disclosure, independent parts matching, sponsor placements and optional anonymous commercial counts.":"Independent BMW reference, external sources and creator credits.",kind:"Reference",href:"/partnerships"},
   ...parts.map((p) => ({
     id: p.id,
     title: p.name,
@@ -1036,7 +1038,7 @@ export function SearchPage({ initialQuery = "", universal = false }: { initialQu
   ).filter(r=>{const key=r.kind+':'+r.href;if(seenResults.has(key))return false;seenResults.add(key);return type==='All'||r.kind===type;});
   const outcomeKey=q+'|'+(vehicleCatalog.context?.id||'')+'|'+type;
   useEffect(()=>{if(q.trim().length<2||remoteError||catalogDone!==q+'|'+(vehicleCatalog.context?.id||'')||communityDone!==q||garageDone!==q||observation.current?.key===outcomeKey)return;
-    const id=crypto.randomUUID();observation.current={key:outcomeKey,id};track('search','/search',{search_id:id,topic:normalizeSearch(q),results:Math.min(10000,results.length),...(vehicle.model?{model:vehicle.model}:{})});
+    const id=randomId();observation.current={key:outcomeKey,id};track('search','/search',{search_id:id,topic:normalizeSearch(q),results:Math.min(10000,results.length),...(vehicle.model?{model:vehicle.model}:{})});
   },[q,type,catalogDone,communityDone,garageDone,remoteError,outcomeKey,vehicleCatalog.context?.id,vehicle.model,results.length]);
   return (
     <div className="page search-page">

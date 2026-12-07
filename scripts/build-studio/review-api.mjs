@@ -15,7 +15,7 @@ import {specialistService} from '../../supabase/functions/specialists/core.mjs';
 import {specialistStore} from '../../supabase/functions/specialists/store.mjs';
 import {geoapifyProvider,openStreetMapProvider} from '../../supabase/functions/specialists/providers.mjs';
 import {registerReviewWheels} from "./review-wheels.mjs";
-import { registerReviewReferences, registerE30ReviewReferences,registerE36ReviewReferences,registerPinnedReviewReferences } from "./review-references.mjs";
+import { registerReviewReferences, registerE30ReviewReferences,registerE36ReviewReferences,registerCompactReviewReferences,registerPinnedReviewReferences } from "./review-references.mjs";
 const socket = process.env.E34_REVIEW_SOCKET,
   pg = process.env.E34_REVIEW_PG;
 if (
@@ -65,6 +65,7 @@ await registerReviewReferences(sql);
 await registerE30ReviewReferences(sql);
 await registerE36ReviewReferences(sql);
 await registerPinnedReviewReferences(sql);
+await registerCompactReviewReferences(sql);
 registerReviewWheels(sql);
 for (const u of users) {
   sql(
@@ -110,8 +111,10 @@ function claims(token) {
     return null;
   }
 }
-const anon = sign({ role: "anon" }),
-  service = sign({ role: "service_role" }),
+// Project credentials outlive individual sessions in this loopback fixture.
+const projectExpiry = Math.floor(Date.now() / 1000) + 30 * 86400;
+const anon = sign({ role: "anon", exp: projectExpiry }),
+  service = sign({ role: "service_role", exp: projectExpiry }),
   refresh = new Map();
 function identity(u) {
   return {

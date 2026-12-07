@@ -1,11 +1,12 @@
 import type {AssemblyProcedure,AssemblyStep,ManualLink} from './assembly-service';
 import type {Vec} from './model';
 import {e36RepairManual as root} from '../../series/e36-manual';
+import {e36RoutineSources} from '../../servicing/e36-routine-specs';
 
 type Side='left'|'right';
 type Job='front-brakes'|'rear-brakes'|'front-strut'|'rear-shock'|'front-arms';
 export type E36ChassisServiceId=`e36-${Side}-${Job}`|'e36-air-filter';
-type ChassisProcedure=AssemblyProcedure & {topic:string;before:string;supplies:readonly string[]};
+export type E36Procedure=AssemblyProcedure & {topic:string;before:string;supplies:readonly string[]};
 const manual=(title:string,path:string):ManualLink=>({title:'BMW 1995 325is · '+title,href:root+path});
 export const e36ChassisManuals={
  frontBrakes:manual('Front caliper replacement','Brakes%20and%20Traction%20Control/Disc%20Brake%20System/Brake%20Caliper/Service%20and%20Repair/Replacement/Front/'),
@@ -13,7 +14,7 @@ export const e36ChassisManuals={
  frontBrakeTorque:manual('Front caliper specifications','Brakes%20and%20Traction%20Control/Disc%20Brake%20System/Brake%20Caliper/Specifications/Front%20Caliper/'),
  rearBrakeTorque:manual('Rear caliper specifications','Brakes%20and%20Traction%20Control/Disc%20Brake%20System/Brake%20Caliper/Specifications/Rear%20Caliper/'),
  discs:manual('Brake disc fastening','Specifications/Mechanical%20Specifications/Brakes%20and%20Traction%20Control/Brake%20Rotor%2FDisc/Front/Torque/'),
- wheelBolts:manual('Wheel fasteners · 75 lbf·ft','Specifications/Mechanical%20Specifications/Wheels%20and%20Tires/Wheel%20Stud%20%2F%20Lug%20Nut/'),
+ wheelBolts:{title:e36RoutineSources.wheels.label,href:e36RoutineSources.wheels.href},
  frontStrut:manual('Front strut removal and dismantling','Steering%20and%20Suspension/Suspension/Suspension%20Strut%20%2F%20Shock%20Absorber/Service%20and%20Repair/Suspension%20Strut/'),
  frontStrutTorque:manual('Front strut specifications','Specifications/Mechanical%20Specifications/Suspension/Suspension%20Strut%20%2F%20Shock%20Absorber/Suspension%20Strut/'),
  rearShock:manual('Standard rear shock removal and installation','Steering%20and%20Suspension/Suspension/Suspension%20Strut%20%2F%20Shock%20Absorber/Service%20and%20Repair/Standard%20Shock%20Absorber/'),
@@ -25,12 +26,15 @@ export const e36ChassisManuals={
 const move=(ids:string[],offset:Vec=[0,0,0]):[string,Vec][]=>ids.map(id=>[id,offset]);
 const list=(root:string,names:string[])=>names.map(name=>root+':'+name);
 const range=(root:string,count:number)=>Array.from({length:count},(_,i)=>root+(i+1));
-const procedures:ChassisProcedure[]=[];
+export function e36WheelRefit(parts:string[],action='Refit the wheel and finish the checks'):AssemblyStep {
+ return {action,focus:parts,move:move(parts),description:'Clean the mounting faces and keep the original M12 bolt threads and seats dry. Seat the wheel, start all five bolts by hand and tighten progressively in a cross pattern. Under BMW TIS 36 10 1AZ, tighten the original M12 bolts to 120 ± 10 Nm. Changed wheels or bolts need their own approved specification. Complete the job’s alignment and functional checks before driving.',tools:'17 mm socket for original bolts; calibrated torque wrench covering 120 Nm; correct locking key if fitted.',manual:e36ChassisManuals.wheelBolts};
+}
+const procedures:E36Procedure[]=[];
 for(const [side,s]of [['left',-1],['right',1]] as const){
  const wheel=(axle:string)=>'wheel:'+axle+'-'+side;
  const wheels=(axle:string)=>[wheel(axle),...list(wheel(axle),['tire','center-cap','valve']),...range(wheel(axle)+':bolt-',5)];
  const wheelOff=(axle:string):AssemblyStep=>({action:'Support the car and remove the wheel',access:wheels(axle),focus:wheels(axle),move:move(wheels(axle),[0,0,s*.95]),description:'Chock the car, loosen the wheel bolts on the ground, then raise it at the specified points and support it on rated stands. Remove the five bolts and the wheel. Never work under a jack alone.',tools:'Wheel chock, suitable jack, rated stands and the driver for the fitted wheel bolts',manual:e36ChassisManuals.wheelBolts});
- const wheelOn=(axle:string):AssemblyStep=>({action:'Refit the wheel and finish the checks',focus:wheels(axle),move:move(wheels(axle)),description:'Seat the wheel and start all five bolts by hand. Lower the car sufficiently to prevent rotation and tighten in a cross pattern. This factory wheel-fastener table states 75 lbf·ft (about 102 N·m); aftermarket wheels and bolts require their own approved specification.',tools:'Calibrated torque wrench covering 75 lbf·ft and the matching wheel-bolt socket',manual:e36ChassisManuals.wheelBolts});
+ const wheelOn=(axle:string):AssemblyStep=>e36WheelRefit(wheels(axle));
  for(const axle of ['front','rear'] as const){
   const prefix='e36axle:'+axle+'-'+side,front=axle==='front',id=`e36-${side}-${axle}-brakes` as const;
   const nodes=(names:string[])=>list(prefix,names),guides=nodes(['guide-bolt-1','guide-bolt-2']),boots=nodes(['guide-boot-1','guide-boot-2']),carrierBolts=nodes(['carrier-bolt-1','carrier-bolt-2']),pads=nodes(['pad-inner','pad-outer']);
@@ -96,4 +100,4 @@ procedures.push({id:'e36-air-filter',modelId:'e36-325i-coupe-manual',minimumRevi
  {action:'Seat the lid and secure the clips',focus:air,move:move(air),description:'Align the lid without pinching the filter seal. Engage both clips and inspect the perimeter and intake connections. Stop if a clip will not latch or the housing remains gapped.',manual:e36ChassisManuals.airFilter},
  {action:'Close the hood and finish',focus:air,panels:[[hood,false]],description:'Remove tools, check that the hood closes without contacting the housing, and latch it securely. Inspect any intake connection disturbed during access.',manual:e36ChassisManuals.airFilter},
 ]});
-export const e36ChassisServices=Object.fromEntries(procedures.map(job=>[job.id,job])) as Record<E36ChassisServiceId,ChassisProcedure>;
+export const e36ChassisServices=Object.fromEntries(procedures.map(job=>[job.id,job])) as Record<E36ChassisServiceId,E36Procedure>;

@@ -28,6 +28,6 @@ export function ServiceOverview({guideId,revision,navigation,compact=false,vehic
   <RepairBudget key={guideId+service.revision} guideId={guideId} revision={service.revision} title={guide.title} tools={tools}/>
   <p><DocumentLink series={series} href={guideHref()}>Read the full walkthrough ↗</DocumentLink></p>
   <p><DocumentLink series={series} href={href('/garage?tab=journal&journal_guide='+encodeURIComponent(guideId))}>Record inspection observations in my journal ↗</DocumentLink></p>
-  <p className="small muted">{guide.duration} · {guide.durationBasis}. This is not an established labor time for completing the repair.</p>
+  <p className="small muted">{guide.duration} · {guide.durationBasis}</p>
  </div></details>;
 }

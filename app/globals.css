@@ -2381,8 +2381,11 @@ tr.selected td:first-child button {
 }
 .diagnostic-layout {
   display: grid;
-  grid-template-columns: 200px 1fr 245px;
+  grid-template-columns: 200px minmax(0, 1fr) 245px;
   gap: 35px;
+}
+.diagnostic-layout > * {
+  min-width: 0;
 }
 .diagnostic-main {
   padding: 24px 28px 28px;
@@ -3414,7 +3417,7 @@ footer {
     max-width: 330px;
   }
   .diagnostic-layout {
-    grid-template-columns: 165px 1fr;
+    grid-template-columns: 165px minmax(0, 1fr);
   }
   .investigation-record {
     grid-column: 2;
@@ -4358,7 +4361,7 @@ footer {
     font-size: 8px;
   }
   .diagnostic-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 25px;
   }
   .diagnostic-layout .filter-sidebar {

@@ -1,4 +1,6 @@
 import { z } from "zod";
+import { trackPagesSchema } from './track-world';
+import {drivingStorageKey} from './access';
 export const perspectives = ["paper", "overhead", "perspective"] as const;
 export const obstacleKinds = [
   "cone",
@@ -27,6 +29,7 @@ export const drivingPreferences = z
     edgeScroll: z.boolean().default(true),
     pageTravel: z.boolean().default(true),
     track: z.enum(["none", "oval", "circuit"]).default("none"),
+    tracks: trackPagesSchema.optional(),
     reducedMotion: z.boolean().default(false),
     controls: z.enum(["both", "arrows", "wasd"]).default("both"),
     input: z.enum(["keys", "touch", "tilt", "gamepad"]).default("keys"),
@@ -66,11 +69,11 @@ export const drivingPreferences = z
 export type DrivingPreferences = z.infer<typeof drivingPreferences>;
 export const defaultPreferences = () => drivingPreferences.parse({});
 export function storageKey(user: string) {
-  return "e34lore.driving.v1." + (user || "guest");
+  return drivingStorageKey(user);
 }
 export function readPreferences(user: string): DrivingPreferences {
   try {
-    const raw = JSON.parse(localStorage.getItem(storageKey(user)) || "null");
+    const raw = JSON.parse(localStorage.getItem(storageKey(user)) || localStorage.getItem('e34lore.driving.v1.'+(user||'guest')) || "null");
     const p = drivingPreferences.parse(raw);
     return { ...p, audio: false };
   } catch {

@@ -45,4 +45,60 @@
 .camera-navigation-moves{flex-wrap:wrap}
 .hero-workshop-demo .camera-navigation{padding:.5rem .65rem}
 @media(max-width:700px){.camera-navigation{display:block;padding:.5rem .6rem}.camera-navigation-modes{display:grid;grid-template-columns:repeat(4,1fr)}.camera-navigation button{min-height:2.75rem;padding:.4rem}.camera-navigation-moves{display:grid;grid-template-columns:repeat(3,1fr);margin-top:.4rem}.camera-navigation-help{display:block;margin-top:.4rem}}
-@media(max-width:700px){.reference-expanded .reference-mode-controls,.reference-expanded .reference-explosion-help,.reference-expanded .camera-navigation-help,.reference-expanded [aria-label="Related guided repairs"]{display:none}.reference-expanded .reference-viewport{height:auto;min-height:0;flex:1}.reference-expanded .reference-stage.has-details .reference-viewport{height:45svh;min-height:240px;flex:none}}
+@media(max-width:700px){.reference-expanded .reference-mode-controls,.reference-expanded .reference-explosion-help,.reference-expanded .camera-navigation-help,.reference-expanded [aria-label="Related guided repairs"]{display:none}.reference-expanded .reference-viewport{height:auto;min-height:0;flex:1}.reference-expanded .reference-stage.has-details .reference-viewport{height:45svh;min-height:240px;flex:none}.reference-expanded:not(.reference-service-active){overflow-y:auto}.reference-expanded:not(.reference-service-active) .reference-stage{flex:none;height:auto;overflow:visible}.reference-expanded:not(.reference-service-active) .reference-viewport{height:50svh;min-height:240px;flex:none}}
+
+.reference-workshop>.page-intro{margin-bottom:18px;padding-block:12px;min-height:0}
+.reference-workshop>.page-intro h1{font-size:clamp(32px,4vw,54px)}
+.reference-stage.has-details:has(.workshop-component-panel){grid-template-columns:minmax(0,1fr) var(--part-width,350px)}
+.workshop-component-panel{position:relative;padding:14px 18px 18px;scrollbar-gutter:stable}
+.workshop-component-panel[data-expanded=false] h2{font-size:25px;margin-block:12px 8px}
+.component-panel-resize{position:absolute;inset:0 auto 0 0;width:8px;cursor:col-resize;touch-action:none;z-index:2}
+.component-panel-resize:hover,.component-panel-resize:focus-visible{background:var(--accent);outline:0;opacity:.65}
+.workshop-part-actions,.component-summary-actions{display:flex;flex-wrap:wrap;gap:6px;margin-block:10px}
+.workshop-part-actions button,.component-summary-actions button,.workshop-collapse{display:inline-flex;align-items:center;gap:5px;padding:8px 10px;border:1px solid var(--line);font-size:12px;min-height:36px}
+.component-summary select{width:100%;max-width:100%;padding:9px;border:1px solid var(--line);background:var(--white);color:inherit}
+.component-summary label{font-size:12px;display:grid;gap:6px}
+.component-summary .reference-oem{display:flex;align-items:center;gap:8px;font-size:17px}
+.workshop-geometry-note{font-size:12px;line-height:1.55;padding:10px;background:var(--paper);border-left:2px solid var(--accent)}
+.workshop-hierarchy{padding:8px 12px;border-bottom:1px solid var(--line);font-size:12px;background:var(--white)}
+.workshop-hierarchy nav{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
+.workshop-hierarchy nav span{display:inline-flex;align-items:center;gap:7px}
+.workshop-hierarchy nav button{padding:5px 0;text-align:left}
+.workshop-hierarchy nav button[aria-current=location]{font-weight:600}
+.workshop-hierarchy summary{display:flex;align-items:center;gap:7px;padding:8px 0;cursor:pointer}
+.workshop-hierarchy summary>span{margin-left:auto;color:var(--muted)}
+.workshop-hierarchy ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));max-height:180px;overflow:auto;border-top:1px solid var(--line)}
+.workshop-hierarchy li button{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;text-align:left;padding:10px;border-bottom:1px solid var(--line);min-height:40px}
+.workshop-hierarchy li button:hover,.workshop-hierarchy li button[aria-pressed=true]{background:var(--paper)}
+.workshop-job-picker{display:flex;align-items:end;gap:14px;flex-wrap:wrap;padding:10px 12px;border-bottom:1px solid var(--line);font-size:12px}
+.workshop-job-picker label{display:grid;gap:5px;flex:1;min-width:180px}
+.workshop-job-picker select{padding:9px;border:1px solid var(--line);background:var(--white);min-width:0;max-width:100%}
+.workshop-job-picker a{padding:8px 0}
+.workshop-job-library{margin-top:20px;border-top:1px solid var(--line);padding-top:12px}
+.workshop-job-library>summary{cursor:pointer;font-size:14px}
+.component-search-catalog button,.component-search-repairs button{width:100%;display:flex;justify-content:space-between;align-items:center;text-align:left;padding:10px 12px;border-top:1px solid var(--line);font-size:12px}
+.component-search-repairs>strong{display:block;padding:8px 12px;font-size:11px;color:var(--muted)}
+.component-search-catalog button small{display:block;color:var(--muted);margin-top:3px}
+.workshop-catalog-assemblies>button{text-align:left;padding:12px;border:1px solid var(--line);display:grid;gap:7px;font-size:12px}
+.workshop-catalog-assemblies>button span{display:flex;justify-content:space-between;color:var(--muted)}
+.workshop-catalog-heading h2{font-size:25px!important}.workshop-catalog-heading>button{font-size:12px;color:var(--accent);padding:8px 0}
+.workshop-catalog-page label{display:grid;gap:6px;font-size:12px;margin-block:12px}
+.workshop-catalog-page label input,.workshop-catalog-page label select{width:100%;padding:9px;border:1px solid var(--line);background:var(--white);color:inherit}
+.workshop-catalog-page .diagram-wrap{min-height:180px}
+.workshop-catalog-positions{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
+.workshop-catalog-positions button{width:100%;display:flex;gap:10px;padding:10px 6px;text-align:left;border-bottom:1px solid var(--line);font-size:12px}
+.workshop-catalog-positions button>small{min-width:20px;color:var(--muted)}
+.workshop-catalog-positions strong{display:block;font:11px var(--mono);margin-top:5px}
+.workshop-catalog-positions button[aria-pressed=true]{background:var(--sage,#e8ecdf);box-shadow:inset 2px 0 var(--accent)}
+.workshop-catalog-item{padding:12px 0;border-block:1px solid var(--line);font-size:12px}.workshop-catalog-item h3{font-size:21px;margin-block:0 8px}
+@media(max-width:700px){
+ .reference-workshop>.page-intro h1{font-size:32px}.reference-workshop>.page-intro{padding-block:8px}
+ .reference-stage.has-details:has(.workshop-component-panel){display:grid;grid-template-columns:minmax(0,1fr);height:auto}
+ .reference-stage.has-details:has(.workshop-component-panel) .reference-viewport{height:clamp(220px,40svh,420px);min-height:220px;flex:none}
+ .reference-stage:has(.workshop-component-panel[data-expanded=true]) .reference-viewport{height:clamp(200px,30svh,340px)}
+ .workshop-component-panel{max-height:30svh;padding:12px 14px max(14px,env(safe-area-inset-bottom));border-top:1px solid var(--line);overflow:auto;overscroll-behavior:contain}
+ .workshop-component-panel[data-expanded=true]{max-height:44svh}
+ .component-panel-resize{display:none}.workshop-hierarchy ul{grid-template-columns:1fr;max-height:145px}
+ .workshop-part-actions{gap:5px;margin-block:6px}.workshop-part-actions button{padding:7px 9px;min-height:38px}
+ .workshop-component-panel .component-summary-actions .button{clear:none;margin:0;padding:8px;min-height:38px}
+}

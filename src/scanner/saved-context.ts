@@ -1,5 +1,12 @@
 import {referenceRelease} from '../digital-twin/public/load-reference';
 import type {ComponentContext} from '../servicing/context';
+import {sanitizeVehicle,type Vehicle} from '../data/catalog';
+import {seriesForModel,type Series} from '../series/registry';
+import {referenceVehicle,type VehicleReference} from '../vehicle/reference-context';
+export function scanVehicleContext(series:Series,vehicle:Vehicle,reference?:VehicleReference|null,garageVehicle?:Vehicle):Vehicle {
+ if(garageVehicle)return sanitizeVehicle(garageVehicle);
+ return reference&&seriesForModel(reference.id)===series?referenceVehicle(reference):vehicle;
+}
 export type StoredScanContext={catalog_position_id?:string|null;reference_id?:string|null;model_revision?:number|null;model_manifest_sha256?:string|null};
 export class ScanContextError extends Error {}
 /** Pin the existing immutable reader receipt; a source occurrence is separately

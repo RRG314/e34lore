@@ -1,0 +1,11 @@
+{
+  "e36-318ti-compact-manual": {
+    "title": "BMW E36 318ti",
+    "author": "Nothing Software",
+    "url": "https://sketchfab.com/3d-models/bmw-e36-318ti-f1097224b2c240e3903b20ec46d471b5",
+    "license": "CC BY-NC 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "description": "1995 BMW 318ti Compact reference. The source body includes custom M3-style trim and lowered suspension. Mechanical details combine published dimensions and photo-matched shapes; they are not manufacturing CAD.",
+    "changes": "Adapted by E34 Lore: body and cabin segmentation, opening panels, component selection, alignment, materials and web optimization. Mechanical assemblies, wiring routes and repair references were added. The source model's custom trim and lowered suspension are retained."
+  }
+}

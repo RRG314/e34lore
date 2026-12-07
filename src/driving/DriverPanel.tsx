@@ -19,13 +19,10 @@ import {
 } from "./tuning";
 import { localWheelPackages } from "../build-studio/local-wheel-packages";
 import { paintReferences } from "../build-studio/appearance";
-import type { DrivingPreferences } from "./preferences";
 
 export function DriverPanel({
   reference,
   apply,
-  layout,
-  restoreLayout,
   play,
 }: {
   reference: string;
@@ -36,8 +33,6 @@ export function DriverPanel({
     finish: DriverVehicle["finish"],
     wheel: string | null,
   ) => void;
-  layout: () => DrivingPreferences;
-  restoreLayout: (value: DrivingPreferences["layout"]) => void;
 }) {
   const { user, series } = useApp(),
     state = useDriver(user && !user.is_anonymous ? user.id : "");
@@ -187,7 +182,7 @@ export function DriverPanel({
             </ul>
             <p>
               Cones, barriers, barrels, tires, parking gates and ramps are ready
-              in Course &amp; collection.
+              in Build track.
             </p>
           </details>
           {!!reference && (
@@ -204,48 +199,6 @@ export function DriverPanel({
               />
             </details>
           )}
-          <details>
-            <summary>Saved courses</summary>
-            <form
-              onSubmit={(e) => {
-                e.preventDefault();
-                const f = new FormData(e.currentTarget);
-                void run(() =>
-                  driverRequest("layout", {
-                    slot: Number(f.get("slot")),
-                    name: f.get("name"),
-                    preferences: layout(),
-                  }),
-                );
-              }}
-            >
-              <label>
-                Course name
-                <input name="name" maxLength={50} required />
-              </label>
-              <label>
-                Slot
-                <select name="slot">
-                  {[1, 2, 3].map((n) => (
-                    <option key={n} value={n}>
-                      {n}
-                    </option>
-                  ))}
-                </select>
-              </label>
-              <button disabled={busy}>Save course</button>
-            </form>
-            {state.layouts?.map((l) => (
-              <button
-                key={l.slot}
-                onClick={() =>
-                  restoreLayout(l.layout as DrivingPreferences["layout"])
-                }
-              >
-                Load {l.name}
-              </button>
-            ))}
-          </details>
           <details>
             <summary>Driving records</summary>
             {state.vehicles?.map((v) => (

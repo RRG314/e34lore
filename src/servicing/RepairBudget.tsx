@@ -1,4 +1,5 @@
 "use client";
+import { randomId } from "../lib/id";
 import {z} from "zod";
 import {useEffect,useState,useRef} from 'react';
 import {db,useApp} from '../components/context';
@@ -32,7 +33,7 @@ export function RepairBudget({guideId,revision,title,tools}:{guideId:string;revi
   if(!userId||!owned.selected||error||saveAbort.current)return;const car=owned.selected.id;const controller=new AbortController();saveAbort.current=controller;setBusy(true);setMessage('');
   try{
    const fingerprint=JSON.stringify({guideId,revision,currency,lines,hours,rate});
-   if(saveIntent.current?.scope!==scope||saveIntent.current.fingerprint!==fingerprint)saveIntent.current={scope,fingerprint,id:crypto.randomUUID(),at:new Date().toISOString()};
+   if(saveIntent.current?.scope!==scope||saveIntent.current.fingerprint!==fingerprint)saveIntent.current={scope,fingerprint,id:randomId(),at:new Date().toISOString()};
    const intent=saveIntent.current,entry=budgetJournal({title,guide:guideId,revision,currency,lines,hours,rate,at:intent.at}),signal=AbortSignal.any([controller.signal,AbortSignal.timeout(15000)]);
    const response=await db.from('owner_journal_entries').insert({...entry,id:intent.id,user_id:userId,vehicle_id:car,stage:'planned',guide_id:guideId,guide_revision:revision,guide_step:1}).select('id').abortSignal(signal).single();
    if(response.error?.code==='23505'){

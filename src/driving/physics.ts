@@ -1,4 +1,5 @@
 import { stockTune, type DrivingTune } from "./tuning";
+import { jumpRamp, rampDimensions, rampGrade, rampHeight, rampLocal, type RampSetup } from "./ramps";
 /** Planar rear-drive bicycle model. SI units; handling assists are arcade tuning. */
 export type Controls = {
   throttle: number;
@@ -24,6 +25,8 @@ export type Obstacle = {
   vy: number;
   anchored?: boolean;
   loading?: boolean;
+  ramp?: RampSetup;
+  anchor?:'left'|'right';
 };
 export type VehicleDynamics = {
   wheelbase: number;
@@ -48,8 +51,18 @@ export type CarState = {
   slip: number;
   roll: number;
   pitch: number;
+  pitchRate: number;
+  rollRate: number;
   height: number;
   vertical: number;
+  grounded: boolean;
+  compression: number;
+  jumps: number;
+  landings: number;
+  airTime: number;
+  lastJump: number;
+  lastTrick: number;
+  tricks: number;
   damage: number[];
   distance: number;
   drift: number;
@@ -70,14 +83,14 @@ export const neutral = (): Controls => ({
 });
 export const clamp = (v: number, a: number, b: number) =>
   Math.max(a, Math.min(b, v));
-export const obstacleShape = (kind: ObstacleKind) =>
+export const obstacleShape = (kind: ObstacleKind,ramp?:RampSetup) =>
   ({
     cone: [0.36, 0.36, 12],
     barrier: [1.9, 0.45, 0],
     barrel: [0.45, 0.45, 18],
     tires: [0.65, 0.65, 35],
     gate: [2.5, 0.15, 0],
-    ramp: [1.3, 1.6, 0],
+    ramp: [rampDimensions(ramp).halfWidth,rampDimensions(ramp).halfLength,0],
     cabinet: [0.7, 0.4, 120],
   })[kind];
 export function newCar(x = 0, y = 0): CarState {
@@ -96,8 +109,18 @@ export function newCar(x = 0, y = 0): CarState {
     slip: 0,
     roll: 0,
     pitch: 0,
+    pitchRate: 0,
+    rollRate: 0,
     height: 0,
     vertical: 0,
+    grounded: true,
+    compression: 0,
+    jumps: 0,
+    landings: 0,
+    airTime: 0,
+    lastJump: 0,
+    lastTrick: 0,
+    tricks: 0,
     damage: [0, 0, 0, 0],
     distance: 0,
     drift: 0,
@@ -130,6 +153,13 @@ export class DrivingSimulation {
   damageEnabled = true;
   private accumulator = 0;
   private parkedGates = new Set<string>();
+  private takeoff: { x: number; y: number } | null = null;
+  private airDistance = 0;
+  private airPitch = 0;
+  private airRoll = 0;
+  private lastRamp: RampSetup | undefined;
+  private supportHeight=0;
+  private supportingRamps = new Set<string>();
   readonly dt = 1 / 120;
   constructor(public vehicle: VehicleDynamics) {}
   resize(width: number, height: number) {
@@ -141,10 +171,6 @@ export class DrivingSimulation {
       r = this.vehicle.length * 0.51;
     c.x = clamp(c.x, -this.width / 2 + r, this.width / 2 - r);
     c.y = clamp(c.y, -this.height / 2 + r, this.height / 2 - r);
-    for (const o of this.obstacles) {
-      o.x = clamp(o.x, -this.width / 2 + 2.5, this.width / 2 - 2.5);
-      o.y = clamp(o.y, -this.height / 2 + 2, this.height / 2 - 2);
-    }
   }
   setPageBounds(top: number, bottom: number) {
     this.top = top;
@@ -159,7 +185,11 @@ export class DrivingSimulation {
     this.car.damage.fill(0);
     this.car.impacts = 0;
     this.car.height = this.car.vertical = 0;
+    this.car.grounded = true;
+    this.car.compression = 0;
+    this.takeoff = null;
     this.park();
+    this.settle();
   }
   advance(seconds: number, controls: Controls) {
     this.contacts.length = 0;
@@ -258,10 +288,15 @@ export class DrivingSimulation {
           y = c.y + sn * proxy.x + cs * proxy.y;
         }
       }
-      if (c.height > 0.5) continue;
       for (const o of [...this.obstacles, ...this.courseObstacles]) {
         if (o.loading) continue;
-        if (o.kind === "ramp") continue;
+        if (o.kind === "ramp") {
+          if(this.supportingRamps.has(o.id)&&(c.grounded||(c.vertical<=0&&c.height+.12>=this.supportHeight)))continue;
+          const p = rampLocal(x, y, o);
+          const dimensions=rampDimensions(o.ramp);
+          // The low lip is driveable. The sides and raised end are solid below the deck.
+          if (c.height + 0.16 >= rampHeight(clamp(p.y,-dimensions.halfLength,dimensions.halfLength),o.ramp,p.x)) continue;
+        } else if (c.height > (o.kind === "cabinet" ? 1.3 : o.kind === "barrier" ? 0.9 : 0.65)) continue;
         if (o.kind === "gate") {
           const cs = Math.cos(o.angle),
             sn = Math.sin(o.angle);
@@ -282,7 +317,7 @@ export class DrivingSimulation {
           }
           continue;
         }
-        const [w, h] = obstacleShape(o.kind),
+        const [w, h] = obstacleShape(o.kind,o.ramp),
           oc = Math.cos(o.angle),
           os = Math.sin(o.angle);
         const dx = x - o.x,
@@ -322,6 +357,106 @@ export class DrivingSimulation {
       }
     }
   }
+  private tireSupport() {
+    const c = this.car, v = this.vehicle, cs = Math.cos(c.yaw), sn = Math.sin(c.yaw);
+    // Four tire contact patches establish the support plane. Beyond the raised edge,
+    // retain its tangent only while the rear tires are still on the deck.
+    const tires = [
+      [v.wheelbase / 2, -v.width * 0.39], [v.wheelbase / 2, v.width * 0.39],
+      [-v.wheelbase / 2, -v.width * 0.39], [-v.wheelbase / 2, v.width * 0.39],
+    ];
+    let support = [0, 0, 0, 0];
+    this.supportingRamps.clear();
+    for (const ramp of this.obstacles) {
+      if (ramp.kind !== "ramp" || ramp.loading) continue;
+      const patches = tires.map(([x, y]) => rampLocal(c.x + cs * x - sn * y, c.y + sn * x + cs * y, ramp));
+      const dimensions=rampDimensions(ramp.ramp);
+      const inside = patches.some(p => Math.abs(p.x) < dimensions.halfWidth && Math.abs(p.y) <= dimensions.halfLength);
+      if (!inside) continue;
+      this.supportingRamps.add(ramp.id);
+      this.lastRamp=ramp.ramp;
+      support = support.map((h, i) => {
+        const p = patches[i];
+        if (Math.abs(p.x) >= dimensions.halfWidth || p.y > dimensions.halfLength) return h;
+        if (p.y < -dimensions.halfLength && !c.grounded) return h;
+        return Math.max(h,ramp.ramp?rampHeight(p.y,ramp.ramp,p.x,true):(jumpRamp.halfLength-p.y)*rampGrade);
+      });
+    }
+    return support;
+  }
+  settle() {
+    const c=this.car;
+    c.grounded=true;
+    const support=this.tireSupport(), front=(support[0]+support[1])/2, rear=(support[2]+support[3])/2;
+    c.height=(front+rear)/2;c.vertical=0;c.compression=0;this.takeoff=null;
+    c.pitchRate=c.rollRate=0;
+    c.pitch=Math.atan2(front-rear,this.vehicle.wheelbase);
+    c.roll=Math.atan2((support[0]+support[2]-support[1]-support[3])/2,this.vehicle.width*.78);
+  }
+  private verticalStep(dt: number, acceleration: number, lateralAcceleration: number,controls:Controls) {
+    const c=this.car,v=this.vehicle,support=this.tireSupport();
+    const front = (support[0] + support[1]) / 2, rear = (support[2] + support[3]) / 2;
+    const floor = (front + rear) / 2, before = c.height;
+    this.supportHeight=floor;
+    const canReach = floor - before < 0.12;
+    const attached = c.grounded && canReach && before - floor < 0.035;
+    c.compression *= Math.exp(-dt * 10);
+    if (attached) {
+      c.height = floor;
+      c.vertical = clamp((floor - before) / dt, -6, 6);
+    } else {
+      if (c.grounded && before > 0.15) {
+        c.jumps++;
+        this.takeoff = {x:c.x,y:c.y};
+        this.airDistance=this.airPitch=this.airRoll=0;
+        const type=this.lastRamp?.type;
+        if(type==='bank-left'||type==='bank-right')c.rollRate=(type==='bank-left'?1:-1)*(5+(this.lastRamp!.angle-8)/12);
+        if(type==='kicker')c.pitchRate=Math.max(c.pitchRate,1.4);
+      }
+      c.grounded = false;
+      c.vertical -= 9.81 * dt;
+      c.height += c.vertical * dt;
+      c.airTime += dt;
+      this.airDistance+=Math.hypot(c.vx,c.vy)*dt;
+      if (canReach && c.height <= floor && c.vertical <= 0) {
+        if (this.takeoff) {
+          c.landings++;
+          c.lastJump = this.airDistance;
+          c.lastTrick=Math.floor((Math.abs(this.airPitch)+.15)/(2*Math.PI))+Math.floor((Math.abs(this.airRoll)+.15)/(2*Math.PI));
+          c.tricks+=c.lastTrick;
+          this.takeoff = null;
+          c.compression = Math.min(0.085, -c.vertical * 0.012);
+          if (c.vertical < -5) {
+            this.contacts.push({ x: c.x, y: c.y, speed: -c.vertical, region: 0 });
+            if (this.damageEnabled) c.damage[0] = clamp(c.damage[0] + (-c.vertical - 5) * 0.015, 0, 1);
+          }
+        }
+        c.height = floor;
+        c.vertical = 0;
+        c.grounded = true;
+        c.pitch=Math.atan2(Math.sin(c.pitch),Math.cos(c.pitch));
+        c.roll=Math.atan2(Math.sin(c.roll),Math.cos(c.roll));
+        c.pitchRate=c.rollRate=0;
+      }
+    }
+    c.height = Math.max(0, c.height);
+    if (c.grounded) {
+      const beforePitch=c.pitch,beforeRoll=c.roll;
+      const gradePitch = Math.atan2(front - rear, v.wheelbase);
+      const gradeRoll = Math.atan2((support[0] + support[2] - support[1] - support[3]) / 2, v.width * 0.78);
+      c.pitch += (gradePitch + clamp(acceleration * 0.008, -0.075, 0.075) - c.pitch) * Math.min(1, dt * 14);
+      c.roll += (gradeRoll + clamp(lateralAcceleration * 0.008, -0.1, 0.1) - c.roll) * Math.min(1, dt * 10);
+      c.pitchRate=clamp((c.pitch-beforePitch)/dt,-4,4);
+      c.rollRate=clamp((c.roll-beforeRoll)/dt,-4,4);
+      if(floor<.02)this.lastRamp=undefined;
+    } else {
+      if(controls.handbrake){c.rollRate+=controls.steer*4*dt;c.pitchRate+=(controls.throttle-controls.brake)*4*dt;}
+      else if(!this.lastRamp||this.lastRamp.type==='straight'||this.lastRamp.type==='landing')c.pitchRate+=(-.18-c.pitchRate)*Math.min(1,dt*2);
+      c.pitchRate=clamp(c.pitchRate,-8,8);c.rollRate=clamp(c.rollRate,-9,9);
+      c.pitch+=c.pitchRate*dt;c.roll+=c.rollRate*dt;
+      this.airPitch+=c.pitchRate*dt;this.airRoll+=c.rollRate*dt;
+    }
+  }
   private step(dt: number, raw: Controls) {
     const c = this.car,
       v = this.vehicle,
@@ -344,6 +479,7 @@ export class DrivingSimulation {
       Math.atan2(lateral + lf * c.yawRate, regular) -
       c.steer * Math.tanh(u * 1.5);
     const rearSlip = Math.atan2(lateral - lr * c.yawRate, regular);
+    const contact = c.grounded ? 1 : 0;
     const loadShift = c.pitch * v.mass * 2,
       frontLoad = v.mass * 9.81 * 0.51 - loadShift,
       rearLoad = v.mass * 9.81 * 0.49 + loadShift;
@@ -364,7 +500,7 @@ export class DrivingSimulation {
       (raw.handbrake ? (throttle > 0.3 ? 0.48 : 0.24) : 1) *
       (brake > 0.1 && throttle > 0.3 ? 0.55 : 1);
     const rearLimit = Math.max(0, rearLoad * rearGrip),
-      longForce = clamp(drive, -rearLimit, rearLimit);
+      longForce = clamp(drive, -rearLimit, rearLimit) * contact;
     const lateralLimit = Math.sqrt(
       Math.max(
         0,
@@ -374,13 +510,13 @@ export class DrivingSimulation {
     );
     const fyFront =
       -Math.tanh(frontSlip * 6) *
-      Math.max(0, frontLoad * this.grip * this.tuning.grip);
-    const fyRear = -Math.tanh(rearSlip * 5) * lateralLimit;
+      Math.max(0, frontLoad * this.grip * this.tuning.grip) * contact;
+    const fyRear = -Math.tanh(rearSlip * 5) * lateralLimit * contact;
     const braking =
       (brake * v.mass * 9 * this.tuning.brakes +
         (raw.handbrake ? v.mass * (throttle > 0.3 ? 0.35 : 4) : 0)) *
-      Math.tanh(u * 3);
-    const resistance = (100 + speed * speed * 0.48) * Math.tanh(u * 3);
+      Math.tanh(u * 3) * contact;
+    const resistance = (100 * contact + speed * speed * 0.48) * Math.tanh(u * 3);
     const ax =
       (longForce - braking - resistance) / v.mass + lateral * c.yawRate;
     const ay = (fyFront + fyRear) / v.mass - u * c.yawRate;
@@ -388,7 +524,7 @@ export class DrivingSimulation {
     lateral += ay * dt;
     const inertia = (v.mass * (v.length * v.length + v.width * v.width)) / 12;
     let yawAccel = (lf * fyFront - lr * fyRear) / inertia;
-    if (this.assist) {
+    if (this.assist && c.grounded) {
       // Damp rotation; leave translation and tire slip to the tire forces.
       // Countersteering can catch a long slide without prescribing its path.
       const countersteering = c.steer * u * c.yawRate < 0;
@@ -420,39 +556,15 @@ export class DrivingSimulation {
     c.rearWheel +=
       (raw.handbrake && throttle <= 0.3 ? 0 : u / v.radius + c.wheelspin) * dt;
     c.braking = brake;
-    c.roll +=
-      (clamp((-(fyFront + fyRear) / v.mass) * 0.008, -0.1, 0.1) - c.roll) *
-      dt *
-      6;
-    c.pitch += (clamp(ax * 0.008, -0.075, 0.075) - c.pitch) * dt * 5;
     for (const o of this.obstacles) {
-      o.x = clamp(o.x + o.vx * dt, -this.width / 2 + 2, this.width / 2 - 2);
-      o.y = clamp(o.y + o.vy * dt, this.top + 1.7, this.bottom - 1.7);
+      if(Math.abs(o.vx)+Math.abs(o.vy)>1e-6){
+        o.x=clamp(o.x+o.vx*dt,-this.width/2+.25,this.width/2-.25);
+        o.y=clamp(o.y+o.vy*dt,this.top+.25,this.bottom-.25);
+      }
       o.vx *= Math.exp(-dt * 4);
       o.vy *= Math.exp(-dt * 4);
-      if (o.kind === "ramp") {
-        const oc = Math.cos(o.angle),
-          os = Math.sin(o.angle),
-          dx = c.x - o.x,
-          dy = c.y - o.y;
-        const ly = -dx * os + dy * oc,
-          rise = ((1.6 - ly) / 3.2) * 0.65;
-        if (
-          Math.abs(dx * oc + dy * os) < 1.3 &&
-          Math.abs(ly) < 1.6 &&
-          c.height < rise + 0.1
-        ) {
-          c.height = Math.max(c.height, rise);
-          c.vertical = Math.max(
-            0,
-            Math.min(3.4, ((c.vx * os - c.vy * oc) * 0.65) / 3.2),
-          );
-        }
-      }
     }
-    c.vertical -= 9.81 * dt;
-    c.height = Math.max(0, c.height + c.vertical * dt);
-    if (!c.height) c.vertical = 0;
+    this.verticalStep(dt, ax, -(fyFront + fyRear) / v.mass,raw);
     this.collide();
     const traveled = speed * dt;
     c.distance += traveled;

@@ -1,5 +1,12 @@
 import { frontAxleSpecs } from './front-axle-specs';
 import { e30MaintenanceSpecs } from './e30-maintenance-specs';
+import { e36MaintenanceSpecs } from './e36-maintenance-specs';
+import { e36RoutineSpecs } from './e36-routine-specs';
+import { e36ClimateSpecs } from '../series/e36-climate';
+import { e36CompactMaintenanceSpecs } from '../series/e36-compact-maintenance';
+import { compactOilSpecs } from '../series/e36-compact-quick-reference';
+import { parts as knownParts } from '../data/catalog';
+import { catalogPartIdentity } from '../domain/part-identity';
 import type { Series } from '../series/registry';
 import type { ComponentContext } from './context';
 import type { ManualLink } from '../digital-twin/public/catalog';
@@ -31,6 +38,7 @@ export type RepairSpecs = {
   modelReferenceId?: string;
   rightModelNode?: string;
   rightPartNumbers?: readonly string[];
+  partNodes?: Readonly<Record<string,string|null>>;
   // Exact numbers with a direct relationship to this job. No descriptions or fuzzy matches.
   numbers?: readonly string[];
 };
@@ -76,6 +84,11 @@ function e30FactoryLocator(id:string,nodes:RegExp,modelNode:string,numbers:reado
 }
 
 export const repairSpecs: readonly RepairSpecs[] = [
+  ...e36MaintenanceSpecs,
+  ...e36CompactMaintenanceSpecs,
+  ...compactOilSpecs,
+  ...e36RoutineSpecs,
+  ...e36ClimateSpecs,
   ...frontAxleSpecs,
   {
     id:'e30-m20-starter-terminals',series:'e30',guide:'e30-m20-starter-terminals',title:'M20 starter terminals',topic:'e30-m20-starter-terminals',scope:e30Scope,
@@ -165,9 +178,9 @@ export const repairSpecs: readonly RepairSpecs[] = [
       link('SWG · Original drain plug hex size','https://media.swg.de/Marketing/Katalog/KFZ_KAT_EN_77720040175_Befestigung.pdf')],
     specs:[{item:'Spin-on filter',value:'Hand-tighten per the filter instructions',condition:'Use the filter maker’s seal-contact and turn instructions.'},
       {item:'Oil fill with new filter',value:'4.25 L',condition:'Use the dipstick for final level.',source:link('BMW 325i / 325is handbook · p. 84 (PDF 85)',e30Handbook+'#page=85')},
-      {item:'M12 × 1.5 sump plug',value:'Check the specification for the fitted sump',condition:'The archived torque manual lists 35 Nm; the later BMW TIS table lists 25 Nm. Confirm which applies before tightening.',source:bmwTorque('11-10 · PDF 11')}],
-    note:'BMW’s two references disagree on the sump plug. Confirm the applicable specification for your sump and plug before starting.',
-    nodes:/^e30assembly:engine:(?:oil-filter|sump|oil-drain-plug)$/,modelNode:'e30assembly:engine:oil-filter',
+      {item:'M12 × 1.5 sump plug',value:'25 Nm',condition:'BMW TIS 11 13 1AZ, issue 12/2007. Applies to the original M12 × 1.5 plug; check modified sumps and replacement hardware separately.',source:link('BMW TIS · 11 13 1AZ, M12 oil drain plug',tis+'3_series_e30/325i_m20_sal/4_tightening_torques/11__engine_(m20)/13__oil_sump/1_azd__oil_pan/')}],
+    note:'The older archived torque book lists 35 Nm. This procedure follows the later BMW TIS M12 × 1.5 row, not the M18 row or a general bolt torque.',
+    nodes:/^(?:e30assembly:engine:(?:oil-filter|sump|oil-drain-plug)|m20:oil-(?:drain-(?:plug|washer)|filler-cap))$/,modelNode:'e30assembly:engine:oil-filter',
     numbers:['11137535106'],
   },
   {
@@ -487,14 +500,27 @@ export function specsForTopic(series: Series, topic: string) {
   return repairSpecs.filter(job => job.series === series && (job.topic === topic || job.relatedTopics?.includes(topic)));
 }
 
-export function specsForNode(series: Series, node: string) {
-  return repairSpecs.filter(job => job.series === series && job.nodes?.test(node));
+function appliesToReference(job:RepairSpecs,referenceId?:string) {
+  return referenceId==='e36-318ti-compact-manual'
+    ? job.modelReferenceId===referenceId
+    : job.modelReferenceId!=='e36-318ti-compact-manual'&&(!referenceId||!job.modelReferenceId||job.modelReferenceId===referenceId);
 }
 
-export function specsForPart(series: Series, value: string) {
-  const number = value.replace(/^bmw-/, '').replace(/[\s-]/g, '');
+export function specsForNode(series: Series, node: string, referenceId?: string) {
+  return repairSpecs.filter(job => job.series === series && job.nodes?.test(node) && appliesToReference(job,referenceId));
+}
+
+const knownPartNumbers=new Map(knownParts.map(part=>[part.id,part.number]));
+const partIdentity=catalogPartIdentity(knownParts);
+function servicePartNumber(value:string) {
+  return knownPartNumbers.get(value)??value.replace(/^bmw-/, '').replace(/[\s-]/g, '');
+}
+
+export function specsForPart(series: Series, value: string, referenceId?:string) {
+  const number = servicePartNumber(value);
   if (!/^\d{11}$/.test(number)) return [];
-  return repairSpecs.filter(job => job.series === series && (job.numbers?.includes(number) || job.parts?.some(part => part.number === number)));
+  return repairSpecs.filter(job => job.series === series && (!referenceId||appliesToReference(job,referenceId))
+    && (job.numbers?.includes(number) || job.parts?.some(part => part.number === number)));
 }
 
 /** Keep distinct related references, and prefer the exact page over the old chapter anchor. */
@@ -517,8 +543,9 @@ export function supplementalServiceLinks(jobs: readonly RepairSpecs[], guideIds:
 // Shared procedures can cover both axles. A selected part narrows the cards only
 // when it actually matches a verified job; a stand-alone guide shows both.
 export function specsForSelection(jobs: readonly RepairSpecs[], series: Series, component?: Partial<ComponentContext>) {
+  if(component?.referenceId)jobs=jobs.filter(job=>appliesToReference(job,component.referenceId));
   if (jobs.length < 2 || !component) return jobs;
-  const matches = component.nodeId ? specsForNode(series,component.nodeId) : [];
+  const matches = component.nodeId ? specsForNode(series,component.nodeId,component.referenceId) : [];
   const nodes = jobs.filter(job=>matches.includes(job));
   if (nodes.length) return nodes;
   const part = component.partId ? specsForPart(series,component.partId) : [];
@@ -527,8 +554,17 @@ export function specsForSelection(jobs: readonly RepairSpecs[], series: Series, 
 }
 
 export function repairModelNode(job: RepairSpecs, component: Partial<ComponentContext>) {
+  const number = component.partId?servicePartNumber(component.partId):undefined;
+  if(number && job.partNodes && Object.hasOwn(job.partNodes,number)) return job.partNodes[number]??undefined;
   if (component.nodeId && (!job.nodes || job.nodes.test(component.nodeId))) return component.nodeId;
-  const number = component.partId?.replace(/^bmw-/, '');
   if (number && job.rightPartNumbers?.includes(number)) return job.rightModelNode;
   return job.modelNode;
+}
+
+export function repairPartContext(job:RepairSpecs, number:string, component:Partial<ComponentContext>):ComponentContext {
+  const samePart=!!component.partId&&servicePartNumber(component.partId)===number;
+  const mapped=job.partNodes && Object.hasOwn(job.partNodes,number);
+  const nodeId=mapped?job.partNodes![number]??undefined:samePart?component.nodeId:undefined;
+  return {partId:partIdentity(number),catalogContextId:component.catalogContextId,referenceId:component.referenceId,modelRevision:component.modelRevision,
+    ...(samePart?{positionId:component.positionId,assemblyId:component.assemblyId}:{}),...(nodeId?{nodeId}:{})};
 }

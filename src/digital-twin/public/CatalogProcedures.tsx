@@ -34,10 +34,10 @@ export function ServiceLinks({ guideIds, manual, navigation,vehicleOverride,seri
     const app = useApp(), series = seriesOverride || app.series;
     const guideById = series === 'e34' ? componentCatalog.guides : Object.fromEntries(guidesForSeries(series).map(guide => [guide.slug,guide]));
     const guides = [...new Set(guideIds)].filter(id => guideById[id]), context = useNavigation(navigation), href = (path: string) => seriesHref(journeyHref(path, context), series);
-    return <section className="component-service"><h3>Service information</h3>{guides.map(id => <div key={id}><DocumentLink className="reference-related-guide" series={series} href={componentGuideHref(id,component,context)}><span>{guideById[id].title}<small>{guideById[id].kind} walkthrough · source-based guide</small></span><ArrowUpRight size={14}/></DocumentLink><ServiceOverview series={series} guideId={id} navigation={context} vehicleOverride={vehicleOverride} component={component} compact/>{previewFeatures.interactiveRepairs && id === 'm50-water-pump-job-planning' && <a className="button outline" href={href('/workshop/repair')}>Open interactive M50 repair <ArrowUpRight size={14}/></a>}</div>)}{manual.map(m => {
+    return <section className="component-service"><h3>Service information</h3>{guides.map(id => <div key={id}><DocumentLink className="reference-related-guide" series={series} href={componentGuideHref(id,component,context)}><span>{guideById[id].title}<small>Guide</small></span><ArrowUpRight size={14}/></DocumentLink><ServiceOverview series={series} guideId={id} navigation={context} vehicleOverride={vehicleOverride} component={component} compact/>{previewFeatures.interactiveRepairs && id === 'm50-water-pump-job-planning' && <a className="button outline" href={href('/workshop/repair')}>Open interactive M50 repair <ArrowUpRight size={14}/></a>}</div>)}{manual.map(m => {
       const external = m.href.startsWith('https://');
       const paged=!external||/\.pdf(?:$|[?#])/i.test(m.href);
-      return <a className="reference-related-guide" key={m.href} href={external?m.href:href(m.href)} target={external?'_blank':undefined} rel={external?'noopener noreferrer':undefined}><span>{m.title}<small>{m.kind==='wiring'?'Wiring diagram':paged?'Manual procedure reference':'Service information'} · {m.printed}{paged&&<> · PDF page {m.pdf}</>}</small></span><ArrowUpRight size={14}/></a>;
+      return <a className="reference-related-guide" key={m.href} href={external?m.href:href(m.href)} target={external?'_blank':undefined} rel={external?'noopener noreferrer':undefined}><span>{m.title}<small>{m.kind==='wiring'?'Wiring diagram':paged?'Manual procedure reference':'Service information'} · {m.printed}{paged&&m.pdf>0&&<> · PDF page {m.pdf}</>}</small></span><ArrowUpRight size={14}/></a>;
     })}</section>;
 }
 export function CatalogProcedureLinks({ partId, positionId, assemblyId, catalogContextId, partNumber, navigation, referenceId,modelRevision,vehicleOverride,seriesOverride }: {
@@ -72,7 +72,7 @@ export function CatalogProcedureLinks({ partId, positionId, assemblyId, catalogC
  const guided = matchingRepairs.filter(service=>service.side!=='right' ||
     !matchingRepairs.some(other=>other.side==='left'&&other.scope===service.scope&&other.topic===service.topic));
  const number = partNumber || partId;
- const specs = specsForPart(series,number);
+ const specs = specsForPart(series,number,reference.id);
  const sharedGuide = series==='e30' ? e30GuidesByNumber[number.replace(/^bmw-/, '')] : undefined;
  const related = series === 'e34' ? partGuideIds[partId] || [] : sharedGuide ? [sharedGuide] : [];
  const {guideIds,manual}=supplementalServiceLinks(specs,[...links.guides,...related],links.manual);

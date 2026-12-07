@@ -1,10 +1,14 @@
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { affiliateCatalogUrl, affiliateReadinessSchema, nextAffiliateStep, type RetailerReadiness } from "../src/domain/affiliate-readiness";
 import { AffiliateReadinessPanel } from "../src/components/AffiliateReadiness";
 import { RetailerDirectoryPanel, RetailerLinksUnavailable } from "../src/components/Commercial";
 
+vi.mock('../src/site/site-use', async () => ({
+  ...await vi.importActual<typeof import('../src/site/site-use')>('../src/site/site-use'),
+  commercialFeaturesEnabled: true,
+}));
 const retailer: RetailerReadiness = {
   id: "test-retailer", name: "Test retailer", active: true, program_id: "test-program",
   program_status: "approved", program_current: true, tracking_configured: true,

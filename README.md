@@ -12,19 +12,19 @@ A BMW workshop reference for the **E30, E34 and E36**. Explore the car, identify
 | --- | --- | --- |
 | ![Red E30 325i Coupe reference](public/assets/vehicles/e30-325i-reference.jpg) | ![White E34 525i Sedan reference](public/assets/vehicles/e34-525i-reference.jpg) | ![Black E36 325i Coupe reference](public/assets/vehicles/e36-325i-reference.jpg) |
 | [Explore the E30](https://e34lore.com/e30) | [Explore the E34](https://e34lore.com/e34) | [Explore the E36](https://e34lore.com/e36) |
-| 325i Coupe, manual and automatic references | 525i, 530i, 535i and 540i references | 1995 325i Coupe / US 325is, manual |
+| 325i Coupe, manual and automatic references | 525i, 530i, 535i and 540i references | 1995 325i Coupe / US 325is and 318ti Compact, manual |
 
 Catalog and manual coverage extends beyond the available 3D cars. The vehicle selector distinguishes models you can explore from those whose 3D reference is still coming.
 
 ## Inside the Workshop
 
-Open the doors, hood, trunk, sunroof and other supported panels. Separate the car, isolate a system, or select an individual component to open its part information. Move the camera into the cabin, engine bay or underneath the car.
+Open the doors, hood, trunk, sunroof and other supported panels. Separate the car, isolate a system, or select an individual component to open its part information. Move the camera into the cabin, engine bay or underneath the car. Follow assembly breadcrumbs, separate one assembly at a time, and inspect catalog drawings beside the model. The component panel resizes on desktop and expands below the model on a phone.
 
 | Exploded E30 | E36 with opening panels |
 | --- | --- |
 | ![E30 325i with body panels, glass and assemblies separated](docs/screenshots/e30-workshop.jpg) | ![E36 325i Coupe with the hood and a front door open](docs/screenshots/e36-panels.jpg) |
 
-**Repair** takes the model beyond an exploded view. Supported jobs show what must come off first, then let you remove and refit the parts in sequence. Tools, torque values and manual links accompany the steps where the sources establish them. Jobs include brakes, suspension, driveline, cooling and transmission service; availability depends on the selected reference.
+**Repair** places the car above the job choices and takes the model beyond an exploded view. Supported jobs show what must come off first, then let you remove and refit the parts in sequence. Tools, torque values and manual links accompany the steps where the sources establish them. Jobs include brakes, suspension, driveline, cooling and transmission service; availability depends on the selected reference.
 
 ![525i automatic transmission pan and filter service, with the selected part, repair step and manual link](docs/screenshots/guided-repair.jpg)
 

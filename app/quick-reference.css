@@ -265,6 +265,9 @@
 .qr-fuse-holder { grid-column:1/-1; text-align:center; font-size:.69rem; }
 .qr-layout-module { position:absolute; display:grid; place-items:center; padding:3px; border:1px solid #a2ad9f; border-radius:4px; background:#e0e6dc; font-size:.69rem; text-align:center; }
 .qr-factory-figure .qr-links a { display:inline-flex; align-items:center; gap:4px; }
+.e36-fuse-search { display:flex; align-items:center; gap:.6rem; margin-block:1rem; }
+.e36-fuse-search input { flex:1; min-width:0; margin:0; }
+.e36-fuse-search button { padding:.6rem; }
 
 .wiring-page .page-intro { margin-bottom: 1.5rem; }
 .wiring-page .filter-bar { margin-block: .75rem; padding: .5rem 0; border-bottom: 0; }

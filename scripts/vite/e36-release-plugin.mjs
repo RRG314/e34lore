@@ -3,8 +3,6 @@ import path from 'node:path';
 import {createHash} from 'node:crypto';
 
 const pinFile='data/digital-twin/e36-reference.json';
-const previewRoot='work/e36/model';
-const previewFile=previewRoot+'/review.json';
 const assetPattern=/^\/(?:models\/e36-lore|catalog\/workshop\/e36-325i-coupe-1995)\/r[1-9]\d*\/(?:manifest\.)?[a-f0-9]{64}\.(?:glb|json)$/;
 export const e36ReleaseEnabled=()=>process.env.E34_E36_BUILD==='1';
 
@@ -41,15 +39,18 @@ export function e36ReleasePlugin(command,content){
   if(!e36ReleaseEnabled())return null;
   const preview=command==='serve';
   if(!preview&&!content.release)throw Error('An E36 release build requires the reviewed release asset pack');
-  const root=preview?path.resolve(previewRoot):content.publicDir;
-  const release=preview?JSON.parse(fs.readFileSync(previewFile,'utf8')).release:JSON.parse(fs.readFileSync(pinFile,'utf8'));
+  const candidate=preview&&process.env.E34_E36_PREVIEW_ROOT;
+  const root=candidate?path.resolve(candidate):content.publicDir;
+  const referenceFile=candidate?path.join(root,'review.json'):pinFile;
+  const document=JSON.parse(fs.readFileSync(referenceFile,'utf8'));
+  const release=candidate?document.release:document;
   const {files}=checkedE36Reference(root,release),byUrl=new Map(files.map(asset=>[asset.url,asset]));
   const id='\0e36-vehicle-reference';
   return {name:'e36-vehicle-reference',enforce:'pre',
     resolveId(source,importer){if(importer&&source.endsWith('/local-e36-reference'))return id;},
     load(source){if(source===id)return 'export default '+JSON.stringify(release)+';';},
     configureServer(server){
-      const inputs=[previewFile,pinFile].map(file=>path.resolve(file));
+      const inputs=[referenceFile,pinFile].map(file=>path.resolve(file));
       server.watcher.add(inputs);
       server.watcher.on('change',changed=>{if(inputs.includes(path.resolve(changed)))void server.restart();});
       server.middlewares.use((req,res,next)=>{

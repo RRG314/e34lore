@@ -732,7 +732,8 @@
     "reference": {
       "title": "BMW 1995 325is · S5D 250G/Removing and Installing Complete Drive and Output Shafts · Transaxle",
       "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Manual%20Transmission%2FTransaxle/Service%20and%20Repair/S5D%20250G/Removing%20and%20Installing%20Complete%20Drive%20and%20Output%20Shafts/"
-    }
+    },
+    "sourceSha256": "30d1d8daf0e15b490b1ef637cdb763e69b01f953ceb383a9ce8393a580879616"
   },
   {
     "id": "e36-factory-e18c6e39bb6b45ca",
@@ -747,7 +748,8 @@
     "reference": {
       "title": "BMW 1995 325is · S5D 250G/Replace the Bearings of All Transmission Shafts · Transaxle",
       "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Manual%20Transmission%2FTransaxle/Service%20and%20Repair/S5D%20250G/Replace%20the%20Bearings%20of%20All%20Transmission%20Shafts/"
-    }
+    },
+    "sourceSha256": "5b442164223dcf5683a429b285e8bb15725f7a2f6d2ccc67db6088ffe86945dc"
   },
   {
     "id": "e36-factory-ed39e737c4b17fe0",

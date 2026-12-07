@@ -3,19 +3,25 @@ import { lazy, Suspense, useEffect, useState } from "react";
 import { countPublicActivity } from "../analytics/activity";
 import { E34ProfileIcon } from "./E34ProfileIcon";
 import { useApp } from "../lib/app-state";
+import { Flag } from "lucide-react";
+import { drivingAccessRequest,drivingStorageKey, type DrivingPanelTab } from "./access";
+import { useHydrated } from "../hooks/use-hydrated";
 import "./driving.css";
 const DrivingLayer = lazy(() => import("./DrivingLayer"));
 export function DrivingAccess({ section }: { section: string }) {
+  const hydrated = useHydrated();
   const { user, authReady } = useApp(),
     account = user && !user.is_anonymous ? user.id : "";
   const [open, setOpen] = useState(false),
-    [initialSettings, setInitialSettings] = useState(true);
+    [initialSettings, setInitialSettings] = useState(true),
+    [initialTab, setInitialTab] = useState<DrivingPanelTab>("drive");
   useEffect(() => {
     if (!authReady) return;
+    if(['1','track'].includes(new URLSearchParams(location.search).get('driving')||''))return;
     try {
       if (
         JSON.parse(
-          localStorage.getItem("e34lore.driving.v1." + (account || "guest")) ||
+          localStorage.getItem(drivingStorageKey(account)) || localStorage.getItem("e34lore.driving.v1." + (account || "guest")) ||
             "{}",
         ).enabled === true
       ) {
@@ -27,44 +33,69 @@ export function DrivingAccess({ section }: { section: string }) {
   }, [account, authReady]);
   useEffect(() => {
     const show = (event?: Event) => {
-      setInitialSettings(
-        !(event instanceof CustomEvent && event.detail?.compact),
-      );
+      const request = drivingAccessRequest(event);
+      setInitialSettings(request.settings);
+      if (request.tab) setInitialTab(request.tab);
       setOpen(true);
     };
-    if (new URLSearchParams(location.search).get("driving") === "1") show();
+    const entry = new URLSearchParams(location.search).get("driving");
+    if (entry === "1" || entry === "track") {
+      show(
+        new CustomEvent("e34-driving-settings", {
+          detail: { tab: entry === "track" ? "track" : "drive" },
+        }),
+      );
+    }
     window.addEventListener("e34-driving-settings", show);
     return () => window.removeEventListener("e34-driving-settings", show);
   }, []);
   return open ? (
     <Suspense
       fallback={
-        <button className="driving-access" onClick={() => setOpen(false)}>
-          Cancel loading
-        </button>
+        <div className="driving-access">
+          <button onClick={() => setOpen(false)}>Cancel loading</button>
+        </div>
       }
     >
       <DrivingLayer
         key={account}
         initialSettings={initialSettings}
+        initialTab={initialTab}
         section={section}
         close={() => setOpen(false)}
       />
     </Suspense>
   ) : (
-    <button
-      className="driving-access"
-      aria-label="Open miniature car"
-      title="Drive a miniature BMW"
-      onClick={() => {
-        countPublicActivity("driving_open");
-        setInitialSettings(true);
-        setOpen(true);
-      }}
-    >
-      <E34ProfileIcon />
-      <span>Drive</span>
-    </button>
+    <div className="driving-access" role="group" aria-label="Miniature driving">
+      <button
+        aria-label="Open miniature car"
+        disabled={!hydrated}
+        title="Drive a miniature BMW"
+        onClick={() => {
+          countPublicActivity("driving_open");
+          setInitialSettings(true);
+          setInitialTab("drive");
+          setOpen(true);
+        }}
+      >
+        <E34ProfileIcon />
+        <span>Drive</span>
+      </button>
+      <button
+        aria-label="Build track"
+        disabled={!hydrated}
+        title="Add ramps, cones and barriers"
+        onClick={() => {
+          countPublicActivity("driving_open");
+          setInitialSettings(true);
+          setInitialTab("track");
+          setOpen(true);
+        }}
+      >
+        <Flag size={16} />
+        <span>Build track</span>
+      </button>
+    </div>
   );
 }
 export function DrivingSettingsLink() {

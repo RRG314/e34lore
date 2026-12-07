@@ -23,8 +23,11 @@ import {
   type DrivePage,
   type PageRoute,
 } from "./page-travel";
+import {trackPageKey} from './track-world';
 
 type Travel = {
+  pageKey:string|null;
+  pageName:string;
   neighbor: (direction: DriveDirection) => DrivePage | null;
   prepare: (direction: DriveDirection) => void;
   cross: (direction: DriveDirection, signal: AbortSignal) => Promise<boolean>;
@@ -78,6 +81,7 @@ export function useDrivenPage(
   const pending = useRef<{
     page: DrivePage;
     direction: DriveDirection;
+    scroll:number;
     resolve: (ok: boolean) => void;
   } | null>(null);
   const canLeave = useCallback(
@@ -211,7 +215,7 @@ export function useDrivenPage(
               "",
               page.href,
             );
-            pending.current = { page, direction: side, resolve };
+            pending.current = { page, direction: side, resolve,scroll:window.scrollY };
             flushSync(() => {
               setDirection(side);
               setOverride(drivingRoute(page.href));
@@ -239,7 +243,7 @@ export function useDrivenPage(
     );
     if (canonical) canonical.href = location.origin + location.pathname;
     edits.current.clear();
-    window.scrollTo({ top: 0, behavior: "instant" });
+    window.scrollTo({ top: next.scroll, behavior: "instant" });
     requestAnimationFrame(() => next.resolve(mounted.current));
   }, [route]);
   useEffect(() => {
@@ -302,6 +306,8 @@ export function useDrivenPage(
     direction,
     noteEdit,
     travel: {
+      pageKey:trackPageKey(route,series),
+      pageName:({repairs:'Repair walkthroughs',guides:'Repair guide',manual:'Service manual',electrical:'Wiring & Electrical','quick-reference':'Quick reference',encyclopedia:'Encyclopedia',resources:'Sources & coverage'} as Record<string,string>)[route.path[0]]||drivingPages(series)[drivingPageIndex(route)]?.label||'This page',
       neighbor,
       prepare,
       cross,

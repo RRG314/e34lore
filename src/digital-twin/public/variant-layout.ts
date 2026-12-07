@@ -1,5 +1,6 @@
 import {Box3,Matrix4,Vector3} from 'three';
 import {bodyTrimScope, isCabinTrimInspection, isExteriorNode, members, type ReferenceModel, type ReferenceNode, type Vec} from './model';
+import {wiringAsset} from '../../data/wiring-routes';
 type Manifest=ReferenceModel; type Instance=ReferenceNode; type Snapshot={explodeScope:string;explosion:number;view:string;overrides:Record<string,never>};
 
 type Unit={id:string;ids:string[];box:Box3;center:Vector3;family:string;direction:Vector3};
@@ -9,7 +10,7 @@ export const EXPLODED_GAP=.025;
 const shellSurface = /^e34body:(?:shell|roof|front-fender-(?:left|right)|rear-quarter-(?:left|right)|rocker-(?:left|right)|(?:front|rear)-bumper)$/;
 const body=(n:Instance, detailed:boolean)=>!!n.assetId?.startsWith('assembled:body-') || detailed&&isExteriorNode(n);
 function family(n: Instance, detailed: boolean) {
- if (/^(?:m50|m30b35|m60b30|m60b40):/.test(n.id) || n.assetId?.startsWith('vehicle-variant:engine:')) return 'engine';
+ if (/^(?:m20|m42|m50|m30b35|m60b30|m60b40):/.test(n.id) || n.assetId?.startsWith('vehicle-variant:engine:')) return 'engine';
  if ((detailed&&n.gearbox) || /^(?:zf-|getrag-)/.test(n.id) || n.assetId?.startsWith('vehicle-variant:transmission:')) return 'transmission';
  if (detailed&&n.id.startsWith('e34trim:') || body(n,detailed)) return 'body';
  return n.systemIds[0] || 'vehicle';
@@ -47,7 +48,8 @@ export function clearDisplayRay(box:Box3,direction:Vector3,occupied:Box3[],gap=E
 }
 function makePlan(m:Manifest,s:Snapshot,nodes:Instance[]):Plan{
  const indexed=new Map(m.nodes.map(n=>[n.id,n])),nodeIds=new Set(nodes.map(n=>n.id));
- const detailed=indexed.has(bodyTrimScope);
+ const detailed=indexed.has(bodyTrimScope)||m.explosionLayout==='components';
+ const anchor=m.explosionLayout==='components'&&indexed.get(s.explodeScope)?.assetId?s.explodeScope:undefined;
  const cabinTrim=isCabinTrimInspection(s.explodeScope);
  // These surfaces were cut from one continuous shell mesh by region. Move
  // them together in the whole-car view so the artificial cuts stay closed.
@@ -70,8 +72,9 @@ function makePlan(m:Manifest,s:Snapshot,nodes:Instance[]):Plan{
  const offsets=new Map<string,Vec>(),occupied:Box3[]=[];
  // Large shells establish the display envelope before small clips/fasteners.
  // Sorting by real size and stable identity makes order and slider history irrelevant.
- const ordered=[...units.values()].sort((a,b)=>{const av=a.box.getSize(new Vector3()),bv=b.box.getSize(new Vector3());return bv.x*bv.y*bv.z-av.x*av.y*av.z||a.id.localeCompare(b.id);});
+ const ordered=[...units.values()].sort((a,b)=>{const av=a.box.getSize(new Vector3()),bv=b.box.getSize(new Vector3());return Number(b.id===anchor)-Number(a.id===anchor)||bv.x*bv.y*bv.z-av.x*av.y*av.z||a.id.localeCompare(b.id);});
  for(const u of ordered){
+  if(u.id===anchor){occupied.push(u.box.clone());for(const id of u.ids)offsets.set(id,[0,0,0]);continue;}
   const origin=families.get(u.family)!.getCenter(new Vector3()),relative=u.center.clone().sub(origin),size=u.box.getSize(new Vector3());
   let direction=relative.clone();
   if((cabinTrim||u.family==='body'||detailed&&indexed.get(u.id)?.gearbox)&&u.direction.lengthSq()>.00001)direction.copy(u.direction);
@@ -98,12 +101,12 @@ function makePlan(m:Manifest,s:Snapshot,nodes:Instance[]):Plan{
  const installed=new Box3(),display=new Box3();
  for(const u of ordered){installed.union(u.box);display.union(u.box.clone().translate(new Vector3(...offsets.get(u.id)!)));}
  const size=installed.getSize(new Vector3()),target=Math.max(size.x,size.y,size.z)*(cabinTrim?1.65:3);
- const centre=display.getCenter(new Vector3());
- const spread=(factor:number)=>{const box=new Box3();for(const u of ordered){const old=new Vector3(...offsets.get(u.id)!);const delta=u.center.clone().add(old).sub(centre).multiplyScalar(factor).add(centre).sub(u.center);box.union(u.box.clone().translate(delta));}const v=box.getSize(new Vector3());return Math.max(v.x,v.y,v.z);};
+ const centre=anchor?units.get(anchor)!.center.clone():display.getCenter(new Vector3());
+ const spread=(factor:number)=>{const box=new Box3();for(const u of ordered){const old=new Vector3(...offsets.get(u.id)!);const delta=u.id===anchor?new Vector3():u.center.clone().add(old).sub(centre).multiplyScalar(factor).add(centre).sub(u.center);box.union(u.box.clone().translate(delta));}const v=box.getSize(new Vector3());return Math.max(v.x,v.y,v.z);};
  if(ordered.length>1&&spread(1)<target){
   let low=1,high=2;while(spread(high)<target)high*=2;
   for(let i=0;i<24;i++){const mid=(low+high)/2;if(spread(mid)<target)low=mid;else high=mid;}
-  for(const u of ordered){const delta=u.center.clone().add(new Vector3(...offsets.get(u.id)!)).sub(centre).multiplyScalar(high).add(centre).sub(u.center).toArray() as Vec;for(const id of u.ids)offsets.set(id,delta);}
+  for(const u of ordered){if(u.id===anchor)continue;const delta=u.center.clone().add(new Vector3(...offsets.get(u.id)!)).sub(centre).multiplyScalar(high).add(centre).sub(u.center).toArray() as Vec;for(const id of u.ids)offsets.set(id,delta);}
  }
  return{offsets,units:ordered};
 }
@@ -123,6 +126,6 @@ const referencePlans=new WeakMap<ReferenceModel,Map<string,Map<string,Vec>>>();
 export function referenceVariantOffsets(m:ReferenceModel,scope:string){
  let scopes=referencePlans.get(m);if(!scopes){scopes=new Map();referencePlans.set(m,scopes);}
  const cached=scopes.get(scope);if(cached)return cached;
- const ids=members(m,scope),offsets=variantExplosion(m,{view:'vehicle',explodeScope:scope,explosion:4,overrides:emptyOverrides},m.nodes.filter(n=>n.assetId&&ids.has(n.id)));
+ const ids=members(m,scope),offsets=variantExplosion(m,{view:'vehicle',explodeScope:scope,explosion:4,overrides:emptyOverrides},m.nodes.filter(n=>n.assetId&&ids.has(n.id)&&(m.explosionLayout!=='components'||n.assetId!==wiringAsset)));
  if(scopes.size>=8)scopes.delete(scopes.keys().next().value!);scopes.set(scope,offsets);return offsets;
 }

@@ -1,6 +1,9 @@
 "use client";
+import { ModelCredits } from "../components/ModelCredits";
 import { featureActivity } from "../lib/feature-activity";
 import { drivingInstructions } from "./instructions";
+import { drivingAccessRequest,drivingStorageKey, type DrivingPanelTab } from "./access";
+import { randomId } from "../lib/id";
 import {
   useCallback,
   useEffect,
@@ -8,7 +11,10 @@ import {
   useRef,
   useState,
 } from "react";
-import { Settings2, X, Pause, Play, Wrench, ChevronDown } from "lucide-react";
+import { Settings2, X, Pause, Play, Wrench, ChevronDown, Flag, CarFront, RotateCw, Copy, Trash2, Check } from "lucide-react";
+import { createCourse,createPageJump, courseNames, type CourseKind } from "./course";
+import {TrackBuilder,pieceNames as labels} from './TrackBuilder';
+import {TrackLibrary} from './TrackLibrary';
 import { useApp } from "../lib/app-state";
 import { db } from "../lib/supabase";
 import {
@@ -54,7 +60,6 @@ import { propCredits } from "./props";
 import {
   defaultPreferences,
   drivingPreferences,
-  obstacleKinds,
   readPreferences,
   writePreferences,
   readChallenges,
@@ -63,6 +68,9 @@ import {
   type DrivingPreferences,
 } from "./preferences";
 import { clamp, obstacleShape, type ObstacleKind } from "./physics";
+import {isRoad,snapPiece,storePiece,replaceTrackPage,emptyTrackPage,trackPageKey,piecePorts,connectedPiece,trackPagesSchema,type WorldPiece,type TrackPage} from './track-world';
+import {drivingRoute,drivingPages} from './page-travel';
+import {type RampSetup} from './ramps';
 
 type Reward = {
   id: string;
@@ -99,24 +107,20 @@ const emptyStatus: DrivingStatus = {
   loadingMs: 0,
   cleanDistance: 0,
   parking: 0,
-};
-const labels: Record<ObstacleKind, string> = {
-  cone: "Traffic cone",
-  barrier: "Concrete barrier",
-  barrel: "Traffic barrel",
-  tires: "Tire stack",
-  gate: "Parking gate",
-  ramp: "Ramp",
-  cabinet: "Tool cabinet",
+  airborne: false,
+  lastJump: 0,
+  lastTrick:0,
 };
 export default function DrivingLayer({
   section,
   close,
   initialSettings = true,
+  initialTab = "drive",
 }: {
   section: string;
   close: () => void;
   initialSettings?: boolean;
+  initialTab?: DrivingPanelTab;
 }) {
   const app = useApp(),
     owned = useOwnedCars(),
@@ -126,6 +130,7 @@ export default function DrivingLayer({
   useLayoutEffect(() => {
     travelRef.current = travel;
   }, [travel]);
+  const pageKey=travel?.pageKey||`${app.series}:0`;
   const [edgePage, setEdgePage] = useState<{
     side: DriveDirection;
     label: string;
@@ -153,7 +158,7 @@ export default function DrivingLayer({
     typeof window !== "undefined" &&
       (() => {
         try {
-          return !!localStorage.getItem(
+          return !!localStorage.getItem(drivingStorageKey(user)) || !!localStorage.getItem(
             "e34lore.driving.v1." + (user || "guest"),
           );
         } catch {
@@ -169,6 +174,8 @@ export default function DrivingLayer({
     prefsRef.current = prefs;
   }, [prefs]);
   const [settings, setSettings] = useState(initialSettings),
+    [panelTab, setPanelTab] = useState<DrivingPanelTab>(initialTab),
+    [previousLayout, setPreviousLayout] = useState<TrackPage[] | null>(null),
     [active, setActive] = useState(false),
     [message, setMessage] = useState(""),
     [loading, setLoading] = useState(""),
@@ -185,7 +192,7 @@ export default function DrivingLayer({
     [edited, setEdited] = useState(""),
     [lights, setLights] = useState(false);
   const [course, setCourse] = useState<{
-    objects: { id: string; kind: ObstacleKind; sx: number; sy: number }[];
+    objects: (WorldPiece&{sx:number;sy:number})[];
     cleanDistance: number;
   }>({ objects: [], cleanDistance: 0 });
   const [hitbox, setHitbox] = useState({
@@ -312,15 +319,15 @@ export default function DrivingLayer({
     featureActivity("drive_hide");
     closing.current = true;
     park();
-    writePreferences(user, { ...prefsRef.current, enabled: false });
+    writePreferences(user, { ...prefsRef.current,...engine.current?.trackPreferences(), enabled: false });
     close();
   }
   function refreshCourse(renderer = engine.current) {
     if (renderer)
       setCourse({
-        objects: renderer.simulation.obstacles.map((o) => {
+        objects: renderer.worldPieces().map((o) => {
           const p = renderer.project(o.x, o.y);
-          return { id: o.id, kind: o.kind, sx: p.x, sy: p.y };
+          return { ...o,sx:p.x,sy:p.y };
         }),
         cleanDistance: renderer.simulation.car.cleanDistance,
       });
@@ -330,7 +337,7 @@ export default function DrivingLayer({
     const e = engine.current;
     if (e)
       update({
-        layout: e.layout(),
+        ...e.commitTrack(),
         parked: e.parkedPosition(),
       });
   }
@@ -342,7 +349,7 @@ export default function DrivingLayer({
       if (!e) return;
       writePreferences(user, {
         ...prefsRef.current,
-        layout: e.layout(),
+        ...e.trackPreferences(),
         parked: e.parkedPosition(),
       });
     };
@@ -353,7 +360,9 @@ export default function DrivingLayer({
     };
   }, [user, persistChallenge]);
   useEffect(() => {
-    const id = setTimeout(() => writePreferences(user, prefs), 300);
+    const id = setTimeout(() => {
+      if(!writePreferences(user,prefs))setMessage('Browser storage is unavailable. Sign in to save a named track.');
+    }, 300);
     return () => clearTimeout(id);
   }, [prefs, user]);
   useEffect(() => {
@@ -451,6 +460,8 @@ export default function DrivingLayer({
           if (!activeRef.current) setHitbox(box);
         },
         setMessage,
+        pageKey,
+        patch=>setPrefs(p=>drivingPreferences.parse({...p,...patch})),
       );
       const record = readChallenges(user)[modelId];
       if (record) {
@@ -458,6 +469,7 @@ export default function DrivingLayer({
         renderer.simulation.car.parking = record.parking;
       }
       engine.current = renderer;
+      setPrefs(p=>drivingPreferences.parse({...p,...renderer!.trackPreferences()}));
       const saved = driverSnapshot().vehicles?.find(
         (v) => v.reference_id === modelId,
       );
@@ -491,16 +503,7 @@ export default function DrivingLayer({
         };
         diagnostics.render_game_to_text = () => renderer?.stateText() || "{}";
         diagnostics.advanceTime = (ms) => {
-          if (renderer && activeRef.current) {
-            for (let t = 0; t < clamp(ms, 0, 10000); t += 1000 / 120) {
-              const c = renderer.simulation.car;
-              renderer.simulation.advance(
-                1 / 120,
-                handler.read(c.vx * Math.cos(c.yaw) + c.vy * Math.sin(c.yaw)),
-              );
-            }
-            renderer.invalidate();
-          }
+          if (renderer && activeRef.current) renderer.advanceTime(ms);
         };
       }
     })().catch((e) => {
@@ -531,13 +534,23 @@ export default function DrivingLayer({
     // Geometry reloads only for identity, saved appearance, retry or a protected workflow.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [modelId, appearanceKey, revision, blocked]);
+  useEffect(()=>{
+    const e=engine.current;if(!e||!native)return;
+    e.setTrackPage(pageKey);refreshCourse(e);
+    setEdited('');setPreviousLayout(null);
+  },[pageKey,native]);
   useEffect(() => {
     const hint = () => { featureActivity("drive_bindings", drivingInstructions(prefsRef.current), ["keys","touch","tilt","gamepad"].indexOf(prefsRef.current.input)); featureActivity("drive_settings", settings ? "open" : "closed"); };
     hint(); window.addEventListener("e34-guidance-bindings", hint);
     return () => window.removeEventListener("e34-guidance-bindings", hint);
   }, [prefs.input, prefs.controls, settings]);
   useEffect(() => {
-    const show = (event: Event) => { park(); setSettings(!(event instanceof CustomEvent && event.detail?.compact)); };
+    const show = (event: Event) => {
+      const request = drivingAccessRequest(event);
+      park();
+      if (request.tab) setPanelTab(request.tab);
+      setSettings(request.settings);
+    };
     window.addEventListener("e34-driving-settings", show);
     return () => window.removeEventListener("e34-driving-settings", show);
   }, [park]);
@@ -553,6 +566,7 @@ export default function DrivingLayer({
     const renderer = engine.current;
     if (!renderer || !native) return;
     renderer.pageTravel = {
+      key:()=>travelRef.current?.pageKey||null,
       stop: park,
       allowed: (side) =>
         !!travelRef.current?.neighbor(side) && !!travelRef.current?.canLeave(),
@@ -763,11 +777,12 @@ export default function DrivingLayer({
     setStatus((s) => ({ ...s }));
     setInspecting(true);
   }
-  function addObstacle(kind: ObstacleKind) {
+  function addObstacle(kind: WorldPiece['kind'],ramp?:RampSetup) {
     const e = engine.current;
-    if (!e || e.simulation.obstacles.length >= 16) return;
+    if(!e)return;
+    if(e.worldPieces().length>=24||(!isRoad(kind)&&e.simulation.obstacles.length>=16)||(e.prefs.tracks||[]).reduce((n,p)=>n+p.pieces.length,0)>=64){setMessage('This track is full. Remove a few pieces before adding more.');return;}
     e.retryProps();
-    const candidates = [{ x: 0, y: e.pageOffset }];
+    const candidates:{x:number;y:number;angle?:number}[] = [{ x: 0, y: e.pageOffset }];
     for (
       let y = -Math.floor(e.worldHeight / 9);
       y <= Math.floor(e.worldHeight / 9);
@@ -784,52 +799,127 @@ export default function DrivingLayer({
         Math.hypot(a.x, a.y - e.pageOffset) -
         Math.hypot(b.x, b.y - e.pageOffset),
     );
-    const radius = Math.max(...obstacleShape(kind).slice(0, 2));
+    const selected=e.worldPieces().find(o=>o.id===edited);
+    const joined=selected&&connectedPiece({id:'placement',kind,x:0,y:0,angle:0,...(ramp?{ramp}:{})},selected);
+    if(joined)candidates.unshift(joined);
+    const radius = isRoad(kind)?4:Math.max(...obstacleShape(kind).slice(0, 2));
     const position = candidates.find(
       (p) =>
         Math.abs(p.x) + radius < e.worldWidth / 2 - 0.5 &&
-        Math.abs(p.y - e.pageOffset) + radius < e.worldHeight / 2 - 0.5 &&
-        Math.hypot(p.x - e.simulation.car.x, p.y - e.simulation.car.y) >
-          radius + 2.7 &&
-        e.simulation.obstacles.every(
+        (isRoad(kind)?p.y-radius>e.simulation.top&&p.y+radius<e.simulation.bottom:Math.abs(p.y-e.pageOffset)+radius<e.worldHeight/2-.5) &&
+        (isRoad(kind)||Math.hypot(p.x-e.simulation.car.x,p.y-e.simulation.car.y)>radius+2.7)&&
+        (isRoad(kind)||e.simulation.obstacles.every(
           (o) =>
             Math.hypot(p.x - o.x, p.y - o.y) >
             radius + Math.max(...obstacleShape(o.kind).slice(0, 2)) + 0.25,
-        ),
+        )),
     );
     if (!position) {
       setMessage("Move or remove an object to make room.");
       return;
     }
-    const o = {
-      id: crypto.randomUUID(),
+    const o:WorldPiece = {
+      id: randomId(),
       kind,
       x: position.x,
       y: position.y,
-      angle: 0,
-      vx: 0,
-      vy: 0,
+      angle:position.angle||0,
+      ...(ramp?{ramp}:{}),
     };
-    e.simulation.obstacles.push(o);
+    if(!e.replacePieces([...e.worldPieces(),o]))return;
     e.invalidate();
     setEdited(o.id);
+    setEditing(true);
+    setSettings(window.matchMedia('(min-width:800px)').matches);
+    if (kind === "ramp") update({ perspective: "perspective" });
     saveLayout();
+  }
+  function loadCourse(kind: CourseKind) {
+    const e = engine.current;
+    if (!e) return;
+    park();
+    setPreviousLayout(e.trackPreferences().tracks!);
+    const layout = createCourse(kind, e.worldWidth, e.worldHeight, e.pageOffset);
+    const pieces:WorldPiece[]=layout.objects.map(({kind,x,y,angle})=>({id:randomId(),kind,x,y,angle}));
+    if(kind==='jump'){
+      const ramp=pieces.find(o=>o.kind==='ramp')!;ramp.ramp={type:'straight',angle:18};
+      for(const offset of [-6.8,6.8])pieces.push({id:randomId(),kind:offset<0?'road-start':'road-straight',x:ramp.x,y:ramp.y+offset,angle:0});
+    }
+    if(!e.replaceTrack({...e.currentTrack(),road:'none',pieces:pieces.map(o=>storePiece(o,e.worldWidth,e.worldHeight))}))return;
+    Object.assign(e.simulation.car, layout.start, { vx: 0, vy: 0, yawRate: 0, lastJump: 0 });
+    e.simulation.settle();
+    setEdited("");
+    setEditing(false);
+    e.setTrackOptions({road:'none'});
+    update({ perspective: kind === "jump" ? "perspective" : "overhead" });
+    e.invalidate();
+    saveLayout();
+    setMessage(courseNames[kind] + " ready.");
+  }
+  function rotateObject(delta=Math.PI/12) {
+    const e = engine.current, o = e?.worldPieces().find(o => o.id === edited);
+    if (!e || !o) return;
+    e.updatePiece(o.id,{angle:Math.atan2(Math.sin(o.angle+delta),Math.cos(o.angle+delta))});
+    e.invalidate(); saveLayout();
+  }
+  function removeObject() {
+    const e = engine.current;
+    if (!e) return;
+    e.replacePieces(e.worldPieces().filter(o=>o.id!==edited));
+    setEdited(""); e.invalidate(); saveLayout();
+  }
+  function copyObject() {
+    const e = engine.current, o = e?.worldPieces().find(o => o.id === edited);
+    if (!e || !o) return;
+    const before=new Set(e.worldPieces().map(p=>p.id));addObstacle(o.kind,o.ramp);
+    const copy=[...e.simulation.obstacles,...e.roads].find(p=>!before.has(p.id));
+    if(copy){if(!isRoad(o.kind))e.updatePiece(copy.id,{angle:o.angle});saveLayout();}
   }
   function moveObstacle(id: string, x: number, y: number) {
     const e = engine.current,
-      o = e?.simulation.obstacles.find((o) => o.id === id);
+      o = e?.worldPieces().find((o) => o.id === id);
     if (!e || !o) return;
     const p = e.unproject(x, y);
     if (!p) return;
-    o.x = clamp(p.x, -e.worldWidth / 2 + 2.5, e.worldWidth / 2 - 2.5);
-    o.y = clamp(
-      p.y,
-      e.pageOffset - e.worldHeight / 2 + 2,
-      e.pageOffset + e.worldHeight / 2 - 2,
-    );
-    o.vx = o.vy = 0;
+    const snapped=e.currentTrack().snap?snapPiece({...o,x:p.x,y:p.y},e.worldPieces()):{...o,x:p.x,y:p.y};
+    e.updatePiece(id,{x:clamp(snapped.x,-e.worldWidth/2+.25,e.worldWidth/2-.25),y:clamp(snapped.y,e.simulation.top+.25,e.simulation.bottom-.25),angle:snapped.angle});
     e.invalidate();
     refreshCourse();
+  }
+  function changeRamp(patch:Partial<RampSetup>){
+    const e=engine.current,o=e?.worldPieces().find(o=>o.id===edited);
+    if(!e||!o||o.kind!=='ramp')return;
+    const next={...o,ramp:{type:'straight' as const,angle:18,...o.ramp,...patch}},before=piecePorts(o)[0],after=piecePorts(next)[0];
+    e.updatePiece(o.id,{ramp:next.ramp,x:o.x+before.x-after.x,y:o.y+before.y-after.y});saveLayout();
+  }
+  function clearTrack(){
+    const e=engine.current;if(!e)return;park();
+    setPreviousLayout(e.trackPreferences().tracks!);
+    e.replaceTrack({...e.currentTrack(),pieces:[],road:'none'});setEdited('');saveLayout();
+  }
+  function connectJump(){
+    const e=engine.current,next=travelRef.current?.neighbor(1);if(!e||!next)return;
+    const key=trackPageKey(drivingRoute(next.href),app.series);if(!key)return;
+    const pages=e.trackPreferences().tracks!,current=pages.find(p=>p.key===e.pageKey)!,destination=pages.find(p=>p.key===key)||emptyTrackPage(key);
+    park();setPreviousLayout(pages);
+    const {source,target,start}=createPageJump(current,destination,e.worldWidth,e.worldHeight,e.pageOffset);
+    try{
+      const tracks=replaceTrackPage(replaceTrackPage(pages,source),target);
+      if(JSON.stringify(tracks).length>8500)throw Error('Track size');
+      update({tracks,layout:[],track:'none',perspective:'perspective',pageTravel:true});
+    }catch{setMessage('Remove a few pieces to make room for the page jump.');return;}
+    Object.assign(e.simulation.car,start,{vx:0,vy:0});e.simulation.settle();e.invalidate();
+    setMessage(`Jump to ${next.label} ready. Its landing stays on that page.`);
+  }
+  function restoreTrack(value:unknown){
+    const pages=trackPagesSchema.safeParse(value&&typeof value==='object'&&'pages' in value?value.pages:null);
+    if(pages.success){park();setPreviousLayout(engine.current?.trackPreferences().tracks||[]);update({tracks:pages.data,layout:[],track:'none'});setEdited('');return true;}
+    const legacy=drivingPreferences.shape.layout.safeParse(value),e=engine.current;
+    if(legacy.success&&e){
+      const page={...e.currentTrack(),pieces:legacy.data.map(o=>storePiece({...o,x:(o.x-.5)*e.worldWidth,y:e.pageOffset+(o.y-.5)*e.worldHeight},e.worldWidth,e.worldHeight))};
+      park();if(!e.replaceTrack(page))return false;setEdited('');saveLayout();return true;
+    }
+    return false;
   }
   async function saveAccount() {
     if (!user || saving) return;
@@ -838,7 +928,7 @@ export default function DrivingLayer({
     setSaving(true);
     const value = {
       ...prefsRef.current,
-      layout: engine.current?.layout() || prefs.layout,
+      ...engine.current?.trackPreferences(),
       parked: engine.current?.parkedPosition() || prefs.parked,
     };
     const { data, error } = await db
@@ -968,6 +1058,19 @@ export default function DrivingLayer({
             {active ? <Pause size={18} /> : <Play size={18} />}
           </button>
           <button
+            className="driving-track-access"
+            aria-label="Build track"
+            aria-expanded={settings && panelTab === "track"}
+            title="Add ramps, cones and barriers"
+            onClick={() => {
+              park();
+              setPanelTab("track");
+              setSettings(true);
+            }}
+          >
+            <Flag size={16} /><span>Build track</span>
+          </button>
+          <button
             data-guide="drive-settings"
             aria-label="Driving settings"
             title="Settings"
@@ -988,8 +1091,9 @@ export default function DrivingLayer({
         </div>
         {active && (
           <div data-guide="drive-keyboard" className="driving-readout" aria-live="off">
-            {drivingInstructions(prefs)}
+            {prefs.input === 'keys' && <span aria-label={drivingInstructions(prefs)}><kbd>{prefs.controls === 'wasd' ? 'W A S D' : '↑ ← ↓ →'}</kbd><kbd>Space</kbd> Handbrake</span>}
             {status.drift > 0 && <strong>Drift {status.drift}</strong>}
+            {status.airborne ? <strong>Airborne</strong> : status.lastJump > 0 ? <strong>Jump {status.lastJump.toFixed(1)} m{status.lastTrick>0?` · ${status.lastTrick} ${status.lastTrick===1?'flip':'flips'}`:''}</strong> : null}
           </div>
         )}
         {active && message && (
@@ -1058,97 +1162,39 @@ export default function DrivingLayer({
                     : "That vehicle has no matching miniature. Select an available reference in Workshop."}
                 </p>
               )}
-              <label>
-                Car follows
-                <select
-                  value={prefs.follow}
-                  onChange={(e) => {
-                    park();
-                    update({
-                      follow: e.target.value as DrivingPreferences["follow"],
-                    });
+              <div className="driving-tabs" role="tablist" aria-label="Miniature car">
+                {([['drive', 'Drive', Play], ['track', 'Track', Flag], ['car', 'Car', CarFront]] as const).map(([id, title, Icon], index) => (
+                  <button key={id} id={'driving-tab-' + id} role="tab" aria-selected={panelTab === id} aria-controls={'driving-tabpanel-' + id} tabIndex={panelTab === id ? 0 : -1}
+                    onClick={() => setPanelTab(id)} onKeyDown={event => {
+                      const ids = ['drive', 'track', 'car'] as const;
+                      const next = event.key === 'ArrowRight' ? (index + 1) % 3 : event.key === 'ArrowLeft' ? (index + 2) % 3 : event.key === 'Home' ? 0 : event.key === 'End' ? 2 : null;
+                      if (next === null) return;
+                      event.preventDefault(); setPanelTab(ids[next]);
+                      (event.currentTarget.parentElement?.children[next] as HTMLButtonElement)?.focus();
+                    }}><Icon size={16} />{title}</button>
+                ))}
+              </div>
+              <div className="driving-row driving-actions">
+                <button className="driving-primary" disabled={!native || blocked || starting} onClick={() => void drive()}><Play size={15} />Drive</button>
+                <button
+                  disabled={!native}
+                  onClick={() => {
+                    engine.current?.repair();featureActivity("drive_repair");
+                    setMessage("Miniature repaired.");
                   }}
                 >
-                  <option value="technical">Current Workshop selection</option>
-                  <option value="section">Current chassis default</option>
-                  <option value="garage" disabled={!user}>
-                    A car in My Garage
-                  </option>
-                </select>
-              </label>
-              {prefs.follow === "garage" ? (
-                <label>
-                  My Garage
-                  <select
-                    value={prefs.garageId || ""}
-                    onChange={(e) =>
-                      update({
-                        garageId: e.target.value || null,
-                        buildId: null,
-                      })
-                    }
-                  >
-                    <option value="">Choose your car</option>
-                    {owned.cars.map((c) => (
-                      <option key={c.id} value={c.id}>
-                        {c.nickname} · {c.configuration.model}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-              ) : (
-                <label>
-                  Workshop reference
-                  <select
-                    value={chosen?.id || ""}
-                    onChange={(e) => {
-                      rememberReferenceChoice(
-                        app.series,
-                        e.target.value,
-                        app.vehicle,
-                      );
-                      update({ follow: "technical", buildId: null });
-                    }}
-                  >
-                    <option value="" disabled>
-                      Choose reference
-                    </option>
-                    {rows.map((r) => (
-                      <option key={r.id} value={r.id}>
-                        {r.label}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-              )}
-              {!!projects.filter(
-                (p) =>
-                  p.state.reference.id === modelId &&
-                  (!retained || p.vehicle_id === retained.id),
-              ).length && (
-                <label>
-                  Saved appearance
-                  <select
-                    value={project?.id || ""}
-                    onChange={(e) =>
-                      update({ buildId: e.target.value || null })
-                    }
-                  >
-                    <option value="">Reference paint &amp; wheels</option>
-                    {projects
-                      .filter(
-                        (p) =>
-                          p.state.reference.id === modelId &&
-                          (!retained || p.vehicle_id === retained.id),
-                      )
-                      .map((p) => (
-                        <option value={p.id} key={p.id}>
-                          {p.state.title}
-                        </option>
-                      ))}
-                  </select>
-                </label>
-              )}
+                  <Wrench size={15} />
+                  Repair
+                </button>
+                <button
+                  disabled={!native}
+                  onClick={() => engine.current?.reset()}
+                >
+                  Move to clear space
+                </button>
+                <DocumentLink href={workshop}>Full Workshop ↗</DocumentLink>
+              </div>
+              <div className="driving-tabpanel" role="tabpanel" id="driving-tabpanel-drive" aria-labelledby="driving-tab-drive" hidden={panelTab !== "drive"}>
               <div className="driving-row">
                 <label>
                   View
@@ -1201,273 +1247,6 @@ export default function DrivingLayer({
               <p className="driving-help">
                 {drivingInstructions(prefs)}
               </p>
-              <div className="driving-row driving-actions">
-                <button
-                  disabled={!native}
-                  onClick={() => {
-                    engine.current?.repair();featureActivity("drive_repair");
-                    setMessage("Miniature repaired.");
-                  }}
-                >
-                  <Wrench size={15} />
-                  Repair
-                </button>
-                <button
-                  disabled={!native}
-                  onClick={() => engine.current?.reset()}
-                >
-                  Move to clear space
-                </button>
-                <DocumentLink href={workshop}>Full Workshop ↗</DocumentLink>
-              </div>
-              {!!native?.capabilities.panels.length && (
-                <details>
-                  <summary data-guide="drive-panels">Open panels &amp; inspect</summary>
-                  <p>
-                    Park the car, then tap a panel in a 3D view or choose it
-                    here.
-                  </p>
-                  <div className="driving-panel-buttons">
-                    {native.capabilities.panels.map((p) => (
-                      <button
-                        key={p.id}
-                        aria-pressed={native.targets.has(p.id)}
-                        onClick={() => panel(p.id)}
-                      >
-                        {p.label}
-                      </button>
-                    ))}
-                  </div>
-                  <label>
-                    <input
-                      type="checkbox"
-                      checked={inspecting}
-                      onChange={(e) => {
-                        park();
-                        setInspecting(e.target.checked);
-                      }}
-                    />
-                    Enlarge &amp; inspect cabin, engine bay and trunk
-                  </label>
-                  <label>
-                    <input
-                      type="checkbox"
-                      checked={lights}
-                      onChange={(e) => setLights(e.target.checked)}
-                    />
-                    Lights
-                  </label>
-                  {native.model.nodes.some((n) =>
-                    /indicator|turn.signal/.test(n.id),
-                  ) && (
-                    <label>
-                      Signals
-                      <select
-                        defaultValue="off"
-                        onChange={(e) => {
-                          const renderer = engine.current;
-                          if (renderer) {
-                            renderer.signals = e.target.value as
-                              | "off"
-                              | "left"
-                              | "right"
-                              | "hazard";
-                            renderer.invalidate();
-                          }
-                        }}
-                      >
-                        <option value="off">Off</option>
-                        <option value="left">Left</option>
-                        <option value="right">Right</option>
-                        <option value="hazard">Hazards</option>
-                      </select>
-                    </label>
-                  )}
-                </details>
-              )}
-              <DriverPanel
-                reference={modelId}
-                play={!blocked && native ? () => void drive() : undefined}
-                apply={(tune, paint, finish, wheel) => {
-                  countPublicActivity("driving_tune");
-                  void applySetup(tune, paint, finish, wheel);
-                }}
-                layout={() => ({
-                  ...prefsRef.current,
-                  layout: engine.current?.layout() || prefsRef.current.layout,
-                })}
-                restoreLayout={(value) => {
-                  park();
-                  update({ layout: value });
-                }}
-              />
-              <details>
-                <summary>Course &amp; collection</summary>
-                <label>
-                  Track overlay
-                  <select
-                    value={prefs.track}
-                    onChange={(e) => {
-                      park();
-                      update({
-                        track: e.target.value as DrivingPreferences["track"],
-                      });
-                    }}
-                  >
-                    <option value="none">No track</option>
-                    <option value="oval">Oval</option>
-                    <option value="circuit">Club circuit</option>
-                  </select>
-                </label>
-                {prefs.track !== "none" && (
-                  <button
-                    onClick={() => {
-                      park();
-                      engine.current?.startOnTrack();
-                    }}
-                  >
-                    Place car at the start
-                  </button>
-                )}
-                <p>
-                  Obstacles are optional. Add a cone, barrel, barrier or ramp,
-                  then drag it into place.
-                </p>
-                <label>
-                  <input
-                    type="checkbox"
-                    checked={editing}
-                    onChange={(e) => {
-                      park();
-                      setEditing(e.target.checked);
-                    }}
-                  />
-                  Arrange obstacles
-                </label>
-                {editing && (
-                  <>
-                    <p>Drag an object by its handle. Up to 16 objects.</p>
-                    <div className="driving-panel-buttons">
-                      {obstacleKinds.map((kind) => (
-                        <button
-                          disabled={
-                            !native ||
-                            !unlocked.has(kind) ||
-                            course.objects.length >= 16
-                          }
-                          key={kind}
-                          onClick={() => addObstacle(kind)}
-                        >
-                          {labels[kind]}
-                          {unlocked.has(kind) ? "" : " · locked"}
-                        </button>
-                      ))}
-                    </div>
-                    <label>
-                      Selected object
-                      <select
-                        value={edited}
-                        onChange={(e) => setEdited(e.target.value)}
-                      >
-                        <option value="">Choose object</option>
-                        {course.objects.map((o) => (
-                          <option key={o.id} value={o.id}>
-                            {labels[o.kind]}
-                          </option>
-                        ))}
-                      </select>
-                    </label>
-                    <div className="driving-row">
-                      <button
-                        disabled={!edited}
-                        onClick={() => {
-                          const o = engine.current?.simulation.obstacles.find(
-                            (o) => o.id === edited,
-                          );
-                          if (o) {
-                            o.angle = Math.atan2(
-                              Math.sin(o.angle + Math.PI / 8),
-                              Math.cos(o.angle + Math.PI / 8),
-                            );
-                            engine.current?.invalidate();
-                            saveLayout();
-                          }
-                        }}
-                      >
-                        Rotate
-                      </button>
-                      <button
-                        disabled={!edited}
-                        onClick={() => {
-                          const e = engine.current;
-                          if (e) {
-                            e.simulation.obstacles =
-                              e.simulation.obstacles.filter(
-                                (o) => o.id !== edited,
-                              );
-                            e.invalidate();
-                            setEdited("");
-                            saveLayout();
-                          }
-                        }}
-                      >
-                        Remove
-                      </button>
-                      <button
-                        onClick={() => {
-                          const e = engine.current;
-                          if (e) {
-                            e.simulation.obstacles = [];
-                            e.invalidate();
-                            saveLayout();
-                          }
-                        }}
-                      >
-                        Clear
-                      </button>
-                    </div>
-                  </>
-                )}
-                {!user && prefs.showAchievements && (
-                  <p>
-                    Best drift {status.best} · Clean run{" "}
-                    {Math.round(course.cleanDistance)} m · Parked{" "}
-                    {status.parking}
-                  </p>
-                )}
-              </details>
-              <details>
-                <summary>Model credits</summary>
-                {propCredits.map((p) => (
-                  <p key={p.kind}>
-                    <a href={p.source} target="_blank" rel="noreferrer">
-                      {p.title}
-                    </a>{" "}
-                    · {p.creator} ·{" "}
-                    <a href={p.licenseUrl} target="_blank" rel="noreferrer">
-                      {p.license}
-                    </a>
-                    <small>{p.changes}</small>
-                  </p>
-                ))}
-                {native &&
-                  [native.model.credit, ...(native.model.credits || [])]
-                    .filter(
-                      (c, i, all) =>
-                        all.findIndex((a) => a.url === c.url) === i,
-                    )
-                    .map((c) => (
-                      <p key={c.url}>
-                        <a href={c.url} target="_blank" rel="noreferrer">
-                          {c.author}
-                        </a>{" "}
-                        ·{" "}
-                        <a href={c.licenseUrl} target="_blank" rel="noreferrer">
-                          {c.license}
-                        </a>
-                      </p>
-                    ))}
-              </details>
               <details>
                 <summary>Driving &amp; performance</summary>
                 <label>
@@ -1600,6 +1379,197 @@ export default function DrivingLayer({
                   you drive.
                 </p>
               </details>
+              </div>
+              <div className="driving-tabpanel" role="tabpanel" id="driving-tabpanel-track" aria-labelledby="driving-tab-track" hidden={panelTab !== "track"}>
+                <TrackBuilder ready={!!native} pageName={travel?.pageName||drivingPages(app.series)[Number(pageKey.split(':')[1])]?.label||'This page'} page={prefs.tracks?.find(p=>p.key===pageKey)||emptyTrackPage(pageKey)} pieces={course.objects} selected={edited} unlocked={unlocked} nextName={travel?.neighbor(1)?.label||''}
+                  onAdd={(kind,ramp)=>{park();addObstacle(kind,ramp);}} onArrange={()=>{park();setEditing(true);setSettings(false);}} onSelect={setEdited} onStart={()=>{park();engine.current?.startAtPiece(edited);setEditing(false);setSettings(false);saveLayout();}} onRotate={rotateObject} onCopy={copyObject} onRemove={removeObject} onClear={clearTrack} onPreset={loadCourse}
+                  canUndo={!!previousLayout} onUndo={()=>{if(previousLayout){park();update({tracks:previousLayout});setPreviousLayout(null);setEdited('');saveLayout();}}}
+                  onOptions={patch=>{park();engine.current?.setTrackOptions(patch);saveLayout();}} onRamp={changeRamp} onConnect={connectJump}>
+                  <TrackLibrary key={user||'guest'} snapshot={()=>({...prefsRef.current,...engine.current?.trackPreferences()})} restore={restoreTrack}/>
+                </TrackBuilder>
+              </div>
+              <div className="driving-tabpanel" role="tabpanel" id="driving-tabpanel-car" aria-labelledby="driving-tab-car" hidden={panelTab !== "car"}>
+              <label>
+                Car follows
+                <select
+                  value={prefs.follow}
+                  onChange={(e) => {
+                    park();
+                    update({
+                      follow: e.target.value as DrivingPreferences["follow"],
+                    });
+                  }}
+                >
+                  <option value="technical">Current Workshop selection</option>
+                  <option value="section">Current chassis default</option>
+                  <option value="garage" disabled={!user}>
+                    A car in My Garage
+                  </option>
+                </select>
+              </label>
+              {prefs.follow === "garage" ? (
+                <label>
+                  My Garage
+                  <select
+                    value={prefs.garageId || ""}
+                    onChange={(e) =>
+                      update({
+                        garageId: e.target.value || null,
+                        buildId: null,
+                      })
+                    }
+                  >
+                    <option value="">Choose your car</option>
+                    {owned.cars.map((c) => (
+                      <option key={c.id} value={c.id}>
+                        {c.nickname} · {c.configuration.model}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              ) : (
+                <label>
+                  Workshop reference
+                  <select
+                    value={chosen?.id || ""}
+                    onChange={(e) => {
+                      rememberReferenceChoice(
+                        app.series,
+                        e.target.value,
+                        app.vehicle,
+                      );
+                      update({ follow: "technical", buildId: null });
+                    }}
+                  >
+                    <option value="" disabled>
+                      Choose reference
+                    </option>
+                    {rows.map((r) => (
+                      <option key={r.id} value={r.id}>
+                        {r.label}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              )}
+              {!!projects.filter(
+                (p) =>
+                  p.state.reference.id === modelId &&
+                  (!retained || p.vehicle_id === retained.id),
+              ).length && (
+                <label>
+                  Saved appearance
+                  <select
+                    value={project?.id || ""}
+                    onChange={(e) =>
+                      update({ buildId: e.target.value || null })
+                    }
+                  >
+                    <option value="">Reference paint &amp; wheels</option>
+                    {projects
+                      .filter(
+                        (p) =>
+                          p.state.reference.id === modelId &&
+                          (!retained || p.vehicle_id === retained.id),
+                      )
+                      .map((p) => (
+                        <option value={p.id} key={p.id}>
+                          {p.state.title}
+                        </option>
+                      ))}
+                  </select>
+                </label>
+              )}
+              {!!native?.capabilities.panels.length && (
+                <details>
+                  <summary data-guide="drive-panels">Open panels &amp; inspect</summary>
+                  <p>
+                    Park the car, then tap a panel in a 3D view or choose it
+                    here.
+                  </p>
+                  <div className="driving-panel-buttons">
+                    {native.capabilities.panels.map((p) => (
+                      <button
+                        key={p.id}
+                        aria-pressed={native.targets.has(p.id)}
+                        onClick={() => panel(p.id)}
+                      >
+                        {p.label}
+                      </button>
+                    ))}
+                  </div>
+                  <label>
+                    <input
+                      type="checkbox"
+                      checked={inspecting}
+                      onChange={(e) => {
+                        park();
+                        setInspecting(e.target.checked);
+                      }}
+                    />
+                    Enlarge &amp; inspect cabin, engine bay and trunk
+                  </label>
+                  <label>
+                    <input
+                      type="checkbox"
+                      checked={lights}
+                      onChange={(e) => setLights(e.target.checked)}
+                    />
+                    Lights
+                  </label>
+                  {native.model.nodes.some((n) =>
+                    /indicator|turn.signal/.test(n.id),
+                  ) && (
+                    <label>
+                      Signals
+                      <select
+                        defaultValue="off"
+                        onChange={(e) => {
+                          const renderer = engine.current;
+                          if (renderer) {
+                            renderer.signals = e.target.value as
+                              | "off"
+                              | "left"
+                              | "right"
+                              | "hazard";
+                            renderer.invalidate();
+                          }
+                        }}
+                      >
+                        <option value="off">Off</option>
+                        <option value="left">Left</option>
+                        <option value="right">Right</option>
+                        <option value="hazard">Hazards</option>
+                      </select>
+                    </label>
+                  )}
+                </details>
+              )}
+              <DriverPanel
+                reference={modelId}
+                play={!blocked && native ? () => void drive() : undefined}
+                apply={(tune, paint, finish, wheel) => {
+                  countPublicActivity("driving_tune");
+                  void applySetup(tune, paint, finish, wheel);
+                }}
+              />
+              <details>
+                <summary>Model credits</summary>
+                {propCredits.map((p) => (
+                  <p key={p.kind}>
+                    <a href={p.source} target="_blank" rel="noreferrer">
+                      {p.title}
+                    </a>{" "}
+                    · {p.creator} ·{" "}
+                    <a href={p.licenseUrl} target="_blank" rel="noreferrer">
+                      {p.license}
+                    </a>
+                    <small>{p.changes}</small>
+                  </p>
+                ))}
+                {native && <ModelCredits model={native.model}/>}
+              </details>
+              </div>
             </>
             {canReview && (
               <details>
@@ -1711,6 +1681,14 @@ export default function DrivingLayer({
           </section>
         )}
       </div>
+      {editing && !active && !settings && <div className="driving-editor-bar" data-driving-hit role="toolbar" aria-label="Arrange track pieces">
+        <span>{course.objects.find(o => o.id === edited) ? labels[course.objects.find(o => o.id === edited)!.kind] : 'Drag a piece'}</span>
+        <button aria-label="Rotate selected piece" disabled={!edited} onClick={()=>rotateObject()}><RotateCw size={18}/></button>
+        <button aria-label="Copy selected piece" disabled={!edited || course.objects.length >= 24} onClick={copyObject}><Copy size={18}/></button>
+        <button aria-label="Remove selected piece" disabled={!edited} onClick={removeObject}><Trash2 size={18}/></button>
+        <button onClick={() => { setSettings(true); setPanelTab('track'); }}>Add</button>
+        <button className="driving-editor-done" onClick={() => { saveLayout(); setEditing(false); }}><Check size={17}/>Done</button>
+      </div>}
       {editing &&
         !active &&
         course.objects.map((o) => {
@@ -1718,7 +1696,7 @@ export default function DrivingLayer({
             <button
               data-driving-hit
               key={o.id}
-              className="driving-object-handle"
+              className={"driving-object-handle" + (edited === o.id ? " selected" : "")}
               aria-label={"Move " + labels[o.kind]}
               style={{ left: o.sx - 16, top: o.sy - 16 }}
               onPointerDown={(e) => {

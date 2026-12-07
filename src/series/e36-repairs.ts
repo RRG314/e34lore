@@ -1,5 +1,12 @@
 import type { ManualGuide } from '../data/manual';
 import { e36Services } from '../digital-twin/public/e36-service';
+import { e36MaintenanceGuides } from './e36-maintenance-guides';
+import { e36RoutineGuides } from './e36-routine-guides';
+import { e36ClimateGuides } from './e36-climate';
+import {guideFromAssembly} from '../repair/assembly-guide';
+import {e36AxleGuideDetails} from '../digital-twin/public/e36-axle-service';
+import {e36DrivelineGuideDetails} from '../digital-twin/public/e36-driveline-service';
+import {e36GetragGuideDetails} from '../digital-twin/public/e36-getrag-service';
 
 type GuideDetail={title:string;system:string;level:ManualGuide['level'];summary:string;duration:string;sha256:string;cautions:string[];checks:string[]};
 const details:Record<string,GuideDetail>={
@@ -58,9 +65,14 @@ const details:Record<string,GuideDetail>={
   checks:['Engine off and intake matches the housing reference.','Both clips released without forcing the airflow-meter connection.','Housing clean and sealing edge inspected.','Correct dry element seated evenly around its full perimeter.','Lid aligned and both clips secure.','Connections checked, tools removed and hood latched.'],
  },
 };
-const jobs=Object.values(e36Services);
-export const e36Guides:ManualGuide[]=[...new Set(jobs.map(job=>job.topic))].map(topic=>{
+const authoredGuides=[...e36MaintenanceGuides,...e36RoutineGuides,...e36ClimateGuides];
+const authoredTopics=new Set(authoredGuides.map(guide=>guide.slug));
+const jobs=Object.values(e36Services).filter(job=>!authoredTopics.has(job.topic));
+export const e36Guides:ManualGuide[]=[...[...new Set(jobs.map(job=>job.topic))].map((topic):ManualGuide=>{
  const job=jobs.find(candidate=>candidate.topic===topic)!;
+ if(topic==='e36-getrag')return guideFromAssembly(job,e36GetragGuideDetails);
+ if(e36AxleGuideDetails[topic])return guideFromAssembly(job,e36AxleGuideDetails[topic]);
+ if(e36DrivelineGuideDetails[topic])return guideFromAssembly(job,e36DrivelineGuideDetails[topic]);
  const detail=details[topic];
  if(!detail||detail.checks.length!==job.steps.length)throw new Error('Incomplete E36 guide metadata: '+topic);
  return {
@@ -71,4 +83,4 @@ export const e36Guides:ManualGuide[]=[...new Set(jobs.map(job=>job.topic))].map(
   jobSupport:{reviewedOn:'2026-11-29',sourceSha256:detail.sha256,requiredParts:[...job.supplies],conditionalParts:[],stopConditions:['Installed parts differ from the source configuration.','A required tool, bolt grade or specification cannot be confirmed.'],steps:job.steps.map((step,index)=>({number:index+1,tools:step.tools?[step.tools]:[],source:{printed:(step.manual??job.manuals[0]).title,href:(step.manual??job.manuals[0]).href}}))},
   steps:job.steps.map((step,index)=>({title:step.action,body:step.description,check:detail.checks[index]})),
  };
-});
+}),...authoredGuides];

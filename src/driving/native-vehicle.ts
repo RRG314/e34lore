@@ -517,7 +517,7 @@ export class NativeVehicle {
     this.root.position.set(car.x, car.height, car.y);
     this.root.rotation.y = -car.yaw;
     this.body.rotation.set(car.roll, 0, car.pitch);
-    this.body.position.y = -0.03 + this.appearance.rideHeight * 0.045;
+    this.body.position.y = -0.03 + this.appearance.rideHeight * 0.045 - car.compression;
     const openingPoses = new Map(
       this.capabilities.panels
         .filter((p) => (this.open.get(p.id) || 0) > 0)

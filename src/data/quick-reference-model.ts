@@ -15,7 +15,7 @@ type Topic = {
 
 const topics = {
   oil: { e36: ["m50:oil-filler-cap"], label: "Engine oil filler", e30: [engine+"rocker-cover"], viewpoint: "top" },
-  "oil-change": { e36: ["m50:oil-filler-cap", "m50:oil-filter-housing", "m50:oil-filter-cap", "e36engine:rear-sump"], label: "Engine oil change", e30: [engine+"rocker-cover", engine+"oil-filter", engine+"sump"] },
+  "oil-change": { e36: ["m50:oil-filler-cap", "m50:oil-filter-housing", "e36engine:filter-cover", "e36engine:filter-bolt", "e36engine:rear-sump"], label: "Engine oil change", e30: [engine+"rocker-cover", engine+"oil-filter", engine+"sump"] },
   coolant: { e36: ["e36bay:expansion-tank"], label: "Coolant expansion tank", e30: [bay+"expansion-tank"], e34: ["e34sys:expansion-tank"], viewpoint: "top" },
   brake: { e36: ["e36bay:brake-servo"], label: "Brake fluid reservoir", e30: [bay+"brake-master"], e34: ["e34bay:brake-reservoir"], viewpoint: "top" },
   steering: { e36: ["e36bay:steering-reservoir"], label: "Power steering reservoir", e30: [bay+"power-steering"], e34: ["e34bay:steering-reservoir"], viewpoint: "top" },
@@ -60,8 +60,8 @@ export function quickReferenceModelTopic(value: string, series: Series) {
   return { id, topic, fuse, lookup, label: fuse ? `F${fuse} · ${topic.label}` : topic.label };
 }
 
-export function quickReferenceModelHref(focus: string) {
-  return "/quick-reference/model?" + new URLSearchParams({focus});
+export function quickReferenceModelHref(focus: string,reference?:string) {
+  return "/quick-reference/model?" + new URLSearchParams({focus,...(reference?{reference}:{})});
 }
 
 export function quickReferenceHighlights(model: ReferenceModel, value: string) {
@@ -69,7 +69,9 @@ export function quickReferenceHighlights(model: ReferenceModel, value: string) {
   const selection = quickReferenceModelTopic(value,series);
   if (!selection) return null;
   const {id,topic,fuse,label}=selection;
-  const ids = new Set(topic[series]);
+  const compact=model.id==='e36-318ti-compact-manual';
+  const compactParts:Partial<Record<TopicId,string[]>>={oil:['m42:oil-filler-cap'],'oil-change':['m42:oil-filler-cap','m42:oil-filter-housing','m42:oil-filter-cap','m42:oil-filter-element','m42:drain-plug','m42:dipstick'],'battery-rear':['e36bay:battery']};
+  const ids = new Set(compact&&compactParts[id]?compactParts[id]:topic[series]);
   const fuseId = bay+"fuse-"+fuse;
   const hasFuse = series==="e30" && id==="front" && !!fuse && model.nodes.some(node=>node.id===fuseId&&node.assetId);
   if (hasFuse) {
@@ -86,7 +88,7 @@ export function quickReferenceHighlights(model: ReferenceModel, value: string) {
   });
   const note = !parts.length ? "This part isn’t modeled on the selected car." :
     fuse && !hasFuse ? `The model shows the box. Use the fuse diagram to find F${fuse}.` :
-    id==="oil-change" && !parts.some(node=>node.id.includes("oil-drain-plug")) ? "See the service manual for the drain plug and dipstick locations." :
+    id==="oil-change" && !parts.some(node=>/(?:oil-drain-plug|:drain-plug)$/.test(node.id)) ? "See the service manual for the drain plug and dipstick locations." :
     id==="oil-change" && !parts.some(node=>node.id.includes("dipstick")) ? "See the service manual for the dipstick location." : "";
   return {parts,label,note,viewpoint:topic.viewpoint ?? "overview" as Viewpoint};
 }

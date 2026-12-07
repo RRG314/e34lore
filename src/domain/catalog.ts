@@ -224,6 +224,17 @@ export function catalogContextMatch(context: CatalogContext, vehicle: CatalogVeh
   return complete ? "matching" : "partial";
 }
 
+/** Preserve a chosen source position; otherwise prefer the model being inspected. */
+export function preferredCatalogPosition<T extends {id:string;context_id:string}>(
+  positions:readonly T[],
+  selection:{positionId?:string;contextId?:string;referenceContextId?:string;vehicleContextId?:string},
+) {
+  return positions.find(position=>position.id===selection.positionId)
+    || [selection.contextId,selection.referenceContextId,selection.vehicleContextId]
+      .filter(Boolean).map(id=>positions.find(position=>position.context_id===id)).find(Boolean)
+    || positions[0];
+}
+
 export function preferredCatalogContext(
   contexts: CatalogContext[],
   vehicle: CatalogVehicle,

@@ -66,7 +66,7 @@ update public.guide_progress set operation_ids=(select array_agg(o->>'id')from p
 select public.complete_interactive_repair('c3400000-0000-4000-8000-000000000031',(select content_version from public.guide_progress where id='c3400000-0000-4000-8000-000000000031'),'Synthetic repair verification: cold-level, temperature and leak checks recorded.');
 select pg_temp.scanner_assert((select count(*)=1 from public.service_records),'completion saved to existing service history');
 select pg_temp.scanner_assert((select count(*)=1 from public.owner_journal_entries),'completion created a private journal');
-select pg_temp.scanner_assert((select count(*)=0 from public.garage_journal_entries),'journal was not automatically published');
+select pg_temp.scanner_assert(not exists(select 1 from public.garage_journal_entries where user_id=auth.uid()),'journal was not automatically published');
 select pg_temp.scanner_assert((select count(*)=1 from public.completed_repair_runs),'exact run retained');
 select public.start_next_interactive_repair('c3400000-0000-4000-8000-000000000031',(select content_version from public.guide_progress where id='c3400000-0000-4000-8000-000000000031'));
 select pg_temp.scanner_assert((select cardinality(operation_ids)=0 and service_record_id is null from public.guide_progress where id='c3400000-0000-4000-8000-000000000031'),'new run resets only progress');

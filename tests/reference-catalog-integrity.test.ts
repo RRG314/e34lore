@@ -5,6 +5,22 @@ import targets from '../data/build-studio/appearance-targets.json';
 import {parseReference} from '../src/digital-twin/public/model';
 import {componentCatalog,loadCatalogPage,loadCatalogSearch} from '../src/digital-twin/public/catalog';
 import {catalogPositionAllowed} from '../src/lib/catalog-integrity';
+import e30Pin from '../data/digital-twin/e30-candidate.json';
+import e34Pin from '../data/digital-twin/525i-service-release.json';
+import e36Pin from '../data/digital-twin/e36-reference.json';
+import {guidesForReference} from '../src/repair/library';
+import {assemblyProcedures,assemblyCatalogParts} from '../src/digital-twin/public/assembly-service';
+it('keeps all three workshop catalogs connected to their current repair library and actual service components',()=>{
+ for(const [series,pin]of [['e30',e30Pin],['e34',e34Pin],['e36',e36Pin]] as const){
+  const model=parseReference(JSON.parse(readFileSync(releasePublic+pin.manifestUrl,'utf8'))),guides=new Set(guidesForReference(series,model.id).map(guide=>guide.slug));
+  expect(Object.keys(model.catalog!.guides).sort()).toEqual([...guides].sort());
+  for(const binding of Object.values(model.catalog!.bindings))expect(binding.guideIds.every(id=>guides.has(id)),binding.nodeId).toBe(true);
+  for(const job of Object.values(assemblyProcedures).filter(job=>job.modelId===model.id))for(const id of assemblyCatalogParts(job)){
+   expect(model.nodes.some(node=>node.id===id&&node.assetId),job.id+' / '+id).toBe(true);
+   expect(model.catalog!.bindings[id]?.manual.some(link=>link.href===job.manuals[0].href),job.id+' / '+id).toBe(true);
+  }
+ }
+});
 const manifests=targets.manifestPins.map(pin=>({pin,raw:JSON.parse(readFileSync(releasePublic +pin.manifestUrl,'utf8'))}));
 it('applies the same quarantine to all ten reference bindings without changing source manifests or geometry',()=>{
  let affected=0;

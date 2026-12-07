@@ -21,6 +21,7 @@ import { ManualLibrary } from "./ManualLibrary";
 import { QuickReference } from "./QuickReference";
 import { ElectricalReference } from "./ElectricalReference";
 import { AdvertisingSlot, PartnershipPolicy, usePublicAdvertising } from "./Commercial";
+import { commercialFeaturesEnabled } from "../site/site-use";
 import { DocumentLink } from "./DocumentLink";
 import { CommunityNavigation } from './CommunityNavigation';
 import { SitePolicies } from './SitePolicies';
@@ -198,11 +199,11 @@ function Site({
         ) : section === "garage" && path[1]==="vins" ? (<Suspense fallback={<p className="page">Loading your VIN registry…</p>}><VinRegistry key={accountKey} initialCar={query.vehicle}/></Suspense>
         ) : section === "garage" && path[1]==="configuration" && previewFeatures.vehicleConfiguration ? (<Suspense fallback={<p className="page">Loading your vehicle configuration…</p>}><VehicleConfiguration key={accountKey + ":" + owned.activeId}/></Suspense>
         ) : section === "manual" ? (
-          <ManualLibrary chapterId={path[1]} initialQuery={query.q} pdfPage={query.pdf}/>
+          <ManualLibrary chapterId={path[1]} initialQuery={query.q} pdfPage={query.pdf} initialReference={query.reference}/>
         ) : section === "quick-reference" ? (
           <QuickReference section={path[1]} query={query} />
         ) : section === "electrical" ? (
-          <ElectricalReference key={series} initialQuery={query.q}/>
+          <ElectricalReference key={series} initialQuery={query.q} initialReference={query.reference} component={requestedComponent(query)}/>
         ) : section === "encyclopedia" ? (
           <ReferencePage initialSystem={query.system} initialTab={query.tab} />
         ) : section === "models" ? (
@@ -214,11 +215,12 @@ function Site({
             initialQuery={query.q}
             initialSystem={query.system}
             track={query.track}
+            initialReference={query.reference}
           />
         ) : section === "guides" ? (
           <GuidePage key={accountKey} slug={path[1]} revision={query.revision} component={requestedComponent(query)} />
         ) : section === "parts" ? (
-          path[1]==="reference" && series !== "e34" ? <ManualLibrary/> : path[1]==="interchange" ? <Suspense fallback={<p className="page">Loading interchange records…</p>}><Interchange initialPart={query.part}/></Suspense> : path[1] === "catalog" ||
+          path[1]==="reference" && series !== "e34" ? <ManualLibrary initialReference={query.reference}/> : path[1]==="interchange" ? <Suspense fallback={<p className="page">Loading interchange records…</p>}><Interchange initialPart={query.part}/></Suspense> : path[1] === "catalog" ||
           (series !== "e34" || !path[1] && !query.assembly && !query.part) ||
           (query.part && !parts.some((p) => p.id === query.part)) ? (
             <Suspense fallback={<p className="loading-state">Loading the parts catalog…</p>}><CatalogBrowser
@@ -233,10 +235,10 @@ function Site({
           )
         ) : section === "workshop" ? (
           <Suspense fallback={<p className="page">Loading the workshop…</p>}>
-            {path[1]==="assets"||path[1]==="inspections"||!!query.configuration_revision?<PrivateWorkshop key={staffSessionKey} archive={!!query.configuration_revision&&path[1]!=="assets"&&path[1]!=="inspections"} assets={path[1]==="assets"} initialPart={query.part} initialNode={query.node} initialRevisionId={query.configuration_revision}/>:<ReferenceWorkshop buildPreview={query.preview==='1'} buildMode={query.mode==='build'} buildProject={query.project} workshopMode={query.mode} initialService={query.service} repairComponent={query.mode==='repair'?requestedComponent(query):undefined} key={accountKey} diagrams={query.tab==="diagrams"} repairMode={series === "e34" && previewFeatures.interactiveRepairs && path[1]==="repair" && query.task!=="center-support-bearing"} repairTask={series === "e34" && path[1]==="repair"?query.task:undefined} initialVehicle={query.vehicle} initialScan={query.scan} initialPart={query.part} initialNode={query.node} initialSystem={query.system} initialCatalogPosition={query.catalog_position} initialModelRevision={query.model_revision} initialReference={query.reference}/>}
+            {path[1]==="assets"||path[1]==="inspections"||!!query.configuration_revision?<PrivateWorkshop key={staffSessionKey} archive={!!query.configuration_revision&&path[1]!=="assets"&&path[1]!=="inspections"} assets={path[1]==="assets"} initialPart={query.part} initialNode={query.node} initialRevisionId={query.configuration_revision}/>:<ReferenceWorkshop buildPreview={query.preview==='1'} buildMode={query.mode==='build'} buildProject={query.project} workshopMode={query.mode} initialService={query.service} repairComponent={query.mode==='repair'?requestedComponent(query):undefined} key={accountKey} diagrams={query.tab==="diagrams"} repairMode={series === "e34" && previewFeatures.interactiveRepairs && path[1]==="repair" && query.task!=="center-support-bearing"} repairTask={series === "e34" && path[1]==="repair"?query.task:undefined} initialVehicle={query.vehicle} initialScan={query.scan} initialPart={query.part} initialNode={query.node} initialSystem={query.system} initialCatalogPosition={query.catalog_position||query.position} initialAssembly={query.assembly} initialSourceContext={query.context} initialModelRevision={query.model_revision} initialReference={query.reference}/>}
           </Suspense>
         ) : section === "diagnostics" ? (
-          <DiagnosticPage initialSymptom={query.symptom} />
+          <DiagnosticPage initialSymptom={query.symptom} initialReference={query.reference} />
         ) : section === "builds" ? (<Suspense fallback={<p className="page">Loading builds…</p>}><PublicBuilds key={accountKey} id={path[1]}/></Suspense>) : section === "garages" ? (
           <GaragesPage ownerId={path[1]} entryId={path[2]} />
         ) : section === 'specialists' ? (
@@ -288,7 +290,7 @@ function Site({
         ) : section === "partnerships" ? (
           <PartnershipPolicy/>
         ) : section === "sponsors" ? (
-          <Suspense fallback={<p className="page">Loading sponsorships…</p>}>{path[1]==="account"?<SponsorAccount key={accountKey} apply={query.apply==="1"}/>:<SponsorshipPage/>}</Suspense>
+          commercialFeaturesEnabled ? <Suspense fallback={<p className="page">Loading sponsorships…</p>}>{path[1]==="account"?<SponsorAccount key={accountKey} apply={query.apply==="1"}/>:<SponsorshipPage/>}</Suspense> : <PartnershipPolicy/>
         ) : section === "search" ? (
           <SearchPage initialQuery={query.q} universal={query.scope==='all'} />
         ) : (
@@ -302,7 +304,7 @@ function Site({
         <AdvertisingSlot ads={advertisements} placement="public_bottom" path={publicPath}/>
       </main>
       <UsageAnalytics path={publicPath}/>
-      <Analytics path={publicPath} privateView={!!query.configuration_revision||path[1]==="repair"||(section==="sponsors"&&path[1]==="account")}/>
+      <Analytics path={publicPath} viewMode={String(query.mode || '')} privateView={!!query.configuration_revision||path[1]==="repair"||(section==="sponsors"&&path[1]==="account")}/>
       <footer>
         <div className="footer-main">
           <DocumentLink series="e34" className="footer-brand" href="/">
@@ -325,7 +327,7 @@ function Site({
           <nav className="footer-links" aria-label="Site information">
             <div><span>Reference</span><DocumentLink href="/manual">Mobile manual</DocumentLink><DocumentLink href="/quick-reference">Quick reference</DocumentLink><DocumentLink href="/resources#evidence">Evidence & coverage</DocumentLink><DocumentLink href={series==='e34'?'/resources#credits':'/copyright'}>Credits</DocumentLink></div>
             <div><span>Community & help</span><DocumentLink href="/help">Help &amp; guided tasks</DocumentLink><DocumentLink href="/community/specialists">BMW specialists</DocumentLink><DocumentLink href="/community/policies">Community guidelines</DocumentLink><DocumentLink href="/support">Contact & account help</DocumentLink><DocumentLink href="/app">Install E34 Lore</DocumentLink><DocumentLink href="/roadmap">Roadmap</DocumentLink></div>
-            <div><span>Site policies</span><DocumentLink href="/terms">Terms of use</DocumentLink><DocumentLink href="/privacy">Privacy & choices</DocumentLink><DocumentLink href="/copyright">Copyright & permissions</DocumentLink><DocumentLink href="/partnerships">Retailer links & ads</DocumentLink><DocumentLink series="e34" href="/sponsors">Sponsorships</DocumentLink></div>
+            <div><span>Site policies</span><DocumentLink href="/terms">Terms of use</DocumentLink><DocumentLink href="/privacy">Privacy & choices</DocumentLink><DocumentLink href="/copyright">Copyright & permissions</DocumentLink><DocumentLink href="/partnerships">{commercialFeaturesEnabled ? 'Retailer links & ads' : 'About this site'}</DocumentLink>{commercialFeaturesEnabled && <DocumentLink series="e34" href="/sponsors">Sponsorships</DocumentLink>}</div>
           </nav>
           <span className="footer-copyright">© 2026 E34 Lore, operating as E34 Lore. Eligible original work; contributor and third-party rights remain with their owners.</span>
         </div>

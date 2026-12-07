@@ -80,7 +80,7 @@ export function restoreCommunityDraft(value: unknown, series: Series = 'e34'): P
     chapter: [...(series==='e34'?manualChapters.map((c) => c.id):[]), "EWD", "INDEX"],
     guide: guidesForSeries(series).map((g) => g.slug),
     article: series==='e34'?articles.map((a) => a.slug):[],
-    diagnostic: series==='e34'?quickSymptoms.map((s) => s.id):[],
+    diagnostic: quickSymptoms.map((s) => s.id),
     starter: editorials.map((e) => e.slug),
   })) {
     if (typeof v[key] === "string")
