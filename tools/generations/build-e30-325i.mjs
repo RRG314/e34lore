@@ -10,6 +10,8 @@ import {buildE30Exterior,paint} from './e30-325i-exterior.mjs';
 import {buildE30EngineBay} from './e30-325i-engine-bay.mjs';
 import {mergeGeometries,mergeVertices} from 'three/addons/utils/BufferGeometryUtils.js';
 import {compressGeometryGlb} from '../geometry/compress-glb.mjs';
+import {localReferenceTools} from '../geometry/local-reference-review.mjs';
+import {bindReferenceServiceGuides} from './service-guide-bindings.mjs';
 
 const [source='work/e30/catalog.json', rev='1104'] = process.argv.slice(2);
 const revision = Number(rev);
@@ -297,6 +299,9 @@ const manifest={
   credit:{author:'E34 Lore',url:'https://e34lore.com/e30',license:'E34 Lore viewer geometry',licenseUrl:'https://e34lore.com/terms'},
   limits:'Stock 1991 US-market 325i two-door body with separate late-style bumpers, doors, glass, and narrow quarter panels. The left-hand-drive cabin shows comfort seats, airbag wheel, five-speed shifter and power sunroof. Overall body dimensions and axle positions follow BMW’s 325i owner’s handbook. Individual surfaces and mechanical details are modeled from photos and catalog diagrams. The Getrag 260 has sectional and exploded views based on BMW drawings. Gear teeth and individual mechanical dimensions are illustrative. Use your catalog and manual to identify parts and service the car.',
 };
+const guideTools=await localReferenceTools();
+bindReferenceServiceGuides(manifest,{...guideTools,series:'e30',guides:guideTools.e30Guides});
+guideTools.parseReference(manifest);
 if(manifest.assets.reduce((sum,asset)=>sum+asset.bytes,0)>24*1024*1024)
   throw Error('E30 reference exceeds the viewer geometry budget');
 const bytes=Buffer.from(JSON.stringify(manifest)), digest=hash(bytes);

@@ -4,6 +4,7 @@ import {catalogPositionAllowed} from "../../lib/catalog-integrity";
 import { z } from 'zod';
 import data from '../../../data/digital-twin/component-catalog.json';
 import type { ReferenceModel, ReferenceNode } from './model';
+import type {CatalogPosition} from '../../domain/catalog';
 export type ManualLink = {
     chapter: string;
     page: number;
@@ -44,6 +45,7 @@ export type CatalogAssembly = {
     url: string;
     sha256: string;
     bytes: number;
+    drawingPreviews?: {id:string;assembly_id:string;remote_url:string;image_path:null;assemblies:{catalog_context_id:string}}[];
 };
 export type CatalogIndex = {
     schemaVersion: 1;
@@ -85,7 +87,7 @@ export function visibleCatalogIndex(index: CatalogIndex): CatalogIndex {
 }
 const manualSchema=z.object({chapter:z.string(),page:z.number(),title:z.string(),href:z.string().refine(href=>(href.startsWith("/")&&!href.startsWith("//"))||href.startsWith("https://")),printed:z.string(),pdf:z.number(),guides:z.array(z.string()),kind:z.literal("wiring").optional()});
 const bindingSchema=z.object({nodeId:z.string(),title:z.string(),kind:z.enum(['component','assembly','supplied-with','set','reference']),note:z.string(),assemblyIds:z.array(z.string()).max(100),positions:z.array(z.object({assemblyId:z.string(),id:z.string(),number:z.string().regex(/^\d{11}$/),partId:z.string()})).max(5000),manual:z.array(manualSchema),guideIds:z.array(z.string()),visualSources:z.array(z.object({title:z.string().max(160),url:z.string().url().startsWith('https://')})).max(6).optional()});
-const assemblySchema=z.object({id:z.string(),title:z.string(),category:z.string(),key:z.string(),contextId:z.string(),sourceUrl:z.string().url(),sourceSha256:z.string().regex(/^[a-f0-9]{64}$/),itemCount:z.number(),systemIds:z.array(z.string()),manual:z.array(manualSchema),url:z.string(),sha256:z.string(),bytes:z.number()});
+const assemblySchema=z.object({id:z.string(),title:z.string(),category:z.string(),key:z.string(),contextId:z.string(),sourceUrl:z.string().url(),sourceSha256:z.string().regex(/^[a-f0-9]{64}$/),itemCount:z.number(),systemIds:z.array(z.string()),manual:z.array(manualSchema),url:z.string(),sha256:z.string(),bytes:z.number(),drawingPreviews:z.array(z.object({id:z.string(),assembly_id:z.string(),remote_url:z.string().url().startsWith('https://'),image_path:z.null(),assemblies:z.object({catalog_context_id:z.string()})})).max(2).optional()});
 export const catalogIndexSchema=z.object({schemaVersion:z.literal(1),modelId:z.string(),modelRevision:z.number(),context:z.object({id:z.string(),name:z.string(),scope:z.string()}),bindings:z.record(z.string(),bindingSchema),assemblies:z.record(z.string(),assemblySchema),systems:z.record(z.string(),z.array(z.string())),guides:z.record(z.string(),z.object({title:z.string(),kind:z.string(),status:z.string(),sourceChecked:z.boolean()})),search:z.object({url:z.string(),sha256:z.string(),bytes:z.number()}),coverage:z.object({renderable:z.number(),bound:z.number(),withCandidates:z.number(),sourcePages:z.number(),expectedPages:z.number(),sourcePositions:z.number(),distinctNumbers:z.number()})}).transform(visibleCatalogIndex);
 export const componentCatalog = visibleCatalogIndex(data as unknown as CatalogIndex);
 const condition = z.object({ name: z.string().max(100), value: z.string().max(2000) });
@@ -94,6 +96,9 @@ const drawingSchema=z.object({id:z.string(),assembly_id:z.string(),source_id:z.s
 export const catalogPageSchema = z.object({ schemaVersion: z.literal(1), contextId: z.string(), assemblyId: z.string(), title: z.string().max(240), sourceUrl: z.string().url(), sourceSha256: z.string().regex(/^[a-f0-9]{64}$/), sourceSelection: z.string().max(300), sourceConditions: z.string().max(1000), unselectedOptions: z.string().max(500), items: z.array(catalogItemSchema).max(1000), drawings:z.array(drawingSchema).max(30).optional() });
 export type CatalogPage = z.infer<typeof catalogPageSchema>;
 export type CatalogItem = z.infer<typeof catalogItemSchema>;
+export function catalogPagePositions(page:CatalogPage):CatalogPosition[]{
+ return page.items.map(item=>({id:item.id,part_id:item.partId,assembly_id:page.assemblyId,context_id:page.contextId,reference:item.reference,source_name:item.name,required_quantity:item.quantity,package_quantity:item.packageQuantity,conditions:item.conditions,source_url:page.sourceUrl,source_sha256:page.sourceSha256,active:true,parts:{id:item.partId,name:item.name,number_normalized:item.number}}));
+}
 export type CatalogChoice = CatalogItem & {
     assemblyId: string;
     contextId: string;
@@ -113,6 +118,23 @@ export async function loadCatalogPage(id: string, signal?: AbortSignal, index: C
     return cache.get(key)!; const p = catalogPageSchema.parse(await checkedJSON(asset, signal)); if (p.contextId !== index.context.id || p.assemblyId !== id || p.sourceSha256 !== asset.sourceSha256 || p.items.some(i => !i.id.startsWith(id + '-')))
     throw Error('Mismatched source reference'); if (cache.size >= 24)
     cache.delete(cache.keys().next().value!); const visible={...p,items:p.items.filter(item=>catalogPositionAllowed(item.id))}; cache.set(key, visible); return visible; }
+const drawingCache=new Map<string,{at:number;rows:NonNullable<CatalogPage['drawings']>}>();
+/** Earlier factual snapshots keep their existing public artwork records in the catalog database. */
+export async function loadCatalogDrawings(page:CatalogPage,signal?:AbortSignal):Promise<NonNullable<CatalogPage['drawings']>> {
+ if(page.drawings)return page.drawings;
+ signal?.throwIfAborted();
+ const key=[page.contextId,page.assemblyId,page.sourceSha256].join(':'),cached=drawingCache.get(key);
+ if(cached&&Date.now()-cached.at<300000)return cached.rows;
+ const {db}=await import('../../lib/supabase');
+ const request=db.from('technical_drawings').select('id,assembly_id,source_id,remote_url,image_path,credit,source_label,rights_status,coordinate_space,hotspots,applicability,assemblies!inner(catalog_context_id)')
+  .eq('assembly_id',page.assemblyId).eq('assemblies.catalog_context_id',page.contextId).order('id').limit(30)
+  .abortSignal(AbortSignal.any([...(signal?[signal]:[]),AbortSignal.timeout(12000)]));
+ const result=await request;if(result.error)throw Error('The source drawings could not load.');
+ const rows=z.array(drawingSchema).max(30).parse(result.data||[]);
+ if(rows.some(row=>row.assembly_id!==page.assemblyId||row.assemblies.catalog_context_id!==page.contextId))throw Error('The drawing belongs to a different source selection.');
+ if(drawingCache.size>=24)drawingCache.delete(drawingCache.keys().next().value!);
+ drawingCache.set(key,{at:Date.now(),rows});return rows;
+}
 const searchItem = z.object({ number: z.string().regex(/^\d{11}$/), name: z.string().max(240), partId: z.string().max(150), assemblyId: z.string(), positionId: z.string() });
 export type CatalogSearchItem = z.infer<typeof searchItem>;
 const searchCache=new Map<string,CatalogSearchItem[]>();

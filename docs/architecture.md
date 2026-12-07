@@ -10,11 +10,11 @@ The root homepage introduces the platform; `/vehicles` browses its registry and 
 
 The shared vehicle context drives the Workshop, catalog, scanner, and service references. Each generation uses its own vehicle definitions, catalog records, manual references, and model revisions. The catalog preserves the source configuration and applicability conditions for a part. Missing evidence stays unknown.
 
-The Three.js Workshop loads immutable manifests and model assets. Component identities connect model selections to catalog diagrams and service references. Saved views and builds resolve against their recorded model revision. [Workshop model notes](digital-twin-workshop.md)
+The Three.js Workshop loads immutable manifests and model assets. The existing `ComponentContext` connects selections to source positions, diagrams and service references. Explore, Catalog and Repair share one viewer with independent assembly separation; repair dependencies remain separate from the physical parent tree. Build releases that viewer and restores its bounded session snapshot on return. Saved views and builds resolve against their recorded model revision. [Workshop behavior and data flow](public-workshop.md) · [Model development](digital-twin-workshop.md)
 
 Repair guides and manual locators link to their sources. Follow the stated model, engine, and production conditions when using a reference. [Catalog evidence](owned-catalog.md)
 
-BMW part-number, VIN and source-catalog parsing remain separate, BMW-specific adapters. The registry can describe another manufacturer, but its identifiers, applicability rules and technical sources still need an adapter. E36 coverage currently centres on the 1995 US 325is Coupe; broader model availability must be backed by its own sources.
+BMW part-number, VIN and source-catalog parsing remain separate, BMW-specific adapters. The registry can describe another manufacturer, but its identifiers, applicability rules and technical sources still need an adapter. E36 references include the 1995 US 325is Coupe and 318ti Compact. Their catalog, wiring, chassis and service differences remain tied to their own sources; a shared interface does not make their coverage identical.
 
 The public roadmap is maintained in `src/data/roadmap.ts`. The homepage preview and full roadmap use that same source, with released tools distinguished from coverage gaps and planned work.
 

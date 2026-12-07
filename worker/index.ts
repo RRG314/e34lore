@@ -1,5 +1,6 @@
 import handler from "vinext/server/fetch-handler";
 import { secureResponse } from "./security";
+import { noncommercialResponse } from "../src/site/site-use";
 import { runWithConnectorBinding } from "../lib/connector-context";
 import type { ConnectorBinding } from "../lib/connector-contract.mjs";
 import { expandAssetAliases, type AssetAliasGroup } from "../lib/immutable-asset-aliases";
@@ -8,14 +9,22 @@ declare const __IMMUTABLE_ASSET_ALIAS_GROUPS__: readonly AssetAliasGroup[];
 const assetAliases = expandAssetAliases(__IMMUTABLE_ASSET_ALIAS_GROUPS__);
 
 const worker = {
-  async fetch(request: Request, env: Cloudflare.Env, ctx: ExecutionContext<{ CONNECTORS?: ConnectorBinding }>) {
+  async fetch(request: Request, env: Cloudflare.Env & {ASSETS?:{fetch(request:Request):Promise<Response>}}, ctx: ExecutionContext<{ CONNECTORS?: ConnectorBinding }>) {
     const pathname = new URL(request.url).pathname;
+    const restriction = noncommercialResponse(request);
+    if (restriction) return secureResponse(request, restriction);
     const asset = assetAliases[pathname];
     if (asset && (request.method === "GET" || request.method === "HEAD")) {
       return secureResponse(request, new Response(null, {
         status: 308,
         headers: { Location: asset, "Cache-Control": "public, max-age=31536000, immutable" },
       }));
+    }
+    if (env.ASSETS && /^(?:\/models\/|\/catalog\/workshop\/)/.test(pathname) && ['GET','HEAD'].includes(request.method)) {
+      const response=await env.ASSETS.fetch(request);
+      // Static JSON and geometry are precompressed during packaging. Preserve
+      // HTTP content encoding rather than compressing the gzip stream twice.
+      return secureResponse(request,response,response.headers.get('Content-Encoding')==='gzip');
     }
     let binding = ctx.props?.CONNECTORS;
     // Local preview emulates the same request-scoped capability. This branch and

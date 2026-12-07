@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "e36-318ti-compact-manual",
+  "units": "mm",
+  "vehicle": {"year":1995,"model":"318ti","body":"Hatchback","engine":"M42B18","transmission":"Manual","market":"US","steering":"LHD"},
+  "envelope": {"length":4210,"width":1698,"height":1393,"wheelbase":2700,"frontOverhang":748,"rearOverhang":762,"frontTrack":1408,"rearTrack":1421},
+  "engine": {"bore":84,"stroke":81,"cylinderPitch":91,"rodCentres":140,"cylinderCount":4,"valveCount":16,"inclinationDegrees":30,"intakeValveDiameter":33,"exhaustValveDiameter":30.5},
+  "sources": [
+    {"title":"BMW 318ti Compact · BMW Group Classic","url":"https://www.bmwgroup-classic.com/de/modelle/bmw-klassiker/product-description-page.ad-74-5.bmw-318ti-compact-e36.html","scope":"1995 1796 cc four-cylinder reference; later 1895 cc M44 is a different configuration."},
+    {"title":"BMW M44–M42 specification comparison","url":"https://charm.li/BMW/1996/318ti%20%28E36%2F5%29%20L4-1895cc%201.9L%20DOHC%20%28M44%29/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Description%20and%20Operation/M44%20-%20M42%20Specifications%20Comparison/","scope":"Factory engine dimensions, installation inclination, valve sizes and four-cylinder arrangement."},
+    {"title":"BMW 3 Series body dimensions · ADAC","url":"https://assets.adac.de/Autodatenbank/GWInfo/gw0374-bmw-3er-reihe-1990-2000-benziner-bericht.pdf","scope":"Compact 4210 × 1698 × 1393 mm envelope."}
+  ],
+  "shapeBasis":"Published principal dimensions with photo-matched casting and trim surfaces. Mount coordinates and clearances are reference geometry, not BMW manufacturing measurements."
+}

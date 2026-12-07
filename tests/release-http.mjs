@@ -33,7 +33,7 @@ for (const path of ['/', '/parts/catalog', '/parts/interchange', '/parts/referen
   assert(main, path + ' has site navigation');
   assert(main.includes('/scanner') && main.includes('/parts/interchange'), path + ' groups scanning, catalog and interchange together');
   assert(main.includes('/parts/catalog'), path + ' retains OEM reference');
-  assert(main.includes('/vehicles') && main.includes('/library') && main.includes('/roadmap'),path+' exposes vehicle browsing, technical resources and development');
+  assert(main.includes('>Home</a>') && main.includes('/library') && main.includes('/roadmap'),path+' exposes Home, technical resources and Roadmap');
   const hrefs = [...html.matchAll(/href="([^"#]*)"/g)].map(m => m[1]);
   assert(!hrefs.some(h => /^\/garage\/configuration(?:[/?]|$)/.test(h) || (h.startsWith('/workshop/repair')&&!new URL(h.replaceAll('&amp;','&'),origin).searchParams.has('task'))), path + ' has no held-feature links');
   if(path==='/scanner'){
@@ -50,7 +50,7 @@ for (const path of ['/', '/parts/catalog', '/parts/interchange', '/parts/referen
 }
 if (process.env.E34_E30_BUILD === '1') {
   for (const [path, content] of [
-    ['/e30', 'Show 1990 BMW 325i Touring'],
+    ['/e30', 'e30-325i-coupe-manual'],
     ['/e30/workshop', 'Interactive E30 workshop · E34 Lore'],
     ['/e30/scanner', 'Choose photo'],
     ['/e30/parts/catalog', 'OEM number &amp; assembly reference.'],

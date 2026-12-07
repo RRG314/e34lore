@@ -1,0 +1,677 @@
+{
+  "schemaVersion": 1,
+  "reference": "e36-325i-coupe-manual",
+  "units": "mm",
+  "configuration": "1995 US 325is coupe, LHD; IHKR air-conditioning reference and electric steel sliding/tilting roof.",
+  "shapeBasis": "Installed interfaces and contours are photo-matched to BMW illustrations and the current cabin/roof surfaces. They are not manufacturing measurements. Catalog fastener sizes and production conditions remain distinct from reference mounting coordinates.",
+  "sources": [
+    {
+      "title": "climate housing",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Heating%20and%20Air%20Conditioning/Description%20and%20Operation/Climate%20Control%20Systems%20%28IHKA%2FIHKR%2FIHKS%20Systems%29/Housing%20Assembly/",
+      "sha256": "de4385c7728330f97a2e611004753038e9142ef806720177795afbcb0e752863"
+    },
+    {
+      "title": "heater core ac",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Heating%20and%20Air%20Conditioning/Heater%20Core/Service%20and%20Repair/With%20Air%20Conditioning/",
+      "sha256": "6cfcefee079cbc516dbd5d409ae8ecdf74175f32c387ee25c320a303d62352e2"
+    },
+    {
+      "title": "heater case ac",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Heating%20and%20Air%20Conditioning/Heater%20Core%20Case/Service%20and%20Repair/With%20Integrated%20Air%20Conditioning/",
+      "sha256": "4677bc5e52dbfae2d6a8a9a69509e62f9d9f156573a14d226b9d7fc5be6f5f1e"
+    },
+    {
+      "title": "roof lid",
+      "href": "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Body%20and%20Frame/Roof%20and%20Associated%20Components/Sunroof%20%2F%20Moonroof/Service%20and%20Repair/Removing%20and%20Installing%20Sun%20Roof%20Lid/",
+      "sha256": "8269be4667a649ebb58ca9e68084c4f2da347aec5e4e0c471f78b2d7a108081e"
+    },
+    {
+      "title": "roof frame coupe",
+      "href": "https://workshop-manuals.com/bmw/3_series_e36/325i_m50_coupe/2_repair_instructions/54__slide-tilt_sunroof_and_convertible_top_(coupe)/12__mechanical_sun_roof_components/9_ra__removing_and_installing_complete_slide_tilt_sunroof_(framework_power)/",
+      "sha256": "7c0d2b2c2a7c111f159995f4647c37ab9a895a2bac4bc20325df8eee98824a96"
+    },
+    {
+      "title": "roof frame coupe 2",
+      "href": "https://workshop-manuals.com/bmw/3_series_e36/325i_m50_coupe/2_repair_instructions/54__slide-tilt_sunroof_and_convertible_top_(coupe)/12__mechanical_sun_roof_components/9_ra__removing_and_installing_complete_slide_tilt_sunroof_(framework_power)/page_2448/",
+      "sha256": "5c4ee49e19da80764f64ee3b4d7d07d8f1614ffd70ba88ab1a6e67708c831a3a"
+    },
+    {
+      "title": "roof frame coupe 3",
+      "href": "https://workshop-manuals.com/bmw/3_series_e36/325i_m50_coupe/2_repair_instructions/54__slide-tilt_sunroof_and_convertible_top_(coupe)/12__mechanical_sun_roof_components/9_ra__removing_and_installing_complete_slide_tilt_sunroof_(framework_power)/page_2449/",
+      "sha256": "8248516a808bf043d20484628fc034b27d8b32bbd2c8deccdc409804f864c8c6"
+    }
+  ],
+  "hvac": {
+    "lower": [
+      [
+        430,
+        480,
+        300,
+        470
+      ],
+      [
+        485,
+        495,
+        330,
+        480
+      ],
+      [
+        545,
+        500,
+        320,
+        480
+      ]
+    ],
+    "upper": [
+      [
+        548,
+        500,
+        320,
+        480
+      ],
+      [
+        650,
+        525,
+        310,
+        460
+      ],
+      [
+        710,
+        545,
+        240,
+        420
+      ]
+    ],
+    "wall": 2.4,
+    "tunnelClearance": [
+      [
+        320,
+        393
+      ],
+      [
+        350,
+        393
+      ],
+      [
+        400,
+        407
+      ],
+      [
+        450,
+        441
+      ],
+      [
+        500,
+        486
+      ],
+      [
+        550,
+        534
+      ],
+      [
+        600,
+        576
+      ],
+      [
+        650,
+        603
+      ],
+      [
+        680,
+        610
+      ]
+    ],
+    "blower": {
+      "center": [
+        650,
+        755,
+        0
+      ],
+      "caseRadius": 80,
+      "wheelRadius": 70,
+      "wheelWidth": 130,
+      "wheelCenters": [
+        -150,
+        150
+      ]
+    },
+    "core": {
+      "center": [
+        395,
+        535,
+        0
+      ],
+      "size": [
+        45,
+        170,
+        350
+      ]
+    },
+    "evaporator": {
+      "center": [
+        520,
+        640,
+        0
+      ],
+      "size": [
+        42,
+        125,
+        350
+      ]
+    },
+    "filter": {
+      "center": [
+        510,
+        615,
+        235
+      ],
+      "size": [
+        190,
+        155,
+        18
+      ]
+    },
+    "caseScrews": [
+      [
+        370,
+        554,
+        -237
+      ],
+      [
+        470,
+        554,
+        -237
+      ],
+      [
+        600,
+        554,
+        -237
+      ],
+      [
+        370,
+        554,
+        237
+      ],
+      [
+        470,
+        554,
+        237
+      ],
+      [
+        600,
+        554,
+        237
+      ]
+    ],
+    "caseClips": [
+      [
+        340,
+        480,
+        -180
+      ],
+      [
+        340,
+        480,
+        180
+      ],
+      [
+        660,
+        530,
+        -180
+      ],
+      [
+        660,
+        530,
+        180
+      ]
+    ],
+    "actuators": [
+      {
+        "id": "fresh-air",
+        "center": [
+          570,
+          700,
+          232
+        ]
+      },
+      {
+        "id": "recirculation",
+        "center": [
+          625,
+          715,
+          -240
+        ]
+      },
+      {
+        "id": "mixing",
+        "center": [
+          375,
+          570,
+          -240
+        ]
+      }
+    ],
+    "footwell": [
+      [
+        335,
+        52,
+        52,
+        26
+      ],
+      [
+        315,
+        50,
+        40,
+        8
+      ],
+      [
+        284,
+        50,
+        36,
+        3
+      ]
+    ]
+  },
+  "roof": {
+    "opening": [
+      -700,
+      -220,
+      -385,
+      385
+    ],
+    "cassette": [
+      -1240,
+      -100,
+      -438,
+      438
+    ],
+    "sections": [
+      [
+        -1240,
+        1358.3031,
+        1337.0828999999999
+      ],
+      [
+        -1145,
+        1358.3031,
+        1337.0828999999999
+      ],
+      [
+        -1050,
+        1360.1983750000002,
+        1340.6908250000001
+      ],
+      [
+        -955,
+        1363.7993975,
+        1347.5458825
+      ],
+      [
+        -860,
+        1365.89258,
+        1351.96922
+      ],
+      [
+        -765,
+        1365.9124825,
+        1353.0489424999998
+      ],
+      [
+        -670,
+        1365.8732999999997,
+        1353.598025
+      ],
+      [
+        -575,
+        1365.7061,
+        1352.9973874999998
+      ],
+      [
+        -480,
+        1365.35972,
+        1352.1039500000002
+      ],
+      [
+        -385,
+        1364.341415,
+        1350.1125124999999
+      ],
+      [
+        -290,
+        1362.97008,
+        1347.9197799999997
+      ],
+      [
+        -195,
+        1358.5979900000002,
+        1344.01604
+      ],
+      [
+        -100,
+        1354.2259000000001,
+        1340.1123
+      ]
+    ],
+    "lidSlide": [
+      -505,
+      -25,
+      0
+    ],
+    "liningSlide": [
+      -505,
+      0,
+      0
+    ],
+    "railsZ": [
+      -403,
+      403
+    ],
+    "railScrews": [
+      [
+        -1110,
+        -411
+      ],
+      [
+        -730,
+        -411
+      ],
+      [
+        -350,
+        -411
+      ],
+      [
+        -1110,
+        411
+      ],
+      [
+        -730,
+        411
+      ],
+      [
+        -350,
+        411
+      ],
+      [
+        -150,
+        -411
+      ],
+      [
+        -150,
+        411
+      ]
+    ],
+    "motor": [
+      -125,
+      1334,
+      0
+    ],
+    "frontDrainX": -120,
+    "rearDrainX": -1200,
+    "cassetteMounts": [
+      [
+        -1175,
+        -450
+      ],
+      [
+        -1175,
+        450
+      ],
+      [
+        -700,
+        -450
+      ],
+      [
+        -700,
+        450
+      ],
+      [
+        -160,
+        -450
+      ],
+      [
+        -160,
+        450
+      ]
+    ],
+    "railY": 1316,
+    "carriageY": 1324.5,
+    "panSections": [
+      {
+        "x": -1240,
+        "contour": [
+          [
+            -390,
+            1319.14603
+          ],
+          [
+            -360,
+            1320.26808
+          ],
+          [
+            -220,
+            1326.55156
+          ],
+          [
+            0,
+            1329.9261
+          ],
+          [
+            220,
+            1325.98148
+          ],
+          [
+            360,
+            1319.60854
+          ],
+          [
+            390,
+            1318.47052
+          ]
+        ]
+      },
+      {
+        "x": -1145,
+        "contour": [
+          [
+            -390,
+            1318.7603
+          ],
+          [
+            -360,
+            1319.91123
+          ],
+          [
+            -220,
+            1326.35641
+          ],
+          [
+            0,
+            1329.8205
+          ],
+          [
+            220,
+            1325.78824
+          ],
+          [
+            360,
+            1319.27055
+          ],
+          [
+            390,
+            1318.10667
+          ]
+        ]
+      },
+      {
+        "x": -1050,
+        "contour": [
+          [
+            -390,
+            1318.14957
+          ],
+          [
+            -360,
+            1319.34622
+          ],
+          [
+            -220,
+            1326.04742
+          ],
+          [
+            0,
+            1329.6533
+          ],
+          [
+            220,
+            1325.48228
+          ],
+          [
+            360,
+            1318.73539
+          ],
+          [
+            390,
+            1317.53059
+          ]
+        ]
+      },
+      {
+        "x": -955,
+        "contour": [
+          [
+            -390,
+            1316.84565
+          ],
+          [
+            -360,
+            1318.11211
+          ],
+          [
+            -220,
+            1325.20431
+          ],
+          [
+            0,
+            1329.03815
+          ],
+          [
+            220,
+            1324.63924
+          ],
+          [
+            360,
+            1317.51156
+          ],
+          [
+            390,
+            1316.23876
+          ]
+        ]
+      },
+      {
+        "x": -860,
+        "contour": [
+          [
+            -390,
+            1314.91786
+          ],
+          [
+            -360,
+            1316.27583
+          ],
+          [
+            -220,
+            1323.88047
+          ],
+          [
+            0,
+            1328.01985
+          ],
+          [
+            220,
+            1323.31282
+          ],
+          [
+            360,
+            1315.6679
+          ],
+          [
+            390,
+            1314.30274
+          ]
+        ]
+      },
+      {
+        "x": -765,
+        "contour": [
+          [
+            -390,
+            1312.14401
+          ],
+          [
+            -360,
+            1313.53366
+          ],
+          [
+            -220,
+            1321.3157
+          ],
+          [
+            0,
+            1325.58942
+          ],
+          [
+            220,
+            1320.74702
+          ],
+          [
+            360,
+            1312.92258
+          ],
+          [
+            390,
+            1311.52535
+          ]
+        ]
+      },
+      {
+        "x": -708,
+        "contour": [
+          [
+            -390,
+            1310.48625
+          ],
+          [
+            -360,
+            1311.8546
+          ],
+          [
+            -220,
+            1319.51736
+          ],
+          [
+            0,
+            1323.74854
+          ],
+          [
+            220,
+            1318.94915
+          ],
+          [
+            360,
+            1311.24463
+          ],
+          [
+            390,
+            1309.86882
+          ]
+        ]
+      }
+    ]
+  },
+  "limitations": [
+    "No under-seat or rear-console air outlets are included: BMW\u2019s IHKR E36 description explicitly excludes them. The rear-heater-duct catalog title does not establish rear-seat ventilation.",
+    "The housing-parts catalog spans a September 1994 change. Parts without a verified installed variant retain assembly references instead of an inferred exact ordering number.",
+    "The roof uses the November 1994-on drive family as a reference. Verify production month and carriage version before ordering or servicing."
+  ]
+}

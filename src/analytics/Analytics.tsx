@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { useApp, db } from "../components/context";
-import { countPublicActivity } from "./activity";
+import { beginActivityView, countPublicActivity } from "./activity";
 import {
   preferences,
   setPreferences,
@@ -16,17 +16,22 @@ import {
 export function Analytics({
   path,
   privateView = false,
+  viewMode = '',
 }: {
   path: string;
   privateView?: boolean;
+  viewMode?: string;
 }) {
   const { authReady } = useApp();
   useEffect(() => {
-    if (!privateView) {
-      countPublicActivity("page_view");
-      if (/^\/(?:e(?:30|34|36)\/)?scanner$/.test(path)) countPublicActivity("scanner_open");
-    }
-  }, [path, privateView]);
+    beginActivityView();
+    countPublicActivity("page_view");
+    if (/^\/(?:e(?:30|34|36)\/)?scanner$/.test(path)) countPublicActivity("scanner_open");
+    const timer = setTimeout(() => { if (document.visibilityState === 'visible') countPublicActivity('engagement'); }, 15000);
+    const error = (event:Event) => countPublicActivity(event.target === window ? 'js_error' : 'asset_error');
+    window.addEventListener('error',error,true);
+    return () => {clearTimeout(timer);window.removeEventListener('error',error,true);};
+  }, [path, viewMode]);
   useEffect(() => {
     let live = true,
       cleanup: undefined | (() => void);

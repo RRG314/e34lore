@@ -1,3 +1,4 @@
+import { randomId } from "../lib/id";
 /* eslint-disable @next/next/no-img-element -- Public photo URLs retain creator credit and load without forwarding a referrer or private storage token. */
 "use client";
 import {lazy,Suspense,useMemo,useState} from 'react';
@@ -84,7 +85,7 @@ function BusinessReviews({business:b,onForm,onRefresh}:{business:BusinessProfile
 }
 export function DirectoryContribution({kind,business,onDone,initialReview,replyTo}:{kind:ContributionKind;business?:BusinessProfile;initialReview?:DirectoryReview;replyTo?:string;onDone:()=>void}){
  const {user,authReady,series,vehicle}=useApp();
- const [busy,setBusy]=useState(false),[error,setError]=useState(''),[saved,setSaved]=useState(false),[requestId]=useState(()=>crypto.randomUUID());
+ const [busy,setBusy]=useState(false),[error,setError]=useState(''),[saved,setSaved]=useState(false),[requestId]=useState(()=>randomId());
  const [name,setName]=useState(''),[city,setCity]=useState(''),[duplicateKey,setDuplicateKey]=useState(''),[duplicates,setDuplicates]=useState<{slug:string;name:string;city:string}[]>([]);
  const [connection,setConnection]=useState(initialReview?.connection||'customer'),[address,setAddress]=useState(''),[mapQuery,setMapQuery]=useState(''),[pins,setPins]=useState<SearchPoint[]>([]),[pin,setPin]=useState<SearchPoint|null>(null);
  if(!authReady)return <p role="status">Checking your account…</p>;

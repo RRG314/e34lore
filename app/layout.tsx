@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { commercialFeaturesEnabled } from "../src/site/site-use";
 import "./globals.css";
 import "./community.css";
 import "./lore.css";
@@ -44,8 +45,7 @@ export default function RootLayout({
     <html lang="en">
       <head>
         {/* Ownership verification only. These tags do not load advertising or tracking scripts. */}
-        <meta name="impact-site-verification" content="7cc7aeee-0cdb-44ef-a9d8-ad4e7f91c7e5" {...{value: "7cc7aeee-0cdb-44ef-a9d8-ad4e7f91c7e5"}} />
-        <meta name="google-adsense-account" content="ca-pub-8181130301726385" />
+        {commercialFeaturesEnabled && <><meta name="impact-site-verification" content="7cc7aeee-0cdb-44ef-a9d8-ad4e7f91c7e5" {...{value: "7cc7aeee-0cdb-44ef-a9d8-ad4e7f91c7e5"}} /><meta name="google-adsense-account" content="ca-pub-8181130301726385" /></>}
       </head>
       <body className="antialiased">{children}</body>
     </html>

@@ -12,6 +12,7 @@ import {
 import { PageIntro } from "./common";
 import { partGuideIds } from "../data/guide-parts";
 import { parts } from "../data/catalog";
+import { commercialFeaturesEnabled } from "../site/site-use";
 
 const consentKey = "e34.commercial.counts.v1";
 const consentEvent = "e34-commercial-consent";
@@ -31,10 +32,12 @@ function readConsent() {
   }
 }
 export function useCommercialConsent() {
-  return useSyncExternalStore(subscribeConsent, readConsent, () => false);
+  const consent = useSyncExternalStore(subscribeConsent, readConsent, () => false);
+  return commercialFeaturesEnabled && consent;
 }
 export function CommercialConsent() {
   const enabled = useCommercialConsent();
+  if (!commercialFeaturesEnabled) return null;
   return (
     <div className="privacy-choice commercial-consent">
       <label>
@@ -95,8 +98,7 @@ export function GuideRetailerReferences({ guideId }: { guideId: string }) {
       <h2>Related part references</h2>
       <p>
         Check the catalog identity and application notes against your car.
-        Approved retailer options, when available, appear with their own match
-        evidence and disclosure.
+        {commercialFeaturesEnabled && " Approved retailer options, when available, appear with their own match evidence and disclosure."}
       </p>
       <ul>
         {identities.map((part) => (
@@ -113,7 +115,10 @@ export function GuideRetailerReferences({ guideId }: { guideId: string }) {
     </section>
   );
 }
-export function WhereToBuy({
+export function WhereToBuy(props: {partId: string; positionId?: string | null}) {
+  return commercialFeaturesEnabled ? <CommercialWhereToBuy {...props}/> : null;
+}
+function CommercialWhereToBuy({
   partId,
   positionId = null,
 }: {
@@ -175,7 +180,7 @@ export function WhereToBuyPanel({
   partId: string;
   consent?: boolean;
 }) {
-  if (!offers.length) return null;
+  if (!commercialFeaturesEnabled || !offers.length) return null;
   return (
     <section className="where-to-buy" aria-labelledby={"offers-" + partId}>
       <div className="commercial-heading">
@@ -295,7 +300,7 @@ const adSchema = z.object({
 });
 export type Advertisement = z.infer<typeof adSchema>;
 export function usePublicAdvertising(path: string) {
-  const section = advertisingSection(path);
+  const section = commercialFeaturesEnabled ? advertisingSection(path) : null;
   const [result, setResult] = useState<{
     section: string;
     ads: Advertisement[];
@@ -422,7 +427,7 @@ export function AdvertisingSlot({
   preview?: boolean;
 }) {
   const section = advertisingSection(path);
-  if (!section) return null;
+  if (!commercialFeaturesEnabled || !section) return null;
   const ad = ads.slice(0, 2).find((item) => item.placement_id === placement);
   return ad ? (
     <div className="public-ad-slot">
@@ -434,7 +439,7 @@ const retailerSchema = z.array(z.object({ link_id: z.string().uuid(), retailer: 
 export function RetailerDirectoryPanel({ retailers, consent = false }: {
   retailers: z.infer<typeof retailerSchema>; consent?: boolean;
 }) {
-  if (!retailers.length) return null;
+  if (!commercialFeaturesEnabled || !retailers.length) return null;
   return <section id="retailer-links" aria-labelledby="retailer-directory-title">
     <h2 id="retailer-directory-title">Visit a retailer</h2>
     <p className="affiliate-disclosure">{affiliateDisclosure}</p>
@@ -447,6 +452,7 @@ function RetailerDirectory() {
   const [retailers, setRetailers] = useState<z.infer<typeof retailerSchema>>([]);
   const [error, setError] = useState(false), [retry, setRetry] = useState(0);
   useEffect(() => {
+    if (!commercialFeaturesEnabled) return;
     let active = true;
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 8000);
@@ -463,6 +469,11 @@ function RetailerDirectory() {
   return <RetailerDirectoryPanel retailers={retailers} consent={consent}/>;
 }
 export function PartnershipPolicy() {
+  if (!commercialFeaturesEnabled) return <div className="page">
+    <PageIntro eyebrow="E34 LORE / ABOUT THE SITE" title="A free BMW reference." description="E34 Lore is an independent, noncommercial reference and community."/>
+    <section className="policy-section"><h2>Free to explore</h2><p>This version does not run advertising, paid placements, affiliate links or a store. Accounts, vehicle references and community features are free to use.</p><p>Catalog, manual and business-directory links are reference sources.</p></section>
+    <section className="policy-section"><h2>Creator credits</h2><p>Models, photographs and software retain their individual licenses. Credits identify their creators, sources and adaptations.</p><DocumentLink href="/resources#credits">View credits and sources</DocumentLink></section>
+  </div>;
   return (
     <div className="page partnership-policy">
       <PageIntro

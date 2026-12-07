@@ -30,6 +30,9 @@ export function buildReview(command) {
     name: "e34-disposable-build-review",
     enforce: "pre",
     transform(code, id) {
+      if(id.endsWith('/src/lib/supabase.ts'))return code
+        .replace('import { demoFetch }','import { demoFetch, reviewCatalogFetch }')
+        .replace('...(demoBackend ? { global: { fetch: demoFetch } } : {}),','...{global:{fetch:demoBackend?demoFetch:reviewCatalogFetch(fetch)}},');
       if (id.endsWith("/src/lib/backend.ts")) {
         const { url, publishableKey } = JSON.parse(fs.readFileSync(filename, "utf8"));
         return code.replace(

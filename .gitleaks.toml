@@ -3,9 +3,9 @@ title = "E34 Lore credential scanning"
 useDefault = true
 
 [[allowlists]]
-description = "Intentionally public Supabase publishable keys and the literal consent preference key; no secret or service-role key exemption"
+description = "Intentionally public Supabase publishable keys and literal browser storage keys; no secret or service-role key exemption"
 regexTarget = "secret"
-regexes = ['''^sb_publishable_[A-Za-z0-9_-]+$''', '''^e34[.]commercial[.]counts[.]v1$''']
+regexes = ['''^sb_publishable_[A-Za-z0-9_-]+$''', '''^e34[.]commercial[.]counts[.]v1$''', '''^e34[.]diagnostic[.]handoff[.]v1$''']
 
 [[rules]]
 id = "supabase-privileged-key"

@@ -12,6 +12,7 @@ import {
   type SponsorContext,
 } from "./domain";
 import "./sponsorship.css";
+import { commercialFeaturesEnabled } from "../site/site-use";
 function Placement({
   ad,
   context,
@@ -112,6 +113,7 @@ function Placement({
 }
 export function SponsorPlacements({ context }: { context: SponsorContext }) {
   const eligible =
+    commercialFeaturesEnabled &&
     typeof window !== "undefined" &&
     sponsorshipReferencePath(window.location.pathname);
   const key = JSON.stringify(context),

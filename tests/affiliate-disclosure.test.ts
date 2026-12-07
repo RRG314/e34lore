@@ -1,8 +1,12 @@
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi } from "vitest";
 import { WhereToBuyPanel, type Offer } from "../src/components/Commercial";
 import { affiliateDisclosure } from "../src/domain/affiliates";
+vi.mock('../src/site/site-use', async () => ({
+  ...await vi.importActual<typeof import('../src/site/site-use')>('../src/site/site-use'),
+  commercialFeaturesEnabled: true,
+}));
 const offer: Offer = {
   id: "offer",
   link_id: "ea340000-0000-4000-8000-000000000111",

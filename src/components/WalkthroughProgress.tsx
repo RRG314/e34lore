@@ -4,6 +4,10 @@ import { useEffect, useState } from "react";
 import { db, useApp } from "./context";
 import { guideRevision, normalizedChecks } from "../domain/walkthrough";
 import { Notice } from "./common";
+import { DocumentLink } from './DocumentLink';
+import { seriesForModel } from '../series/registry';
+import { useHydrated } from '../hooks/use-hydrated';
+import { useOwnedCars } from '../vehicle/use-owned-cars';
 import { useRepairJourney } from "../repair/use-journey";
 import { repairPlan, localRepairProgress } from "../repair/plan";
 import { completedGuideSteps } from "../domain/repair-journey";
@@ -56,7 +60,7 @@ export function useWalkthroughProgress(slug: string, revisionOverride?: string, 
     if (!userId || !g || busy || loading || interactive || journey.scanLoading || journey.error) return;
     setBusy(true); setError('');
     try {
-      const values = { vehicle_id: car || null, guide_id: slug, revision, completed_steps: checks, scan_id: row?.scan_id || journey.scanId || null, configuration_revision: config };
+      const values = { user_id:userId, vehicle_id: car || null, guide_id: slug, revision, completed_steps: checks, scan_id: row?.scan_id || journey.scanId || null, configuration_revision: config };
       const columns = 'id,content_version,repair_plan_id,operation_ids,scan_id,configuration_revision';
       const result = row ? await db.from('guide_progress').update(values).eq('id', row.id).eq('user_id', userId).eq('content_version', row.content_version).select(columns).abortSignal(AbortSignal.timeout(15000)).maybeSingle() : await db.from('guide_progress').insert(values).select(columns).abortSignal(AbortSignal.timeout(15000)).single();
       if (result.error || !result.data) throw Error('Saved progress changed or could not be confirmed. Your checks remain on this device; reload saved checks before retrying.');
@@ -66,15 +70,37 @@ export function useWalkthroughProgress(slug: string, revisionOverride?: string, 
   return { checks, toggle, loading, busy, car, setCar: journey.selectCar, cars: journey.cars, error, save, dirty, row, reload: () => setRefresh(n => n + 1), revision, interactive, journey };
 }
 export function WalkthroughProgressControls({ progress, slug }: { progress: ReturnType<typeof useWalkthroughProgress>; slug: string }) {
-  const { user } = useApp(), member = user && !user.is_anonymous;
+  const { user,series } = useApp(), member = user && !user.is_anonymous;
   return <section className="progress-sync">
     {!member && progress.interactive && <p>Your saved operation checks are shown here. {previewFeatures.interactiveRepairs && <a className="button outline" href={progress.journey.href('/workshop/repair')}>Resume interactive repair</a>}</p>}
     {member ? <>
-      <label>Progress for<select value={progress.car} disabled={progress.loading || progress.busy} onChange={e => { if (!progress.dirty || confirm('Switch cars? Unsaved checks stay on this device for the previous car.')) progress.setCar(e.target.value); }}><option value="">General reference</option>{progress.cars.map(c => <option value={c.id} key={c.id}>{c.nickname}</option>)}</select></label>
+      <label>Progress for<select value={progress.car} disabled={progress.loading || progress.busy} onChange={e => { if (!progress.dirty || confirm('Switch cars? Unsaved checks stay on this device for the previous car.')) progress.setCar(e.target.value); }}><option value="">General reference</option>{progress.cars.filter(c=>seriesForModel(c.model_id)===series).map(c => <option value={c.id} key={c.id}>{c.nickname}</option>)}</select></label>
       {progress.interactive ? <p>This checklist follows your interactive repair. {previewFeatures.interactiveRepairs && <a className="button outline" href={progress.journey.href('/workshop/repair')}>Resume interactive repair</a>} {previewFeatures.interactiveRepairs ? 'Record or undo operations there; the written walkthrough shows the same progress.' : 'Your saved operation checks are read-only while the interactive repair is unavailable.'}</p> : <><button className="button outline" disabled={progress.loading || progress.busy || progress.journey.scanLoading || !!progress.journey.error} onClick={progress.save}>{progress.busy ? 'Saving…' : 'Save checks to account'}</button><p className="small muted">{progress.dirty ? 'Changes are saved on this device; save to your account to use them elsewhere.' : progress.row ? 'Account progress loaded. Checkmarks do not certify a completed repair.' : 'Checkmarks stay on this device until you save.'}</p></>}
       <button className="text-link" disabled={progress.busy || progress.loading} onClick={() => { if (!progress.dirty || confirm('Replace your current checks with the saved account version?')) progress.reload(); }}>Reload saved checks</button>
     </> : <p className="small">Checks stay on this device. <a href={'/account?next=' + encodeURIComponent('/guides/' + slug)}>Sign in to save progress across devices.</a></p>}
     {progress.error && <Notice tone="warning">{progress.error}</Notice>}
     <a className="text-link" href={progress.journey.href('/garage?tab=journal&journal_guide=' + encodeURIComponent(slug))}>Record work in your journal ↗</a>
   </section>;
+}
+
+export function GuideProgress({slug,revision,steps}:{slug:string;revision:string;steps:readonly {title:string}[]}) {
+  const hydrated=useHydrated(),{user}=useApp(),owned=useOwnedCars();
+  return <details className="guide-progress-panel" inert={!hydrated}>
+    <summary>Save repair progress</summary>
+    {hydrated?<GuideProgressChecklist key={[slug,revision,user?.id,owned.activeId].join(':')} slug={slug} revision={revision} steps={steps}/>:<p className="small muted">Loading saved progress…</p>}
+  </details>;
+}
+function GuideProgressChecklist({slug,revision,steps}:{slug:string;revision:string;steps:readonly {title:string}[]}) {
+  const progress=useWalkthroughProgress(slug,revision,steps.length);
+  return <div className="guide-progress-checklist">
+    <WalkthroughProgressControls progress={progress} slug={slug}/>
+    <p className="small muted">Mark the work you have checked against the manual.</p>
+    <ol>{steps.map((step,index)=><li key={index}>
+      <label className="check"><input type="checkbox" checked={progress.checks.includes(index)}
+        disabled={progress.loading||progress.busy||progress.interactive||!!progress.error}
+        aria-label={'Mark step '+(index+1)+' complete: '+step.title}
+        onChange={()=>progress.toggle(index)}/><span>{step.title}</span></label>
+      <DocumentLink href={'#guide-step-'+(index+1)} className="small text-link">Read step {index+1}</DocumentLink>
+    </li>)}</ol>
+  </div>;
 }

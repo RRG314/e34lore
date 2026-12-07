@@ -1,5 +1,1011 @@
 [
   {
+    "guide": "e30-identify-your-configuration",
+    "revision": "153fb137c7eb9c1129995fd0",
+    "title": "Identify an E30 configuration before ordering parts",
+    "steps": [
+      "Record the car and source of each detail",
+      "Check the installed engine and drivetrain",
+      "Open the correct source and compare the actual item"
+    ]
+  },
+  {
+    "guide": "e30-cold-cooling-inspection",
+    "revision": "6dcd1a85dae08fa92423ea38",
+    "title": "E30 cold cooling-system visual inspection",
+    "steps": [
+      "Make the inspection safe",
+      "Record the installed layout and visible evidence",
+      "Choose the next verified procedure"
+    ]
+  },
+  {
+    "guide": "e30-driveshaft-center-support",
+    "revision": "25abf9d0b220837a6dc386e4",
+    "title": "Inspect the driveshaft center support",
+    "steps": [
+      "Locate the complete center mount",
+      "Inspect the rubber and bracket",
+      "Match the source before removing the shaft"
+    ]
+  },
+  {
+    "guide": "e30-rear-lamp-bulb",
+    "revision": "d16a7e54d3c9409c938c8afa",
+    "title": "Replace a rear lamp bulb",
+    "steps": [
+      "Identify the circuit that failed",
+      "Release the trunk-side cover",
+      "Match and replace the bulb",
+      "Test every function on that side"
+    ]
+  },
+  {
+    "guide": "e30-oil-service",
+    "revision": "e39c22dd054e7196ccf70ad1",
+    "title": "Change the M20 engine oil and filter",
+    "steps": [
+      "Identify the service parts",
+      "Drain and inspect the oil",
+      "Fit the new drain seal and plug",
+      "Replace the spin-on filter",
+      "Refill and check the dipstick",
+      "Check pressure, leaks and the final level"
+    ]
+  },
+  {
+    "guide": "e30-air-filter",
+    "revision": "ef3d3cadba0f4edecf9af847",
+    "title": "Replace the M20 engine air filter",
+    "steps": [
+      "Open the clips",
+      "Replace the element",
+      "Close and check the airbox"
+    ]
+  },
+  {
+    "guide": "e30-wheel-removal",
+    "revision": "53f48962aec9e91fa4d67936",
+    "title": "Remove or install a wheel",
+    "steps": [
+      "Chock the car and loosen the bolts",
+      "Inspect the seats and mating faces",
+      "Tighten in a cross pattern"
+    ]
+  },
+  {
+    "guide": "e30-front-brake-pads-discs",
+    "revision": "02c45eddadc7613b0f5483ca",
+    "title": "Front brake pads and discs",
+    "steps": [
+      "Check the caliper and disc",
+      "Remove the pads",
+      "Remove or check the disc",
+      "Install pads and check pedal"
+    ]
+  },
+  {
+    "guide": "e30-rear-brake-pads-discs",
+    "revision": "b4646474531c6feb73dbcf35",
+    "title": "Rear brake pads and discs",
+    "steps": [
+      "Remove the pads",
+      "Fit the rear discs",
+      "Refit and check"
+    ]
+  },
+  {
+    "guide": "e30-brake-fluid-flush",
+    "revision": "65304222a2c127857bf8e39b",
+    "title": "Brake fluid flush and bleeding",
+    "steps": [
+      "Identify ABS and prepare the bleeder",
+      "Bleed in the correct sequence",
+      "Close the bleeders and check"
+    ]
+  },
+  {
+    "guide": "e30-front-control-arm",
+    "revision": "fb71b04fc5378cc3b83a1c68",
+    "title": "Front control arm replacement",
+    "steps": [
+      "Match the replacement arm",
+      "Release the joints and bracket",
+      "Fit the arm and verify steering"
+    ]
+  },
+  {
+    "guide": "e30-tie-rod",
+    "revision": "76dc0bd4a37aaa98a166d94b",
+    "title": "Steering tie rod and outer end",
+    "steps": [
+      "Record the existing adjustment",
+      "Release the outer and inner joints",
+      "Refit, secure and align"
+    ]
+  },
+  {
+    "guide": "e30-front-wheel-bearing",
+    "revision": "348b69c94a33d1528cd28436",
+    "title": "Front hub and wheel bearing",
+    "steps": [
+      "Expose the RWD hub",
+      "Pull off the hub and fit the new unit",
+      "Torque, stake and check"
+    ]
+  },
+  {
+    "guide": "e30-front-strut",
+    "revision": "900b7a56f76e372c51ec33e9",
+    "title": "Strut & spring service · right side",
+    "steps": [
+      "Start strut service",
+      "Remove front wheel",
+      "Hang brake caliper",
+      "Disconnect stabilizer link",
+      "Release the two tapered joints",
+      "Remove the complete strut",
+      "Compress the spring",
+      "Remove cap, shaft nut and washer",
+      "Lift off mount, plate and upper pad",
+      "Remove spring and lower pad",
+      "Remove the protection tube and bump stop",
+      "Withdraw collar and damper insert",
+      "Seat cartridge and tighten collar",
+      "Refit tube, bump stop and lower pad",
+      "Fit spring and upper seat",
+      "Fit mount and tighten shaft nut",
+      "Release compressor and refit cap",
+      "Mount strut at the tower",
+      "Seat wishbone and tie rod",
+      "Reconnect stabilizer link",
+      "Refit caliper and wiring",
+      "Refit wheel and check"
+    ]
+  },
+  {
+    "guide": "e30-m20-spark-plugs",
+    "revision": "89cd1d43bd4281a318fd65e7",
+    "title": "M20 spark plugs",
+    "steps": [
+      "Identify the plug and socket",
+      "Remove and inspect",
+      "Install and check"
+    ]
+  },
+  {
+    "guide": "e30-m20-alternator-terminals",
+    "revision": "0a3c8eb9396bcabf5e2df710",
+    "title": "M20 alternator terminals",
+    "steps": [
+      "Identify the terminals",
+      "Refit and tighten",
+      "Restore insulation and test"
+    ]
+  },
+  {
+    "guide": "e30-manual-gearbox-fluid",
+    "revision": "9ba36eec89f2fb1608e2413e",
+    "title": "Getrag 260 manual gearbox oil",
+    "steps": [
+      "Confirm the fluid and access",
+      "Drain the gearbox",
+      "Refill at the lower edge of the fill opening"
+    ]
+  },
+  {
+    "guide": "e30-4hp22-sump",
+    "revision": "bb9fe3376ec9b7f94fdb4dc4",
+    "title": "ZF 4HP22 transmission pan and fluid",
+    "steps": [
+      "Identify the pan and drain",
+      "Clean and refit the pan",
+      "Refill and check at temperature"
+    ]
+  },
+  {
+    "guide": "e30-m20-starter-terminals",
+    "revision": "7bd432651993caf5bc45726f",
+    "title": "M20 starter terminals",
+    "steps": [
+      "Identify the starter and its connections",
+      "Inspect and reconnect",
+      "Refit insulation and check starting"
+    ]
+  },
+  {
+    "guide": "e30-front-control-arm-bush",
+    "revision": "006a93a7a3c4b1a14d8072c8",
+    "title": "Front wishbone bushings",
+    "steps": [
+      "Mark the brackets and check the bushes",
+      "Press in the new bushes",
+      "Refit and verify under normal load"
+    ]
+  },
+  {
+    "guide": "e30-front-stabilizer",
+    "revision": "ab11887e3d99ec682d92dff0",
+    "title": "Front anti-roll bar, links and mounts",
+    "steps": [
+      "Identify the layout and measure the bar",
+      "Release the bar",
+      "Install and check clearance"
+    ]
+  },
+  {
+    "guide": "e30-coolant-bleeding",
+    "revision": "fd15e381818ac2d2293b77e0",
+    "title": "Fill and bleed the M20 cooling system",
+    "steps": [
+      "Open the cold system",
+      "Fill slowly and close the bleeder",
+      "Warm, cool and check again"
+    ]
+  },
+  {
+    "guide": "e30-radiator",
+    "revision": "4cc811d2e2e97b5524e4b573",
+    "title": "Replace the late M20 manual radiator",
+    "steps": [
+      "Drain and free the shroud",
+      "Lift the radiator and transfer hardware",
+      "Fit, refill and leak-check"
+    ]
+  },
+  {
+    "guide": "e30-expansion-tank",
+    "revision": "9a44b2be4c1f0a87e772db4a",
+    "title": "Replace the late M20 expansion tank",
+    "steps": [
+      "Drain to below the tank",
+      "Transfer the switch and fit the tank",
+      "Refill and verify"
+    ]
+  },
+  {
+    "guide": "e30-m20-timing-belt",
+    "revision": "9462db52b82fcb5bb73d91fd",
+    "title": "M20 timing belt and tensioner",
+    "steps": [
+      "Clear the front of the engine",
+      "Set number one to compression TDC",
+      "Fit and tension the new belt",
+      "Refit and check"
+    ]
+  },
+  {
+    "guide": "e30-clutch-bleeding",
+    "revision": "a043597738e2ccb9867cb697",
+    "title": "Bleed the clutch hydraulics",
+    "steps": [
+      "Prepare the reservoir",
+      "Purge the slave cylinder",
+      "Verify release travel"
+    ]
+  },
+  {
+    "guide": "e30-driveshaft-flex-disc",
+    "revision": "5741b8f719347ac33e854122",
+    "title": "Replace the driveshaft flex disc",
+    "steps": [
+      "Expose and support the shaft",
+      "Replace the coupling",
+      "Set preload and torque"
+    ]
+  },
+  {
+    "guide": "e30-rear-shock-absorbers",
+    "revision": "37f6ce15607f7b67b5fbdfc6",
+    "title": "Rear shocks and upper mounts",
+    "steps": [
+      "Expose the mount and support the arm",
+      "Change the shock or upper mount",
+      "Tighten at installed height"
+    ]
+  },
+  {
+    "guide": "e30-handbrake-adjustment",
+    "revision": "b2f82aaafa71d7204a2c8bd5",
+    "title": "Adjust the rear-disc parking brake",
+    "steps": [
+      "Back off the cables",
+      "Adjust each shoe set at the rotor",
+      "Balance the cables"
+    ]
+  },
+  {
+    "guide": "e30-parking-brake-shoes",
+    "revision": "c618492d0afea230d867cf0c",
+    "title": "Replace the rear-disc parking brake shoes",
+    "steps": [
+      "Expose the shoe hardware",
+      "Replace and orient the shoes",
+      "Refit and adjust"
+    ]
+  },
+  {
+    "guide": "e30-sunroof-alignment",
+    "revision": "fba9acd1b7e871dffebeb53e",
+    "title": "Align the steel sunroof panel",
+    "steps": [
+      "Free the liner and close the panel",
+      "Set height and gap",
+      "Secure and cycle"
+    ]
+  },
+  {
+    "guide": "e30-heater-blower",
+    "revision": "f5041bce229c8fd314992be9",
+    "title": "Replace the heater blower motor",
+    "steps": [
+      "Open the cowl access",
+      "Remove and match the assembly",
+      "Check spin and refit"
+    ]
+  },
+  {
+    "guide": "e30-blower-resistor",
+    "revision": "698fb4f4790dd5fd4d2a7964",
+    "title": "Replace the heater blower resistor",
+    "steps": [
+      "Access the resistor plate",
+      "Inspect and replace",
+      "Restore covers and test"
+    ]
+  },
+  {
+    "guide": "e30-heater-valve",
+    "revision": "5bdb5a90eee5004f1aa0fb9e",
+    "title": "Replace the heater water valve",
+    "steps": [
+      "Expose the valve and catch coolant",
+      "Unfasten and replace the valve",
+      "Bleed and check operation"
+    ]
+  },
+  {
+    "guide": "e30-heater-core",
+    "revision": "2ef6baeafc5162d05bfc177f",
+    "title": "Replace the heater core",
+    "steps": [
+      "Clear the driver-side access",
+      "Withdraw the core",
+      "Refill and leak-check before closing"
+    ]
+  },
+  {
+    "guide": "e30-mirror-switch",
+    "revision": "a44aac480ee9b346a65c0464",
+    "title": "Replace the power-mirror switch",
+    "steps": [
+      "Remove the control knob",
+      "Lift out the switch",
+      "Refit and test both sides"
+    ]
+  },
+  {
+    "guide": "e30-sealed-beam-headlight",
+    "revision": "cd4db9ef45f4de122eb854b6",
+    "title": "Replace a sealed-beam headlight insert",
+    "steps": [
+      "Identify the lamp",
+      "Release the clamping ring",
+      "Seat and verify the lamp"
+    ]
+  },
+  {
+    "guide": "e30-fog-light-bulb",
+    "revision": "c1d7a1494c88b82a41998c5c",
+    "title": "Replace a late front fog light bulb",
+    "steps": [
+      "Free the lamp housing",
+      "Replace the bulb",
+      "Seal the lamp and test"
+    ]
+  },
+  {
+    "guide": "e30-wiper-blades",
+    "revision": "3c0bce1cfaa10c4c02cab202",
+    "title": "Replace the front wiper blades",
+    "steps": [
+      "Match the replacement and protect the glass",
+      "Release and fit one blade at a time",
+      "Check sweep and park"
+    ]
+  },
+  {
+    "guide": "e30-power-steering-bleed",
+    "revision": "d6cb429d9a2167fc98733195",
+    "title": "Fill and bleed the power steering",
+    "steps": [
+      "Check the system before filling",
+      "Cycle the steering",
+      "Recheck level and leaks"
+    ]
+  },
+  {
+    "guide": "e30-clutch",
+    "revision": "c7962beb022218b3c5dd7d72",
+    "title": "Clutch & release service",
+    "steps": [
+      "Prepare for gearbox removal",
+      "Separate the driveshaft coupling",
+      "Disconnect the linkage and reverse leads",
+      "Lift the slave cylinder clear",
+      "Withdraw the supported gearbox",
+      "Release the fork spring",
+      "Lift off the fork and bearing",
+      "Remove the pressure plate screws",
+      "Lift off the pressure plate",
+      "Remove and inspect the clutch disc",
+      "Center the new clutch disc",
+      "Seat the pressure plate on the dowels",
+      "Tighten the pressure plate screws",
+      "Refit the fork and release bearing",
+      "Slide the gearbox home",
+      "Restore the slave, linkage and shaft"
+    ]
+  },
+  {
+    "guide": "e30-getrag",
+    "revision": "5250580445f0b6f60b6a6d1d",
+    "title": "Getrag 260 bench service",
+    "steps": [
+      "Set up the gearbox on the bench",
+      "Drain the gear oil",
+      "Remove the release fork and bearing",
+      "Remove the guide sleeve screws",
+      "Remove the guide sleeve and shim",
+      "Remove the reverse switch and interlock",
+      "Remove the input ring and stop washer",
+      "Release the reverse retainer and case seam",
+      "Pull the front case section",
+      "Release the front input bearing",
+      "Remove the output lockplate and nut",
+      "Pull the output flange",
+      "Withdraw the reverse idler assembly",
+      "Free the selector and detents",
+      "Press out the shaft pack",
+      "Draw the shafts into the rear case",
+      "Restore the selector and reverse idler",
+      "Seat the output flange",
+      "Secure the output collar",
+      "Seal and mate the front case",
+      "Install the case hardware and interlock",
+      "Seat the front bearing and set play",
+      "Refit the guide sleeve and shim",
+      "Refit the release assembly and drain plug"
+    ]
+  },
+  {
+    "guide": "e30-front-brakes",
+    "revision": "6131ec2260d6b89494614cf8",
+    "title": "Front brake service · left side",
+    "steps": [
+      "Prepare for front brake service",
+      "Remove the front wheel",
+      "Unplug the pad wear sensor",
+      "Remove the lower guide bolt",
+      "Swing the caliper up",
+      "Lift out the pads and sensor",
+      "Lower the empty housing",
+      "Remove the two carrier bolts",
+      "Hang the carrier and caliper together",
+      "Remove the disc retaining screw",
+      "Pull the disc off the hub",
+      "Seat the replacement disc",
+      "Tighten the disc screw",
+      "Seat the carrier and caliper",
+      "Tighten the carrier bolts",
+      "Swing the caliper up for the pads",
+      "Seat the pads and wear sensor",
+      "Swing the caliper down",
+      "Install the new lower guide bolt",
+      "Reinstall the front wheel"
+    ]
+  },
+  {
+    "guide": "e30-rear-brakes",
+    "revision": "53c3cd17c0c58e6cb1724a96",
+    "title": "Rear brake & parking brake service · right side",
+    "steps": [
+      "Prepare for rear brake service",
+      "Remove the rear wheel",
+      "Unplug the right rear wear sensor",
+      "Pull off the guide bolt caps",
+      "Withdraw both guide bolts",
+      "Unhook the caliper spring",
+      "Lift and support the caliper",
+      "Remove and inspect the pads",
+      "Remove the carrier bolts",
+      "Lift off the carrier",
+      "Remove the disc retaining screw",
+      "Pull the rotor off the hub",
+      "Unhook the lower return spring",
+      "Unlock both shoe retainers",
+      "Remove the pins and hold-down springs",
+      "Lift out the connected shoes",
+      "Separate the upper spring and adjuster",
+      "Assemble the shoes, spring and adjuster",
+      "Seat the shoe set on the backing plate",
+      "Insert the shoe retainers",
+      "Lock both shoe retainers",
+      "Refit the lower return spring",
+      "Seat the rear rotor",
+      "Tighten the rotor screw",
+      "Seat the carrier",
+      "Tighten the carrier bolts",
+      "Fit the pads and wear sensor",
+      "Seat the caliper on the carrier",
+      "Tighten the guide bolts",
+      "Refit the guide bolt caps",
+      "Refit the caliper spring and connect the sensor",
+      "Set both star-wheel adjusters",
+      "Balance the cables and refit the wheel"
+    ]
+  },
+  {
+    "guide": "e30-front-arms",
+    "revision": "4384248d1d1ea92816ebd86b",
+    "title": "Front wishbone service · right side",
+    "steps": [
+      "Start wishbone service",
+      "Remove front wheel",
+      "Release the stabilizer link",
+      "Unbolt the rear bushing carrier",
+      "Separate inner and outer tapers",
+      "Lower the wishbone and bushing carrier",
+      "Refit the wishbone and torque the joints",
+      "Secure the carrier and stabilizer link",
+      "Refit wheel and check alignment"
+    ]
+  },
+  {
+    "guide": "e30-front-tie-rods",
+    "revision": "5abdc6621f84aaa48133bd38",
+    "title": "Steering tie rod service · right side",
+    "steps": [
+      "Start tie rod service",
+      "Remove front wheel",
+      "Record the tie rod length",
+      "Release the outer tie rod taper",
+      "Open clamps and slide back boot",
+      "Unlock securing plate",
+      "Unscrew tie rod from rack",
+      "Unthread the outer end",
+      "Set the new outer end",
+      "Fit plate and torque inner joint",
+      "Seal the rack boot",
+      "Seat the outer taper",
+      "Fit wheel and set toe"
+    ]
+  },
+  {
+    "guide": "e30-cooling-fan",
+    "revision": "390672bd0f99a78e10929c14",
+    "title": "Cooling fan & clutch service",
+    "steps": [
+      "Open the hood",
+      "Loosen the left-hand fan nut",
+      "Release both shroud rivets",
+      "Lift out the fan and shroud together",
+      "Remove the four fan screws",
+      "Separate the fan from the clutch",
+      "Seat the fan and tighten its screws",
+      "Lower the fan and shroud into place",
+      "Torque the fan nut on the pump",
+      "Secure the shroud and check clearance",
+      "Close the hood"
+    ]
+  },
+  {
+    "guide": "e30-water-pump",
+    "revision": "19906ba7fd8880d7a62b8038",
+    "title": "Water pump replacement",
+    "steps": [
+      "Open the hood",
+      "Drain the cooling system",
+      "Loosen the left-hand fan nut",
+      "Release both shroud rivets",
+      "Lift out the fan and shroud together",
+      "Set the fan and shroud aside",
+      "Remove the coolant cross-pipe",
+      "Move the distributor cap and leads aside",
+      "Remove the ignition rotor and dust shield",
+      "Release the alternator drive belt",
+      "Remove the pump pulley",
+      "Disconnect both water-pump hoses",
+      "Remove the upper timing cover",
+      "Remove the upper bolts and capture the spring",
+      "Remove the lower bolt, pump and gasket",
+      "Seat the new gasket and locate the spring and pin",
+      "Tighten the three pump bolts",
+      "Refit the timing cover and wiring duct",
+      "Reconnect both pump hoses and seat the pulley",
+      "Refit and tension the alternator belt",
+      "Refit the distributor shield, rotor and cap",
+      "Reconnect the coolant cross-pipe",
+      "Bring back the fan and shroud",
+      "Lower the fan and shroud into place",
+      "Torque the fan nut on the pump",
+      "Secure the shroud and check clearance",
+      "Fill and bleed the cold system",
+      "Close the bleeder and set the cold level",
+      "Warm up and check for leaks",
+      "Close the hood"
+    ]
+  },
+  {
+    "guide": "e30-thermostat",
+    "revision": "9914ae3be733e27529952322",
+    "title": "Thermostat replacement",
+    "steps": [
+      "Open the hood",
+      "Drain below the thermostat housing",
+      "Disconnect the upper radiator hose",
+      "Remove the thermostat cover",
+      "Lift out the thermostat and old seals",
+      "Fit the new thermostat and seals",
+      "Torque the thermostat cover",
+      "Reconnect the upper radiator hose",
+      "Fill and bleed the cold system",
+      "Close the bleeder and set the cold level",
+      "Warm up and check for leaks",
+      "Close the hood"
+    ]
+  },
+  {
+    "guide": "e30-center-bearing",
+    "revision": "6e1f431a12b32ee7b78d23f9",
+    "title": "Driveshaft center support bearing",
+    "steps": [
+      "Support the car and mark the driveline",
+      "Lower the exhaust",
+      "Remove the tunnel heat shield",
+      "Loosen the sliding sleeve",
+      "Unbolt the flex disc from the gearbox",
+      "Unbolt the rear universal-joint flange",
+      "Unbolt the center support",
+      "Lower the complete driveshaft",
+      "Mark both shaft halves at the joint",
+      "Unscrew the sleeve and split the shaft",
+      "Remove the circlip and outer dust shield",
+      "Pull the support and bearing off the shaft",
+      "Press the bearing out of the bracket",
+      "Seat the new bearing in the support",
+      "Drive the assembled support onto the shaft",
+      "Rejoin the shaft on its balance marks",
+      "Seat the shaft on the gearbox pilot",
+      "Torque the three gearbox-side flex disc fasteners",
+      "Torque the rear universal-joint flange",
+      "Preload and torque the center support",
+      "Tighten the sliding sleeve",
+      "Refit the tunnel shield",
+      "Refit the exhaust and check clearance"
+    ]
+  },
+  {
+    "guide": "e30-flex-disc",
+    "revision": "d8303d12fa1aeab887b0e353",
+    "title": "Driveshaft flex disc",
+    "steps": [
+      "Support the car and mark the driveline",
+      "Lower the exhaust",
+      "Remove the tunnel heat shield",
+      "Loosen the sliding sleeve",
+      "Unbolt the flex disc from the gearbox",
+      "Unbolt the center support",
+      "Lower the front of the driveshaft",
+      "Remove the flex disc from the shaft",
+      "Fit the new flex disc",
+      "Seat the shaft on the gearbox pilot",
+      "Torque the three gearbox-side flex disc fasteners",
+      "Preload and torque the center support",
+      "Tighten the sliding sleeve",
+      "Refit the tunnel shield",
+      "Refit the exhaust and check clearance"
+    ]
+  },
+  {
+    "guide": "e30-rear-differential",
+    "revision": "6e8748c603e27c4bc591027b",
+    "title": "Rear differential removal & refit",
+    "steps": [
+      "Support the car and loosen the fill plug",
+      "Mark and unbolt the driveshaft flange",
+      "Move and support the driveshaft",
+      "Unbolt both inner CV joints",
+      "Tie the halfshafts clear of the differential",
+      "Support the differential and release its carrier bolts",
+      "Unplug the speedometer sender",
+      "Release the rear mount and lower the differential",
+      "Inspect the final drive on the jack",
+      "Raise the differential and start the carrier bolts",
+      "Refit and torque the mounts",
+      "Seat and torque both inner CV joints",
+      "Reconnect the driveshaft at its balance marks",
+      "Reconnect the sender and set the oil level"
+    ]
+  },
+  {
+    "guide": "e30-left-halfshaft",
+    "revision": "e783f2008bdd22c4136d54e6",
+    "title": "Rear halfshaft service · left side",
+    "steps": [
+      "Support the car and identify the axle hardware",
+      "Remove the wheel",
+      "Lift out the lockplate and remove the collar nut",
+      "Disconnect the inner CV joint",
+      "Lower the supported inner joint",
+      "Press the outer splines out of the hub",
+      "Remove and inspect the halfshaft",
+      "Draw the splined stub into the hub",
+      "Torque the inner joint",
+      "Torque the collar nut",
+      "Seat a new lockplate",
+      "Refit the wheel"
+    ]
+  },
+  {
+    "guide": "e30-right-halfshaft",
+    "revision": "896966d329bf3a2a905c4718",
+    "title": "Rear halfshaft service · right side",
+    "steps": [
+      "Support the car and identify the axle hardware",
+      "Remove the wheel",
+      "Lift out the lockplate and remove the collar nut",
+      "Disconnect the inner CV joint",
+      "Lower the supported inner joint",
+      "Press the outer splines out of the hub",
+      "Remove and inspect the halfshaft",
+      "Draw the splined stub into the hub",
+      "Torque the inner joint",
+      "Torque the collar nut",
+      "Seat a new lockplate",
+      "Refit the wheel"
+    ]
+  },
+  {
+    "guide": "e30-left-rear-spring",
+    "revision": "13a4173900cfbb27b5dd3480",
+    "title": "Rear coil springs · left side",
+    "steps": [
+      "Support the car and trailing arm",
+      "Remove the road wheel",
+      "Support the exhaust and clear the rear mount",
+      "Support the final drive and release its rear mount",
+      "Disconnect this side of the anti-roll bar",
+      "Release the lower shock bolt and lower the arm",
+      "Lift out the spring and both rubber pads",
+      "Seat the spring and pads",
+      "Raise the arm and start the lower shock and link bolts",
+      "Secure the final drive and refit the exhaust",
+      "Refit the wheel",
+      "Torque the shock and anti-roll bar link at ride height"
+    ]
+  },
+  {
+    "guide": "e30-right-rear-spring",
+    "revision": "7f64acf80a8d5cb6fcf40bc2",
+    "title": "Rear coil springs · right side",
+    "steps": [
+      "Support the car and trailing arm",
+      "Remove the road wheel",
+      "Support the exhaust and clear the rear mount",
+      "Support the final drive and release its rear mount",
+      "Disconnect this side of the anti-roll bar",
+      "Release the lower shock bolt and lower the arm",
+      "Lift out the spring and both rubber pads",
+      "Seat the spring and pads",
+      "Raise the arm and start the lower shock and link bolts",
+      "Secure the final drive and refit the exhaust",
+      "Refit the wheel",
+      "Torque the shock and anti-roll bar link at ride height"
+    ]
+  },
+  {
+    "guide": "e30-left-rear-shock",
+    "revision": "218c48aa1a2cb7acf8238906",
+    "title": "Rear shocks and upper mounts · left side",
+    "steps": [
+      "Support the car and trailing arm",
+      "Remove the road wheel",
+      "Undo the lower shock bolt",
+      "Expose the top mount in the trunk",
+      "Release the upper mount nuts",
+      "Take out the rear shock",
+      "Remove the piston-rod nut and top mount",
+      "Lift off the sleeve and bump stop",
+      "Rebuild the shock on the bench",
+      "Refit the shock and start the lower bolt",
+      "Refit the wheel",
+      "Torque the lower bolt at loaded ride height"
+    ]
+  },
+  {
+    "guide": "e30-right-rear-shock",
+    "revision": "58ac76716232d57e4ec895fc",
+    "title": "Rear shocks and upper mounts · right side",
+    "steps": [
+      "Support the car and trailing arm",
+      "Remove the road wheel",
+      "Undo the lower shock bolt",
+      "Expose the top mount in the trunk",
+      "Release the upper mount nuts",
+      "Take out the rear shock",
+      "Remove the piston-rod nut and top mount",
+      "Lift off the sleeve and bump stop",
+      "Rebuild the shock on the bench",
+      "Refit the shock and start the lower bolt",
+      "Refit the wheel",
+      "Torque the lower bolt at loaded ride height"
+    ]
+  },
+  {
+    "guide": "e30-left-rear-arm",
+    "revision": "d1d5fe860edc37b6878873eb",
+    "title": "Rear trailing arms and bushings · left side",
+    "steps": [
+      "Support the car and trailing arm",
+      "Remove the road wheel",
+      "Separate the inner CV joint",
+      "Disconnect the brake pipe and wheel wiring",
+      "Clear the rear brakes and parking-brake cable",
+      "Support the exhaust and clear the rear mount",
+      "Support the final drive and release its rear mount",
+      "Disconnect the link and lower the arm",
+      "Lift out the unloaded spring and pads",
+      "Remove the two pivot bolts and lower the arm",
+      "Press both bushings out",
+      "Press the new bushings in from the correct sides",
+      "Raise the arm and start the inner pivot bolt first",
+      "Refit the strut or spring and reconnect the links",
+      "Secure the final drive and refit the exhaust",
+      "Reconnect the axle, brake line and sensors",
+      "Refit and adjust the rear brakes",
+      "Refit the wheel",
+      "Set ride height and torque the trailing arm pivots"
+    ]
+  },
+  {
+    "guide": "e30-right-rear-arm",
+    "revision": "09ab6656c91baebca6b565ca",
+    "title": "Rear trailing arms and bushings · right side",
+    "steps": [
+      "Support the car and trailing arm",
+      "Remove the road wheel",
+      "Separate the inner CV joint",
+      "Disconnect the brake pipe and wheel wiring",
+      "Clear the rear brakes and parking-brake cable",
+      "Support the exhaust and clear the rear mount",
+      "Support the final drive and release its rear mount",
+      "Disconnect the link and lower the arm",
+      "Lift out the unloaded spring and pads",
+      "Remove the two pivot bolts and lower the arm",
+      "Press both bushings out",
+      "Press the new bushings in from the correct sides",
+      "Raise the arm and start the inner pivot bolt first",
+      "Refit the strut or spring and reconnect the links",
+      "Secure the final drive and refit the exhaust",
+      "Reconnect the axle, brake line and sensors",
+      "Refit and adjust the rear brakes",
+      "Refit the wheel",
+      "Set ride height and torque the trailing arm pivots"
+    ]
+  },
+  {
+    "guide": "e30-left-rear-wheel-bearing",
+    "revision": "1398368fee4e907c9c5d59ed",
+    "title": "Rear wheel bearing replacement · left side",
+    "steps": [
+      "Support the car and inspect the wheel end",
+      "Remove the road wheel",
+      "Release the collar nut",
+      "Unbolt the inner CV joint and support the shaft",
+      "Press the outer splines out of the hub",
+      "Set the halfshaft clear",
+      "Hang up the caliper and remove the brake disc",
+      "Remove the ABS sensor from the arm",
+      "Clear the exhaust for the bearing tools",
+      "Draw the wheel hub out of the bearing",
+      "Remove the bearing retaining ring",
+      "Pull the old bearing out of the arm",
+      "Press the new bearing into the shoulder",
+      "Seat the new circlip",
+      "Draw in the hub with the inner race supported",
+      "Refit the halfshaft and start the new collar nut",
+      "Seat and torque the inner CV joint",
+      "Refit the ABS sensor, brake disc and caliper",
+      "Refit the wheel",
+      "Torque the collar nut and fit its new lockplate",
+      "Refit the exhaust supports"
+    ]
+  },
+  {
+    "guide": "e30-right-rear-wheel-bearing",
+    "revision": "d139895ea7ed3833541f79a0",
+    "title": "Rear wheel bearing replacement · right side",
+    "steps": [
+      "Support the car and inspect the wheel end",
+      "Remove the road wheel",
+      "Release the collar nut",
+      "Unbolt the inner CV joint and support the shaft",
+      "Press the outer splines out of the hub",
+      "Set the halfshaft clear",
+      "Hang up the caliper and remove the brake disc",
+      "Remove the ABS sensor from the arm",
+      "Clear the exhaust for the bearing tools",
+      "Draw the wheel hub out of the bearing",
+      "Remove the bearing retaining ring",
+      "Pull the old bearing out of the arm",
+      "Press the new bearing into the shoulder",
+      "Seat the new circlip",
+      "Draw in the hub with the inner race supported",
+      "Refit the halfshaft and start the new collar nut",
+      "Seat and torque the inner CV joint",
+      "Refit the ABS sensor, brake disc and caliper",
+      "Refit the wheel",
+      "Torque the collar nut and fit its new lockplate",
+      "Refit the exhaust supports"
+    ]
+  },
+  {
+    "guide": "e30-left-front-hub",
+    "revision": "759ae163e8128d5f6f308f57",
+    "title": "Front hub and bearing replacement · left side",
+    "steps": [
+      "Support the car",
+      "Remove the front wheel",
+      "Hang the caliper and carrier",
+      "Remove the disc and its retaining screw",
+      "Lift out the grease cap",
+      "Release the stake and remove the collar nut",
+      "Pull the hub and bearing off the spindle",
+      "Inspect the spindle and inboard shield",
+      "Draw the new bearing unit onto its shoulder",
+      "Torque the new collar nut and stake it",
+      "Seat the new grease cap",
+      "Refit the disc and carrier",
+      "Refit the wheel and check the brakes"
+    ]
+  },
+  {
+    "guide": "e30-right-front-hub",
+    "revision": "0be66ade49dc2cfee18a3c5b",
+    "title": "Front hub and bearing replacement · right side",
+    "steps": [
+      "Support the car",
+      "Remove the front wheel",
+      "Hang the caliper and carrier",
+      "Remove the disc and its retaining screw",
+      "Lift out the grease cap",
+      "Release the stake and remove the collar nut",
+      "Pull the hub and bearing off the spindle",
+      "Inspect the spindle and inboard shield",
+      "Draw the new bearing unit onto its shoulder",
+      "Torque the new collar nut and stake it",
+      "Seat the new grease cap",
+      "Refit the disc and carrier",
+      "Refit the wheel and check the brakes"
+    ]
+  },
+  {
+    "guide": "e30-air-cleaner",
+    "revision": "7408f4dceee4a337820ab9bb",
+    "title": "Engine air filter replacement",
+    "steps": [
+      "Open the hood",
+      "Move the intake funnel forward",
+      "Release the spring clips",
+      "Lift the lid and meter",
+      "Lift out the old filter",
+      "Seat the new filter",
+      "Lower the lid and secure the clips",
+      "Refit the funnel and close the hood"
+    ]
+  },
+  {
     "guide": "identify-your-engine",
     "revision": "bffabae78e2e7427069e0d7e",
     "title": "Identify the engine before choosing a procedure",
@@ -456,412 +1462,574 @@
     ]
   },
   {
-    "guide": "e30-identify-your-configuration",
-    "revision": "153fb137c7eb9c1129995fd0",
-    "title": "Identify an E30 configuration before ordering parts",
+    "guide": "e34-sump",
+    "revision": "bbadb822c04322c3e37ff3fc",
+    "title": "Pan & filter service",
     "steps": [
-      "Record the car and source of each detail",
-      "Check the installed engine and drivetrain",
-      "Open the correct source and compare the actual item"
+      "Start service",
+      "Remove drain plug and washer",
+      "Remove the 16 pan bolts",
+      "Lower the main pan",
+      "Remove the pan gasket",
+      "Remove the three strainer screws",
+      "Lower the strainer and seal",
+      "Lift out the magnet",
+      "Fit the strainer and seal",
+      "Install the strainer screws",
+      "Seat the magnet and new pan gasket",
+      "Raise the pan into place",
+      "Fit and tighten the new pan bolts",
+      "Fit the drain plug and new washer",
+      "Open the fill port",
+      "Refit the fill plug and check for leaks"
     ]
   },
   {
-    "guide": "e30-cold-cooling-inspection",
-    "revision": "6dcd1a85dae08fa92423ea38",
-    "title": "E30 cold cooling-system visual inspection",
+    "guide": "e34-front-brakes",
+    "revision": "16f044f0abad498224fdf19f",
+    "title": "Front brake service · left side",
     "steps": [
-      "Make the inspection safe",
-      "Record the installed layout and visible evidence",
-      "Choose the next verified procedure"
+      "Start front brake service",
+      "Remove the front wheel",
+      "Remove the guide bolt caps",
+      "Withdraw the guide bolts",
+      "Unplug the wear sensor",
+      "Unhook the anti-rattle clip",
+      "Lift and support the caliper",
+      "Remove and inspect the pads",
+      "Unbolt the pad carrier",
+      "Lift off the pad carrier",
+      "Remove the disc screw",
+      "Pull the disc off the hub",
+      "Seat the replacement disc",
+      "Tighten the disc screw",
+      "Refit the carrier and bolts",
+      "Seat the pads and wear sensor",
+      "Lower the caliper into place",
+      "Install the guide bolts",
+      "Refit the caps and spring clip",
+      "Reinstall the wheel"
     ]
   },
   {
-    "guide": "e30-driveshaft-center-support",
-    "revision": "25abf9d0b220837a6dc386e4",
-    "title": "Inspect the driveshaft center support",
+    "guide": "e34-rear-brakes",
+    "revision": "fbceabc86acfa3c387b098ca",
+    "title": "Rear brake & parking brake service · right side",
     "steps": [
-      "Locate the complete center mount",
-      "Inspect the rubber and bracket",
-      "Match the source before removing the shaft"
+      "Prepare for rear brake service",
+      "Remove the rear wheel",
+      "Unplug the right rear wear sensor",
+      "Pull off the guide bolt caps",
+      "Withdraw both guide bolts",
+      "Unhook the caliper spring",
+      "Lift and support the caliper",
+      "Remove and inspect the pads",
+      "Remove the carrier bolts",
+      "Lift off the carrier",
+      "Remove the disc retaining screw",
+      "Pull the rotor off the hub",
+      "Unhook the upper return spring",
+      "Unlock both shoe retainers",
+      "Remove the pins and hold-down springs",
+      "Lift out the connected shoes",
+      "Separate the lower spring and adjuster",
+      "Assemble the shoes, spring and adjuster",
+      "Seat the shoe set on the backing plate",
+      "Insert the shoe retainers",
+      "Lock both shoe retainers",
+      "Refit the upper return spring",
+      "Seat the rear rotor",
+      "Tighten the rotor screw",
+      "Seat the carrier",
+      "Tighten the carrier bolts",
+      "Fit the pads and wear sensor",
+      "Seat the caliper on the carrier",
+      "Tighten the guide bolts",
+      "Refit the guide bolt caps",
+      "Refit the caliper spring and connect the sensor",
+      "Set both star-wheel adjusters",
+      "Balance the cables and refit the wheel"
     ]
   },
   {
-    "guide": "e30-rear-lamp-bulb",
-    "revision": "d16a7e54d3c9409c938c8afa",
-    "title": "Replace a rear lamp bulb",
+    "guide": "e34-front-strut",
+    "revision": "8d35f5f8f3ae774b7940a3bb",
+    "title": "Strut & spring service · right side",
     "steps": [
-      "Identify the circuit that failed",
-      "Release the trunk-side cover",
-      "Match and replace the bulb",
-      "Test every function on that side"
+      "Start strut service",
+      "Remove front wheel",
+      "Hang brake caliper",
+      "Disconnect stabilizer link",
+      "Unbolt the steering arm",
+      "Remove the complete strut",
+      "Compress the spring",
+      "Remove cap, shaft nut and washer",
+      "Lift off mount, plate and upper pad",
+      "Remove spring and lower pad",
+      "Remove the protection tube and bump stop",
+      "Withdraw collar and damper insert",
+      "Seat cartridge and tighten collar",
+      "Refit tube, bump stop and lower pad",
+      "Fit spring and upper seat",
+      "Fit mount and tighten shaft nut",
+      "Release compressor and refit cap",
+      "Mount strut at the tower",
+      "Refit the steering arm",
+      "Reconnect stabilizer link",
+      "Refit caliper and wiring",
+      "Refit wheel and check"
     ]
   },
   {
-    "guide": "e30-oil-service",
-    "revision": "fc28b7133b2a61cbdfd5b139",
-    "title": "M20 oil and filter change preparation",
+    "guide": "e34-front-arms",
+    "revision": "c77d5d163a989232b22535cd",
+    "title": "Control & thrust arm service · right side",
     "steps": [
-      "Identify the service parts",
-      "Check the handbook fill amount",
-      "Plan the final checks"
+      "Start control arm service",
+      "Remove front wheel",
+      "Lower the steering arm",
+      "Remove lower control arm",
+      "Fit lower control arm",
+      "Bolt steering arm to strut",
+      "Remove the thrust arm",
+      "Fit the thrust arm",
+      "Refit wheel and settle suspension",
+      "Torque bushings at normal load"
     ]
   },
   {
-    "guide": "e30-air-filter",
-    "revision": "ef3d3cadba0f4edecf9af847",
-    "title": "Replace the M20 engine air filter",
+    "guide": "e34-front-tie-rods",
+    "revision": "3b59e83ad2e50aff1066bad2",
+    "title": "Outer tie rod service · right side",
     "steps": [
-      "Open the clips",
-      "Replace the element",
-      "Close and check the airbox"
+      "Start outer tie rod service",
+      "Remove front wheel",
+      "Measure the installed tie rod",
+      "Separate both tapered joints",
+      "Remove the outer tie rod",
+      "Unthread the two tie rod ends",
+      "Set both ends to the recorded length",
+      "Seat and torque both ends",
+      "Fit wheel and set toe"
     ]
   },
   {
-    "guide": "e30-wheel-removal",
-    "revision": "53f48962aec9e91fa4d67936",
-    "title": "Remove or install a wheel",
+    "guide": "e34-center-link",
+    "revision": "9bde30036b347a46802a41f5",
+    "title": "Center tie rod service",
     "steps": [
-      "Chock the car and loosen the bolts",
-      "Inspect the seats and mating faces",
-      "Tighten in a cross pattern"
+      "Start center tie rod service",
+      "Release both outer tie rods",
+      "Separate pitman and idler joints",
+      "Lower center link",
+      "Install pitman and idler joints",
+      "Reconnect outer tie rods"
     ]
   },
   {
-    "guide": "e30-front-brake-pads-discs",
-    "revision": "02c45eddadc7613b0f5483ca",
-    "title": "Front brake pads and discs",
+    "guide": "e34-cooling-fan",
+    "revision": "49de5a8fb0042850928c610a",
+    "title": "Cooling fan & clutch service",
     "steps": [
-      "Check the caliper and disc",
-      "Remove the pads",
-      "Remove or check the disc",
-      "Install pads and check pedal"
+      "Open the hood",
+      "Loosen the left-hand fan nut",
+      "Release both shroud rivets",
+      "Lift out the fan and shroud together",
+      "Remove the four fan screws",
+      "Separate the fan from the clutch",
+      "Seat the fan and tighten its screws",
+      "Lower the fan and shroud into place",
+      "Torque the fan nut on the pump",
+      "Secure the shroud and check clearance",
+      "Close the hood"
     ]
   },
   {
-    "guide": "e30-rear-brake-pads-discs",
-    "revision": "b4646474531c6feb73dbcf35",
-    "title": "Rear brake pads and discs",
+    "guide": "e34-water-pump",
+    "revision": "fbcafcae290e24cd104e8eed",
+    "title": "Water pump replacement",
     "steps": [
-      "Remove the pads",
-      "Fit the rear discs",
-      "Refit and check"
+      "Open the hood",
+      "Drain the cooling system",
+      "Loosen the left-hand fan nut",
+      "Release both shroud rivets",
+      "Lift out the fan and shroud together",
+      "Set the fan and shroud aside",
+      "Disconnect both thermostat housing hoses",
+      "Release the drive belt and remove the pump pulley",
+      "Remove the four pump nuts",
+      "Draw out the pump and remove the O-ring",
+      "Install the pump with a new O-ring",
+      "Refit the pulley and route the belt",
+      "Reconnect both radiator hoses",
+      "Bring back the fan and shroud",
+      "Lower the fan and shroud into place",
+      "Torque the fan nut on the pump",
+      "Secure the shroud and check clearance",
+      "Fill and bleed the cold system",
+      "Close the bleeder and set the cold level",
+      "Warm up and check for leaks",
+      "Close the hood"
     ]
   },
   {
-    "guide": "e30-brake-fluid-flush",
-    "revision": "65304222a2c127857bf8e39b",
-    "title": "Brake fluid flush and bleeding",
+    "guide": "e34-thermostat",
+    "revision": "c65ddb8f183586ef58b51e82",
+    "title": "Thermostat replacement",
     "steps": [
-      "Identify ABS and prepare the bleeder",
-      "Bleed in the correct sequence",
-      "Close the bleeders and check"
+      "Open the hood",
+      "Drain below the thermostat housing",
+      "Loosen the left-hand fan nut",
+      "Release both shroud rivets",
+      "Lift out the fan and shroud together",
+      "Set the fan and shroud aside",
+      "Disconnect both thermostat housing hoses",
+      "Remove the housing and lifting bracket",
+      "Lift out the thermostat and old seals",
+      "Fit the new thermostat and seals",
+      "Torque the housing and reconnect the ground",
+      "Reconnect both radiator hoses",
+      "Bring back the fan and shroud",
+      "Lower the fan and shroud into place",
+      "Torque the fan nut on the pump",
+      "Secure the shroud and check clearance",
+      "Fill and bleed the cold system",
+      "Close the bleeder and set the cold level",
+      "Warm up and check for leaks",
+      "Close the hood"
     ]
   },
   {
-    "guide": "e30-front-control-arm",
-    "revision": "fb71b04fc5378cc3b83a1c68",
-    "title": "Front control arm replacement",
+    "guide": "e34-center-bearing",
+    "revision": "5e8a3d72a168b55397e69a71",
+    "title": "Driveshaft center support bearing",
     "steps": [
-      "Match the replacement arm",
-      "Release the joints and bracket",
-      "Fit the arm and verify steering"
+      "Support the car and mark the driveline",
+      "Lower the exhaust",
+      "Remove the tunnel heat shield",
+      "Unbolt the flex disc from the gearbox",
+      "Unbolt the rear CV flange",
+      "Unbolt the center support",
+      "Lower the complete driveshaft",
+      "Mark both shaft halves at the joint",
+      "Remove the pivot bolt and split the shaft",
+      "Pull the support and bearing off the shaft",
+      "Press the bearing out of the bracket",
+      "Seat the new bearing in the support",
+      "Drive the assembled support onto the shaft",
+      "Rejoin the shaft on its balance marks",
+      "Seat the shaft on the gearbox pilot",
+      "Torque the three gearbox-side flex disc fasteners",
+      "Seat and torque the rear CV flange",
+      "Preload and torque the center support",
+      "Refit the tunnel shield",
+      "Refit the exhaust and check clearance"
     ]
   },
   {
-    "guide": "e30-tie-rod",
-    "revision": "76dc0bd4a37aaa98a166d94b",
-    "title": "Steering tie rod and outer end",
+    "guide": "e34-flex-disc",
+    "revision": "ec0f90bf8985fe18305d9ef1",
+    "title": "Driveshaft flex disc",
     "steps": [
-      "Record the existing adjustment",
-      "Release the outer and inner joints",
-      "Refit, secure and align"
+      "Support the car and mark the driveline",
+      "Lower the exhaust",
+      "Remove the tunnel heat shield",
+      "Unbolt the flex disc from the gearbox",
+      "Unbolt the rear CV flange",
+      "Unbolt the center support",
+      "Lower the complete driveshaft",
+      "Remove the flex disc from the shaft",
+      "Fit the new flex disc",
+      "Seat the shaft on the gearbox pilot",
+      "Torque the three gearbox-side flex disc fasteners",
+      "Seat and torque the rear CV flange",
+      "Preload and torque the center support",
+      "Refit the tunnel shield",
+      "Refit the exhaust and check clearance"
     ]
   },
   {
-    "guide": "e30-front-wheel-bearing",
-    "revision": "348b69c94a33d1528cd28436",
-    "title": "Front hub and wheel bearing",
+    "guide": "e34-rear-differential",
+    "revision": "dc7e8ad9e81b07d266df62e3",
+    "title": "Rear differential removal & refit",
     "steps": [
-      "Expose the RWD hub",
-      "Pull off the hub and fit the new unit",
-      "Torque, stake and check"
+      "Support the car and loosen the fill plug",
+      "Mark and unbolt the driveshaft flange",
+      "Move and support the driveshaft",
+      "Unbolt both inner CV joints",
+      "Tie the halfshafts clear of the differential",
+      "Support the differential and release its carrier bolts",
+      "Unplug the speedometer sender",
+      "Release the rear mount and lower the differential",
+      "Inspect the final drive on the jack",
+      "Raise the differential and start the carrier bolts",
+      "Refit and torque the mounts",
+      "Seat and torque both inner CV joints",
+      "Reconnect the driveshaft at its balance marks",
+      "Reconnect the sender and set the oil level"
     ]
   },
   {
-    "guide": "e30-front-strut",
-    "revision": "e4b7cd037f0f2a56e024f5f4",
-    "title": "Front strut, upper mount and damper",
+    "guide": "e34-left-halfshaft",
+    "revision": "73095543b9e7b1faf56e8421",
+    "title": "Rear halfshaft service · left side",
     "steps": [
-      "Remove the strut assembly",
-      "Unload the upper mount",
-      "Replace the insert or upper mount",
-      "Install and check alignment"
+      "Support the car and identify the axle hardware",
+      "Disconnect the inner CV joint",
+      "Disconnect the outer CV joint",
+      "Remove and inspect the halfshaft",
+      "Seat the axle on both flange pilots",
+      "Torque both CV joints"
     ]
   },
   {
-    "guide": "e30-m20-spark-plugs",
-    "revision": "89cd1d43bd4281a318fd65e7",
-    "title": "M20 spark plugs",
+    "guide": "e34-right-halfshaft",
+    "revision": "811682ec526a7c8fbfe85e60",
+    "title": "Rear halfshaft service · right side",
     "steps": [
-      "Identify the plug and socket",
-      "Remove and inspect",
-      "Install and check"
+      "Support the car and identify the axle hardware",
+      "Disconnect the inner CV joint",
+      "Disconnect the outer CV joint",
+      "Remove and inspect the halfshaft",
+      "Seat the axle on both flange pilots",
+      "Torque both CV joints"
     ]
   },
   {
-    "guide": "e30-m20-alternator-terminals",
-    "revision": "0a3c8eb9396bcabf5e2df710",
-    "title": "M20 alternator terminals",
+    "guide": "e34-left-rear-strut",
+    "revision": "30946309a08d432d4f971367",
+    "title": "Rear springs and shocks · left side",
     "steps": [
-      "Identify the terminals",
-      "Refit and tighten",
-      "Restore insulation and test"
+      "Support the car and trailing arm",
+      "Remove the road wheel",
+      "Expose the rear strut tower behind the seat",
+      "Release the upper mount nuts",
+      "Remove the lower strut mounting bolt",
+      "Lower the complete rear strut",
+      "Compress the spring before loosening the center nut",
+      "Remove the piston-rod nut and top mount",
+      "Lift the spring off the strut",
+      "Rebuild the shock on the bench",
+      "Release the compressor and check both spring ends",
+      "Refit the shock and start the lower bolt",
+      "Refit the wheel",
+      "Torque the lower bolt at loaded ride height"
     ]
   },
   {
-    "guide": "e30-manual-gearbox-fluid",
-    "revision": "9ba36eec89f2fb1608e2413e",
-    "title": "Getrag 260 manual gearbox oil",
+    "guide": "e34-right-rear-strut",
+    "revision": "51a8af022b598c1d99ef7bb6",
+    "title": "Rear springs and shocks · right side",
     "steps": [
-      "Confirm the fluid and access",
-      "Drain the gearbox",
-      "Refill at the lower edge of the fill opening"
+      "Support the car and trailing arm",
+      "Remove the road wheel",
+      "Expose the rear strut tower behind the seat",
+      "Release the upper mount nuts",
+      "Remove the lower strut mounting bolt",
+      "Lower the complete rear strut",
+      "Compress the spring before loosening the center nut",
+      "Remove the piston-rod nut and top mount",
+      "Lift the spring off the strut",
+      "Rebuild the shock on the bench",
+      "Release the compressor and check both spring ends",
+      "Refit the shock and start the lower bolt",
+      "Refit the wheel",
+      "Torque the lower bolt at loaded ride height"
     ]
   },
   {
-    "guide": "e30-4hp22-sump",
-    "revision": "bb9fe3376ec9b7f94fdb4dc4",
-    "title": "ZF 4HP22 transmission pan and fluid",
+    "guide": "e34-left-rear-arm",
+    "revision": "09ccf162e5bfe82ed174c433",
+    "title": "Rear trailing arms and bushings · left side",
     "steps": [
-      "Identify the pan and drain",
-      "Clean and refit the pan",
-      "Refill and check at temperature"
+      "Support the car and trailing arm",
+      "Remove the road wheel",
+      "Separate the outer CV joint",
+      "Disconnect the brake pipe and wheel wiring",
+      "Clear the rear brakes and parking-brake cable",
+      "Release the stabilizer link and lower strut bolt",
+      "Remove the two pivot bolts and lower the arm",
+      "Press both bushings out",
+      "Press the new bushings in from the correct sides",
+      "Raise the arm and start the inner pivot bolt first",
+      "Refit the strut or spring and reconnect the links",
+      "Reconnect the axle, brake line and sensors",
+      "Refit and adjust the rear brakes",
+      "Refit the wheel",
+      "Set ride height and torque the trailing arm pivots"
     ]
   },
   {
-    "guide": "e30-m20-starter-terminals",
-    "revision": "7bd432651993caf5bc45726f",
-    "title": "M20 starter terminals",
+    "guide": "e34-right-rear-arm",
+    "revision": "7db2561e48f0c2f5d7b79182",
+    "title": "Rear trailing arms and bushings · right side",
     "steps": [
-      "Identify the starter and its connections",
-      "Inspect and reconnect",
-      "Refit insulation and check starting"
+      "Support the car and trailing arm",
+      "Remove the road wheel",
+      "Separate the outer CV joint",
+      "Disconnect the brake pipe and wheel wiring",
+      "Clear the rear brakes and parking-brake cable",
+      "Release the stabilizer link and lower strut bolt",
+      "Remove the two pivot bolts and lower the arm",
+      "Press both bushings out",
+      "Press the new bushings in from the correct sides",
+      "Raise the arm and start the inner pivot bolt first",
+      "Refit the strut or spring and reconnect the links",
+      "Reconnect the axle, brake line and sensors",
+      "Refit and adjust the rear brakes",
+      "Refit the wheel",
+      "Set ride height and torque the trailing arm pivots"
     ]
   },
   {
-    "guide": "e30-front-control-arm-bush",
-    "revision": "006a93a7a3c4b1a14d8072c8",
-    "title": "Front wishbone bushings",
+    "guide": "e34-left-rear-wheel-bearing",
+    "revision": "40aa098ae4f77316064c6254",
+    "title": "Rear wheel bearing replacement · left side",
     "steps": [
-      "Mark the brackets and check the bushes",
-      "Press in the new bushes",
-      "Refit and verify under normal load"
+      "Support the car and inspect the wheel end",
+      "Disconnect and support the outer CV joint",
+      "Lift out the inboard lockplate and break the nut loose",
+      "Remove the road wheel",
+      "Hang up the caliper and remove the brake disc",
+      "Remove the ABS sensor from the arm",
+      "Remove the collar nut and pull the inboard CV flange",
+      "Remove the bearing retaining ring",
+      "Draw the wheel hub out of the bearing",
+      "Pull the old bearing out of the arm",
+      "Press the new bearing into the shoulder",
+      "Seat the new circlip",
+      "Draw in the hub with the inner race supported",
+      "Refit the inboard flange and start the new collar nut",
+      "Refit the ABS sensor, brake disc and caliper",
+      "Refit the wheel",
+      "Torque the collar nut and fit its new lockplate",
+      "Reconnect and torque the outer CV joint"
     ]
   },
   {
-    "guide": "e30-front-stabilizer",
-    "revision": "ab11887e3d99ec682d92dff0",
-    "title": "Front anti-roll bar, links and mounts",
+    "guide": "e34-right-rear-wheel-bearing",
+    "revision": "487c316b3990a857aa3a8823",
+    "title": "Rear wheel bearing replacement · right side",
     "steps": [
-      "Identify the layout and measure the bar",
-      "Release the bar",
-      "Install and check clearance"
+      "Support the car and inspect the wheel end",
+      "Disconnect and support the outer CV joint",
+      "Lift out the inboard lockplate and break the nut loose",
+      "Remove the road wheel",
+      "Hang up the caliper and remove the brake disc",
+      "Remove the ABS sensor from the arm",
+      "Remove the collar nut and pull the inboard CV flange",
+      "Remove the bearing retaining ring",
+      "Draw the wheel hub out of the bearing",
+      "Pull the old bearing out of the arm",
+      "Press the new bearing into the shoulder",
+      "Seat the new circlip",
+      "Draw in the hub with the inner race supported",
+      "Refit the inboard flange and start the new collar nut",
+      "Refit the ABS sensor, brake disc and caliper",
+      "Refit the wheel",
+      "Torque the collar nut and fit its new lockplate",
+      "Reconnect and torque the outer CV joint"
     ]
   },
   {
-    "guide": "e30-coolant-bleeding",
-    "revision": "fd15e381818ac2d2293b77e0",
-    "title": "Fill and bleed the M20 cooling system",
+    "guide": "e34-left-front-hub",
+    "revision": "267800efa16c6a5641d52885",
+    "title": "Front hub and bearing replacement · left side",
     "steps": [
-      "Open the cold system",
-      "Fill slowly and close the bleeder",
-      "Warm, cool and check again"
+      "Support the car",
+      "Remove the front wheel",
+      "Hang the caliper and carrier",
+      "Remove the disc and its retaining screw",
+      "Lift out the grease cap",
+      "Release the stake and remove the collar nut",
+      "Pull the hub and bearing off the spindle",
+      "Inspect the spindle and inboard shield",
+      "Draw the new bearing unit onto its shoulder",
+      "Torque the new collar nut and stake it",
+      "Seat the new grease cap",
+      "Refit the disc and carrier",
+      "Refit the wheel and check the brakes"
     ]
   },
   {
-    "guide": "e30-radiator",
-    "revision": "4cc811d2e2e97b5524e4b573",
-    "title": "Replace the late M20 manual radiator",
+    "guide": "e34-right-front-hub",
+    "revision": "254ad10394236ea701a59c4f",
+    "title": "Front hub and bearing replacement · right side",
     "steps": [
-      "Drain and free the shroud",
-      "Lift the radiator and transfer hardware",
-      "Fit, refill and leak-check"
+      "Support the car",
+      "Remove the front wheel",
+      "Hang the caliper and carrier",
+      "Remove the disc and its retaining screw",
+      "Lift out the grease cap",
+      "Release the stake and remove the collar nut",
+      "Pull the hub and bearing off the spindle",
+      "Inspect the spindle and inboard shield",
+      "Draw the new bearing unit onto its shoulder",
+      "Torque the new collar nut and stake it",
+      "Seat the new grease cap",
+      "Refit the disc and carrier",
+      "Refit the wheel and check the brakes"
     ]
   },
   {
-    "guide": "e30-expansion-tank",
-    "revision": "9a44b2be4c1f0a87e772db4a",
-    "title": "Replace the late M20 expansion tank",
+    "guide": "e34-air-cleaner",
+    "revision": "bfc87227f0b444de22874a33",
+    "title": "Engine air filter replacement",
     "steps": [
-      "Drain to below the tank",
-      "Transfer the switch and fit the tank",
-      "Refill and verify"
+      "Open the hood",
+      "Release the spring clips",
+      "Lift the lid and meter",
+      "Lift out the old filter",
+      "Seat the new filter",
+      "Lower the lid and secure the clips",
+      "Check the housing and close the hood"
     ]
   },
   {
-    "guide": "e30-m20-timing-belt",
-    "revision": "9462db52b82fcb5bb73d91fd",
-    "title": "M20 timing belt and tensioner",
+    "guide": "e36-getrag",
+    "revision": "bafec86c9d788c1c3468b17c",
+    "title": "Getrag S5D 250G case and complete shaft assemblies",
     "steps": [
-      "Clear the front of the engine",
-      "Set number one to compression TDC",
-      "Fit and tension the new belt",
-      "Refit and check"
-    ]
-  },
-  {
-    "guide": "e30-clutch-bleeding",
-    "revision": "a043597738e2ccb9867cb697",
-    "title": "Bleed the clutch hydraulics",
-    "steps": [
-      "Prepare the reservoir",
-      "Purge the slave cylinder",
-      "Verify release travel"
-    ]
-  },
-  {
-    "guide": "e30-driveshaft-flex-disc",
-    "revision": "5741b8f719347ac33e854122",
-    "title": "Replace the driveshaft flex disc",
-    "steps": [
-      "Expose and support the shaft",
-      "Replace the coupling",
-      "Set preload and torque"
-    ]
-  },
-  {
-    "guide": "e30-rear-shock-absorbers",
-    "revision": "37f6ce15607f7b67b5fbdfc6",
-    "title": "Rear shocks and upper mounts",
-    "steps": [
-      "Expose the mount and support the arm",
-      "Change the shock or upper mount",
-      "Tighten at installed height"
-    ]
-  },
-  {
-    "guide": "e30-handbrake-adjustment",
-    "revision": "b2f82aaafa71d7204a2c8bd5",
-    "title": "Adjust the rear-disc parking brake",
-    "steps": [
-      "Back off the cables",
-      "Adjust each shoe set at the rotor",
-      "Balance the cables"
-    ]
-  },
-  {
-    "guide": "e30-parking-brake-shoes",
-    "revision": "c618492d0afea230d867cf0c",
-    "title": "Replace the rear-disc parking brake shoes",
-    "steps": [
-      "Expose the shoe hardware",
-      "Replace and orient the shoes",
-      "Refit and adjust"
-    ]
-  },
-  {
-    "guide": "e30-sunroof-alignment",
-    "revision": "fba9acd1b7e871dffebeb53e",
-    "title": "Align the steel sunroof panel",
-    "steps": [
-      "Free the liner and close the panel",
-      "Set height and gap",
-      "Secure and cycle"
-    ]
-  },
-  {
-    "guide": "e30-heater-blower",
-    "revision": "f5041bce229c8fd314992be9",
-    "title": "Replace the heater blower motor",
-    "steps": [
-      "Open the cowl access",
-      "Remove and match the assembly",
-      "Check spin and refit"
-    ]
-  },
-  {
-    "guide": "e30-blower-resistor",
-    "revision": "698fb4f4790dd5fd4d2a7964",
-    "title": "Replace the heater blower resistor",
-    "steps": [
-      "Access the resistor plate",
-      "Inspect and replace",
-      "Restore covers and test"
-    ]
-  },
-  {
-    "guide": "e30-heater-valve",
-    "revision": "5bdb5a90eee5004f1aa0fb9e",
-    "title": "Replace the heater water valve",
-    "steps": [
-      "Expose the valve and catch coolant",
-      "Unfasten and replace the valve",
-      "Bleed and check operation"
-    ]
-  },
-  {
-    "guide": "e30-heater-core",
-    "revision": "2ef6baeafc5162d05bfc177f",
-    "title": "Replace the heater core",
-    "steps": [
-      "Clear the driver-side access",
-      "Withdraw the core",
-      "Refill and leak-check before closing"
-    ]
-  },
-  {
-    "guide": "e30-mirror-switch",
-    "revision": "a44aac480ee9b346a65c0464",
-    "title": "Replace the power-mirror switch",
-    "steps": [
-      "Remove the control knob",
-      "Lift out the switch",
-      "Refit and test both sides"
-    ]
-  },
-  {
-    "guide": "e30-sealed-beam-headlight",
-    "revision": "cd4db9ef45f4de122eb854b6",
-    "title": "Replace a sealed-beam headlight insert",
-    "steps": [
-      "Identify the lamp",
-      "Release the clamping ring",
-      "Seat and verify the lamp"
-    ]
-  },
-  {
-    "guide": "e30-fog-light-bulb",
-    "revision": "c1d7a1494c88b82a41998c5c",
-    "title": "Replace a late front fog light bulb",
-    "steps": [
-      "Free the lamp housing",
-      "Replace the bulb",
-      "Seal the lamp and test"
-    ]
-  },
-  {
-    "guide": "e30-wiper-blades",
-    "revision": "3c0bce1cfaa10c4c02cab202",
-    "title": "Replace the front wiper blades",
-    "steps": [
-      "Match the replacement and protect the glass",
-      "Release and fit one blade at a time",
-      "Check sweep and park"
-    ]
-  },
-  {
-    "guide": "e30-power-steering-bleed",
-    "revision": "d6cb429d9a2167fc98733195",
-    "title": "Fill and bleed the power steering",
-    "steps": [
-      "Check the system before filling",
-      "Cycle the steering",
-      "Recheck level and leaks"
+      "Prepare the removed gearbox",
+      "Remove the release mechanism",
+      "Unlock the output-flange nut",
+      "Remove the flange and output seal",
+      "Remove the selector detent cover and springs",
+      "Collect the interlocks and secure second gear",
+      "Remove the reverse switch and arrester",
+      "Release the shaft retainers",
+      "Remove the alignment pins and case screws",
+      "Pull off the rear case",
+      "Remove the retaining plate and magnet",
+      "Remove the selector shaft and rail",
+      "Support the geartrain and remove the guide",
+      "Remove the input retaining stack",
+      "Separate the front case",
+      "Remove the reverse gear and pin",
+      "Lift out the complete geartrain",
+      "Inspect before rebuilding",
+      "Install the train and reverse gear",
+      "Select the input-shaft shim",
+      "Heat and seat the front case",
+      "Renew the retaining stack and input seal",
+      "Refit the guide and reverse-shaft screw",
+      "Restore the selector rollers and reversing lever",
+      "Prepare the rear-case joint",
+      "Seat the heated rear case",
+      "Install locating pins and case screws",
+      "Secure the remaining shaft retainers",
+      "Install the output and selector seals",
+      "Fit the flange and tighten its collar nut",
+      "Restore the interlocks and detents",
+      "Refit the arrester and reverse switch",
+      "Restore the release mechanism",
+      "Check the assembled gearbox",
+      "Finish and prepare installation"
     ]
   },
   {
     "guide": "e36-front-brakes",
-    "revision": "8123d3620f68df2c9c29e47e",
+    "revision": "629a8c0489e1c20050f26d3a",
     "title": "Front brake pads and discs",
     "steps": [
       "Support the car and remove the wheel",
@@ -877,7 +2045,7 @@
   },
   {
     "guide": "e36-rear-brakes",
-    "revision": "40d302cab5ec10552990f4e1",
+    "revision": "51a5b2410e8dab96ba2cc292",
     "title": "Rear brake pads and discs",
     "steps": [
       "Support the car and remove the wheel",
@@ -893,7 +2061,7 @@
   },
   {
     "guide": "e36-front-strut",
-    "revision": "684b6f7375daaeeb20ba7f7e",
+    "revision": "711ae8132c905f05a6b96eac",
     "title": "Front strut and spring",
     "steps": [
       "Support the car and remove the wheel",
@@ -911,7 +2079,7 @@
   },
   {
     "guide": "e36-rear-shock",
-    "revision": "9578195e84eb9ba5b17a45fd",
+    "revision": "c0d10167eb99e83b39f25640",
     "title": "Rear shock and upper mount",
     "steps": [
       "Open the trunk and expose the upper mount",
@@ -927,7 +2095,7 @@
   },
   {
     "guide": "e36-control-arm",
-    "revision": "cf8e4d69043ab4ba64dbc840",
+    "revision": "c471c83b931983cfdbfa2c40",
     "title": "Front control arm and rear bushing",
     "steps": [
       "Support the car and remove the wheel",
@@ -950,6 +2118,154 @@
       "Fit the replacement element",
       "Seat the lid and secure the clips",
       "Close the hood and finish"
+    ]
+  },
+  {
+    "guide": "e36-front-hub",
+    "revision": "b0ae121e9e9caf8b75969df3",
+    "title": "Front hub and wheel-bearing unit",
+    "steps": [
+      "Support the car and remove the wheel",
+      "Remove the brake assembly for access",
+      "Release the bearing nut",
+      "Pull off the complete bearing unit",
+      "Install the new hub and bearing unit",
+      "Fit and lock the new collar nut",
+      "Refit the disc and service brake",
+      "Fit the wheel and complete the checks"
+    ]
+  },
+  {
+    "guide": "e36-halfshaft",
+    "revision": "3e620fdee7a8135402b44e06",
+    "title": "Rear output shaft",
+    "steps": [
+      "Support the car and remove the wheel",
+      "Disconnect and support the output shaft",
+      "Inspect the shaft and joint boots",
+      "Refit and secure the output shaft",
+      "Restore access parts and inspect clearance",
+      "Fit the wheel and complete the checks"
+    ]
+  },
+  {
+    "guide": "e36-rear-bearing",
+    "revision": "bde23d06018ec2489835fa59",
+    "title": "Rear wheel bearing and drive flange",
+    "steps": [
+      "Support the car and remove the wheel",
+      "Remove the brake assembly for access",
+      "Disconnect and support the output shaft",
+      "Extract the drive flange",
+      "Remove the circlip and old bearing",
+      "Install the new bearing and retaining ring",
+      "Draw in the drive flange",
+      "Refit and secure the output shaft",
+      "Refit the disc and service brake",
+      "Fit the wheel and complete the checks"
+    ]
+  },
+  {
+    "guide": "e36-rear-spring",
+    "revision": "2ddfc951009e7452a0932128",
+    "title": "Rear barrel spring and pads",
+    "steps": [
+      "Support the car and remove the wheel",
+      "Free the shaft and suspension access",
+      "Unload and remove the spring",
+      "Inspect and seat the replacement spring",
+      "Restore the shock, shaft and stabilizer",
+      "Fit the wheel and complete the checks"
+    ]
+  },
+  {
+    "guide": "e36-rear-arm",
+    "revision": "9a82d96a99fecbcaccf2a73b",
+    "title": "Rear trailing arm and lateral links",
+    "steps": [
+      "Support the car and remove the wheel",
+      "Remove the brake assembly for access",
+      "Disconnect and support the output shaft",
+      "Disconnect the lines and unload the spring",
+      "Remove the lateral links",
+      "Remove the trailing arm and inspect the mountings",
+      "Install the arm and lateral links",
+      "Restore spring, damper, cables and retainers",
+      "Refit and secure the output shaft",
+      "Refit the disc and service brake",
+      "Check alignment and parking-brake operation",
+      "Fit the wheel and complete the checks"
+    ]
+  },
+  {
+    "guide": "e36-tie-rods",
+    "revision": "c348999cf670f55be6fee84c",
+    "title": "Steering tie rod and outer end",
+    "steps": [
+      "Support the car and remove the wheel",
+      "Record the setting and separate the outer taper",
+      "Release the bellows and locking plate",
+      "Remove and inspect the tie rod",
+      "Refit the axial joint and bellows",
+      "Secure the outer joint and arrange alignment",
+      "Fit the wheel and complete the checks"
+    ]
+  },
+  {
+    "guide": "e36-parking-brake",
+    "revision": "0e9c6a6cdbb49824be3a5dc3",
+    "title": "Parking-brake shoes, springs and adjuster",
+    "steps": [
+      "Support the car and remove the wheel",
+      "Remove the brake assembly for access",
+      "Release the return springs and hold-downs",
+      "Remove the shoes and inspect the mechanism",
+      "Refit the mechanism and springs",
+      "Refit the disc and service brake",
+      "Set the shoe clearance and cable travel",
+      "Fit the wheel and complete the checks"
+    ]
+  },
+  {
+    "guide": "e36-center-bearing",
+    "revision": "15de42b5039543c34493662c",
+    "title": "Propeller-shaft centre support and bearing",
+    "steps": [
+      "Expose and support the driveline",
+      "Mark, disconnect and lower the complete shaft",
+      "Separate the marked sliding joint",
+      "Remove the retainer and draw off the complete mount",
+      "Replace the mount or its separate bearing",
+      "Fit the mount and restore the sliding joint",
+      "Install and preload the matching sliding shaft",
+      "Restore the heat shield and exhaust"
+    ]
+  },
+  {
+    "guide": "e36-flex-disc",
+    "revision": "9068580ac35cfdad4d350f7b",
+    "title": "Driveshaft flexible coupling",
+    "steps": [
+      "Expose and support the driveline",
+      "Release the front coupling",
+      "Remove and inspect the coupling",
+      "Fit the coupling in its marked direction",
+      "Secure the front shaft and sliding joint",
+      "Restore the heat shield and exhaust"
+    ]
+  },
+  {
+    "guide": "e36-rear-differential",
+    "revision": "fa823bba4085e1f803a5ccdc",
+    "title": "Rear differential removal and installation",
+    "steps": [
+      "Expose and support the driveline",
+      "Identify and disconnect the final drive",
+      "Support and remove the differential",
+      "Inspect the unit and mounting points",
+      "Install and secure the final drive",
+      "Restore shafts, signal lead and lubricant",
+      "Restore the heat shield and exhaust"
     ]
   },
   {
@@ -1000,6 +2316,1119 @@
       "Refit the shroud and fan coupling",
       "Refill, bleed and check for leaks",
       "Finish the job"
+    ]
+  },
+  {
+    "guide": "e36-engine-oil",
+    "revision": "b3d0491754113c0dbaffcce9",
+    "title": "M50TU engine oil and filter",
+    "steps": [
+      "Prepare the car and oil",
+      "Open the filter housing",
+      "Drain the sump",
+      "Renew the seals and install the filter",
+      "Tighten the correct fasteners",
+      "Refill and establish oil pressure",
+      "Check the settled level and record the service"
+    ]
+  },
+  {
+    "guide": "e36-coolant-service",
+    "revision": "8816bcd07c4e33d5d0a9e514",
+    "title": "M50TU coolant refill and bleeding",
+    "steps": [
+      "Identify the cooling and vent arrangement",
+      "Drain the radiator",
+      "Drain and close the block",
+      "Open the heater circuit and refill slowly",
+      "Close the vent and check operation",
+      "Recheck cold level and concentration"
+    ]
+  },
+  {
+    "guide": "e36-thermostat",
+    "revision": "91d912395fa5352dc99aaae3",
+    "title": "M50TU thermostat and housing seals",
+    "steps": [
+      "Cool and drain for access",
+      "Remove the fan and shroud",
+      "Release hoses and the lifting bracket",
+      "Remove the housing and thermostat",
+      "Fit the new thermostat and seals",
+      "Refit the housing, bracket and hoses",
+      "Refit the fan and shroud",
+      "Refill, bleed and confirm the repair"
+    ]
+  },
+  {
+    "guide": "e36-differential-oil",
+    "revision": "a2d607a98546614d0c73bbd0",
+    "title": "Rear differential oil service",
+    "steps": [
+      "Identify and warm the final drive",
+      "Open the filler first",
+      "Drain and inspect",
+      "Refit the drain for its seal design",
+      "Fill and close",
+      "Check and record"
+    ]
+  },
+  {
+    "guide": "e36-spark-plugs",
+    "revision": "32d613ea9d17da34bd777a59",
+    "title": "M50TU spark plugs",
+    "steps": [
+      "Expose and label the ignition coils",
+      "Disconnect and lift the coils",
+      "Clean the wells and remove the old plugs",
+      "Fit and tighten the matching plugs",
+      "Restore the coils and ground straps",
+      "Check operation and record the service"
+    ]
+  },
+  {
+    "guide": "e36-brake-fluid",
+    "revision": "0d3161376f04b958887d715d",
+    "title": "Brake-fluid renewal and bleeding",
+    "steps": [
+      "Identify the brake system and prepare access",
+      "Connect the pressure bleeder",
+      "Bleed the right rear, then the left rear",
+      "Bleed the right front, then the left front",
+      "Tighten and depressurize",
+      "Verify braking before moving the car"
+    ]
+  },
+  {
+    "guide": "e36-clutch-bleeding",
+    "revision": "1287c376ec90589f9aadd3b8",
+    "title": "Bleed the clutch hydraulics",
+    "steps": [
+      "Expose and remove the slave cylinder",
+      "Fit the piston restraint",
+      "Pressurize the reservoir",
+      "Bleed in the illustrated position",
+      "Release pressure before removing the fixture",
+      "Refit the cylinder",
+      "Check the pedal, fluid and joints"
+    ]
+  },
+  {
+    "guide": "e36-wiper-blades",
+    "revision": "24a1873e7b130c5f4fa43576",
+    "title": "Front windshield wiper blades",
+    "steps": [
+      "Match and protect",
+      "Release the original retaining clip",
+      "Latch the replacement",
+      "Test on a wet windshield"
+    ]
+  },
+  {
+    "guide": "e36-accessory-belt-inspection",
+    "revision": "aaddb199c4c83989f5ca960e",
+    "title": "Inspect the accessory belts",
+    "steps": [
+      "Make the inspection safe",
+      "Check pulley seating and visible condition",
+      "Check contamination and its cause",
+      "Choose the correct next procedure"
+    ]
+  },
+  {
+    "guide": "e36-power-steering-bleed",
+    "revision": "49ea6addb8811966c04d2af8",
+    "title": "Power-steering level and bleeding",
+    "steps": [
+      "Identify the fluid and repair leaks",
+      "Clean and set the initial level",
+      "Start and replenish as needed",
+      "Bleed with controlled steering movements",
+      "Stop and check the final level",
+      "Confirm operation and record"
+    ]
+  },
+  {
+    "guide": "e36-rear-lamp-bulb",
+    "revision": "9f15bcf3044ad280362bc214",
+    "title": "Rear lamp bulb and holder",
+    "steps": [
+      "Identify the failed position",
+      "Open the luggage-side cover",
+      "Remove and inspect",
+      "Install the correct bulb and holder",
+      "Check every disturbed light"
+    ]
+  },
+  {
+    "guide": "e36-headlamp-bulb",
+    "revision": "b0288b24ed19bed73de206cc",
+    "title": "Low- or high-beam headlamp bulb",
+    "steps": [
+      "Identify the beam and housing",
+      "Make access safe",
+      "Release the matching retainer",
+      "Seat the new bulb and seal",
+      "Check function and beam"
+    ]
+  },
+  {
+    "guide": "e36-fog-lamp-bulb",
+    "revision": "4fd69aa92be218ab56151b1e",
+    "title": "Front fog-lamp bulb",
+    "steps": [
+      "Identify the fitted fog lamp",
+      "Release and support the unit",
+      "Disconnect and exchange the bulb",
+      "Reconnect and latch the housing",
+      "Check function and installation"
+    ]
+  },
+  {
+    "guide": "e36-wheel-removal",
+    "revision": "2a3fa30f19c08b6a3e8d7078",
+    "title": "Remove and install a wheel",
+    "steps": [
+      "Prepare on level ground",
+      "Raise and support",
+      "Inspect and clean the mounting faces",
+      "Fit and start all bolts by hand",
+      "Tighten the original M12 bolts",
+      "Lower and check"
+    ]
+  },
+  {
+    "guide": "e36-cabin-microfilter",
+    "revision": "4f185d6d9fa761df868e2f11",
+    "title": "Air-conditioning cabin microfilter",
+    "steps": [
+      "Remove the right glovebox",
+      "Move the footwell duct and module holder",
+      "Open the filter housing",
+      "Replace the filter",
+      "Restore the cover, duct and glovebox",
+      "Test airflow and finish"
+    ]
+  },
+  {
+    "guide": "e36-blower-resistor",
+    "revision": "97e51ac405eed064645d5ac1",
+    "title": "Heater/A/C blower resistor",
+    "steps": [
+      "Confirm the system and fault",
+      "Remove the lower left trim",
+      "Disconnect and withdraw the resistor",
+      "Install the matched replacement",
+      "Restore trim and test"
+    ]
+  },
+  {
+    "guide": "e36-front-stabilizer",
+    "revision": "2991e783056ce12c49a9a21a",
+    "title": "Front anti-roll bar, links and rubber mounts",
+    "steps": [
+      "Identify the bar and link arrangement",
+      "Disconnect the links",
+      "Remove the bar and rubber mounts",
+      "Fit the correct mounts and links",
+      "Tighten each joint in its proper condition",
+      "Check clearance and finish"
+    ]
+  },
+  {
+    "guide": "e36-valve-cover",
+    "revision": "fd0c49e0a94744a0f76d4f81",
+    "title": "M50TU cam-cover seals",
+    "steps": [
+      "Confirm the leak and matching cover parts",
+      "Remove the coils and release attachments",
+      "Lift the cover and remove the seals",
+      "Seat new outer and inner seals",
+      "Tighten from the centre outwards",
+      "Restore the ignition and breather connections",
+      "Check running and sealing"
+    ]
+  },
+  {
+    "guide": "e36-tire-check",
+    "revision": "0f1c0cfc25fbe518f019c47f",
+    "title": "Cold tire pressures and condition",
+    "steps": [
+      "Match the placard to the car and tires",
+      "Set cold road-tire pressures",
+      "Inspect tread, sidewalls and wear",
+      "Check the spare and record findings"
+    ]
+  },
+  {
+    "guide": "e36-blower-motor",
+    "revision": "e455e42b4d6ba14280048510",
+    "title": "M50 coupe heater/A/C blower motor",
+    "steps": [
+      "Prepare electrical and wiper access",
+      "Secure the hood in the factory service position",
+      "Remove the cowl and air collector",
+      "Expose the wiper bracket mounts",
+      "Release and withdraw the complete wiper bracket",
+      "Expose the blower housing",
+      "Remove the old blower and inspect",
+      "Install and index the replacement motor and wheels",
+      "Close the air box and restore engine-side connections",
+      "Refit and tighten the wiper bracket",
+      "Restore seals, cowl and hood supports",
+      "Reconnect and test all disturbed equipment",
+      "Park the motor, fit the arms and adjust their sweep"
+    ]
+  },
+  {
+    "guide": "e36-battery-inspection",
+    "revision": "75200a65dadf419dfaa4d78a",
+    "title": "Battery, hold-down and cable inspection",
+    "steps": [
+      "Switch off and expose the battery",
+      "Inspect the case, retention and vent",
+      "Inspect visible cables and grounds",
+      "Restore access and plan any repair"
+    ]
+  },
+  {
+    "guide": "e36-heater-matrix",
+    "revision": "61d200f34372977939b53696",
+    "title": "Heater matrix and water-pipe seals",
+    "steps": [
+      "Make the system cold and prepare the cowl",
+      "Remove the heater controls and centre console",
+      "Release the water flange and pipe studs",
+      "Open the lower heater access",
+      "Withdraw and inspect the matrix",
+      "Refit the matrix, linkage and new seals",
+      "Restore the controls and check the cooling system"
+    ]
+  },
+  {
+    "guide": "e36-hvac-housing",
+    "revision": "2c7918e788becc8cbddc85d5",
+    "title": "Heater and evaporator housing",
+    "steps": [
+      "Identify the unit and prepare both circuits",
+      "Remove the instrument panel and cowl collector",
+      "Disconnect the coolant and A/C connections",
+      "Free the supports, control unit and harness",
+      "Remove and service the case on a bench",
+      "Refit the sealed unit and supports",
+      "Restore and test both systems"
+    ]
+  },
+  {
+    "guide": "e36-steel-sunroof",
+    "revision": "d7858390863c0206b2dd62bc",
+    "title": "Steel sunroof lid and alignment",
+    "steps": [
+      "Record the fitted roof and closed position",
+      "Release the floating liner slowly",
+      "Detach and lift the lid",
+      "Check the mechanism and drive zero",
+      "Engage the lid and replace the locking hardware",
+      "Set rear height and gaps",
+      "Set the front height",
+      "Restore the correct carriage retention",
+      "Check the roof, seal and drains"
+    ]
+  },
+  {
+    "guide": "e36-compact-spark-plugs",
+    "revision": "423ed4d80f05e0636e84315d",
+    "title": "M42 spark plugs and ignition leads",
+    "steps": [
+      "Identify the plugs and label the leads",
+      "Expose and clean the plug wells",
+      "Remove and compare the plugs",
+      "Start and tighten the new plugs",
+      "Restore the ignition leads and check"
+    ]
+  },
+  {
+    "guide": "e36-compact-brake-fluid",
+    "revision": "17827695a72c98fdce3bbdc9",
+    "title": "Brake-fluid renewal and bleeding",
+    "steps": [
+      "Identify the hydraulic work",
+      "Set up the bleeder safely",
+      "Flush each wheel in order",
+      "Close and cap every bleed valve",
+      "Finish and check the brakes"
+    ]
+  },
+  {
+    "guide": "e36-compact-clutch-bleeding",
+    "revision": "2834dabbd2d642ae0eabcfe6",
+    "title": "Bleed the clutch hydraulics",
+    "steps": [
+      "Check the circuit first",
+      "Connect clean bleeding equipment",
+      "Release trapped air",
+      "Operate and inspect"
+    ]
+  },
+  {
+    "guide": "e36-compact-wiper-blades",
+    "revision": "7c1470724bfd4a648f25e7a7",
+    "title": "Front windshield wiper blades",
+    "steps": [
+      "Compare and protect",
+      "Release the original retainer",
+      "Latch each new blade",
+      "Check on wet glass"
+    ]
+  },
+  {
+    "guide": "e36-compact-accessory-belt-inspection",
+    "revision": "52f87f628d601b0a83f0ffcb",
+    "title": "Inspect the M42 accessory belts",
+    "steps": [
+      "Identify the fitted drive",
+      "Inspect the visible belt surfaces",
+      "Check contamination and pulley alignment",
+      "Choose the correct follow-up"
+    ]
+  },
+  {
+    "guide": "e36-compact-power-steering-bleed",
+    "revision": "e353f2b8e7c29b7b6105ac1a",
+    "title": "Power-steering level and bleeding",
+    "steps": [
+      "Identify the fluid and leak",
+      "Clean and set the starting level",
+      "Bleed with controlled steering movement",
+      "Stop and recheck"
+    ]
+  },
+  {
+    "guide": "e36-compact-rear-lamp-bulb",
+    "revision": "01904adc06495fc215075512",
+    "title": "Compact rear lamp bulb and holder",
+    "steps": [
+      "Identify the Compact lamp position",
+      "Open the luggage-side cover",
+      "Remove and inspect the bulb",
+      "Fit and secure",
+      "Test the repaired and adjacent circuits"
+    ]
+  },
+  {
+    "guide": "e36-compact-headlamp-bulb",
+    "revision": "85a819a3bb810fba3d9da025",
+    "title": "Compact low- or high-beam bulb",
+    "steps": [
+      "Identify the failed beam",
+      "Disconnect and release the bulb",
+      "Seat the replacement",
+      "Check both beams"
+    ]
+  },
+  {
+    "guide": "e36-compact-fog-lamp-bulb",
+    "revision": "aa48a8fb6e545300341a2dc0",
+    "title": "Front fog-lamp bulb",
+    "steps": [
+      "Match the lamp and protect the finish",
+      "Release and support the housing",
+      "Change the bulb",
+      "Latch and test"
+    ]
+  },
+  {
+    "guide": "e36-compact-wheel-removal",
+    "revision": "934da15c83c2622791af4550",
+    "title": "Remove and install a wheel",
+    "steps": [
+      "Prepare and support",
+      "Remove and inspect",
+      "Seat the wheel by hand",
+      "Tighten and finish"
+    ]
+  },
+  {
+    "guide": "e36-compact-blower-resistor",
+    "revision": "c8834877e9edc35df78afa92",
+    "title": "Compact heater/A/C blower resistor",
+    "steps": [
+      "Check the fault and isolate the circuit",
+      "Remove the air collector",
+      "Release the left guard and resistor",
+      "Locate the guide pin and refit",
+      "Restore the cowl and test"
+    ]
+  },
+  {
+    "guide": "e36-compact-front-stabilizer",
+    "revision": "29db29e7e41572f45a588536",
+    "title": "Front anti-roll bar, links and rubber mounts",
+    "steps": [
+      "Identify and support the bar",
+      "Release the links without loading the joints",
+      "Remove brackets and inspect",
+      "Fit the correct dry bushes",
+      "Tighten the identified connections",
+      "Check clearance and finish"
+    ]
+  },
+  {
+    "guide": "e36-compact-valve-cover",
+    "revision": "7669d3b0900c02f299228d0e",
+    "title": "M42 cylinder-head cover seals",
+    "steps": [
+      "Record and release the ignition harness",
+      "Release the cover and hose",
+      "Inspect and renew the seals",
+      "Seat and secure the cover",
+      "Restore and inspect"
+    ]
+  },
+  {
+    "guide": "e36-compact-tire-check",
+    "revision": "7b74ff8ef13c1d4f01c4df4b",
+    "title": "Cold tire pressures and condition",
+    "steps": [
+      "Match the placard and tires",
+      "Inspect tread and sidewalls",
+      "Set cold pressures",
+      "Check the underslung spare and record"
+    ]
+  },
+  {
+    "guide": "e36-compact-blower-motor",
+    "revision": "3816e644fe81febd4cd1271f",
+    "title": "Compact heater/A/C blower motor",
+    "steps": [
+      "Confirm the fault and isolate the blower",
+      "Remove the air collector",
+      "Release guards and cover",
+      "Disconnect and lift the motor",
+      "Seat and retain the replacement",
+      "Restore the collector and test"
+    ]
+  },
+  {
+    "guide": "e36-compact-battery-inspection",
+    "revision": "9a5d9336a62e754213a97209",
+    "title": "Engine-bay battery, hold-down and cables",
+    "steps": [
+      "Identify the installed battery",
+      "Check retention and protection",
+      "Inspect connections without bridging them",
+      "Check condition and finish"
+    ]
+  },
+  {
+    "guide": "e36-compact-heater-matrix",
+    "revision": "47c00f803fe154019c59be35",
+    "title": "Compact heater matrix and water-pipe seals",
+    "steps": [
+      "Prepare coolant and access",
+      "Release the cowl collector",
+      "Disconnect the coolant pipes",
+      "Free the lower case access",
+      "Exchange and seal the matrix",
+      "Restore pipes, linkage and controls",
+      "Refill and test"
+    ]
+  },
+  {
+    "guide": "e36-compact-hvac-housing",
+    "revision": "8368b6073586e9ca1340de2d",
+    "title": "Compact heater and evaporator housing",
+    "steps": [
+      "Identify and isolate the systems",
+      "Remove the specified access assemblies",
+      "Disconnect the protected circuits",
+      "Free the supports and wiring",
+      "Service the case on the bench",
+      "Refit the unit and reinforcements",
+      "Restore and validate both systems"
+    ]
+  },
+  {
+    "guide": "e36-compact-getrag",
+    "revision": "8e7207108d94bac53ed1032b",
+    "title": "Getrag S5D 250G case and complete shaft assemblies",
+    "steps": [
+      "Prepare the removed gearbox",
+      "Remove the release mechanism",
+      "Unlock the output-flange nut",
+      "Remove the flange and output seal",
+      "Remove the selector detent cover and springs",
+      "Collect the interlocks and secure second gear",
+      "Remove the reverse switch and arrester",
+      "Release the shaft retainers",
+      "Remove the alignment pins and case screws",
+      "Pull off the rear case",
+      "Remove the retaining plate and magnet",
+      "Remove the selector shaft and rail",
+      "Support the geartrain and remove the guide",
+      "Remove the input retaining stack",
+      "Separate the front case",
+      "Remove the reverse gear and pin",
+      "Lift out the complete geartrain",
+      "Inspect before rebuilding",
+      "Install the train and reverse gear",
+      "Select the input-shaft shim",
+      "Heat and seat the front case",
+      "Renew the retaining stack and input seal",
+      "Refit the guide and reverse-shaft screw",
+      "Restore the selector rollers and reversing lever",
+      "Prepare the rear-case joint",
+      "Seat the heated rear case",
+      "Install locating pins and case screws",
+      "Secure the remaining shaft retainers",
+      "Install the output and selector seals",
+      "Fit the flange and tighten its collar nut",
+      "Restore the interlocks and detents",
+      "Refit the arrester and reverse switch",
+      "Restore the release mechanism",
+      "Check the assembled gearbox",
+      "Finish and prepare installation"
+    ]
+  },
+  {
+    "guide": "e36-compact-left-front-brakes",
+    "revision": "d565712e56b0711d97194744",
+    "title": "Front brake pads and discs · left side",
+    "steps": [
+      "Support the car and remove the wheel",
+      "Release the spring and guide covers",
+      "Remove the guide bolts and support the caliper",
+      "Remove the pads and carrier",
+      "Remove and inspect the disc",
+      "Fit the disc and carrier",
+      "Install pads and refit the caliper",
+      "Refit spring and protective covers",
+      "Refit the wheel and finish the checks"
+    ]
+  },
+  {
+    "guide": "e36-compact-left-rear-brakes",
+    "revision": "1bd0a8a8754a0fcc7161d9ba",
+    "title": "Rear brake pads and discs · left side",
+    "steps": [
+      "Support the car and remove the wheel",
+      "Release the spring and guide covers",
+      "Remove the guide bolts and support the caliper",
+      "Remove the pads and carrier",
+      "Remove and inspect the disc",
+      "Fit the disc and carrier",
+      "Install pads and refit the caliper",
+      "Refit spring and protective covers",
+      "Refit the wheel and finish the checks"
+    ]
+  },
+  {
+    "guide": "e36-compact-left-front-strut",
+    "revision": "92d5cebb9f5a9b5f73ab83da",
+    "title": "Front strut and spring · left side",
+    "steps": [
+      "Support the car and remove the wheel",
+      "Support the knuckle and free attached lines",
+      "Release the lower strut fixings",
+      "Lower out the complete strut",
+      "Secure and compress the spring",
+      "Remove the upper stack and spring",
+      "Inspect and rebuild the strut",
+      "Compress the spring for reassembly",
+      "Refit the upper stack and release the compressor",
+      "Install the strut and lower fixings",
+      "Refit the wheel and finish the checks"
+    ]
+  },
+  {
+    "guide": "e36-compact-left-rear-shock",
+    "revision": "029865d03e23a1dfb03971a2",
+    "title": "Rear shock and upper mount · left side",
+    "steps": [
+      "Open the trunk and expose the upper mount",
+      "Support the car and remove the wheel",
+      "Support the trailing arm and remove the lower screw",
+      "Remove the upper support nuts and shock",
+      "Dismantle and inspect the mount",
+      "Rebuild the upper support",
+      "Install the shock and tighten its fixings",
+      "Refit the wheel and finish the checks",
+      "Refit trunk trim and close the lid"
+    ]
+  },
+  {
+    "guide": "e36-compact-left-front-arms",
+    "revision": "8a5f2ed8a8113cc2c3ab0d4d",
+    "title": "Front control arm and rear bushing · left side",
+    "steps": [
+      "Support the car and remove the wheel",
+      "Support the carrier and release the arm attachments",
+      "Release both ball-joint tapers",
+      "Remove the rear bracket and arm",
+      "Install the matching arm and bracket",
+      "Restore attachments and inspect steering clearance",
+      "Refit the wheel and finish the checks"
+    ]
+  },
+  {
+    "guide": "e36-compact-right-front-brakes",
+    "revision": "b2c4eddfbd8b6945e1c9a93e",
+    "title": "Front brake pads and discs · right side",
+    "steps": [
+      "Support the car and remove the wheel",
+      "Release the spring and guide covers",
+      "Remove the guide bolts and support the caliper",
+      "Remove the pads and carrier",
+      "Remove and inspect the disc",
+      "Fit the disc and carrier",
+      "Install pads and refit the caliper",
+      "Refit spring and protective covers",
+      "Refit the wheel and finish the checks"
+    ]
+  },
+  {
+    "guide": "e36-compact-right-rear-brakes",
+    "revision": "8438b423056cc105d028eff5",
+    "title": "Rear brake pads and discs · right side",
+    "steps": [
+      "Support the car and remove the wheel",
+      "Release the spring and guide covers",
+      "Remove the guide bolts and support the caliper",
+      "Remove the pads and carrier",
+      "Remove and inspect the disc",
+      "Fit the disc and carrier",
+      "Install pads and refit the caliper",
+      "Refit spring and protective covers",
+      "Refit the wheel and finish the checks"
+    ]
+  },
+  {
+    "guide": "e36-compact-right-front-strut",
+    "revision": "f833da402a71d7832414ab3b",
+    "title": "Front strut and spring · right side",
+    "steps": [
+      "Support the car and remove the wheel",
+      "Support the knuckle and free attached lines",
+      "Release the lower strut fixings",
+      "Lower out the complete strut",
+      "Secure and compress the spring",
+      "Remove the upper stack and spring",
+      "Inspect and rebuild the strut",
+      "Compress the spring for reassembly",
+      "Refit the upper stack and release the compressor",
+      "Install the strut and lower fixings",
+      "Refit the wheel and finish the checks"
+    ]
+  },
+  {
+    "guide": "e36-compact-right-rear-shock",
+    "revision": "ac3fc8fdada926de9008d310",
+    "title": "Rear shock and upper mount · right side",
+    "steps": [
+      "Open the trunk and expose the upper mount",
+      "Support the car and remove the wheel",
+      "Support the trailing arm and remove the lower screw",
+      "Remove the upper support nuts and shock",
+      "Dismantle and inspect the mount",
+      "Rebuild the upper support",
+      "Install the shock and tighten its fixings",
+      "Refit the wheel and finish the checks",
+      "Refit trunk trim and close the lid"
+    ]
+  },
+  {
+    "guide": "e36-compact-right-front-arms",
+    "revision": "df3856798f3a4ec388a311e0",
+    "title": "Front control arm and rear bushing · right side",
+    "steps": [
+      "Support the car and remove the wheel",
+      "Support the carrier and release the arm attachments",
+      "Release both ball-joint tapers",
+      "Remove the rear bracket and arm",
+      "Install the matching arm and bracket",
+      "Restore attachments and inspect steering clearance",
+      "Refit the wheel and finish the checks"
+    ]
+  },
+  {
+    "guide": "e36-compact-air-filter",
+    "revision": "a354b3aaa547f56ba3b9a612",
+    "title": "Engine air-filter element",
+    "steps": [
+      "Open the hood and inspect the intake",
+      "Release the housing spring clips",
+      "Lift the lid and old element",
+      "Fit the replacement element",
+      "Seat the lid and secure the clips",
+      "Close the hood and finish"
+    ]
+  },
+  {
+    "guide": "e36-compact-differential-oil",
+    "revision": "a0b21d39a089f2e6055888e1",
+    "title": "Rear differential oil service",
+    "steps": [
+      "Identify and warm the final drive",
+      "Open the filler first",
+      "Drain and inspect",
+      "Refit the drain for its seal design",
+      "Fill and close",
+      "Check and record"
+    ]
+  },
+  {
+    "guide": "e36-compact-steel-sunroof",
+    "revision": "5a34b6c20238a33eb61a691d",
+    "title": "Steel sunroof lid and alignment",
+    "steps": [
+      "Record the fitted roof and closed position",
+      "Release the floating liner slowly",
+      "Detach and lift the lid",
+      "Check the mechanism and drive zero",
+      "Engage the lid and replace the locking hardware",
+      "Set rear height and gaps",
+      "Set the front height",
+      "Restore the correct carriage retention",
+      "Check the roof, seal and drains"
+    ]
+  },
+  {
+    "guide": "e36-compact-left-front-hub",
+    "revision": "db7e0e0b744e6df84140ba36",
+    "title": "Front hub and wheel-bearing unit · left side",
+    "steps": [
+      "Support the car and remove the wheel",
+      "Remove the brake assembly for access",
+      "Release the bearing nut",
+      "Pull off the complete bearing unit",
+      "Install the new hub and bearing unit",
+      "Fit and lock the new collar nut",
+      "Refit the disc and service brake",
+      "Fit the wheel and complete the checks"
+    ]
+  },
+  {
+    "guide": "e36-compact-left-halfshaft",
+    "revision": "1f1a577f007ee4ba894206e8",
+    "title": "Rear output shaft · left side",
+    "steps": [
+      "Support the car and remove the wheel",
+      "Disconnect and support the output shaft",
+      "Inspect the shaft and joint boots",
+      "Refit and secure the output shaft",
+      "Restore access parts and inspect clearance",
+      "Fit the wheel and complete the checks"
+    ]
+  },
+  {
+    "guide": "e36-compact-left-rear-bearing",
+    "revision": "8417261b4096986fc1265226",
+    "title": "Rear wheel bearing and drive flange · left side",
+    "steps": [
+      "Support the car and remove the wheel",
+      "Remove the brake assembly for access",
+      "Disconnect and support the output shaft",
+      "Extract the drive flange",
+      "Remove the circlip and old bearing",
+      "Install the new bearing and retaining ring",
+      "Draw in the drive flange",
+      "Refit and secure the output shaft",
+      "Refit the disc and service brake",
+      "Fit the wheel and complete the checks"
+    ]
+  },
+  {
+    "guide": "e36-compact-left-rear-spring",
+    "revision": "fe596844fce87026994cbd93",
+    "title": "Rear barrel spring and pads · left side",
+    "steps": [
+      "Support the car and remove the wheel",
+      "Free the shaft and suspension access",
+      "Unload and remove the spring",
+      "Inspect and seat the replacement spring",
+      "Restore the shock, shaft and stabilizer",
+      "Fit the wheel and complete the checks"
+    ]
+  },
+  {
+    "guide": "e36-compact-left-tie-rods",
+    "revision": "2824c27a60fabf43492a76f6",
+    "title": "Steering tie rod and outer end · left side",
+    "steps": [
+      "Support the car and remove the wheel",
+      "Record the setting and separate the outer taper",
+      "Release the bellows and locking plate",
+      "Remove and inspect the tie rod",
+      "Refit the axial joint and bellows",
+      "Secure the outer joint and arrange alignment",
+      "Fit the wheel and complete the checks"
+    ]
+  },
+  {
+    "guide": "e36-compact-left-parking-brake",
+    "revision": "b13a5533ce8f9192c90f0083",
+    "title": "Parking-brake shoes, springs and adjuster · left side",
+    "steps": [
+      "Support the car and remove the wheel",
+      "Remove the brake assembly for access",
+      "Release the return springs and hold-downs",
+      "Remove the shoes and inspect the mechanism",
+      "Refit the mechanism and springs",
+      "Refit the disc and service brake",
+      "Set the shoe clearance and cable travel",
+      "Fit the wheel and complete the checks"
+    ]
+  },
+  {
+    "guide": "e36-compact-right-front-hub",
+    "revision": "27febd9a29840e3f50d37101",
+    "title": "Front hub and wheel-bearing unit · right side",
+    "steps": [
+      "Support the car and remove the wheel",
+      "Remove the brake assembly for access",
+      "Release the bearing nut",
+      "Pull off the complete bearing unit",
+      "Install the new hub and bearing unit",
+      "Fit and lock the new collar nut",
+      "Refit the disc and service brake",
+      "Fit the wheel and complete the checks"
+    ]
+  },
+  {
+    "guide": "e36-compact-right-halfshaft",
+    "revision": "7d55237bcb49dda44b3af111",
+    "title": "Rear output shaft · right side",
+    "steps": [
+      "Support the car and remove the wheel",
+      "Disconnect and support the output shaft",
+      "Inspect the shaft and joint boots",
+      "Refit and secure the output shaft",
+      "Restore access parts and inspect clearance",
+      "Fit the wheel and complete the checks"
+    ]
+  },
+  {
+    "guide": "e36-compact-right-rear-bearing",
+    "revision": "ef3cd6a312b38dbcd51e96f6",
+    "title": "Rear wheel bearing and drive flange · right side",
+    "steps": [
+      "Support the car and remove the wheel",
+      "Remove the brake assembly for access",
+      "Disconnect and support the output shaft",
+      "Extract the drive flange",
+      "Remove the circlip and old bearing",
+      "Install the new bearing and retaining ring",
+      "Draw in the drive flange",
+      "Refit and secure the output shaft",
+      "Refit the disc and service brake",
+      "Fit the wheel and complete the checks"
+    ]
+  },
+  {
+    "guide": "e36-compact-right-rear-spring",
+    "revision": "f65a27302c7d8d04df6b809e",
+    "title": "Rear barrel spring and pads · right side",
+    "steps": [
+      "Support the car and remove the wheel",
+      "Free the shaft and suspension access",
+      "Unload and remove the spring",
+      "Inspect and seat the replacement spring",
+      "Restore the shock, shaft and stabilizer",
+      "Fit the wheel and complete the checks"
+    ]
+  },
+  {
+    "guide": "e36-compact-right-tie-rods",
+    "revision": "a36e4b0fb3e000efcded2cc4",
+    "title": "Steering tie rod and outer end · right side",
+    "steps": [
+      "Support the car and remove the wheel",
+      "Record the setting and separate the outer taper",
+      "Release the bellows and locking plate",
+      "Remove and inspect the tie rod",
+      "Refit the axial joint and bellows",
+      "Secure the outer joint and arrange alignment",
+      "Fit the wheel and complete the checks"
+    ]
+  },
+  {
+    "guide": "e36-compact-right-parking-brake",
+    "revision": "a5c77ce9944d66ea0e7ac5bb",
+    "title": "Parking-brake shoes, springs and adjuster · right side",
+    "steps": [
+      "Support the car and remove the wheel",
+      "Remove the brake assembly for access",
+      "Release the return springs and hold-downs",
+      "Remove the shoes and inspect the mechanism",
+      "Refit the mechanism and springs",
+      "Refit the disc and service brake",
+      "Set the shoe clearance and cable travel",
+      "Fit the wheel and complete the checks"
+    ]
+  },
+  {
+    "guide": "e36-compact-center-bearing",
+    "revision": "9dc376ed7d1416cbc8c897f0",
+    "title": "Propeller-shaft centre support and bearing",
+    "steps": [
+      "Expose and support the driveline",
+      "Mark, disconnect and lower the complete shaft",
+      "Separate the marked sliding joint",
+      "Remove the retainer and draw off the complete mount",
+      "Replace the mount or its separate bearing",
+      "Fit the mount and restore the sliding joint",
+      "Install and preload the matching sliding shaft",
+      "Restore the heat shield and exhaust"
+    ]
+  },
+  {
+    "guide": "e36-compact-flex-disc",
+    "revision": "71587ac4a019992f557f38bc",
+    "title": "Driveshaft flexible coupling",
+    "steps": [
+      "Expose and support the driveline",
+      "Release the front coupling",
+      "Remove and inspect the coupling",
+      "Fit the coupling in its marked direction",
+      "Secure the front shaft and sliding joint",
+      "Restore the heat shield and exhaust"
+    ]
+  },
+  {
+    "guide": "e36-compact-gearbox-oil",
+    "revision": "a6caff692d7184c1911a152f",
+    "title": "Manual gearbox oil service",
+    "steps": [
+      "Prepare the oil service",
+      "Open the filler first",
+      "Drain the gearbox",
+      "Refit the drain plug",
+      "Fill to the lower edge of the opening",
+      "Close the filler and check for leaks"
+    ]
+  },
+  {
+    "guide": "e36-compact-clutch",
+    "revision": "802ca07dffcef42f38c3d560",
+    "title": "Clutch and release mechanism",
+    "steps": [
+      "Begin with the transmission removed",
+      "Unload the diaphragm spring evenly",
+      "Lift off the pressure plate",
+      "Remove and inspect the clutch disc",
+      "Remove the release bearing",
+      "Unclip and lift the release fork",
+      "Refit the fork, spring and bearing",
+      "Centre the new disc",
+      "Seat the pressure plate and start the screws",
+      "Tighten for the actual screw grade",
+      "Return to transmission installation"
+    ]
+  },
+  {
+    "guide": "e36-compact-engine-oil",
+    "revision": "99b674e3e922beb73b926922",
+    "title": "M42 engine oil and filter",
+    "steps": [
+      "Open the hood and prepare the service",
+      "Open the filter housing",
+      "Remove the cartridge and cover seal",
+      "Drain the sump",
+      "Refit the drain and matching filter kit",
+      "Fill, check the level and inspect"
+    ]
+  },
+  {
+    "guide": "e36-compact-water-pump",
+    "revision": "7c30a613e691075ddc6bb17e",
+    "title": "M42 water pump",
+    "steps": [
+      "Open the hood and drain the cold cooling system",
+      "Remove the fan and shroud",
+      "Release the belt and pulley",
+      "Remove the pump fixings and withdraw the pump",
+      "Inspect the bore and replace the O-ring",
+      "Install the pump and restore its fixings",
+      "Refit the pulley, belt, shroud and fan",
+      "Refill, bleed and inspect"
+    ]
+  },
+  {
+    "guide": "e36-compact-thermostat",
+    "revision": "06004cf5492850ea4a91c2bc",
+    "title": "M42 thermostat and housing",
+    "steps": [
+      "Open the hood and drain the cold cooling system",
+      "Release the housing and retain the hose",
+      "Remove the thermostat and seals",
+      "Fit the matching thermostat and new seals",
+      "Seat and secure the housing",
+      "Refill, bleed and inspect"
+    ]
+  },
+  {
+    "guide": "e36-compact-coolant-service",
+    "revision": "52f708ec1d18a9f47ccfc1d7",
+    "title": "M42 coolant drain, fill and bleed",
+    "steps": [
+      "Open the hood and drain the cold cooling system",
+      "Inspect the drained system",
+      "Refill, bleed and inspect"
+    ]
+  },
+  {
+    "guide": "e36-compact-cabin-microfilter",
+    "revision": "e679d75af851d5c3ff1931c7",
+    "title": "Compact fresh-air microfilters",
+    "steps": [
+      "Open the hood and expose the air collector",
+      "Release the filter frames",
+      "Remove the old filter elements",
+      "Fit the new pair and restore the air collector",
+      "Finish the intake check"
+    ]
+  },
+  {
+    "guide": "e36-compact-left-rear-arm",
+    "revision": "18e5659eef6bb96db9e4f791",
+    "title": "Compact semi-trailing arm · left",
+    "steps": [
+      "Support the car and remove the wheel",
+      "Disconnect brakes, parking cable and electrical leads",
+      "Free the inner shaft and unload the spring",
+      "Withdraw the semi-trailing arm",
+      "Inspect the arm and 30 mm bushings",
+      "Refit the arm at normal ride position",
+      "Restore spring, shock and shafts",
+      "Restore brakes, leads and wheel"
+    ]
+  },
+  {
+    "guide": "e36-compact-right-rear-arm",
+    "revision": "315c760e380f50f5e229203f",
+    "title": "Compact semi-trailing arm · right",
+    "steps": [
+      "Support the car and remove the wheel",
+      "Disconnect brakes, parking cable and electrical leads",
+      "Free the inner shaft and unload the spring",
+      "Withdraw the semi-trailing arm",
+      "Inspect the arm and 30 mm bushings",
+      "Refit the arm at normal ride position",
+      "Restore spring, shock and shafts",
+      "Restore brakes, leads and wheel"
+    ]
+  },
+  {
+    "guide": "e36-compact-rear-differential",
+    "revision": "c2452e68d74dc3ded22aebf8",
+    "title": "Compact rear differential removal and installation",
+    "steps": [
+      "Identify the final drive and prepare access",
+      "Disconnect and support the shafts",
+      "Support the differential and release its mountings",
+      "Inspect the unit, cover mount and interfaces",
+      "Install the final drive and secure its mounts",
+      "Restore shafts, signal lead and oil"
     ]
   }
 ]

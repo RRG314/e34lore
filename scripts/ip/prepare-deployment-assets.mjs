@@ -7,7 +7,7 @@ import {siteContent,applicationAssetOverrides} from '../site-content.mjs';
 import {assetFiles} from './asset-boundary.mjs';
 import {e30ReleaseEnabled} from '../vite/e30-release-plugin.mjs';
 import {immutableAssetAliases} from './immutable-asset-aliases.mjs';
-import {compressModelAsset, modelAssetPackage, releaseManifestPaths} from './compressed-model-manifests.mjs';
+import {compressModelAsset, modelAssetPackage, releaseManifestPaths,transportEncodedAssets,transportHeaders} from './compressed-model-manifests.mjs';
 
 export async function prepareDeploymentAssets(clientDir, serverDir) {
   // Sites' upload currently exposes files excluded by Wrangler's .assetsignore.
@@ -33,8 +33,9 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(path.resolve(process.argv[1]
    const aliases=immutableAssetAliases(content.publicDir);
    const {compressed, omitted} = modelAssetPackage(aliases);
    const result=await copyPublicAssetPackage(content.publicDir,'dist/client',{
-     aliases,omitted,compressed:new Set([...releaseManifestPaths(),...compressed]),overrides:applicationAssetOverrides(content),
+     aliases,omitted,compressed:new Set([...releaseManifestPaths(),...compressed,...await transportEncodedAssets(content.publicDir)]),overrides:applicationAssetOverrides(content),
    });
+   await fs.appendFile('dist/client/_headers',transportHeaders);
    console.log('Packaged '+result.files+' public assets once; omitted '+result.skipped+' duplicate or preview assets and saved '+result.saved+' bytes by compression.');
  }
  const count=await prepareDeploymentAssets('dist/client','dist/server');

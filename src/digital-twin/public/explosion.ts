@@ -1,6 +1,6 @@
 import { Vector3 } from 'three';
 import { componentPlan } from './component-separation';
-import { isCabinTrimInspection, isHvacServiceScope, type ReferenceModel, type ReferenceNode, type Vec } from './model';
+import { isCabinTrimInspection, isHvacServiceScope, isEngineInspection, type ReferenceModel, type ReferenceNode, type Vec } from './model';
 import { referenceVariantOffsets } from './variant-layout';
 import { isWiringScope, wiringAsset, wiringScope } from '../../data/wiring-routes';
 export type Separation = {
@@ -142,6 +142,14 @@ export function planFor(m: ReferenceModel, scope: string, n: ReferenceNode): Sep
         return separation(n.id, branch ? [sleeve, sleeve.map((value, axis) => value + branch[axis]) as Vec] : sleeve, 0, branch ? 1 : .5);
     }
     if (isWiringScope(scope)) return stationary();
+    if(m.explosionLayout==='components')return scope===n.id?stationary():separation(n.id,referenceVariantOffsets(m,scope).get(n.id)??[0,0,0]);
+    if(m.mechanicalExplosion&&isEngineInspection(scope))
+        return separation(n.id,referenceVariantOffsets(m,scope).get(n.id)??[0,0,0]);
+    const nativeEngine=n.systemIds.find(id=>/^system:(?:m20|m42)-engine$/.test(id));
+    if(m.mechanicalExplosion&&scope==='vehicle'&&nativeEngine){
+        const offset=referenceVariantOffsets(m,nativeEngine).get(n.id)??[0,0,0];
+        return separation(n.id,offset.map((value,axis)=>value+[1.9,.7,0][axis]) as Vec,.16,1);
+    }
     if(m.schemaVersion===2&&n.displayDirection)return scope===n.id?stationary():separation(n.id,n.displayDirection,0,1);
     if (isCabinTrimInspection(scope) && (scope!=='system:hvac' || m.nodes.some(node=>isHvacServiceScope(node.id))))
         return separation(n.id, referenceVariantOffsets(m, scope).get(n.id) ?? [0, 0, 0]);

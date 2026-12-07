@@ -1,0 +1,37 @@
+begin;
+create function pg_temp.activity_check(ok boolean,label text) returns void language plpgsql as $$begin if ok is distinct from true then raise exception 'FAIL site activity: %',label;end if;end$$;
+select count(*) as initial_rows from e34_private.site_activity_daily \gset
+set local role anon;
+select public.record_site_activity('/e36/workshop','e36','repair','mobile','installed','page_view');
+select public.record_site_activity('/e36/workshop','e36','repair','mobile','installed','page_view');
+select public.record_site_activity('/garage/private-car','e36','repair','mobile','installed','page_view');
+select public.record_site_activity('/garage','e36','browse','mobile','installed','photo_save');
+select public.record_site_activity('/garage','e36','browse','unknown','installed','page_view');
+do $$begin
+ begin perform * from e34_private.site_activity_daily;raise exception 'FAIL public access';exception when insufficient_privilege then null;end;
+ begin perform public.site_activity_report(current_date,current_date);raise exception 'FAIL guest report';exception when insufficient_privilege then null;end;
+end$$;
+reset role;
+select pg_temp.activity_check((select count(*) from e34_private.site_activity_daily)=:'initial_rows'::int+2,'only registered categories are stored');
+select pg_temp.activity_check((select events from e34_private.site_activity_daily where resource='/e36/workshop' and action='page_view' and day=(now() at time zone 'UTC')::date)=2,'views aggregate without an identity');
+insert into auth.users(id,email,email_confirmed_at)values('a3400000-0000-4000-8000-000000000551','activity-test@example.invalid',now());
+insert into auth.sessions(id,user_id,aal)values('a3400000-0000-4000-9000-000000000551','a3400000-0000-4000-8000-000000000551','aal2');
+insert into auth.mfa_factors(user_id,status)values('a3400000-0000-4000-8000-000000000551','verified');
+select set_config('request.jwt.claims','{"sub":"a3400000-0000-4000-8000-000000000551","session_id":"a3400000-0000-4000-9000-000000000551","aal":"aal2","role":"authenticated"}',true);
+set local role authenticated;
+do $$begin begin perform public.site_activity_report(current_date,current_date);raise exception 'FAIL non-admin report';exception when insufficient_privilege then null;end;end$$;
+reset role;
+insert into e34_private.staff_roles values('a3400000-0000-4000-8000-000000000551','admin');
+set local role authenticated;
+select set_config('test.activity',public.site_activity_report(current_date,current_date)::text,true);
+select pg_temp.activity_check(current_setting('test.activity') not like '%@%' and current_setting('test.activity') not like '%a3400000%' and current_setting('test.activity') not like '%private-car%','owner report contains aggregate data only');
+select pg_temp.activity_check((current_setting('test.activity')::jsonb#>>'{accounts,confirmed}')::bigint=public.community_member_count(),'report matches public member count');
+reset role;
+update e34_private.site_activity_budget set rows_used=600 where day=(now() at time zone 'UTC')::date;
+set local role anon;
+select public.record_site_activity('/e30/workshop','e30','browse','desktop','browser','page_view');
+reset role;
+select pg_temp.activity_check((select rejected from e34_private.site_activity_budget where day=(now() at time zone 'UTC')::date)=1,'cardinality limit is visible');
+select pg_temp.activity_check(not (select prosecdef from pg_proc where oid='public.record_site_activity(text,text,text,text,text,text)'::regprocedure),'ingest wrapper is invoker');
+rollback;
+select 'PASS activity aggregation, category validation, storage limits, MFA and privacy' as result;

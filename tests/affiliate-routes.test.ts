@@ -7,6 +7,10 @@ vi.mock("../src/lib/commercial-api", () => ({ commercialRpc: vi.fn() }));
 vi.mock("../src/lib/affiliate-link-check", () => ({
   checkAffiliateDestination: vi.fn(),
 }));
+vi.mock('../src/site/site-use', async () => ({
+  ...await vi.importActual<typeof import('../src/site/site-use')>('../src/site/site-use'),
+  commercialFeaturesEnabled: true,
+}));
 const rpc = vi.mocked(commercialRpc);
 const check = vi.mocked(checkAffiliateDestination);
 const id = "ea340000-0000-4000-8000-000000000111";

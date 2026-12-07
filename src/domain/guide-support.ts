@@ -18,6 +18,15 @@ export function guideSourcePages(guide:ManualGuide){
   return {pdf,printed:chapter?chapter.id+'-'+(pdf-chapter.pdfStart+1):null,href:chapter?'/manual/'+chapter.id+'?pdf='+pdf:undefined};
  });
 }
+export function guideManualLinks(guide:ManualGuide){
+ const links:[string,{href:string;title:string;pdf?:number}][]=[];
+ for(const page of guideSourcePages(guide))if(page.href)links.push([page.href,{href:page.href,title:page.printed||guide.source.section,pdf:page.pdf}]);
+ for(const step of guide.jobSupport?.steps??[])if(step.source.href)links.push([step.source.href,{href:step.source.href,title:step.source.printed}]);
+ for(const source of guide.jobSupport?.additionalSources??[])links.push([source.url,{href:source.url,title:source.title}]);
+ const unique=new Map<string,{href:string;title:string;pdf?:number}>();
+ for(const [href,link] of links)if(!unique.has(href))unique.set(href,link);
+ return [...unique.values()];
+}
 export function guideVisualType(slug:string){
  if(slug==='identify-your-engine')return 'reference-photos';
  if(slug==='factory-halogen-headlight-bulb'||slug==='e30-rear-lamp-bulb')return 'orientation-diagram';

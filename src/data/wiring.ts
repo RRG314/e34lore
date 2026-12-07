@@ -2,12 +2,18 @@ import {e30ElectricalManual,e30ElectricalSupplement} from '../series/e30-manual'
 import {e34ElectricalManual} from './fuse-panel-layouts';
 import type {Series} from '../series/registry';
 import {e36ElectricalManual} from '../series/e36-manual';
+import compactCircuits from '../series/e36-compact-circuits.json';
+import {e36CompactId} from '../series/e36-compact';
 
 type CircuitRow = [group:string,title:string,section:string,page:number,keywords?:string];
 export type WiringCircuit = {
   group:string;title:string;section:string;page:number;keywords:string;edition:string;href:string;
 };
 type WiringEdition = {year:number;label:string;href:string;scope:string};
+export function wiringCircuitsFor(series:Series,referenceId?:string):WiringCircuit[]{
+ if(series!=='e36'||referenceId!==e36CompactId)return wiringCircuits[series];
+ return Object.values(compactCircuits).map(({group,title,keywords,href})=>({group,title,keywords,section:'Factory circuit',page:0,edition:'1995 318ti Compact · M42',href}));
+}
 const archive='https://www.armchair.mb.ca/~dave/BMW/';
 export const wiringArchive=(series:Series)=>archive+series+'/';
 const edition=(series:Series,year:number,variant:string,label:string,scope:string):WiringEdition=>({

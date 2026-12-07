@@ -8,6 +8,7 @@ import { frontAxleServices } from './front-axle-service';
 import { frontHubServices, type FrontHubServiceId } from './front-hub-service';
 import { airCleanerServices, type AirCleanerServiceId } from './air-cleaner-service';
 import { e36Services, type E36ServiceId } from './e36-service';
+import {e36CompactServices,type E36CompactServiceId} from './e36-compact-service';
 import { e30RearBrakeService, e34RearBrakeService } from './rear-brake-service';
 import { e30FrontBrakeService } from './e30-front-brake-service';
 import { frontBrakeService } from './front-brake-service';
@@ -48,7 +49,7 @@ export type AssemblyServiceId = 'e34-sump' | 'e30-clutch' | 'e30-getrag' | 'e34-
   | 'e30-center-bearing' | 'e34-center-bearing' | 'e30-flex-disc' | 'e34-flex-disc'
   | 'e30-rear-differential' | 'e34-rear-differential'
   | 'e30-left-halfshaft' | 'e30-right-halfshaft' | 'e34-left-halfshaft' | 'e34-right-halfshaft'
-  | RearSuspensionServiceId | RearWheelBearingServiceId | FrontHubServiceId | AirCleanerServiceId | E36ServiceId;
+  | RearSuspensionServiceId | RearWheelBearingServiceId | FrontHubServiceId | AirCleanerServiceId | E36ServiceId | E36CompactServiceId;
 export type AssemblyProgress = { id: AssemblyServiceId; completed: number };
 
 export type AssemblyProcedure = {
@@ -57,6 +58,7 @@ export type AssemblyProcedure = {
   scope: string;
   side?: 'left' | 'right';
   topic?: string;
+  guide?: string;
   relatedTopics?: readonly string[];
   minimumRevision?: number;
   relatedScopes?: string[];
@@ -111,10 +113,35 @@ const sump: AssemblyProcedure = {
   completed: 'Pan and filter reinstalled. The service ends after setting the fluid level and checking for leaks.',
 };
 
-export const assemblyProcedures: Record<AssemblyServiceId,AssemblyProcedure> = { 'e34-sump': sump, 'e30-clutch': clutchService, 'e30-getrag': getragService, 'e34-front-brakes': frontBrakeService, 'e30-front-brakes': e30FrontBrakeService,
+const procedureDefinitions: Record<AssemblyServiceId,AssemblyProcedure> = { 'e34-sump': sump, 'e30-clutch': clutchService, 'e30-getrag': getragService, 'e34-front-brakes': frontBrakeService, 'e30-front-brakes': e30FrontBrakeService,
   'e30-rear-brakes': e30RearBrakeService, 'e34-rear-brakes': e34RearBrakeService, ...frontAxleServices,
   'e30-cooling-fan':e30CoolingFanService, 'e34-cooling-fan':e34CoolingFanService, ...coolantServices, ...driveshaftServices, ...rearFinalDriveServices,
-  ...rearSuspensionServices, ...rearWheelBearingServices, ...frontHubServices, ...airCleanerServices, ...e36Services };
+  ...rearSuspensionServices, ...rearWheelBearingServices, ...frontHubServices, ...airCleanerServices, ...e36Services,...e36CompactServices };
+const repairTopics:Partial<Record<AssemblyServiceId,string>>={
+ 'e30-clutch':'e30-m20-clutch','e30-front-brakes':'e30-front-brake-pads-discs','e30-rear-brakes':'e30-rear-brake-pads-discs',
+ 'e30-front-strut':'e30-front-strut','e30-front-arms':'e30-front-control-arm','e30-front-tie-rods':'e30-tie-rod',
+};
+const serviceComponents:Partial<Record<AssemblyServiceId,string[]>>={
+ 'e34-sump':['pan-main','pan-main-gasket','pan-drain-plug','pan-drain-seal','pan-fill-plug','pan-fill-seal','strainer','strainer-seal','pan-magnet'],
+ 'e30-clutch':['flywheel','release-bearing','release-fork','fork-spring','pressure-plate','clutch-disc','pilot-bearing'],
+ 'e30-getrag':['main-case','tail-case','guide-sleeve','front-main-bearing','input-shaft','mainshaft','countershaft','selector-fork-1','selector-fork-2','selector-fork-3'],
+ 'e30-front-brakes':['caliper','pad-inner','pad-outer','rotor','carrier','wear-sensor'],
+ 'e34-front-brakes':['e34sys:brake-caliper-front-1','e34sys:brake-pad-front-1','e34sys:brake-disc-front-1','inner-pad','carrier','wear-sensor'],
+ 'e30-rear-brakes':['caliper','pad-inner','pad-outer','rotor','carrier','shoe-forward','shoe-rearward','adjuster','expander'].map(id=>'e30assembly:rear-right:'+id),
+ 'e34-rear-brakes':['e34sys:brake-caliper-rear--1','e34sys:brake-pad-rear--1','e34sys:brake-disc-rear--1','e34sys:parking-brake-shoes--1','e34brake:rear-right-shoe-rearward','e34brake:parking-right-adjuster','e34brake:parking-right-expanding-lock'],
+ 'e30-front-strut':['spring','damper','top-mount','upper-seat','upper-pad','lower-pad','dust-boot','bump-stop'],
+ 'e34-front-strut':['e34sys:front-spring--1','e34sys:front-damper--1','e34sys:front-top-mount--1','e34sys:front-spring-seat--1','e34sys:front-dust-boot--1','bump-stop'],
+ 'e30-front-arms':['control-arm','control-bush'],'e34-front-arms':['e34sys:front-control-arm--1','e34sys:front-thrust-arm--1'],
+ 'e30-front-tie-rods':['tie-rod','tie-outer','rack-boot','rack-lock'],'e34-front-tie-rods':['e34sys:tie-rod--1','tie-inner','tie-outer'],
+ 'e34-center-link':['e34sys:center-drag-link'],
+ 'e30-cooling-fan':['e30assembly:radiator-pack:fan','e30assembly:radiator-pack:fan-coupling','e30assembly:radiator-pack:shroud'],
+ 'e34-cooling-fan':['e34sys:engine-cooling-fan','e34sys:fan-coupling','e34sys:fan-shroud'],
+};
+export const assemblyProcedures=Object.fromEntries(Object.values(procedureDefinitions).map(job=>{
+ const side=job.side??(job.id==='e30-front-brakes'||job.id==='e34-front-brakes'?'left':/^(?:e30|e34)-(?:rear-brakes|front-strut|front-arms|front-tie-rods)$/.test(job.id)?'right':undefined);
+ const topic=job.topic??repairTopics[job.id]??job.id;
+ return[job.id,{...job,topic,guide:job.guide??(job.modelId.startsWith('e36-')?topic:job.id),...(side?{side}:{}),catalogParts:job.catalogParts??serviceComponents[job.id]}];
+})) as Record<AssemblyServiceId,AssemblyProcedure>;
 function nodeId(procedure: AssemblyProcedure, part: string) {
   return part.includes(':') ? part : procedure.prefix + part;
 }
@@ -123,12 +150,12 @@ export function assemblyCatalogParts(procedure: AssemblyProcedure) {
   return (procedure.catalogParts ?? []).map(part => nodeId(procedure, part));
 }
 
-const procedureParts = new Map<AssemblyServiceId, ReadonlySet<string>>(Object.values(assemblyProcedures).map(procedure=>[
-  procedure.id,
-  new Set([...procedure.parts, ...Object.entries(procedure.attachedParts??{}).flatMap(([parent,children])=>[parent,...children]), ...procedure.steps.flatMap(step=>[
+export function assemblyGeometryParts(procedure:AssemblyProcedure):ReadonlySet<string>{
+  return new Set([...procedure.parts, ...Object.entries(procedure.attachedParts??{}).flatMap(([parent,children])=>[parent,...children]), ...procedure.steps.flatMap(step=>[
     ...step.focus, ...(step.pivot?.parts ?? []), ...(step.pivot?.between ?? []), ...(step.frame ?? []), ...(step.access ?? []), ...(step.panels ?? []).map(([id])=>id), ...(step.move ?? []).map(([id])=>id), ...(step.rotateX ?? []).map(([id])=>id), ...(step.rotateZ ?? []).map(([id])=>id), ...(step.scaleY ?? []).map(([id])=>id),
-  ])].map(part=>nodeId(procedure,part))),
-]));
+  ])].map(part=>nodeId(procedure,part)));
+}
+const procedureParts = new Map<AssemblyServiceId, ReadonlySet<string>>(Object.values(assemblyProcedures).map(procedure=>[procedure.id,assemblyGeometryParts(procedure)]));
 
 export function availableAssemblyServices(model: ReferenceModel | null) {
   if (!model) return [];

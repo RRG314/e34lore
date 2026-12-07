@@ -453,6 +453,10 @@ describe("maintenance reference applicability", () => {
         title: "Transmission oil",
       })[0].href,
     ).toContain("/guides/e36-gearbox-oil"));
+  it.each([['oil','e36-engine-oil'],['coolant','e36-coolant-service'],['differential','e36-differential-oil']])('connects %s to its E36 procedure', (definition,guide)=>{
+    expect(maintenanceResourceLinks(car,{definition_id:definition,title:definition})[0].href).toBe('/e36/guides/'+guide);
+    expect(maintenanceResourceLinks({...car,configuration:{...car.configuration,engine:'M52B28',model:'328i',year:'1997'}},{definition_id:definition,title:definition})[0].href).toContain('/e36/repairs?q=');
+  });
   it("does not send an automatic gearbox to the manual gearbox procedure", () =>
     expect(
       maintenanceResourceLinks(

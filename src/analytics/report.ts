@@ -40,7 +40,17 @@ const slice = z.object({
   model_load: z.array(row),
   funnels: z.array(z.object({ name: z.string(), steps: z.array(count) })),
 });
+export const siteActivitySchema = z.object({
+  started_at: instant, retention_days: z.literal(90), storage_bytes: count, limited: count,
+  rows: z.array(z.object({resource:z.string(),title:z.string(),chassis:z.string(),view_mode:z.string(),device:z.string(),app:z.string(),action:z.string(),events:count})),
+  daily: z.array(z.object({day:z.string(),views:count,engaged:count,actions:count})),
+  previous_views: count, previous_complete:z.boolean(),
+  accounts:z.object({confirmed:count,unconfirmed:count,legacy_guests:count,test_accounts:count,registrations:count,confirmations:count,active_30d:count,latest_signup:instant.nullable()}),
+  signup_daily:z.array(z.object({day:z.string(),registrations:count,confirmed:count})),
+});
+export type SiteActivity = z.infer<typeof siteActivitySchema>;
 export const reportSchema = z.object({
+  traffic: siteActivitySchema.nullable().optional(),
   revision: z.literal(2),
   enabled: z.boolean(),
   approved_at: instant.nullable(),
@@ -210,6 +220,11 @@ export function summaryText(r: Report) {
     `${r.start} to ${r.end} (UTC, end exclusive)`,
     `Generated ${r.generated_at}`,
     "",
+    ...(r.traffic ? [
+      `Page-level collection began ${r.traffic.started_at}. ${r.traffic.limited} observations excluded by collection limits.`,
+      `Accounts now: ${r.traffic.accounts.confirmed} confirmed, ${r.traffic.accounts.unconfirmed} unconfirmed, ${r.traffic.accounts.legacy_guests} legacy guests. ${r.traffic.accounts.test_accounts} registered test accounts are included in these account totals.`,
+      'Automatic counts contain no visitor identifiers. Page views and actions are not unique visitors.',
+    ] : ['Page-level report unavailable; historical counters remain separate.']),
     ...businessMetrics(r).map(metric => `${metric.label}: ${metric.value ?? "not recorded"}. Source: ${metric.source}.`),
     "",
     "TRAFFIC SOURCES",
@@ -291,6 +306,12 @@ export function activityBreakdown(r: Report) {
 export function businessMetrics(r: Report) {
   const activity = (action?: string) => r.legacy.filter(row => /^e(?:30|34|36):/.test(row.area) && (action ? row.area.endsWith(':' + action) : !row.area.endsWith(':page_view'))).reduce((sum, row) => sum + row.opens, 0);
   return [
+    ...(r.traffic ? [
+      {label:'Page views',value:r.traffic.daily.reduce((sum,row)=>sum+row.views,0),source:'Automatic page counts; since '+r.traffic.started_at.slice(0,10)},
+      {label:'Confirmed members · current',value:r.traffic.accounts.confirmed,source:'Confirmed non-guest accounts; includes test accounts'},
+      {label:'Awaiting email confirmation · current',value:r.traffic.accounts.unconfirmed,source:'Unconfirmed registered accounts'},
+      {label:'Confirmed during period',value:r.traffic.accounts.confirmations,source:'Account email confirmation dates'},
+    ] : []),
     { label: 'Recorded public page opens', value: r.legacy.some(row => row.area.endsWith(':page_view')) ? activity('page_view') : null, source: 'Automatic daily counters' },
     { label: 'Recorded feature actions', value: activity(), source: 'Automatic daily counters' },
     { label: 'Accounts created', value: r.community.registrations ?? null, source: 'Retained account records' },
@@ -308,6 +329,14 @@ export function reportCsv(r: Report) {
   ];
   const add = (section: string, metric: string, chassis: string, day: string, value: string | number | null, source: string) => rows.push([r.start, r.end, r.generated_at, section, metric, chassis, day, value, source]);
   for (const metric of businessMetrics(r)) add('summary', metric.label, '', '', metric.value, metric.source);
+  if (r.traffic) {
+    for (const row of r.traffic.rows) add('page_activity', row.resource + ' · ' + row.action, row.chassis, '', row.events, row.device+' / '+row.app+' / '+row.view_mode);
+    for (const row of r.traffic.daily) for (const metric of ['views','engaged','actions'] as const) add('page_activity_daily',metric,'',row.day,row[metric],'Anonymous aggregate counts');
+    for (const [metric,value] of Object.entries(r.traffic.accounts)) add('accounts_current',metric,'','',value,'Retained Auth records; no identities');
+    for (const row of r.traffic.signup_daily) for (const metric of ['registrations','confirmed'] as const) add('signup_cohort',metric,'',row.day,row[metric],'Retained non-guest signups');
+    add('coverage','collection_started','','',r.traffic.started_at,'Automatic page counts');
+    add('coverage','limited','','',r.traffic.limited,'Dropped by bounded collection');
+  }
   for (const row of r.legacy) {
     const [chassis, action] = row.area.split(':');
     add(action ? 'automatic_activity' : 'optional_section_opens', publicActivityLabels[action] || row.area, action ? chassis : '', row.day, row.opens, action ? 'Automatic daily counters' : 'Optional section counters');

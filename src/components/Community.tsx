@@ -16,6 +16,7 @@ import { displayModel, modelKey, seriesDefinitions, seriesForModel, seriesHref, 
 import { articles, quickSymptoms, systems, parts, emptyVehicle, sanitizeVehicle } from "../data/catalog";
 import { GarageAvatar,useGarageAvatars } from "./GarageProfile";
 import { communityDraftStorageKey, restoreCommunityDraft, type CommunityDraft } from "../community/drafts";
+import { diagnosticHandoffKey, readDiagnosticHandoff } from '../community/diagnostic-handoff';
 import { manualChapters } from "../data/manual";
 import { guidesForSeries } from '../repair/library';
 import { PageIntro, Tag, Notice, Empty, Modal, SaveButton } from "./common";
@@ -425,21 +426,12 @@ function QuestionForm({boardSelection}:{boardSelection:CommunityBoardSelection})
       setDraft((d) => ({ ...d, template: requestedTemplate as TemplateId }));
     if (p.get("symptom"))
       try {
-        const handoff = JSON.parse(
-          sessionStorage.getItem("e34.diagnostic.handoff.v1") || "null",
-        );
-        if (
-          handoff?.symptom === p.get("symptom") &&
-          typeof handoff.summary === "string"
-        ) {
-          setDraft((d) => ({
-            ...d,
-            body: handoff.summary.slice(0, 20000),
-            observations: Array.isArray(handoff.observations)
-              ? handoff.observations.slice(0, 20)
-              : [],
-          }));
-          sessionStorage.removeItem("e34.diagnostic.handoff.v1");
+        const handoff = readDiagnosticHandoff(JSON.parse(
+          sessionStorage.getItem(diagnosticHandoffKey) || "null",
+        ), series, p.get('symptom')!);
+        if (handoff) {
+          setDraft((d) => ({ ...d, ...handoff }));
+          sessionStorage.removeItem(diagnosticHandoffKey);
         }
       } catch {}
     if (repair) {

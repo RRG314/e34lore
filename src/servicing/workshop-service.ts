@@ -4,6 +4,9 @@ import {e30Handbook} from '../series/e30-manual';
 import type {Series} from '../series/registry';
 import {e36Services} from '../digital-twin/public/e36-service';
 import {e36ChassisManuals} from '../digital-twin/public/e36-chassis-service';
+import {e36CompactId,e36CompactManual,compactManual} from '../series/e36-compact';
+import {e36CompactServices} from '../digital-twin/public/e36-compact-service';
+import {e36CompactMaintenanceSpecs} from '../series/e36-compact-maintenance';
 
 export type ServiceLink = {label: string; href: string};
 type ServiceJob = {
@@ -73,20 +76,31 @@ export function workshopGuide(series:Series, slug:string) {
 
 export function workshopPartService(series:Series,node:NodeIdentity,referenceId?:string):PartService | undefined {
   const {id}=node, e30=series==='e30';
+  if(series==='e36'&&referenceId===e36CompactId){
+    const path=node.systemIds.includes('system:hvac')?'Heating and Air Conditioning/':node.systemIds.includes('system:engine')?'Engine, Cooling and Exhaust/Engine/':node.systemIds.includes('system:braking')?'Brakes and Traction Control/':node.systemIds.some(s=>/suspension|steering/.test(s))?'Steering and Suspension/':node.systemIds.some(s=>/transmission|driveshaft|differential/.test(s))?'Transmission and Drivetrain/':node.systemIds.includes('system:electrical')?'Diagrams/Electrical Diagrams/':'Body and Frame/';
+    const manual=compactManual(path,'BMW 1995 318ti · '+path.split('/').filter(Boolean).at(-1));
+    const jobs=Object.values(e36CompactServices).filter(job=>job.catalogParts?.includes(id)).map(job=>({title:job.title,guide:job.guide,tools:[...new Set(job.steps.flatMap(step=>step.tools?[step.tools]:[]))],manual:{label:job.manuals[0].title,href:job.manuals[0].href}}));
+    for(const spec of e36CompactMaintenanceSpecs.filter(spec=>spec.nodes?.test(id))){
+      if(!jobs.some(job=>job.guide===spec.guide))jobs.push({title:spec.title,guide:spec.guide,tools:[...(spec.tools??[])],manual:spec.manual});
+    }
+    return {jobs:jobs.length?jobs:[{title:'Factory service information',manual:{label:manual.title,href:manual.href}}],
+      ...(/^wheel:/.test(id)?{facts:[{label:'Reference wheel',value:'BMW Style 18 · 7J×15 ET47 · 205/60 R15',source:{label:'BMW 318ti wheel catalog',href:'https://www.bmwpartsdeal.com/parts-list/1995-bmw-318ti-hatchback_e36/wheels/round_spoke_styling.html'}}],check:placard}:{}),
+    };
+  }
   if(series==='e36'){
     const jobs=Object.values(e36Services).filter(job=>job.catalogParts?.includes(id)).map(job=>({
       title:job.title,guide:job.topic,tools:[...new Set(job.steps.flatMap(step=>step.tools?[step.tools]:[]))],manual:{label:job.manuals[0].title,href:job.manuals[0].href},
     }));
-    if(jobs.length)return {jobs};
     if(/^e36axle:(?:front|rear)-(?:left|right):abs-(?:sensor|lead)/.test(id))return {
       jobs:[{title:'ABS wheel-speed sensor circuit',tools:['Inspection light','Electrical test equipment specified for the selected circuit'],manual:{label:'BMW 1995 E36 ETM · 3450.0-00 · ABS',href:e36ElectricalManual.url+'#page=178'}}],
       check:'Use the ABS circuit and connector pin tables for the installed system. Keep sensor leads clear through steering and suspension travel.',
     };
     if(/^wheel:(?:front|rear)-(?:left|right)(?::|$)/.test(id))return {
       facts:referenceId==='e36-325i-coupe-manual'?[{label:'Reference wheel',value:'BMW Style 18 · 7J×15 ET47 · 205/60 R15',source:{label:'BMW Style 18 · 36111092968',href:'https://shop.bmw.co.uk/product/genuine-alloy-wheel-x1-15-round-spoke-18-rim-36-11-1-092-968'}}]:[],
-      check:placard,jobs:[{title:'Remove or install the wheel',tools:['Wheel chock, suitable jack and rated stands','Socket matching the fitted wheel-bolt heads','Calibrated torque wrench covering 75 lbf·ft (about 102 N·m)'],manual:{label:e36ChassisManuals.wheelBolts.title,href:e36ChassisManuals.wheelBolts.href}}],
+      check:placard,jobs:[{title:'Remove or install the wheel',tools:['Wheel chock, suitable jack and rated stands','Socket matching the fitted wheel-bolt heads','Calibrated torque wrench covering 75 lbf·ft (about 102 N·m)'],manual:{label:e36ChassisManuals.wheelBolts.title,href:e36ChassisManuals.wheelBolts.href}},...jobs],
     };
     if(id==='e36bay:fuse-box')return {jobs:[{title:'Identify a fuse or relay',manual:{label:e36ElectricalManual.title,href:e36ElectricalManual.url}}]};
+    if(jobs.length)return {jobs};
     return undefined;
   }
   const stockReference=e30 ? /^e30-325i-coupe-(?:manual|automatic|rear-spoiler)$/.test(referenceId ?? '')
@@ -146,7 +160,8 @@ const manualSystems: [string, ServiceLink, ServiceLink][] = [
   ['interior', e34Manual('520','Bentley · cabin and trim'), e30Manual('51','BMW factory manual · body and trim')],
   ['body', e34Manual('400','Bentley · body'), e30Manual('41','BMW factory manual · body')],
 ];
-export function workshopManualForSystem(series:Series,node:NodeIdentity):ServiceLink {
+export function workshopManualForSystem(series:Series,node:NodeIdentity,referenceId?:string):ServiceLink {
+  if(series==='e36'&&referenceId===e36CompactId)return {label:'BMW 1995 318ti · M42 factory service information',href:e36CompactManual};
   if(series==='e36')return node.systemIds.includes('system:electrical')?{label:e36ElectricalManual.title,href:e36ElectricalManual.url}:{label:'BMW 1995 325is service index',href:e36RepairManual};
   const match=manualSystems.find(([system])=>node.systemIds.includes('system:'+system));
   return match?.[series==='e30'?2:1] ?? {label:'Browse the service manual',href:'/manual'};

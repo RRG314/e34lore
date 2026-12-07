@@ -1,4 +1,5 @@
 import { describe, it, expect, vi } from "vitest";
+import {WhereToBuy,WhereToBuyPanel,RetailerDirectoryPanel,AdvertisingSlot} from '../src/components/Commercial';
 import {
   advertisingSection,
   publicHttpsUrl,
@@ -215,6 +216,19 @@ describe("purchase-match boundaries", () => {
   });
 });
 describe("commercial privacy and accounting", () => {
+  it('omits commercial calls to action in the noncommercial reference configuration',()=>{
+    expect(WhereToBuy({partId:'part'})).toBeNull();
+    expect(WhereToBuyPanel({partId:'part',offers:[{
+      id:'offer',link_id:'link',retailer:'Retailer',title:'Part',matched_identifier:null,kind:'exact_verified',
+      compatibility_notes:'Reviewed',source_url:'https://example.invalid/part',match_reviewed_at:null,
+      price_cents:null,currency:'USD',availability:null,price_observed_at:null,shipping_information:null,image_url:null,
+    }]})).toBeNull();
+    expect(RetailerDirectoryPanel({retailers:[{link_id:'link',retailer:'Retailer'}]})).toBeNull();
+    expect(AdvertisingSlot({path:'/',placement:'public_top',ads:[{
+      id:'ad',placement_id:'public_top',title:'Ad',body:'Promotion',image_url:null,image_alt:'',
+      destination_url:'https://example.invalid',ends_at:'2099-01-01T00:00:00Z',sponsor:'Sponsor',
+    }]})).toBeNull();
+  });
   it("excludes walkthroughs, diagnosis, workshop, private and staff pages", () => {
     for (const path of [
       "/guides/m50-oil",

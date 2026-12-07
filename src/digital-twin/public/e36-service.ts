@@ -2,8 +2,13 @@ import sources from '../../series/e36-repair-sources.json';
 import type { AssemblyProcedure, AssemblyStep, ManualLink } from './assembly-service';
 import type { Vec } from './model';
 import {e36ChassisServices,type E36ChassisServiceId} from './e36-chassis-service';
+import {e36MaintenanceServices,type E36MaintenanceServiceId} from './e36-maintenance-service';
+import {e36AxleServices,type E36AxleServiceId} from './e36-axle-service';
+import {e36DrivelineServices,type E36DrivelineServiceId} from './e36-driveline-service';
+import {e36GetragService} from './e36-getrag-service';
+import {e36ClimateServices,type E36ClimateServiceId} from './e36-climate-service';
 
-export type E36ServiceId = 'e36-gearbox-oil' | 'e36-clutch' | 'e36-water-pump' | E36ChassisServiceId;
+export type E36ServiceId = 'e36-gearbox-oil' | 'e36-clutch' | 'e36-water-pump' | 'e36-getrag' | E36ChassisServiceId | E36MaintenanceServiceId | E36AxleServiceId | E36DrivelineServiceId | E36ClimateServiceId;
 const source = (id:string):ManualLink => {
   const item=sources.find(row=>row.id===id);
   if(!item)throw Error('Missing E36 service source: '+id);
@@ -60,7 +65,12 @@ const pumpSteps:AssemblyStep[]=[
   {action:'Finish the job',focus:[pump],panels:[[hood,false]],description:'Check belt seating, fan clearance and all disturbed connections. Remove tools, dispose of the collected coolant correctly and close the hood. Stop the engine if temperature rises abnormally or coolant leaks.'},
 ];
 export const e36Services={
+  'e36-getrag':e36GetragService,
   ...e36ChassisServices,
+  ...e36MaintenanceServices,
+  ...e36ClimateServices,
+  ...e36AxleServices,
+  ...e36DrivelineServices,
   'e36-gearbox-oil':{id:'e36-gearbox-oil',modelId:'e36-325i-coupe-manual',minimumRevision:30,scope:'system:manual-gearbox',topic:'e36-gearbox-oil',prefix:'e36gearbox:',title:'Manual gearbox oil service',entryView:[.2,-.9,-1.1],clearanceAxis:'y',parts:[gb('case'),gb('bellhousing')],catalogParts:[gb('fill-plug'),gb('drain-plug')],steps:oilSteps,manuals:[e36ServiceManuals.oil],before:'1995 325i Coupe / US 325is with Getrag S5D 250G. Confirm the gearbox label and installed plug type.',supplies:['Oil matching the transmission label.','Catalog plug 23 11 7 527 440; confirm the installed thread and sealing arrangement before replacing.'],completed:'Both plugs refitted, the level checked with the car level, and the case checked for leaks.'},
   'e36-clutch':{id:'e36-clutch',modelId:'e36-325i-coupe-manual',minimumRevision:43,attachedParts:{[gb('bellhousing')]:[gb('input-seal'),...Array.from({length:4},(_,i)=>gb('guide-bolt-'+(i+1)))]},scope:'system:manual-gearbox',topic:'e36-clutch',prefix:'e36gearbox:',title:'Clutch and release mechanism',entryView:[-1.2,.55,-.9],clearanceAxis:'x',parts:[gb('flywheel'),gb('bellhousing'),gb('input-guide'),gb('fork-pivot')],catalogParts:[gb('clutch-disc'),gb('pressure-plate'),gb('flywheel'),gb('pilot-bearing'),gb('input-guide'),gb('release-bearing'),gb('release-fork'),gb('fork-pivot'),gb('fork-spring'),...bolts],steps:clutchSteps,manuals:[e36ServiceManuals.clutch,e36ServiceManuals.gearbox],before:'The transmission must already be removed using the linked E36 procedure. This sequence covers the 228 mm clutch and release mechanism, with the flywheel left installed.',supplies:['228 mm clutch set candidate 21 21 1 223 546; check the dual-mass flywheel application.','Release bearing 21 51 7 521 471; fork 21 51 1 223 302; pivot 21 51 1 223 328; spring 21 51 7 570 284.','Six M8 screws 07 11 9 906 045; select torque by the actual screw grade.'],completed:'The clutch is centred and tightened, and the release mechanism is reassembled. Complete gearbox installation and functional checks using the linked procedure.'},
   'e36-water-pump':{id:'e36-water-pump',modelId:'e36-325i-coupe-manual',minimumRevision:43,attachedParts:{'e36bay:cooling-fan':[...Array.from({length:3},(_,i)=>'e36bay:fan-screw-'+(i+1)),...Array.from({length:3},(_,i)=>'e36bay:fan-washer-'+(i+1))],'e36bay:fan-shroud':['e36bay:fan-shroud:rivet-left','e36bay:fan-shroud:rivet-right']},scope:'system:cooling',topic:'e36-water-pump',prefix:'e36bay:',title:'M50TU water-pump replacement',entryView:[1.15,2.2,-1.0],clearanceAxis:'x',parts:['m50:block','m50:cylinder-head','m50:valve-cover','m50:lower-timing-cover','m50:belt-tensioner','m50:pulley:crank'],catalogParts:[pump,'m50:water-pump-impeller','e36bay:pump-seal',pulley,belt,shroud,...fan,...pulleyBolts,...nuts],steps:pumpSteps.map(step=>({...step,frame:['m50:block',pump,pulley,'e36bay:radiator','e36bay:expansion-tank']})),manuals:[e36ServiceManuals.pump,e36ServiceManuals.coolant,e36ServiceManuals.torque,e36ServiceManuals.pulley],before:'1995 M50TU coupe with mechanical fan and the illustrated belt drive. Check the installed tensioner before choosing its driver.',supplies:['Water-pump candidate 11 51 7 527 799 and O-ring 11 51 1 711 484; check current application and supplied seals.','Replacement coolant and any damaged belt or shroud retainers.'],completed:'Pump and drive refitted, coolant bled, and operating temperature and leaks checked.'},

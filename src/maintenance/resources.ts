@@ -17,7 +17,7 @@ export function maintenanceResourceLinks(
         "brake-fluid": "e30-brake-fluid-flush",
         coolant: "e30-coolant-bleeding",
       },
-      e36: { "air-filter": "e36-air-filter", gearbox: "e36-gearbox-oil" },
+      e36: { oil:'e36-engine-oil',coolant:'e36-coolant-service',differential:'e36-differential-oil',"air-filter": "e36-air-filter", gearbox: "e36-gearbox-oil", "brake-fluid":"e36-brake-fluid", "spark-plugs":"e36-spark-plugs", wipers:"e36-wiper-blades", "cabin-filter":"e36-cabin-microfilter" },
     };
   const e36Reference =
     car.configuration.engine === "M50TU" &&

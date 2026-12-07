@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { countPublicActivity } from "../src/analytics/activity";
+import { beginActivityView, countPublicActivity } from "../src/analytics/activity";
+import {activityPage} from '../src/analytics/routes';
 const mocks = vi.hoisted(() => ({ rpc: vi.fn(), session: vi.fn() }));
 vi.mock("../src/lib/supabase", () => ({
   db: { rpc: mocks.rpc, auth: { getSession: mocks.session } },
@@ -70,24 +71,26 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 describe("consent-aware client collection", () => {
-  it("counts all three chassis without identifiers and excludes private views", () => {
+  it("counts all chassis, safe private sections and SPA returns without identities", () => {
     for (const series of ['e30', 'e34', 'e36']) {
       Object.assign(location, {pathname: '/' + series + '/workshop', search: ''});
+      beginActivityView();
       countPublicActivity('page_view');
       countPublicActivity('page_view');
     }
-    expect(net.mock.calls.map(call => JSON.parse(call[1].body))).toEqual([
-      {area_name:'e30:page_view'}, {area_name:'e34:page_view'}, {area_name:'e36:page_view'},
-    ]);
+    expect(net.mock.calls.map(call => JSON.parse(call[1].body).chassis)).toEqual(['e30','e34','e36']);
     net.mockClear();
     for (const [pathname, search] of [['/garage', ''], ['/manage/analytics',''], ['/e36/workshop','?vehicle=private'], ['/e30/workshop','?mode=build']]) {
       Object.assign(location, {pathname, search});
       countPublicActivity('assembly_view');
     }
-    expect(net).not.toHaveBeenCalled();
+    expect(net.mock.calls.map(call=>JSON.parse(call[1].body).resource_name)).toEqual(['/garage','/manage','/e36/workshop','/e30/workshop']);
+    expect(JSON.stringify(net.mock.calls)).not.toContain('private');
+    net.mockClear();
     Object.assign(location, {pathname:'/e36/scanner', search:''});
     countPublicActivity('scanner_open');
-    expect(net.mock.calls[0][1]).toMatchObject({body:'{"area_name":"e36:scanner_open"}', credentials:'omit', referrerPolicy:'no-referrer'});
+    expect(net.mock.calls[0][1]).toMatchObject({credentials:'omit', referrerPolicy:'no-referrer'});
+    expect(JSON.parse(net.mock.calls[0][1].body)).toMatchObject({resource_name:'/e36/scanner',action_name:'scanner_open'});
     expect(net.mock.calls[0][1].headers).not.toHaveProperty('Authorization');
   });
   it("counts a public action once without including an account or page details", () => {
@@ -96,7 +99,6 @@ describe("consent-aware client collection", () => {
     track("component_select", "node:another-component");
     expect(net).toHaveBeenCalledTimes(1);
     expect(net.mock.calls[0][1]).toMatchObject({
-      body: '{"area_name":"e30:component_select"}',
       credentials: "omit",
       referrerPolicy: "no-referrer",
     });
@@ -105,7 +107,21 @@ describe("consent-aware client collection", () => {
     track("explode");
     Object.assign(location, { pathname: "/e30/scanner", search: "?scan=private" });
     track("scanner_result", "/scanner", { results: 1 });
-    expect(net).toHaveBeenCalledTimes(1);
+    expect(net).toHaveBeenCalledTimes(3);
+    expect(JSON.stringify(net.mock.calls)).not.toContain('private');
+  });
+  it('never transmits private paths, raw queries, external URLs or record IDs',()=>{
+    expect(activityPage('https://other.example/garage','https://e34lore.com')).toBeNull();
+    expect(activityPage('/garage/car/secret-vin?photo=private','https://e34lore.com')).toEqual({resource:'/garage',series:'e34',mode:'browse'});
+    expect(activityPage('/e36/workshop?mode=repair&vehicle=private','https://e34lore.com')).toEqual({resource:'/e36/workshop',series:'e36',mode:'repair'});
+    expect(activityPage('/community/threads/private-identifier','https://e34lore.com')?.resource).toBe('/community/threads');
+    expect(activityPage('/e36/repairs/e36-compact-clutch?vehicle=private','https://e34lore.com')?.resource).toBe('/e36/repairs/e36-compact-clutch');
+    expect(activityPage('/support?ticket=private','https://e34lore.com')?.resource).toBe('/support');
+    expect(activityPage('/community/settings','https://e34lore.com')?.resource).toBe('/community/settings');
+    Object.assign(location,{pathname:'/e34/workshop',search:''});beginActivityView();countPublicActivity('page_view');
+    Object.assign(location,{pathname:'/e34/repairs'});beginActivityView();countPublicActivity('page_view');
+    Object.assign(location,{pathname:'/e34/workshop'});beginActivityView();countPublicActivity('page_view');
+    expect(net).toHaveBeenCalledTimes(3);
   });
   it("does nothing by default and does not upgrade legacy consent", async () => {
     storage.setItem("e34.usage.enabled", "yes");

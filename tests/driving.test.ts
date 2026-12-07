@@ -1,4 +1,4 @@
-import { Matrix4, Vector3 } from "three";
+import { Box3, Matrix4, Mesh, Vector3 } from "three";
 import { openingTransformForNode } from "../src/digital-twin/public/layout";
 import { describe, it, expect, vi } from "vitest";
 import {
@@ -12,6 +12,10 @@ import { assetSequence } from "../src/driving/asset-sequence";
 import { DrivingSimulation, neutral } from "../src/driving/physics";
 import { TireTrails } from "../src/driving/trails";
 import { trackPath } from "../src/driving/tracks";
+import { createCourse } from "../src/driving/course";
+import { jumpRamp, rampLocal } from "../src/driving/ramps";
+import { rampProp } from "../src/driving/ramp-prop";
+import { randomId } from "../src/lib/id";
 import {
   drivingPreferences,
   defaultPreferences,
@@ -38,6 +42,19 @@ function run(
   for (let i = 0; i < seconds * fps; i++) s.advance(1 / fps, controls);
 }
 describe("miniature driving", () => {
+  it("creates distinct, saveable piece IDs on HTTP without randomUUID", () => {
+    const source = globalThis.crypto;
+    vi.stubGlobal("crypto", { getRandomValues: source.getRandomValues.bind(source) });
+    try {
+      const layout = Array.from({ length: 16 }, () => ({
+        id: randomId(), kind: "ramp", x: .5, y: .5, angle: 0,
+      }));
+      expect(new Set(layout.map(piece => piece.id)).size).toBe(16);
+      expect(drivingPreferences.safeParse({ layout }).success).toBe(true);
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
   it("adds steering lock at parking speeds while retaining the faster steering limit", () => {
     const slow = scene(),
       fast = scene();
@@ -258,6 +275,81 @@ describe("miniature driving", () => {
     expect(peak).toBeGreaterThan(0.65);
     expect(peak).toBeLessThan(2);
     expect(s.car.height).toBe(0);
+    expect(s.car.jumps).toBe(1);
+    expect(s.car.landings).toBe(1);
+    expect(s.car.grounded).toBe(true);
+  });
+  it("uses the same ramp in every orientation and launches farther at higher speeds", () => {
+    const ranges: number[] = [];
+    for (const speed of [5, 10]) for (const angle of [0, Math.PI / 2, Math.PI, -Math.PI / 2]) {
+      const s = scene(), sn = Math.sin(angle), cs = Math.cos(angle);
+      s.obstacles = [{ id: 'jump', kind: 'ramp', x: 0, y: 0, angle, vx: 0, vy: 0 }];
+      Object.assign(s.car, { x: -sn * 8, y: cs * 8, yaw: angle - Math.PI / 2, vx: sn * speed, vy: -cs * speed });
+      let start: {x:number;y:number}|null = null, distance = 0;
+      for (let frame = 0; frame < 1200; frame++) {
+        const ground = s.car.grounded;
+        s.advance(1/120, neutral());
+        if (ground && !s.car.grounded) start = { x:s.car.x, y:s.car.y };
+        if (!ground && s.car.grounded && start) { distance = Math.hypot(s.car.x-start.x,s.car.y-start.y); break; }
+      }
+      expect(s.car.jumps, `speed ${speed}, angle ${angle}`).toBe(1);
+      expect(s.car.landings).toBe(1);
+      expect(distance).toBeGreaterThan(1);
+      expect(s.car.impacts).toBe(0);
+      ranges.push(distance);
+    }
+    expect(ranges[4]).toBeGreaterThan(ranges[0] + 2);
+  });
+  it("does not steer or accelerate on tire forces while airborne", () => {
+    const a=scene(), b=scene();
+    for (const s of [a,b]) Object.assign(s.car,{ height:2, vertical:2, grounded:false, vx:8, vy:0, yaw:0 });
+    run(a,.25,{...neutral(),throttle:1,steer:1,handbrake:true});
+    run(b,.25,neutral());
+    expect(a.car.x).toBeCloseTo(b.car.x,5);
+    expect(a.car.y).toBeCloseTo(b.car.y,5);
+    expect(a.car.yaw).toBeCloseTo(b.car.yaw,5);
+    expect(a.car.height).toBeCloseTo(b.car.height,5);
+    expect(a.car.steer).toBeGreaterThan(.3);
+  });
+  it('restores and repairs a parked car on the deck without sinking into it or creating a jump',()=>{
+    const s=scene();s.obstacles=[{id:'jump',kind:'ramp',x:0,y:0,angle:0,vx:0,vy:0}];
+    s.settle();const height=s.car.height;
+    expect(height).toBeGreaterThan(.3);
+    expect(s.car.grounded).toBe(true);
+    s.repair();expect(s.car.height).toBeCloseTo(height);
+    run(s,.2);expect(s.car.height).toBeCloseTo(height);
+    expect(s.car.jumps).toBe(0);expect(s.car.landings).toBe(0);
+  });
+  it("blocks the raised back of a ramp instead of lifting a ground-level car through it",()=>{
+    const s=scene(); s.obstacles=[{id:'jump',kind:'ramp',x:0,y:0,angle:0,vx:0,vy:0}];
+    Object.assign(s.car,{y:-8,vy:6,yaw:Math.PI/2}); run(s,1.2);
+    expect(s.car.y).toBeLessThan(-jumpRamp.halfLength);
+    expect(s.car.impacts).toBeGreaterThan(0);
+    expect(s.car.jumps).toBe(0);
+    expect(s.car.height).toBe(0);
+  });
+  it("keeps editable course pieces and saved layouts bounded on phones and desktops",()=>{
+    for(const [width,height] of [[18,36],[47,26]]) for(const kind of ['jump','slalom','drift'] as const) {
+      const result=createCourse(kind,width,height,25);
+      expect(result.objects.length).toBeLessThanOrEqual(16);
+      const layout=result.objects.map(o=>({id:o.id,kind:o.kind,x:o.x/width+.5,y:(o.y-25)/height+.5,angle:o.angle}));
+      expect(drivingPreferences.safeParse({...defaultPreferences(),layout}).success).toBe(true);
+      expect(result.objects.every(o=>Math.abs(o.x)<width/2-1)).toBe(true);
+      if(kind==='jump'){
+        const ramp=result.objects.find(o=>o.kind==='ramp')!;
+        expect(rampLocal(result.start.x,result.start.y,ramp).y).toBeGreaterThan(jumpRamp.halfLength+vehicle.wheelbase/2);
+        expect(Math.sin(result.start.yaw)).toBeGreaterThan(.9);
+      }
+    }
+  });
+  it('renders the ramp to its collision width and height with the deck arrow facing upward',()=>{
+    const ramp=rampProp(),bounds=new Box3().setFromObject(ramp,true);
+    expect(bounds.max.x).toBeCloseTo(jumpRamp.halfWidth,3);
+    expect(bounds.max.y).toBeGreaterThanOrEqual(jumpRamp.rise-.02);
+    expect(bounds.max.y).toBeLessThan(jumpRamp.rise+.025);
+    const arrow=ramp.children.at(-1) as Mesh,normals=arrow.geometry.getAttribute('normal');
+    for(let i=0;i<normals.count;i++)expect(normals.getY(i)).toBeGreaterThan(.9);
+    for(const resource of ramp.userData.resources)resource.dispose();
   });
   it("composes attached glass after its own hinge and before its parent tailgate", () => {
     const parent = { id: "tailgate", parentId: null },
@@ -1049,4 +1141,129 @@ describe("driving between public sections", () => {
     run(bottom, 0.3);
     expect(bottom.car.y).toBeLessThan(13);
   });
+});
+
+
+import {emptyTrackPage,placePiece,storePiece,replaceTrackPage,snapPiece,roadPorts,piecePorts,connectedPiece,trackPagesSchema,trackPageKey} from '../src/driving/track-world';
+import {rampHeight,type RampSetup} from '../src/driving/ramps';
+import {createPageJump} from '../src/driving/course';
+describe('page track layouts',()=>{
+ it('builds a matching take-off and landing without duplicating them on a second setup',()=>{
+  const from=emptyTrackPage('e36:3:1234abcd'),to=emptyTrackPage('e36:4:89abcdef');
+  const first=createPageJump(from,to,36,24,0),next=createPageJump(first.source,first.target,36,24,0);
+  expect(next.source).toEqual(first.source);expect(next.target).toEqual(first.target);
+  expect(trackPagesSchema.safeParse([next.source,next.target]).success).toBe(true);
+  for(const height of [20,78]){
+   const source=placePiece(next.source.pieces[0],36,height),target=placePiece(next.target.pieces[0],36,height);
+   expect(source.y).toBe(target.y);
+   expect(source.x).toBeCloseTo(13.2);expect(target.x).toBeCloseTo(-5);
+   expect(rampHeight(-2.8,source.ramp)).toBeCloseTo(rampHeight(5,target.ramp),3);
+  }
+ });
+ it('distinguishes actual public pages while retaining a workshop layout through part and repair selection',()=>{
+  for(const series of ['e30','e34','e36'] as const){
+   expect(trackPageKey(drivingRoute('/'+series+'/repairs'),series)).not.toBe(trackPageKey(drivingRoute('/library?series='+series),series));
+   expect(trackPageKey(drivingRoute('/'+series+'/workshop?mode=repair&service=water-pump'),series)).toBe(trackPageKey(drivingRoute('/'+series+'/workshop?mode=explore'),series));
+  }
+  expect(trackPageKey(drivingRoute('/'),'e30')).toBe(trackPageKey(drivingRoute('/'),'e36'));
+ });
+ it('keeps pieces at document positions independently of scrolling and other pages',()=>{
+  const piece={id:'ramp-one',kind:'ramp' as const,x:4,y:90,angle:Math.PI/2,ramp:{type:'straight' as const,angle:25}};
+  const saved=storePiece(piece,40,26),page={...emptyTrackPage('e36:1'),pieces:[saved]};
+  const other={...emptyTrackPage('e36:0'),pieces:[{id:'other',kind:'cone' as const,x:2,y:3,angle:0}]};
+  const pages=replaceTrackPage([other],page);
+  expect(pages.find(p=>p.key==='e36:0')).toEqual(other);
+  const restored=placePiece(pages.find(p=>p.key==='e36:1')!.pieces[0],40,26);
+  expect(restored.y).toBeCloseTo(90);expect(restored.x).toBeCloseTo(4);
+  expect(restored.ramp).toEqual(piece.ramp);
+  const resized=placePiece(saved,20,30);
+  expect(resized.y+15).toBeCloseTo(90+13);expect(resized.x).toBeCloseTo(4);
+  const s=scene();s.obstacles=[{...piece,vx:0,vy:0}];s.resize(40,26);
+  expect(s.obstacles[0].y).toBe(90);
+ });
+ it('joins road endpoints and barrier ends without gaps',()=>{
+  const road={id:'a',kind:'road-straight' as const,x:0,y:0,angle:0};
+  const next=snapPiece({id:'b',kind:'road-right',x:.3,y:-7.7,angle:0},[road]);
+  const a=roadPorts(road)[1],b=roadPorts(next)[0];
+  expect(Math.hypot(a.x-b.x,a.y-b.y)).toBeLessThan(1e-8);
+  expect(Math.abs(Math.sin(a.heading-b.heading))).toBeLessThan(1e-8);
+  const barrier=snapPiece({id:'b',kind:'barrier',x:3.6,y:.3,angle:1},[{id:'a',kind:'barrier',x:0,y:0,angle:0}]);
+  expect(barrier.x).toBeCloseTo(3.82);expect(barrier.y).toBe(0);expect(barrier.angle).toBe(0);
+ });
+ it('joins roads to the ground-level end of each ramp profile',()=>{
+  const road={id:'road',kind:'road-straight' as const,x:0,y:0,angle:.7};
+  for(const type of ['straight','kicker','bank-left','bank-right','landing'] as const){
+   const ramp=connectedPiece({id:'ramp',kind:'ramp',x:0,y:0,angle:0,ramp:{type,angle:25,length:8}},road)!;
+   const end=roadPorts(road)[1],entry=piecePorts(ramp)[0];
+   expect(Math.hypot(end.x-entry.x,end.y-entry.y)).toBeLessThan(1e-8);
+   const moved=snapPiece({...ramp,x:ramp.x+.2,y:ramp.y-.1},[road]);
+   expect(moved.x).toBeCloseTo(ramp.x);expect(moved.y).toBeCloseTo(ramp.y);expect(moved.angle).toBeCloseTo(ramp.angle);
+  }
+ });
+ it('retains physical road joins and edge-anchored jumps after resizing or changing view scale',()=>{
+  const a={id:'a',kind:'road-straight' as const,x:0,y:30,angle:0};
+  const b=snapPiece({id:'b',kind:'road-right',x:0,y:22,angle:0},[a]);
+  const stored=[a,b].map(p=>storePiece(p,36,20));
+  for(const [width,height] of [[36,78],[26,20],[48,30]]){
+    const [first,next]=stored.map(p=>placePiece(p,width,height));
+    const out=roadPorts(first)[1],entry=roadPorts(next)[0];
+    expect(Math.hypot(out.x-entry.x,out.y-entry.y)).toBeLessThan(.001);
+    const edge=placePiece(storePiece({...a,kind:'ramp',anchor:'right',x:13.2},36,20),width,height);
+    expect(width/2-edge.x).toBeCloseTo(4.8);
+  }
+ });
+ it('bounds the whole saved track world and rejects external data',()=>{
+  const page=emptyTrackPage('e36:1');
+  expect(trackPagesSchema.safeParse([page,page]).success).toBe(false);
+  expect(trackPagesSchema.safeParse([{...page,key:'https://example.invalid'}]).success).toBe(false);
+  expect(trackPagesSchema.safeParse([{...page,pieces:[{id:'p',kind:'ramp',x:.5,y:4,angle:0,ramp:{type:'kicker',angle:90}}]}]).success).toBe(false);
+  expect(drivingPreferences.parse({tracks:[page]}).tracks).toEqual([page]);
+ });
+ it('uses matched surfaces for straight, kicker, bank and landing ramps',()=>{
+  for(const type of ['straight','kicker','bank-left','bank-right','landing'] as const){
+   const setup={type,angle:25};const root=rampProp(setup);
+   const bounds=new Box3().setFromObject(root,true);
+   expect(bounds.max.x-bounds.min.x).toBeCloseTo(jumpRamp.halfWidth*2,2);
+   expect(bounds.max.y).toBeGreaterThan(1);
+   if(type==='landing')expect(rampHeight(2.8,setup)).toBeGreaterThan(rampHeight(-2.8,setup));
+   else expect(rampHeight(-2.8,setup)).toBeGreaterThan(rampHeight(2.8,setup));
+   for(const resource of root.userData.resources)resource.dispose();
+  }
+ });
+ it.each([18,28,47])('carries a jump to the next page landing at world width %s',(width)=>{
+  const s=scene();s.resize(width,30);s.pageLeftOpen=s.pageRightOpen=true;
+  const angle=Math.PI/2,setup:RampSetup={type:'straight',angle:25},sourceX=width/2-4.8;
+  s.obstacles=[{id:'takeoff',kind:'ramp',x:sourceX,y:0,angle,vx:0,vy:0,ramp:setup}];
+  Object.assign(s.car,{x:sourceX-8.2,y:0,yaw:0,vx:12,vy:0});let crossed=false;
+  const landingLength=Math.min(10,width-5),landingX=-width/2+Math.min(13,width-5);
+  for(let i=0;i<900;i++){
+   s.advance(1/120,neutral());
+   if(!crossed&&s.car.x>width/2+.95){
+    expect(s.car.grounded).toBe(false);const height=s.car.height;
+    s.car.x-=width+1.9;s.obstacles=[{id:'landing',kind:'ramp',x:landingX,y:0,angle,vx:0,vy:0,ramp:{type:'landing',angle:Math.atan2(5.6*Math.tan(25*Math.PI/180),landingLength)*180/Math.PI,length:landingLength}}];
+    expect(s.car.height).toBe(height);crossed=true;
+   }
+   if(crossed&&s.car.landings)break;
+  }
+  expect(crossed).toBe(true);expect(s.car.landings).toBe(1);expect(s.car.jumps).toBe(1);
+  expect(s.car.height,JSON.stringify({car:s.car,landing:s.obstacles[0],surface:rampHeight(rampLocal(s.car.x,s.car.y,s.obstacles[0]).y,s.obstacles[0].ramp),landingX,landingLength})).toBeGreaterThan(.1);expect(s.car.lastJump).toBeGreaterThan(3);expect(s.car.lastJump).toBeLessThan(25);
+ });
+ it('allows deliberate aerial rotation while preserving horizontal momentum',()=>{
+  const a=scene(),b=scene();for(const s of [a,b])Object.assign(s.car,{height:8,vertical:4,grounded:false,vx:9,vy:0,yaw:0});
+  run(a,1,{...neutral(),steer:1,throttle:1,handbrake:true});run(b,1);
+  expect(a.car.roll).toBeGreaterThan(1);expect(a.car.pitch).toBeGreaterThan(1);
+  expect(a.car.x).toBeCloseTo(b.car.x,2);expect(a.car.y).toBeCloseTo(b.car.y,2);
+ });
+ it.each(['bank-left','bank-right'] as const)('continues the %s surface rotation into the air',(type)=>{
+  const s=scene();s.resize(36,40);
+  s.obstacles=[{id:'roll',kind:'ramp',x:0,y:0,angle:0,vx:0,vy:0,ramp:{type,angle:25}}];
+  Object.assign(s.car,{x:0,y:8,yaw:-Math.PI/2,vx:0,vy:-12});
+  let before=0;
+  for(let i=0;i<600;i++){
+   if(s.car.grounded)before=s.car.roll;
+   s.advance(1/120,neutral());if(s.car.jumps)break;
+  }
+  expect(s.car.jumps).toBe(1);
+  expect(Math.sign(s.car.rollRate)).toBe(Math.sign(before));
+ });
 });

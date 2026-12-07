@@ -1,9 +1,9 @@
 /* eslint-disable @next/next/no-img-element -- Local Blob captures and attributed fixed-size reference thumbnails use native images. */
 "use client";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
-import {ScanContextError,scanReferenceFields} from "./saved-context";
+import {ScanContextError,scanReferenceFields,scanVehicleContext} from "./saved-context";
 import {referenceRelease,referencesForSeries} from "../digital-twin/public/load-reference";
-import {resolveVehicleReference} from "../vehicle/reference-context";
+import {referenceVehicle,resolveVehicleReference} from "../vehicle/reference-context";
 import {currentPhotoComparison,partConfirmationCurrent} from "./photo-session";
 import {SavedScanPhotos,ScanPhotoLabels,uploadScanPhotos} from "./ScanPhotos";
 import {photoTextEvidence} from './text-evidence';
@@ -86,11 +86,15 @@ export function Scanner({ initialComponent }: { initialComponent?: Partial<Compo
   const inference = useRef(new LocalInference()),
     generation = useRef(0),
     abort = useRef<AbortController | null>(null);
-  const effectiveVehicle = selectedCar
-      ? sanitizeVehicle(selectedCar.configuration)
-      : vehicle;
+  const contextPin=initialComponent?.referenceId?referenceRelease(initialComponent.modelRevision,initialComponent.referenceId):null;
+  const contextReference=referencesForSeries(series).find(reference=>reference.id===contextPin?.id)??null;
+  const effectiveVehicle=scanVehicleContext(series,vehicle,contextReference,selectedCar?.configuration);
+  useEffect(()=>{
+    if(!owned.ready||selectedCar||!contextReference||seriesForModel(contextReference.id)!==series)return;
+    setVehicle(referenceVehicle(contextReference));
+  },[owned.ready,selectedCar,contextReference,series,setVehicle]);
 
-  const sourceContextId = preferredCatalogContext(catalog.rows,effectiveVehicle)?.id;
+  const sourceContextId = (!selectedCar&&contextReference?.contextId)||preferredCatalogContext(catalog.rows,effectiveVehicle)?.id;
 
   const scopeSuffix = series === "e34" ? "" : "/" + series;
   const guestScope = "device" + scopeSuffix;
@@ -273,7 +277,7 @@ export function Scanner({ initialComponent }: { initialComponent?: Partial<Compo
           numbers = (suffixes.data || []).map(row => row.number_normalized);
         } else numbers = search.numbers;
         matches = (await Promise.all(numbers.map(number =>
-          findSeriesCatalogParts(series, number, sourceContextId, 1, controller.signal)))).flat();
+          findSeriesCatalogParts(series, number, sourceContextId, 1, controller.signal,'context')))).flat();
       } else {
         const filtered='ending' in search?query.like("number_normalized","%"+search.ending):query.in("number_normalized",search.numbers);
         const lookup=await filtered.order("number_normalized").limit(24).abortSignal(controller.signal);
@@ -495,7 +499,7 @@ export function Scanner({ initialComponent }: { initialComponent?: Partial<Compo
     }
     const positionId=selected&&!nodeId&&!familyId?(photos.draft?.sourcePositionId||selected.positionId||''):'';
     if (seriesEnabled && selected && !nodeId && !familyId && !positionId) {
-      const records = await findSeriesCatalogParts(series, selected.number_normalized, sourceContextId, 1, signal());
+      const records = await findSeriesCatalogParts(series, selected.number_normalized, sourceContextId, 1, signal(),'context');
       if (g!==generation.current) return;
       if (!records.some(record => record.id === selected.id)) {
         setError('This part has no catalog record in the selected series. Check the number again before saving.');
@@ -567,7 +571,7 @@ export function Scanner({ initialComponent }: { initialComponent?: Partial<Compo
     }catch(e){if(retryGeneration===generation.current)setPhotoError(e instanceof Error?e.message:'Photos could not save. Try again.');}
     finally{savingObservation.current=false;setSavingScan(false);if(retryGeneration===generation.current)setBusy(false);}
   }
-  async function useSamplePhoto() {
+  async function loadSamplePhoto() {
     if(busy||capturePending||!photos.ready)return;
     if(photos.photos.length||photos.previous?.photos.length){setError("Your earlier scan is still here. Resume it, or choose Start new scan before trying the sample.");return;}
     const controller=new AbortController(),g=++generation.current;
@@ -614,7 +618,7 @@ export function Scanner({ initialComponent }: { initialComponent?: Partial<Compo
             }}
           >
             <option value="">
-              Selected reference vehicle · {vehicle.model || "Choose your vehicle"}
+              Selected reference vehicle · {effectiveVehicle.model || "Choose your vehicle"}
             </option>
             {eligibleCars.map((c) => (
               <option key={c.id} value={c.id}>
@@ -653,7 +657,7 @@ export function Scanner({ initialComponent }: { initialComponent?: Partial<Compo
           <div ref={photosHost} data-guide="scanner-photo">
           <p className="scan-guidance"><strong>One part per scan.</strong> Start with one clear photo. Extra angles of the same part are optional.</p>
           {photos.previous&&!image&&<div className="scan-actions"><button type="button" className="button outline" onClick={photos.resume}>{photos.previous.savedScan?.photoSave==='pending'?'Resume saving photos':'Resume previous scan'}</button></div>}
-          {!image&&<button className="button outline" type="button" disabled={busy||capturePending||!photos.ready} onClick={()=>void useSamplePhoto()}>Try a sample photo</button>}
+          {!image&&<button className="button outline" type="button" disabled={busy||capturePending||!photos.ready} onClick={()=>void loadSamplePhoto()}>Try a sample photo</button>}
           {photos.draft?.sample&&<p className="small">Sample coolant-pump photo · <a href="https://commons.wikimedia.org/wiki/File:Pompa_wody2.jpg" target="_blank" rel="noreferrer">Maly LOLek</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noreferrer">CC BY-SA 3.0</a>. Resized and re-encoded. Category example; vehicle and OEM identity unverified. This sample cannot be saved to My Garage.</p>}
           <ImageCapture onPickerChange={open=>{nativePicker.current=open;}} onPendingChange={setCapturePending} ref={capture} key={(userId||"device")+":"+(photos.draft?.id||"loading")} canAdd={photos.photos.length<3} disabled={busy||photos.saving||!photos.ready||savedForCurrent} onImage={changed} onClear={()=>{if(image)photos.remove(image.id)}} scanAction={image&&<div data-guide="scanner-run" className={'scan-runbar'+(comparison||selected?' is-complete':'')}><div><strong>{busy?'Scanning this part…':savedForCurrent?'Saved in My garage':comparison?'Scan complete':'Ready to scan this part'}</strong><small role="status">{photos.saving?'Saving photo on this device…':photos.error||(savedForCurrent?(persistedSave?.photoSave==='complete'?'Your result and photos are saved.':persistedSave?.photoSave==='pending'?'Your result is saved. Photos still need saving.':'Your result is saved.'):comparison?'Compare the results below.':'Photos stay on this device until you save them to your garage.')}</small></div><button className="button primary" disabled={capturePending||busy||photos.saving||!photos.ready} onClick={()=>savedForCurrent?startNewScan():void runScan()}><ScanLine size={18}/>{busy?'Scanning…':savedForCurrent?'Scan another part':mode==='markings'?'Read part number':'Scan this part'}</button>{comparison&&!busy&&<button className="text-link" onClick={()=>resultsHost.current?.scrollIntoView({block:'start',behavior:'smooth'})}>View results</button>}</div>}/>
           </div>
@@ -669,7 +673,7 @@ export function Scanner({ initialComponent }: { initialComponent?: Partial<Compo
             setText(number);void checkCatalog(number,'catalog-comparison',true);
           }}/>}
 
-          <section className="scan-record-picker"><h3>Find the catalog part</h3><CatalogPartField catalogOnly disabled={busy||capturePending} label="Part name or BMW number" contextId={sourceContextId} value={partQuery} selected={selected} onChange={value=>{setPartQuery(value);setSelected(null);setCatalogAnchor(null)}} onSelect={part=>{if(part.number_normalized)chooseCatalogPart({...part,number_normalized:part.number_normalized})}}/>{partQuery.trim().length>=2&&!selected&&<DocumentLink href={journeyHref('/parts/catalog?q='+encodeURIComponent(partQuery),{vehicle:car,scan:savedId})}>See all catalog results</DocumentLink>}</section>
+          <section className="scan-record-picker"><h3>Find the catalog part</h3><CatalogPartField catalogOnly contextOnly disabled={busy||capturePending||catalog.loading} label="Part name or BMW number" contextId={sourceContextId} value={partQuery} selected={selected} onChange={value=>{setPartQuery(value);setSelected(null);setCatalogAnchor(null)}} onSelect={part=>{if(part.number_normalized)chooseCatalogPart({...part,number_normalized:part.number_normalized})}}/>{partQuery.trim().length>=2&&!selected&&<DocumentLink href={journeyHref('/parts/catalog?q='+encodeURIComponent(partQuery),{vehicle:car,scan:savedId})}>See all catalog results</DocumentLink>}</section>
           </div>
           {previewFeatures.scannerExperiments && (
             <details className="scan-experimental">

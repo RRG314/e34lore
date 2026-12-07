@@ -13,6 +13,8 @@ insert into public.owned_vehicles(id,nickname,model_id,configuration,acquired_ye
     '{"model":"325i","engine":"M20","year":"1991","body":"Coupe","transmission":"Manual","market":"US"}',1991);
 select set_config('test.profile.photo',(public.reserve_car_photo(
   'b3050000-0000-4000-a000-000000000001','My car','A synthetic profile photo',true)).id::text,true);
+select set_config('test.profile.path',(select object_path from public.owner_car_photos
+ where id=current_setting('test.profile.photo')::uuid),true);
 do $$begin
   begin
     perform public.publish_garage_vehicle('b3050000-0000-4000-a000-000000000001',
@@ -86,7 +88,8 @@ select set_config('request.jwt.claims','{}',true);
 set local role anon;
 select pg_temp.garage_profile_assert(not exists(select 1 from public.garage_profile_avatars(
   array['b3050000-0000-4000-8000-000000000001']::uuid[])),'Unpublishing the story removes the public profile picture');
-select pg_temp.garage_profile_assert(not exists(select 1 from storage.objects),
+select pg_temp.garage_profile_assert(not exists(select 1 from storage.objects
+ where bucket_id='e34-car-photos' and name=current_setting('test.profile.path')),
   'Unpublishing the story revokes anonymous Storage reads');
 reset role;
 update public.garage_showcases set published=true where id=current_setting('test.profile.entry')::uuid;

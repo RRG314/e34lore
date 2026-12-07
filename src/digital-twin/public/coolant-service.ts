@@ -51,7 +51,7 @@ function base(e30:boolean, kind:'water-pump'|'thermostat', manuals:ManualLink[],
     title:kind==='water-pump'?'Water pump replacement':'Thermostat replacement',
     entryView:[1.1,1.24,e30?-1.0:1.12], clearanceAxis:'x', parts, manuals,
     steps:steps.map(step=>({...step,frame:step.frame??step.focus})), before,
-    supplies:[...supplies,coolant+' Both references take about 10.5 L when fully drained.'],
+    supplies:[...supplies,coolant+' Full-drain capacity for this engine is about 10.5 L; refill to the specified cold-level mark.'],
     catalogParts:kind==='water-pump'
       ? e30?[m20PumpId,'e30cooling:pump-gasket']:[m50PumpId,'e34cooling:pump-o-ring']
       : e30?['e30cooling:thermostat','e30cooling:thermostat-cover','e30cooling:thermostat-seal']

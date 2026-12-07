@@ -1,0 +1,276 @@
+{
+  "units": "mm",
+  "shapeBasis": "Factory service illustrations and the installed reference interfaces. Seal diameters and fastener threads are catalog dimensions; mounting coordinates and casting contours are photo-matched reference geometry.",
+  "sources": [
+    "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Cooling%20System/Thermostat/Service%20and%20Repair/",
+    "https://www.bmwpartsdeal.com/parts-list/1995-bmw-325is-coupe_e36/engine/water_pump_thermostat.html",
+    "https://www.bmwpartsdeal.com/parts-list/1995-bmw-325is-coupe_e36/steering_drive_shaft/drive_shaft_center_bearing_universal_joint.html",
+    "https://charm.li/BMW/1995/325is%20%28E36%29%20L6-2494cc%202.5L%20DOHC%20%28M50%20TU%29/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Manual%20Transmission%2FTransaxle/Service%20and%20Repair/S5D%20250G/Removing%20and%20Installing%20Complete%20Drive%20and%20Output%20Shafts/"
+  ],
+  "thermostat": {
+    "center": [
+      1425,
+      596,
+      24
+    ],
+    "flangeX": 1427,
+    "coverX": 1453,
+    "openingRadius": 30,
+    "oringSection": 3.5,
+    "flangeOutline": [
+      [
+        40,
+        -33
+      ],
+      [
+        44,
+        4
+      ],
+      [
+        30,
+        36
+      ],
+      [
+        0,
+        44
+      ],
+      [
+        -30,
+        31
+      ],
+      [
+        -103,
+        17
+      ],
+      [
+        -111,
+        9
+      ],
+      [
+        -111,
+        -43
+      ],
+      [
+        -12,
+        -45
+      ],
+      [
+        30,
+        -43
+      ]
+    ],
+    "gasketOutside": [
+      [
+        38,
+        -32
+      ],
+      [
+        42,
+        4
+      ],
+      [
+        28,
+        34
+      ],
+      [
+        0,
+        41
+      ],
+      [
+        -29,
+        28
+      ],
+      [
+        -101,
+        14
+      ],
+      [
+        -108,
+        7
+      ],
+      [
+        -108,
+        -40
+      ],
+      [
+        -12,
+        -42
+      ],
+      [
+        28,
+        -40
+      ]
+    ],
+    "gasketInside": [
+      [
+        35,
+        -30
+      ],
+      [
+        39,
+        4
+      ],
+      [
+        26,
+        31
+      ],
+      [
+        0,
+        38
+      ],
+      [
+        -28,
+        25
+      ],
+      [
+        -99,
+        11
+      ],
+      [
+        -105,
+        5
+      ],
+      [
+        -105,
+        -37
+      ],
+      [
+        -12,
+        -39
+      ],
+      [
+        26,
+        -37
+      ]
+    ],
+    "bypassCenter": [
+      574,
+      91
+    ],
+    "outlets": [
+      {
+        "start": [
+          1453,
+          604,
+          -1
+        ],
+        "end": [
+          1468,
+          619,
+          -93
+        ],
+        "outsideRadius": 18,
+        "insideRadius": 14.5
+      },
+      {
+        "start": [
+          1453,
+          574,
+          91
+        ],
+        "end": [
+          1484,
+          559,
+          150
+        ],
+        "outsideRadius": 19,
+        "insideRadius": 15
+      }
+    ],
+    "bolts": [
+      [
+        1450,
+        635,
+        15
+      ],
+      [
+        1450,
+        566,
+        -7
+      ],
+      [
+        1450,
+        565,
+        55
+      ]
+    ],
+    "liftingBolt": [
+      1450,
+      605,
+      124
+    ]
+  },
+  "centerSupport": {
+    "center": [
+      -548,
+      303,
+      0
+    ],
+    "bearingOutside": 55,
+    "bearingInside": 30,
+    "bearingWidth": 13,
+    "mountZ": 125,
+    "mountY": 335
+  },
+  "flexDisc": {
+    "center": [
+      -58,
+      303,
+      0
+    ],
+    "outsideDiameter": 110,
+    "boltCircleDiameter": 78,
+    "thickness": 31,
+    "boltThread": 12,
+    "boltLength": 58
+  },
+  "sumpDrain": {
+    "head": [
+      1455,
+      168,
+      -125
+    ],
+    "axis": "z",
+    "thread": 12,
+    "headAcrossFlats": 17
+  },
+  "differentialPlugs": {
+    "fill": [
+      -1532,
+      335,
+      -88
+    ],
+    "drain": [
+      -1532,
+      203,
+      0
+    ],
+    "thread": 22,
+    "driver": 14
+  },
+  "gearboxService": {
+    "shaftCenter": [
+      0,
+      303,
+      0
+    ],
+    "detentCoverCenter": [
+      38,
+      386,
+      50
+    ],
+    "selectorCenter": [
+      50,
+      398,
+      0
+    ],
+    "inputBearingFaceX": 510,
+    "inputShimThickness": 2.5,
+    "inputShimSelectionRange": [
+      2.3,
+      2.65
+    ],
+    "inputShaftEndFloat": 0.04,
+    "shapeBasis": "Factory S5D 250G service figures. Installed datums are aligned to the reference shafts; cover and retainer contours are photo-matched. Shim range and end float are factory service values, not dimensional verification of this model."
+  }
+}

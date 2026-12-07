@@ -1,0 +1,290 @@
+{
+  "plug-id": {
+    "href": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Powertrain%20Management/Ignition%20System/Spark%20Plug/Application%20and%20ID/",
+    "sha256": "f4357fca1e3867f7a8a26546d12d130302c74ea443fbb19d786543944bf32f75"
+  },
+  "plug-torque": {
+    "href": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Specifications/Mechanical%20Specifications/Spark%20Plug/Torque%20Specifications/",
+    "sha256": "47e114d23084b2cd61b11a9e1cdfdf807e5840925f3be3ec43f652078a1370d6"
+  },
+  "plug-tools": {
+    "href": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Powertrain%20Management/Ignition%20System/Spark%20Plug/Tools%20and%20Equipment/",
+    "sha256": "b0aeb33ea449bccb4996b24d0bd11ff988e5a8f6d65e4031225dbcc924482142"
+  },
+  "valve-cover": {
+    "href": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Cylinder%20Head%20Assembly/Valve%20Cover/Service%20and%20Repair/",
+    "sha256": "37b93373d1d4fa10f498fa27bcd0e6ff80f360c9e7ff58e791fada71220f0c27"
+  },
+  "engine-torque": {
+    "href": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Specifications/Engine%20Torque%20Specification/",
+    "sha256": "0ca96fe1257525c98498150b88269a737608311cd01a52b91425fe0db95bae6f"
+  },
+  "brake-standard": {
+    "href": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Brakes%20and%20Traction%20Control/Hydraulic%20System/Brake%20Bleeding/Service%20and%20Repair/Standard%20Bleeding%20Procedures/",
+    "sha256": "a27a3ad2dcd57d41f54cd936aa1ddba74c85676f789912db49fd3bb1bb55f534"
+  },
+  "brake-abs": {
+    "href": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Brakes%20and%20Traction%20Control/Hydraulic%20System/Brake%20Bleeding/Service%20and%20Repair/Models%20With%20ABS/",
+    "sha256": "0df54f24e0e8faf64a769e8c4dda0ecd7252111700e97efe2d748a73fedfbb85"
+  },
+  "brake-asc": {
+    "href": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Brakes%20and%20Traction%20Control/Hydraulic%20System/Brake%20Bleeding/Service%20and%20Repair/Models%20With%20ABS%2FASC%20%2B%20T/",
+    "sha256": "819a753ad006c51daaca8cfe27d80e84b46a429216566a27304ee48bb9e302fe"
+  },
+  "clutch-bleeding": {
+    "href": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Clutch/Clutch%20Hydraulic%20System/Clutch%20Slave%20Cylinder/Service%20and%20Repair/Bleeding/",
+    "sha256": "c400ff7a8e5bb9bba9f5a3448071f1c30231da029372e1988fbda1c6e4683ec5"
+  },
+  "brake-fluid": {
+    "href": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Specifications/Fluid%20Type%20Specifications/Brake%20Fluid/",
+    "sha256": "46737dbbbd69c97eaf243ab3740a8e318ae1fc19e7df3969a1829f8f796bc5a0"
+  },
+  "bleeder-torque": {
+    "href": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Brakes%20and%20Traction%20Control/Specifications/Tightening/Brake%20Bleeding%2C%20Fitting%20Torque/",
+    "sha256": "e009b7e38a764786c270fe3c7f5f7d526ec2c6371193c136abbad4bf525d7b6a"
+  },
+  "wiper-service": {
+    "href": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Wiper%20and%20Washer%20Systems/Wiper%20Blade/Service%20and%20Repair/",
+    "sha256": "9da6081a2f20fc50d1ad18e8b6b578f7adbd6b3f40edd28ddf939a98205d93b9"
+  },
+  "belt-service": {
+    "href": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Drive%20Belts%2C%20Mounts%2C%20Brackets%20and%20Accessories/Drive%20Belt/Service%20and%20Repair/Serpentine%20Belt/",
+    "sha256": "3e4c5c8677ea41a21daaa6ace6f9e54f1da2689ca90c496978c0967d4064bf79"
+  },
+  "steering-system": {
+    "href": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Steering%20and%20Suspension/Steering/Power%20Steering/Power%20Steering%20Bleeding/Service%20and%20Repair/System%20Bleed/",
+    "sha256": "46ac67a50f44372b307d85c5a6d91510f8d7378dffc0e3b9a8d1da26b0d41479"
+  },
+  "steering-finish": {
+    "href": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Steering%20and%20Suspension/Steering/Power%20Steering/Power%20Steering%20Bleeding/Service%20and%20Repair/Bleeding%20Power%20Steering%20Unit/",
+    "sha256": "3b51ad581e8837f26c91d521784d59238911043d0fbe4ed68266e7f6f34739f6"
+  },
+  "steering-fluid": {
+    "href": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Specifications/Fluid%20Type%20Specifications/Power%20Steering%20Fluid/",
+    "sha256": "d075528a47f2e5296dc046268f710016f82da7ff0fda65df979111b27ed80816"
+  },
+  "tail": {
+    "href": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Lighting%20and%20Horns/Tail%20Lamp/Service%20and%20Repair/",
+    "sha256": "7a1037b453d1b6d3b07c79a950e63d524e4ac09e2ba1f837892404db50011924"
+  },
+  "headlamp-service": {
+    "href": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Lighting%20and%20Horns/Headlamp/Headlamp%20Bulb/Service%20and%20Repair/",
+    "sha256": "9e9b2593a0396f696900b7e17cad49f101a156017d49c2c40ce52013899ab8a1"
+  },
+  "headlamp-spec": {
+    "href": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Specifications/Electrical%20Specifications/Lighting%20and%20Horns/Headlamp%20Bulb/",
+    "sha256": "0aa6b7bf0b5060326147720a0765b8d0e57ce5a721d9ddd878f68f1d336525c5"
+  },
+  "fog": {
+    "href": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Lighting%20and%20Horns/Fog%2FDriving%20Lamp/Service%20and%20Repair/Halogen%20Bulb%20Replacement/",
+    "sha256": "e4be5f081daa2394d2fcbd4ed7d76f8f298893f578e3f61c8001b6a806f4c62b"
+  },
+  "battery": {
+    "href": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Starting%20and%20Charging/Battery/Service%20and%20Repair/",
+    "sha256": "eae638768be31190c18124932ba038984f61bb95a98a057994d0c0312fb4a3c5"
+  },
+  "blower": {
+    "href": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Heating%20and%20Air%20Conditioning/Blower%20Motor/Service%20and%20Repair/With%20Air%20Conditioning/",
+    "sha256": "b104bb9900172318fa74014f7b7fdc2c1ed320e7d00d732a43345048eaf4b760"
+  },
+  "resistor-service": {
+    "href": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Heating%20and%20Air%20Conditioning/Blower%20Motor%20Resistor/Service%20and%20Repair/",
+    "sha256": "8953847e30310aeabd3edc1549506911b5004d77513d5f14ed207196e4375421"
+  },
+  "resistor-location": {
+    "href": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Heating%20and%20Air%20Conditioning/Blower%20Motor%20Resistor/Locations/",
+    "sha256": "b9e98766772df933cc99ecf56cd6027d5d239e2f0f764d46b0bc5ac0b98b1670"
+  },
+  "heater-core": {
+    "href": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Heating%20and%20Air%20Conditioning/Heater%20Core/Service%20and%20Repair/With%20Air%20Conditioning/",
+    "sha256": "c507e19dda1c74238a12699b153b9b31f0258379cadbf2b61a097e55dce17949"
+  },
+  "heater-case": {
+    "href": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Heating%20and%20Air%20Conditioning/Heater%20Core%20Case/Service%20and%20Repair/With%20Integrated%20Air%20Conditioning/",
+    "sha256": "7d61a8cb20a6fada460292b9919d7afba30f0282775c5d16bd507a5ed1aadead"
+  },
+  "stabilizer": {
+    "href": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Steering%20and%20Suspension/Suspension/Stabilizer%20Bar/Service%20and%20Repair/Stabilizer%20Bar/",
+    "sha256": "258cbc8d247e7e488569ef4766cd8ffab18e53ca70d0abb6bbb4ea8928d126f2"
+  },
+  "stabilizer-link": {
+    "href": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Steering%20and%20Suspension/Suspension/Stabilizer%20Bar/Service%20and%20Repair/Stabilizer%20Link/",
+    "sha256": "695bb6e6bee7a0060f7864b36c0e2b1e26f03d63954d670f21f217371f4f9094"
+  },
+  "stabilizer-torque": {
+    "href": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Steering%20and%20Suspension/Suspension/Stabilizer%20Bar/Specifications/Stabilizer%20Bar/Front/",
+    "sha256": "6c3130da1d52c0b1e614dfc9ecd6176305d7b4dce88a909f065d84bee2dbae8f"
+  },
+  "stabilizer-link-torque": {
+    "href": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Steering%20and%20Suspension/Suspension/Stabilizer%20Bar/Specifications/Stabilizer%20Link/",
+    "sha256": "99457acc996db34da05a3fe46aeae8b331f3e5357c0122cb59602dcf56e77037"
+  },
+  "oil-capacity": {
+    "href": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Specifications/Capacity%20Specifications/Engine%20Oil/",
+    "sha256": "54811c17fb2df1bb8d7a716c07699a79e33aa7f0e3fc940f64a480b713fbc89a"
+  },
+  "coolant-capacity": {
+    "href": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Specifications/Capacity%20Specifications/Coolant/",
+    "sha256": "8d2ed745c49e97a917f4dce4af3e864b2ea01a4156c56842d3391676cb50af67"
+  },
+  "gearbox-capacity": {
+    "href": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Specifications/Capacity%20Specifications/Fluid%20-%20M%2FT/",
+    "sha256": "7072cefc35dc949c06fa7b964205330f234046508e958027b65711487140b8ba"
+  },
+  "diff-capacity": {
+    "href": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Specifications/Capacity%20Specifications/Fluid%20-%20Differential/",
+    "sha256": "6681f9e0fad9ad2b4d4d7188dd9d8f577aea049e51df64bc2f35d9cdfad42f90"
+  },
+  "tis-wheel": {
+    "href": "https://workshop-manuals.com/bmw/3_series_e36/318ti_m42_comp/4_tightening_torques/36__wheels_with_tyres/10__wheels/1_azd__wheels/",
+    "sha256": "a4f378279732631cdafefe46943325d535922be741146bc524d83737f50353ef"
+  },
+  "tis-center": {
+    "href": "https://workshop-manuals.com/bmw/3_series_e36/318ti_m42_comp/2_repair_instructions/26__propeller_shaft/12__centre_console_assembly/1_ra__replacing_complete_propeller_shaft_center_bearing_version_with_slide/",
+    "sha256": "b046111fa5742b0561d073121e4b512f331d93b5029566152a3e6cf32df8475a"
+  },
+  "tis-center-bearing": {
+    "href": "https://workshop-manuals.com/bmw/3_series_e36/318ti_m42_comp/2_repair_instructions/26__propeller_shaft/12__centre_console_assembly/3_ra__replacing_grooved_ball_bearing_in_centre_mount_of_propeller_shaft/",
+    "sha256": "55f6fd5d725f0ab2414723874380e6ef5c32978e1f16a2967d20847e553a61fb"
+  },
+  "tis-flex": {
+    "href": "https://workshop-manuals.com/bmw/3_series_e36/318ti_m42_comp/2_repair_instructions/26__propeller_shaft/11__propeller_shaft_assembly/4_ra__replacing_flexible_disk_for_propeller_shaft/",
+    "sha256": "d7937ccaf7adf5311c94a73250b2f40981377f3409fa9a97a459a21ba8e30f6c"
+  },
+  "tis-diff-oil": {
+    "href": "https://workshop-manuals.com/bmw/3_series_e36/318ti_m42_comp/2_repair_instructions/0__maintenance_and_general_data/66_ra__oil_change_in_rear_differential_incl/",
+    "sha256": "70da4a9953d9dd2904672140cf67e96b57df09e709c7019e65460dde1269dbe6"
+  },
+  "tis-diff-plug": {
+    "href": "https://workshop-manuals.com/bmw/3_series_e36/318ti_m42_comp/4_tightening_torques/33__rear_axle/11__final_drive_with_cover/1_azd__rear_differential_case_with_cover/",
+    "sha256": "b08022c443838f0a9f5bad19b6029cb9dac2bf93885e97c776d62fac48f624b1"
+  },
+  "tis-roof-adjust": {
+    "href": "https://workshop-manuals.com/bmw/3_series_e36/318ti_m42_comp/2_repair_instructions/54__slide-tilt_sunroof_and_convertible_top_(comp)/12__mechanical_sun_roof_components/2_ra__adjusting_sun_roof/",
+    "sha256": "3edbe72129e8f941e5d6b4614b8bd91b6b85e40579966756eddbcb8bf6946492"
+  },
+  "tis-roof-lid": {
+    "href": "https://workshop-manuals.com/bmw/3_series_e36/318ti_m42_comp/2_repair_instructions/54__slide-tilt_sunroof_and_convertible_top_(comp)/12__mechanical_sun_roof_components/3_ra__removing_and_installing_lid_on_slide_tilt_sun_roof/",
+    "sha256": "56279a0e2557c258d3acb4aa94687486fcd4dd957deccdea4c107d3531236790"
+  },
+  "tis-roof-torque": {
+    "href": "https://workshop-manuals.com/bmw/3_series_e36/318ti_m42_comp/4_tightening_torques/54__slide-tilt_sunroof_and_convertible_top_(comp)/12__mechanical_sun_roof_components/2_azd__mechanical_sun_roof_components/",
+    "sha256": "a15a94c586fe370824c4d9a5f240a3f84f1f16b05a64a04066575486c4359bb8"
+  },
+  "tis-roof-drive": {
+    "href": "https://workshop-manuals.com/bmw/3_series_e36/318ti_m42_comp/4_tightening_torques/54__slide-tilt_sunroof_and_convertible_top_(comp)/13__electrical_sun_roof_components/1_azd__electric_sun_roof_components/",
+    "sha256": "f732c7ed51768c1e79b8d829f68c27dc50f134d2b0692c0fa8a37029c7bd3648"
+  },
+  "tis-center-2": {
+    "href": "https://workshop-manuals.com/bmw/3_series_e36/318ti_m42_comp/2_repair_instructions/26__propeller_shaft/12__centre_console_assembly/1_ra__replacing_complete_propeller_shaft_center_bearing_version_with_slide/page_1091/",
+    "sha256": "55c07836dd27b02e83e251163739feb1e54c40988df93caf9281b2623c177ad5"
+  },
+  "tis-flex-2": {
+    "href": "https://workshop-manuals.com/bmw/3_series_e36/318ti_m42_comp/2_repair_instructions/26__propeller_shaft/11__propeller_shaft_assembly/4_ra__replacing_flexible_disk_for_propeller_shaft/page_1080/",
+    "sha256": "3a03b1f7374a76ef7b5c157dd94353e822d3a7138aa57a5d31af25edb84b18d3"
+  },
+  "tis-flex-3": {
+    "href": "https://workshop-manuals.com/bmw/3_series_e36/318ti_m42_comp/2_repair_instructions/26__propeller_shaft/11__propeller_shaft_assembly/4_ra__replacing_flexible_disk_for_propeller_shaft/page_1081/",
+    "sha256": "990a1e40737b3b88033c6c0e4ca79ce03bc0a75f1b4c4b3e78fe86d99dd30f5c"
+  },
+  "tis-diff-oil-2": {
+    "href": "https://workshop-manuals.com/bmw/3_series_e36/318ti_m42_comp/2_repair_instructions/0__maintenance_and_general_data/66_ra__oil_change_in_rear_differential_incl/page_334/",
+    "sha256": "e034a7c4a5329b4a9d06ee7e000140bb5f67a927a53cb832a371147c52d859c1"
+  },
+  "tis-diff-plug-2": {
+    "href": "https://workshop-manuals.com/bmw/3_series_e36/318ti_m42_comp/4_tightening_torques/33__rear_axle/11__final_drive_with_cover/1_azd__rear_differential_case_with_cover/page_3400/",
+    "sha256": "fdcd89ca5aab80d64fc1ec61237ebfcca56dbc31242c08c5fb42520edc6b6bde"
+  },
+  "tis-roof-adjust-2": {
+    "href": "https://workshop-manuals.com/bmw/3_series_e36/318ti_m42_comp/2_repair_instructions/54__slide-tilt_sunroof_and_convertible_top_(comp)/12__mechanical_sun_roof_components/2_ra__adjusting_sun_roof/page_2159/",
+    "sha256": "8ff25fb6644a9be7eccfedd08b2575c8b04a2b628918d7adea855851e680153b"
+  },
+  "tis-roof-adjust-3": {
+    "href": "https://workshop-manuals.com/bmw/3_series_e36/318ti_m42_comp/2_repair_instructions/54__slide-tilt_sunroof_and_convertible_top_(comp)/12__mechanical_sun_roof_components/2_ra__adjusting_sun_roof/page_2160/",
+    "sha256": "db170c38102f13a571204f428164af15ed0380d3dc5875ac99c744cac3da6b2e"
+  },
+  "tis-roof-adjust-4": {
+    "href": "https://workshop-manuals.com/bmw/3_series_e36/318ti_m42_comp/2_repair_instructions/54__slide-tilt_sunroof_and_convertible_top_(comp)/12__mechanical_sun_roof_components/2_ra__adjusting_sun_roof/page_2161/",
+    "sha256": "5082994ce8c458d3cdd6226a89b77a7a36720553bd2aef5e7311bf2078bd5d8a"
+  },
+  "tis-roof-lid-2": {
+    "href": "https://workshop-manuals.com/bmw/3_series_e36/318ti_m42_comp/2_repair_instructions/54__slide-tilt_sunroof_and_convertible_top_(comp)/12__mechanical_sun_roof_components/3_ra__removing_and_installing_lid_on_slide_tilt_sun_roof/page_2163/",
+    "sha256": "c4965e79778a9187a2557b30ccad1f4eb52c58d12645aec7b985541a8eddaf5b"
+  },
+  "tis-roof-lid-3": {
+    "href": "https://workshop-manuals.com/bmw/3_series_e36/318ti_m42_comp/2_repair_instructions/54__slide-tilt_sunroof_and_convertible_top_(comp)/12__mechanical_sun_roof_components/3_ra__removing_and_installing_lid_on_slide_tilt_sun_roof/page_2164/",
+    "sha256": "23bf13479351f886a1db0166020e7a3199046af28a9bb16432deaede994c9408"
+  },
+  "tis-roof-lid-4": {
+    "href": "https://workshop-manuals.com/bmw/3_series_e36/318ti_m42_comp/2_repair_instructions/54__slide-tilt_sunroof_and_convertible_top_(comp)/12__mechanical_sun_roof_components/3_ra__removing_and_installing_lid_on_slide_tilt_sun_roof/page_2165/",
+    "sha256": "1b94fa2e91b227497ac5431b1c75e97497f60e9cd573cda0a1054036ed29db6b"
+  },
+  "tis-roof-lid-5": {
+    "href": "https://workshop-manuals.com/bmw/3_series_e36/318ti_m42_comp/2_repair_instructions/54__slide-tilt_sunroof_and_convertible_top_(comp)/12__mechanical_sun_roof_components/3_ra__removing_and_installing_lid_on_slide_tilt_sun_roof/page_2166/",
+    "sha256": "898932f26ad6be6b655672852f04c253b8b444d7491089bb3b775f93643df485"
+  },
+  "tis-roof-lid-6": {
+    "href": "https://workshop-manuals.com/bmw/3_series_e36/318ti_m42_comp/2_repair_instructions/54__slide-tilt_sunroof_and_convertible_top_(comp)/12__mechanical_sun_roof_components/3_ra__removing_and_installing_lid_on_slide_tilt_sun_roof/page_2167/",
+    "sha256": "3a10b57883badf5e69db7a4fcb00adf005c18a9809323f91a9c3612228dad7ec"
+  },
+  "tis-air-filter": {
+    "href": "https://workshop-manuals.com/bmw/3_series_e36/318ti_m42_comp/2_repair_instructions/13__fuel_system_(m42)/72__air_cleaner/1_ra__replacing_air_filter_insert_(m40_m42_m43_m44)/",
+    "sha256": "cf89cb1fc54cac5dc235b71f0d758f722ff4031a6f0324fcd4a9e381f8dcb652"
+  },
+  "tis-water-pump": {
+    "href": "https://workshop-manuals.com/bmw/3_series_e36/318ti_m42_comp/2_repair_instructions/11__engine_(m42)/0__engine_general/28_ra__removing_water_pump_(m42)/",
+    "sha256": "e4c80984e4faac8dda6f5655f66250a2be4586b0933c717a560c193badff7638"
+  },
+  "tis-dashboard": {
+    "href": "https://workshop-manuals.com/bmw/3_series_e36/318ti_m42_comp/2_repair_instructions/51__body_equipment_(comp)/45__instrument_cluster_trim_panel/1_ra__removing_and_installing_dashboard_trim_panel_(compact)/",
+    "sha256": "6b98866fd1efdd66d1d9bcfa3a451c8a25f80d10151de0e73e93ece92ff9222a"
+  },
+  "tis-console": {
+    "href": "https://workshop-manuals.com/bmw/3_series_e36/318ti_m42_comp/2_repair_instructions/51__body_equipment_(comp)/16__mirrors-covers-ashtrays-shelves-trays/8_ra__removing_and_installing_center_console_(compact)/",
+    "sha256": "7eaddb41b25e7347b8c662555d8dfc402a2e2a5946a4890064796ade72cdd699"
+  },
+  "tis-controls": {
+    "href": "https://workshop-manuals.com/bmw/3_series_e36/318ti_m42_comp/2_repair_instructions/64__heating_and_air_conditioning/11__heater_with_operation/15_ra__removing_and_installing_heater_controls_(heating_or_a_c_control)/",
+    "sha256": "8bb8013f2a0dbc939f63b9a22dbc8f3e9788f47c6f020f583cd88e60c72d0f8e"
+  },
+  "tis-battery": {
+    "href": "https://workshop-manuals.com/bmw/3_series_e36/318ti_m42_comp/2_repair_instructions/12__engine_electrical_system_(m42)/0__troubleshooting/7_ra__instructions_for_disconnecting_and_connecting_battery/",
+    "sha256": "02837d168c6d92df9055e4d5ec8860d80497d4cb79232366d3367bc23e76dbd5"
+  },
+  "fuses-1-29": {
+    "href": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Heating%20and%20Air%20Conditioning/Blower%20Motor%20Resistor/Diagrams/Diagram%20Information%20and%20Instructions/Fuse%20Information/Fuse%20Chart/Fuses%201%20to%2029/",
+    "sha256": "b0bf33d5c1296fb8de1235b94641ea52287f26aa47ecba3404f43a1f0837a0c2"
+  },
+  "fuses-30-47": {
+    "href": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Heating%20and%20Air%20Conditioning/Blower%20Motor%20Resistor/Diagrams/Diagram%20Information%20and%20Instructions/Fuse%20Information/Fuse%20Chart/Fuses%2030%20to%2047/",
+    "sha256": "ae1b6a9d9b21435e46310f7869400f3d4b20904d96a811dd3dd3ffdfd2b129a9"
+  },
+  "fuse-layout": {
+    "href": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Heating%20and%20Air%20Conditioning/Blower%20Motor%20Resistor/Diagrams/Diagram%20Information%20and%20Instructions/Power%20Distribution/Charts/Front%20Power%20Distribution%20Box/",
+    "sha256": "870fdb37ceb0ab264aec325ed71c6dbfccf333dd8924b54e30f275eb6c6d9f90"
+  },
+  "diagnostic-starter": {
+    "href": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Starting%20and%20Charging/Starting%20System/Starter%20Motor/Testing%20and%20Inspection/Component%20Tests%20and%20General%20Diagnostics/Functional%20Tests/",
+    "sha256": "f23848323fc4d671dba74197a6f820187039b3fa4b115a56069a57ef7f8b5969"
+  },
+  "diagnostic-battery": {
+    "href": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Starting%20and%20Charging/Battery/Testing%20and%20Inspection/Component%20Tests%20and%20General%20Diagnostics/",
+    "sha256": "348ab4fdade62736e07c5474729f35dfe8cddf7cb780eb675d51b18b54e766b1"
+  },
+  "diagnostic-brakes": {
+    "href": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Brakes%20and%20Traction%20Control/Testing%20and%20Inspection/Symptom%20Related%20Diagnostic%20Procedures/",
+    "sha256": "02510bbe3bc474f3ae0439df06047eb43a103d90e07e108d515bc38d863195d5"
+  },
+  "diagnostic-fan": {
+    "href": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Specifications/Mechanical%20Specifications/Fan%20Clutch/",
+    "sha256": "a6bc0c33919b202f644c723887b8a82c36d5d824945e019d00238085d924539b"
+  },
+  "diagnostic-engine": {
+    "href": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Drive%20Belts%2C%20Mounts%2C%20Brackets%20and%20Accessories/Engine%20Mount/",
+    "sha256": "fffabe2b954cf2a8b4bcedb0f81a71a256b0a93f3074bd6e8289130f8c68a95a"
+  },
+  "diagnostic-tires": {
+    "href": "https://workshop-manuals.com/bmw/3_series_e36/318ti_m42_comp/2_repair_instructions/0__maintenance_and_general_data/58_ra__tyres__checking_inflation_pressure_correcting_if_necessary_(incl/",
+    "sha256": "18c56aa29d13886e0f620b73c6ac2a0074be26cb5879bfacb1ba1468ee320473"
+  }
+}

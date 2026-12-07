@@ -1,0 +1,22 @@
+{
+  "vehicle": "1995 BMW 318ti Compact · M42B18 · left-hand drive",
+  "units": "m",
+  "geometryBasis": "Installed reference geometry and photo-matched component envelopes; not manufacturing dimensions.",
+  "sources": [
+    { "title": "BMW 318ti M42 component locations", "url": "https://charm.li/BMW/1995/318ti%20%28E36%2F5%29%20L4-1796cc%201.8L%20DOHC%20%28M42%29/Repair%20and%20Diagnosis/Diagrams/Components/Quick%20Reference%20Guide/" },
+    { "title": "M42 installed engine and induction layout", "url": "https://www.kingelements.com/en/motores-completos/389-the-complete-m42-e36-is-engine.html" },
+    { "title": "318ti front structure and mounting parts", "url": "https://www.bmwpartsdeal.com/parts-list/1995-bmw-318ti-hatchback_e36/bodywork/front_body_parts.html" },
+    { "title": "318ti ignition coil and mounting nuts", "url": "https://www.bmwpartsdeal.com/parts-list/1995-bmw-318ti-hatchback_e36/engine_electrical_system/ignition_coil.html" },
+    { "title": "318ti refrigerant pipe connections", "url": "https://www.bmwpartsdeal.com/parts-list/1995-bmw-318ti-hatchback_e36/heater_and_air_conditioning/coolant_lines.html" }
+  ],
+  "batteryTray": { "center": [0.965, 0.624, 0.548], "size": [0.275, 0.012, 0.198] },
+  "brakeBooster": { "center": [0.696, 0.692, -0.501], "radius": 0.102, "depth": 0.082 },
+  "masterCylinder": { "center": [0.831, 0.692, -0.501], "radius": 0.026, "length": 0.19 },
+  "brakeReservoir": { "center": [0.837, 0.759, -0.501], "size": [0.135, 0.08, 0.099] },
+  "absUnit": { "center": [1.005, 0.526, -0.448], "size": [0.083, 0.105, 0.089] },
+  "ignitionCoil": { "center": [1.15, 0.681, 0.326], "size": [0.22, 0.062, 0.085], "outlets": [[1.072, 0.686, 0.276], [1.124, 0.686, 0.276], [1.176, 0.686, 0.276], [1.228, 0.686, 0.276]] },
+  "steeringReservoir": { "center": [0.99, 0.658, -0.585], "radius": 0.038, "height": 0.112, "rackConnection": [1.397, 0.36, -0.16] },
+  "receiverDryer": { "center": [1.695, 0.482, 0.575], "radius": 0.033, "height": 0.168 },
+  "wheelhouses": { "axleX": 1.35, "axleY": 0.3135, "archRadius": 0.365, "innerZ": 0.51, "outerZ": 0.73 },
+  "upperRails": { "frontX": 1.82, "rearX": 0.82, "innerZ": 0.675, "outerZ": 0.725, "hoodClearance": 0.028 }
+}

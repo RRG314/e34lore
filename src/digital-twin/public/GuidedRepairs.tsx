@@ -20,11 +20,12 @@ const areas: Record<string, string> = {
   'system:manual-gearbox': 'Transmission',
 };
 
-export function GuidedRepairs({ choices, loading, onStart, workLog }: {
+export function GuidedRepairs({ choices, loading, onStart, workLog,referenceId }: {
   choices: AssemblyProcedure[];
   loading: boolean;
   onStart: (job: AssemblyProcedure) => void;
   workLog?: string;
+  referenceId?:string;
 }) {
   const groups = new Map<string, AssemblyProcedure[]>();
   for (const job of choices) {
@@ -37,8 +38,8 @@ export function GuidedRepairs({ choices, loading, onStart, workLog }: {
     <div className="workshop-guided-heading">
       <h2 id="guided-repairs">Guided repairs</h2>
       <nav aria-label="Repair references">
-        <DocumentLink href="/repairs">Repair guides <ArrowUpRight size={14}/></DocumentLink>
-        <DocumentLink href="/manual">Service manual <ArrowUpRight size={14}/></DocumentLink>
+        <DocumentLink href={'/repairs'+(referenceId?'?reference='+encodeURIComponent(referenceId):'')}>Repair guides <ArrowUpRight size={14}/></DocumentLink>
+        <DocumentLink href={'/manual'+(referenceId?'?reference='+encodeURIComponent(referenceId):'')}>Service manual <ArrowUpRight size={14}/></DocumentLink>
       </nav>
     </div>
     {choices.length ? <div className="workshop-guided-groups">{[...groups].sort(([a],[b])=>a.localeCompare(b)).map(([label, jobs]) =>

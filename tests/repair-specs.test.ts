@@ -1,8 +1,7 @@
 import {describe,expect,it} from 'vitest';
-import {manualChapters,manualGuides} from '../src/data/manual';
-import {e30Guides} from '../src/series/e30-repairs';
+import {manualChapters} from '../src/data/manual';
 import {e30ManualGroupForPage} from '../src/series/e30-factory-index';
-import {repairTopic} from '../src/repair/library';
+import {repairTopic,guidesForSeries} from '../src/repair/library';
 import {componentRepairHref,requestedComponent} from '../src/servicing/context';
 import {repairModelNode,repairSpecs,specsForGuide,specsForNode,specsForPart,specsForSelection,specsForTopic,supplementalServiceLinks} from '../src/servicing/repair-specs';
 import {seriesHref} from '../src/series/registry';
@@ -27,10 +26,10 @@ describe('linked repair specifications', () => {
   });
   it('keeps every walk-through, repair topic and indexed manual link in its own series', () => {
     for (const job of repairSpecs) {
-      if (job.guide) expect((job.series==='e30' ? e30Guides : manualGuides).some(g=>g.slug===job.guide),job.id).toBe(true);
+      if (job.guide) expect(guidesForSeries(job.series).some(g=>g.slug===job.guide),job.id).toBe(true);
       if (job.topic) expect(repairTopic(job.topic,job.series),job.id).toBeDefined();
-      if (job.modelNode) expect(specsForNode(job.series,job.modelNode),job.id).toContain(job);
-      if (job.rightModelNode) expect(specsForNode(job.series,job.rightModelNode),job.id).toContain(job);
+      if (job.modelNode) expect(specsForNode(job.series,job.modelNode,job.modelReferenceId),job.id).toContain(job);
+      if (job.rightModelNode) expect(specsForNode(job.series,job.rightModelNode,job.modelReferenceId),job.id).toContain(job);
       for (const topic of job.relatedTopics??[]) expect(repairTopic(topic,job.series),job.id).toBeDefined();
       for(const {href} of [job.manual,...(job.compare??[]),...(job.specs??[]).flatMap(spec=>spec.source?[spec.source]:[])]){
         if(!href.startsWith('/manual/')) continue;

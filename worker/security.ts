@@ -20,7 +20,7 @@ const publicTrafficPages = new Set([
 ]);
 
 /** Applied at the response boundary, including errors and streamed RSC replies. */
-export function secureResponse(request: Request, response: Response): Response {
+export function secureResponse(request: Request, response: Response, encodedBody = false): Response {
   // WebSocket upgrade responses cannot be cloned with the standard constructor.
   if (response.status === 101) return response;
   const headers = new Headers(response.headers);
@@ -71,7 +71,8 @@ export function secureResponse(request: Request, response: Response): Response {
     headers.set("CDN-Cache-Control", "no-store");
   }
   headers.delete("X-Powered-By");
-  const secured = new Response(response.body, {status: response.status, statusText: response.statusText, headers});
+  const secured = new Response(response.body, {status: response.status, statusText: response.statusText, headers,
+    ...(encodedBody ? {encodeBody:'manual' as const} : {})});
   if (!measureTraffic) return secured;
   return new HTMLRewriter().on("head", {
     element(head) {
