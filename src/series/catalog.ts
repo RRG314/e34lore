@@ -1,7 +1,7 @@
 import e30SourceIndexes from "../../data/series/e30-catalog-indexes.json";
 import type { Vehicle } from "../data/catalog";
 import { db } from "../lib/supabase";
-import { catalogSearchQuery, type CatalogContext, type CatalogIdentityHit } from "../domain/catalog";
+import { catalogSearchQuery, rankCatalogSuggestions, type CatalogContext, type CatalogIdentityHit } from "../domain/catalog";
 import { catalogOrderingRows } from "../lib/catalog-integrity";
 import { vehicleSeriesEnabled } from "./availability";
 import { displayModel, type Series } from "./registry";
@@ -27,7 +27,8 @@ export async function findSeriesCatalogParts(
   });
   const {data,error}=await lookup.abortSignal(signal);
   if (error) throw error;
-  return catalogOrderingRows((data || []) as CatalogIdentityHit[]).filter(row=>scope!=='context'||row.context_id===contextId).map(row => ({
+  const rows=catalogOrderingRows((data || []) as CatalogIdentityHit[]).filter(row=>scope!=='context'||row.context_id===contextId);
+  return rankCatalogSuggestions(rows,query,contextId).map(row => ({
     id: row.part_id,
     name: row.name,
     number_normalized: row.number_normalized,

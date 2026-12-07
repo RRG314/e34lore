@@ -1,5 +1,16 @@
 import type { TechnicalDrawing } from "../data/diagrams";
 import { availableDrawingImage } from "./drawing-rights";
+import { componentSearchScore } from './search';
+
+/** Order suggestions by their own description while retaining source preference.
+ * Ranking never adds fitment evidence or changes a source position. */
+export function rankCatalogSuggestions<T extends {name:string;number_normalized?:string|null;context_id?:string|null}>(rows:readonly T[],query:string,contextId?:string):T[]{
+  const toolQuery=/\b(?:tools?|pliers|wrench|socket|spanner)\b/i.test(query);
+  const score=(row:T)=>componentSearchScore(row.name,query,row.number_normalized)-(!toolQuery&&/\b(?:pliers|wrench|socket|spanner|tool kit)\b/i.test(row.name)?50:0);
+  return rows.map((row,index)=>({row,index,score:score(row)})).sort((a,b)=>
+    (contextId?Number(b.row.context_id===contextId)-Number(a.row.context_id===contextId):0)||b.score-a.score||a.index-b.index
+  ).map(hit=>hit.row);
+}
 export type CatalogContext = {
   id: string;
   name: string;

@@ -2,7 +2,7 @@
 import {useKeyedResource} from "../hooks/use-keyed-resource";
 import { db, useApp } from "./context";
 import { formatPartNumber } from "../domain/fitment";
-import { catalogSearchQuery, type CatalogIdentityHit } from "../domain/catalog";
+import { catalogSearchQuery, rankCatalogSuggestions, type CatalogIdentityHit } from "../domain/catalog";
 import { catalogOrderingRows } from "../lib/catalog-integrity";
 import { findSeriesCatalogParts } from "../series/catalog";
 export type PartIdentity = {
@@ -53,7 +53,7 @@ export function CatalogPartField({
     const r=await lookup.abortSignal(signal);
     if(r.error)throw r.error;
     const seen=new Set<string>();
-    return catalogOrderingRows((r.data||[])as CatalogIdentityHit[]).filter(part=>{
+    return rankCatalogSuggestions(catalogOrderingRows((r.data||[])as CatalogIdentityHit[]),query,contextId).filter(part=>{
       if(seen.has(part.part_id))return false;
       seen.add(part.part_id);
       return true;
