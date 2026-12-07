@@ -768,7 +768,7 @@ export function Scanner({ initialComponent }: { initialComponent?: Partial<Compo
               )}
             </details>
           )}
-          {Object.keys(timing).length > 0 && (
+          {import.meta.env.DEV && Object.keys(timing).length > 0 && (
             <p className="small muted">
               Measured here:{" "}
               {Object.entries(timing)
