@@ -128,7 +128,7 @@ function Site({
           <DocumentLink series="e34" href="/" className={platformHome&&!section?'active':''} aria-current={platformHome&&!section?'page':undefined}>Home</DocumentLink>
           <DocumentLink href="/workshop?mode=explore" className={section==='workshop'?'active':''} aria-current={section==='workshop'?'page':undefined}>Workshop</DocumentLink>
           <details className="nav-group"><summary className={['parts','scanner','diagnostics'].includes(section)?'active':''}>Parts &amp; tools <ChevronRight size={13}/></summary><div className="nav-group-links">{partsNavigation.map(item=><DocumentLink key={item.href} href={item.href}><strong>{item.title}</strong><span>{item.description}</span></DocumentLink>)}</div></details>
-          <a href={'/library?series='+series} className={['library','manual','electrical','repairs','guides','quick-reference','encyclopedia','resources'].includes(section)?'active':''}>Technical library</a>
+          <DocumentLink href={'/library?series='+series} className={['library','manual','electrical','repairs','guides','quick-reference','encyclopedia','resources'].includes(section)?'active':''}>Technical library</DocumentLink>
           <DocumentLink href="/community" className={['community','garages','builds','specialists'].includes(section)?'active':''}>Community</DocumentLink>
           <DocumentLink series="e34" href="/roadmap" className={section==='roadmap'?'active':''}>Roadmap</DocumentLink>
           <DocumentLink className="narrow-garage-link" href="/garage">
