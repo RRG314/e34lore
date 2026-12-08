@@ -6,15 +6,21 @@ import { useApp } from "../lib/app-state";
 import { Flag } from "lucide-react";
 import { drivingAccessRequest,drivingStorageKey, type DrivingPanelTab } from "./access";
 import { useHydrated } from "../hooks/use-hydrated";
+import { usePageTravel } from "./PageTravel";
 import "./driving.css";
 const DrivingLayer = lazy(() => import("./DrivingLayer"));
 export function DrivingAccess({ section }: { section: string }) {
   const hydrated = useHydrated();
+  const setDrivingPresent = usePageTravel()?.setDrivingPresent;
   const { user, authReady } = useApp(),
     account = user && !user.is_anonymous ? user.id : "";
   const [open, setOpen] = useState(false),
     [initialSettings, setInitialSettings] = useState(true),
     [initialTab, setInitialTab] = useState<DrivingPanelTab>("drive");
+  useEffect(() => {
+    setDrivingPresent?.(open);
+    return () => setDrivingPresent?.(false);
+  }, [open, setDrivingPresent]);
   useEffect(() => {
     if (!authReady) return;
     if(['1','track'].includes(new URLSearchParams(location.search).get('driving')||''))return;

@@ -19,6 +19,7 @@ import {
   drivingSessionId,
   drivingPageIndex,
   drivingRoute,
+  drivingNavigationPage,
   type DriveDirection,
   type DrivePage,
   type PageRoute,
@@ -26,6 +27,8 @@ import {
 import {trackPageKey} from './track-world';
 
 type Travel = {
+  setDrivingPresent: (present: boolean) => void;
+  navigate: (href: string) => boolean;
   pageKey:string|null;
   pageName:string;
   neighbor: (direction: DriveDirection) => DrivePage | null;
@@ -61,6 +64,10 @@ export function useDrivenPage(
     current.current = route;
   }, [route]);
   const session = useRef("");
+  const drivingPresent = useRef(false);
+  const setDrivingPresent = useCallback((present: boolean) => {
+    drivingPresent.current = present;
+  }, []);
   const edits = useRef(new Set<HTMLElement>());
   const visited = useRef(new Map<string, DrivePage>());
   const views = useRef(new Map<string, unknown>());
@@ -118,12 +125,10 @@ export function useDrivenPage(
     [neighbor, canLeave, preparePage],
   );
   const crossing = useRef(false);
-  const cross = useCallback(
-    async (side: DriveDirection, signal: AbortSignal) => {
+  const changePage = useCallback(
+    async (page: DrivePage, side: DriveDirection | 0, signal: AbortSignal) => {
       if (signal.aborted || crossing.current || !canLeave()) return false;
-      const page = neighbor(side),
-        before = current.current;
-      if (!page) return false;
+      const before = current.current;
       crossing.current = true;
       let timer: ReturnType<typeof setTimeout> | undefined;
       let interrupted: (() => void) | undefined;
@@ -215,7 +220,8 @@ export function useDrivenPage(
               "",
               page.href,
             );
-            pending.current = { page, direction: side, resolve,scroll:window.scrollY };
+            if (!side) window.dispatchEvent(new Event("e34-driving-page-click"));
+            pending.current = { page, direction: side || 1, resolve,scroll:side ? window.scrollY : 0 };
             flushSync(() => {
               setDirection(side);
               setOverride(drivingRoute(page.href));
@@ -230,8 +236,21 @@ export function useDrivenPage(
         crossing.current = false;
       }
     },
-    [canLeave, neighbor, preparePage, series],
+    [canLeave, preparePage, series],
   );
+  const cross = useCallback((side: DriveDirection, signal: AbortSignal) => {
+    const page = neighbor(side);
+    return page ? changePage(page, side, signal) : Promise.resolve(false);
+  }, [neighbor, changePage]);
+  const navigate = useCallback((href: string) => {
+    if (!drivingPresent.current || crossing.current) return false;
+    const page = drivingNavigationPage(href, location.href, series);
+    if (!page || drivingPageIndex(current.current) < 0) return false;
+    void changePage(page, 0, new AbortController().signal).catch(() => {
+      location.assign(page.href);
+    });
+    return true;
+  }, [changePage, series]);
   useLayoutEffect(() => {
     const next = pending.current;
     if (!next) return;
@@ -306,6 +325,8 @@ export function useDrivenPage(
     direction,
     noteEdit,
     travel: {
+      setDrivingPresent,
+      navigate,
       pageKey:trackPageKey(route,series),
       pageName:({repairs:'Repair walkthroughs',guides:'Repair guide',manual:'Service manual',electrical:'Wiring & Electrical','quick-reference':'Quick reference',encyclopedia:'Encyclopedia',resources:'Sources & coverage'} as Record<string,string>)[route.path[0]]||drivingPages(series)[drivingPageIndex(route)]?.label||'This page',
       neighbor,

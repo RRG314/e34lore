@@ -595,13 +595,17 @@ export default function DrivingLayer({
     };
   }, [native, park]);
   useEffect(() => {
+    const clicked = () => engine.current?.retainScreenPosition(false);
     const restore = () => {
       park();
       engine.current?.retainScreenPosition();
     };
     window.addEventListener("e34-driving-page-history", restore);
-    return () =>
+    window.addEventListener("e34-driving-page-click", clicked);
+    return () => {
       window.removeEventListener("e34-driving-page-history", restore);
+      window.removeEventListener("e34-driving-page-click", clicked);
+    };
   }, [park]);
   useEffect(() => {
     const e = engine.current;

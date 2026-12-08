@@ -957,8 +957,25 @@ import {
   drivingSessionId,
   crossedPageEdge,
   pageEntryX,
+  pageEntryY,
+  drivingNavigationPage,
 } from "../src/driving/page-travel";
 describe("driving between public sections", () => {
+  it("keeps the car at the same viewport height when a shorter page clamps its scroll", () => {
+    const viewportHeight = 26, oldOffset = 180, carY = oldOffset + 5;
+    const fraction = (carY - oldOffset) / viewportHeight;
+    expect(pageEntryY(fraction, 0, viewportHeight)).toBe(5);
+    expect(pageEntryY(fraction, 70, viewportHeight) - 70).toBe(5);
+    expect(pageEntryY(fraction, 0, 13)).toBe(2.5);
+  });
+  it("retains ordinary public links while leaving private, cross-chassis and external navigation native", () => {
+    const current = "https://e34lore.com/e30/workshop?mode=repair";
+    expect(drivingNavigationPage("/e30/parts/catalog?part=bmw-11511722536", current, "e30")?.href).toContain("part=bmw-11511722536");
+    expect(drivingNavigationPage("/library?series=e30", current, "e30")?.section).toBe("library");
+    for (const href of ["/account", "/garage", "/e30/scanner", "/community/new", "/community/specialists/submissions", "/e30/workshop?mode=build&project=private", "/e36/workshop", "/library?series=e34", "https://example.com/", "#main"]) {
+      expect(drivingNavigationPage(href, current, "e30"), href).toBeNull();
+    }
+  });
   it("creates history markers in local phone previews without randomUUID", () => {
     const getRandomValues = crypto.getRandomValues.bind(crypto);
     vi.stubGlobal("crypto", { getRandomValues });

@@ -3,6 +3,7 @@ import * as T from "three";
 import {
   crossedPageEdge,
   pageEntryX,
+  pageEntryY,
   type DriveDirection,
 } from "./page-travel";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
@@ -318,9 +319,9 @@ export class DrivingRenderer {
       (height - this.worldHeight) / 2,
     );
   }
-  retainScreenPosition() {
+  retainScreenPosition(park = true) {
     const saved = this.parkedPosition();
-    this.park();
+    if (park) this.park();
     requestAnimationFrame(() => {
       if (this.disposed) return;
       this.syncPage();
@@ -533,7 +534,7 @@ export class DrivingRenderer {
       return;
     const c = this.simulation.car;
     const entryScroll=window.scrollY;
-    const documentY=(c.y+this.worldHeight/2)/this.worldWidth;
+    const screenY=(c.y-this.pageOffset)/this.worldHeight;
     const entryX = pageEntryX(
       c.x,
       this.worldWidth,
@@ -567,7 +568,7 @@ export class DrivingRenderer {
         this.syncPage();
         const margin = this.vehicle.capabilities.dynamics.length * 0.55;
         c.x = changed ? entryX : side * (this.worldWidth / 2 - margin);
-        c.y = documentY*this.worldWidth-this.worldHeight/2;
+        c.y = pageEntryY(screenY, this.pageOffset, this.worldHeight);
         if (!changed) {
           c.vx = c.vy = c.yawRate = 0;
         }
@@ -576,6 +577,7 @@ export class DrivingRenderer {
           if(key){this.pageKey=key;this.nextTrackPage=null;this.restoreLayout();}
           window.scrollTo({top:entryScroll,behavior:'instant'});
           this.syncPage();
+          c.y = pageEntryY(screenY, this.pageOffset, this.worldHeight);
           this.marks.clear();
           this.particles.length = 0;
           this.sceneryKey = "";
