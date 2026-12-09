@@ -8,6 +8,7 @@ import { immutableAssetAliases } from './ip/immutable-asset-aliases.mjs';
 import { e30ReleaseEnabled } from './vite/e30-release-plugin.mjs';
 import { modelAssetPackage, releaseManifestPaths, unpackModelGeometry, unpackModelManifest,transportEncodedAssets } from './ip/compressed-model-manifests.mjs';
 import {gunzipSync} from 'node:zlib';
+import {scannerCorePayloadPath} from '../lib/scanner-core-contract.mjs';
 const manifest=JSON.parse(await fs.readFile('dist/server/vinext-server.json','utf8'));
 const secret=manifest.prerenderSecret;
 assert.ok(typeof secret==='string'&&/^[a-f0-9]{64}$/i.test(secret),'Expected server-only prerender configuration');
@@ -45,7 +46,9 @@ for (const [filename, expected] of Object.entries(release.files)) {
   continue;
  }
  const canonical = aliases['/'+filename] ?? '/'+filename;
- const bytes = await fs.readFile('dist/client'+canonical);
+ const corePayload = scannerCorePayloadPath(canonical);
+ if(corePayload) await assert.rejects(fs.stat('dist/client'+canonical), {code:'ENOENT'}, 'Compressed OCR cores must be served through the Worker');
+ const bytes = await fs.readFile('dist/client'+(corePayload??canonical));
  const payload = transportEncoded.has(canonical) ? gunzipSync(bytes,{maxOutputLength:64*1024*1024}) : compressedManifests.has(canonical) ? unpackModelManifest(bytes)
   : compressed.has(canonical) ? unpackModelGeometry(bytes) : reviewedAssetPayload(filename, bytes);
  assert.equal(createHash('sha256').update(payload).digest('hex'), expected, `Built public file differs from reviewed source: ${filename}`);

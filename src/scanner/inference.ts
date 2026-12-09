@@ -1,5 +1,6 @@
 import type { Detection, VisualCandidate } from "./contracts";
 import type { FamilyComparison } from "./family-comparison";
+import {scannerCoreDirectory} from '../../lib/scanner-core-contract.mjs';
 export type InferenceResult = {
   comparison?: FamilyComparison;
   detections?: Detection[];
@@ -108,7 +109,7 @@ export async function readPhotoText(
   let stopped=false;
   const initializing = createWorker("eng", 1, {
     workerPath: "/scanner-runtime/ocr/worker.min.js",
-    corePath: "/scanner-runtime/ocr/core",
+    corePath: scannerCoreDirectory,
     langPath: "/scanner-runtime/ocr/lang",
     workerBlobURL: false,
     logger: (m) =>

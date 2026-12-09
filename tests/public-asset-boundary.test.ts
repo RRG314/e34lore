@@ -13,6 +13,8 @@ import {groupAssetAliases,expandAssetAliases} from '../lib/immutable-asset-alias
 import {immutableAssetAliases} from '../scripts/ip/immutable-asset-aliases.mjs';
 import {applicationAssetOverrides} from '../scripts/site-content.mjs';
 import {isTransportEncodedAsset,transportHeaders} from '../scripts/ip/compressed-model-manifests.mjs';
+import {scannerCorePayloadPath,scannerCoreDirectory} from '../lib/scanner-core-contract.mjs';
+import {scannerCoreResponse} from '../worker/scanner-core';
 
 describe('asset release boundaries',()=>{
   it('compresses OCR core delivery losslessly without double-encoding language or inference binaries',async()=>{
@@ -21,10 +23,23 @@ describe('asset release boundaries',()=>{
       const names=['tesseract-core-lstm.wasm.js','tesseract-core-simd-lstm.wasm.js','tesseract-core-relaxedsimd-lstm.wasm.js'].map(name=>'scanner-runtime/ocr/core/'+name);
       const original=Buffer.from('var TesseractCore='+JSON.stringify('embedded wasm '.repeat(1000))+';');
       for(const name of names){expect(isTransportEncodedAsset(name)).toBe(true);await fs.mkdir(path.dirname(path.join(root,'source',name)),{recursive:true});await fs.writeFile(path.join(root,'source',name),original);}
-      await copyPublicAssetPackage(path.join(root,'source'),path.join(root,'client'),{compressed:new Set(names.map(name=>'/'+name))});
-      for(const name of names){const packed=await fs.readFile(path.join(root,'client',name));expect(packed.length).toBeLessThan(original.length/2);expect(gunzipSync(packed)).toEqual(original);expect(await fs.readFile(path.join(root,'source',name))).toEqual(original);}
+      await copyPublicAssetPackage(path.join(root,'source'),path.join(root,'client'),{});
+      for(const name of names){
+        const payload=scannerCorePayloadPath(name)!,packed=await fs.readFile(path.join(root,'client',payload));
+        expect(packed.length).toBeLessThan(original.length/2);expect(gunzipSync(packed)).toEqual(original);expect(await fs.readFile(path.join(root,'source',name))).toEqual(original);
+        await expect(fs.stat(path.join(root,'client',name))).rejects.toMatchObject({code:'ENOENT'});
+        const fetch=vi.fn(async(request:Request)=>{expect(new URL(request.url).pathname).toBe('/'+payload);expect(request.headers.get('Accept-Encoding')).toBe('identity');return new Response(request.method==='HEAD'?null:packed,{headers:{'Content-Type':'application/octet-stream','Content-Length':String(packed.length),'ETag':'compressed'}});});
+        const response=await scannerCoreResponse(new Request('https://e34lore.com/'+name),{fetch});
+        expect(response?.headers.get('Content-Type')).toContain('application/javascript');expect(response?.headers.has('Content-Encoding')).toBe(false);expect(response?.headers.has('Content-Length')).toBe(false);expect(await response?.text()).toBe(original.toString());
+        const revised=await scannerCoreResponse(new Request('https://e34lore.com'+scannerCoreDirectory+'/'+path.basename(name)),{fetch});expect(await revised?.text()).toBe(original.toString());
+        expect((await scannerCoreResponse(new Request('https://e34lore.com/'+name,{method:'HEAD'}),{fetch}))?.body).toBeNull();
+      }
       for(const name of ['scanner-runtime/ocr/lang/eng.traineddata.gz','scanner-runtime/onnx/ort-wasm-simd-threaded.wasm.bin','scanner-runtime/ocr/worker.min.js'])expect(isTransportEncodedAsset(name)).toBe(false);
-      expect(transportHeaders).toContain('/scanner-runtime/ocr/core/*.wasm.js\n  Content-Encoding: gzip');
+      expect(transportHeaders).not.toContain('/scanner-runtime/ocr/core/');
+      const fetch=vi.fn();
+      expect(await scannerCoreResponse(new Request('https://e34lore.com/scanner-runtime/ocr/core/secret.js'),{fetch})).toBeNull();
+      expect(await scannerCoreResponse(new Request('https://e34lore.com/'+names[0],{method:'POST'}),{fetch})).toBeNull();expect(fetch).not.toHaveBeenCalled();
+      const missing=await scannerCoreResponse(new Request('https://e34lore.com/'+names[0]),{fetch:async()=>new Response(null,{status:404})});expect(missing?.status).toBe(404);
     }finally{await fs.rm(root,{recursive:true,force:true});}
   });
   it('keeps exact immutable URLs while grouping repeated revision directories',()=>{

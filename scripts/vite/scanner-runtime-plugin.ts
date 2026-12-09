@@ -2,6 +2,7 @@ import {createReadStream} from 'node:fs';
 import {stat} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import type {Plugin} from 'vite';
+import {scannerCorePayloadPath} from '../../lib/scanner-core-contract.mjs';
 /** ONNX dynamically imports its factory. Vite's public-dir module transform rejects
  * that import in development; return the already-vendored bytes before transformation.
  * Production continues using the same ordinary static assets. No executable remote code. */
@@ -29,9 +30,10 @@ export function scannerRuntimeDev(publicDir:string,release:boolean):Plugin {
     try{const metadata=await stat(file);res.setHeader('Content-Type',modelFile.endsWith('.json')?'application/json':'application/octet-stream');res.setHeader('Content-Length',metadata.size);res.setHeader('Cache-Control','public,max-age=31536000,immutable');res.setHeader('X-Content-Type-Options','nosniff');if(req.method==='HEAD'){res.end();return;}const stream=createReadStream(file);res.on('close',()=>stream.destroy());stream.on('error',()=>res.destroy());stream.pipe(res);}catch{res.statusCode=503;res.end('Local recognition files are not prepared.');}return;
    }
 
-   if(!['/scanner-runtime/onnx/ort-wasm-simd-threaded.mjs','/scanner-runtime/onnx/ort-wasm-simd-threaded.wasm'].includes(pathname))return next();
+   const corePayload=scannerCorePayloadPath(pathname);
+   if(!corePayload&&!['/scanner-runtime/onnx/ort-wasm-simd-threaded.mjs','/scanner-runtime/onnx/ort-wasm-simd-threaded.wasm'].includes(pathname))return next();
    if(req.method!=='GET'&&req.method!=='HEAD'){res.statusCode=405;res.end();return;}
-   const file=resolve(publicDir,'.'+pathname);
+   const file=resolve(publicDir,'.'+(corePayload?corePayload.slice(0,-4):pathname));
    try {
     const metadata=await stat(file);
     res.setHeader('Content-Type',pathname.endsWith('.wasm')?'application/wasm':'text/javascript');

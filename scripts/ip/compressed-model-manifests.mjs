@@ -3,6 +3,7 @@ import path from 'node:path';
 import { siteContent } from '../site-content.mjs';
 import {assetFiles} from './asset-boundary.mjs';
 import { gunzipSync, gzipSync } from 'node:zlib';
+import {scannerCorePayloadPath} from '../../lib/scanner-core-contract.mjs';
 
 const registry = 'data/digital-twin/';
 const current = ['public-reference', 'vehicle-references', '525i-service-release', 'e30-candidate','e30-vehicle-references'];
@@ -69,14 +70,14 @@ export function modelAssetPackage(aliases) {
   return { compressed, omitted };
 }
 
-/** HTTP content encoding keeps decoded bytes and immutable URLs unchanged for older readers. */
+/** Package compression preserves the decoded bytes and public asset URLs. */
 export function isTransportEncodedAsset(name) {
-  return /^(?:models\/.*\.(?:glb|json)|catalog\/workshop\/.*\.json|scanner-runtime\/ocr\/core\/tesseract-core(?:-simd|-relaxedsimd)?-lstm\.wasm\.js)$/.test(name);
+  return /^(?:models\/.*\.(?:glb|json)|catalog\/workshop\/.*\.json)$/.test(name) || !!scannerCorePayloadPath(name);
 }
 export async function transportEncodedAssets(publicDir) {
   return new Set((await assetFiles(publicDir)).filter(isTransportEncodedAsset).map(name=>'/'+name));
 }
-export const transportHeaders = '\n/models/*.glb\n  Content-Encoding: gzip\n/models/*.json\n  Content-Encoding: gzip\n/catalog/workshop/*.json\n  Content-Encoding: gzip\n/scanner-runtime/ocr/core/*.wasm.js\n  Content-Encoding: gzip\n';
+export const transportHeaders = '\n/models/*.glb\n  Content-Encoding: gzip\n/models/*.json\n  Content-Encoding: gzip\n/catalog/workshop/*.json\n  Content-Encoding: gzip\n';
 
 export function compressModelAsset(bytes) {
   return gzipSync(bytes, { level: 9 });

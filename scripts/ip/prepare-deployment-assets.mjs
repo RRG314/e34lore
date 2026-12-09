@@ -8,6 +8,7 @@ import {assetFiles} from './asset-boundary.mjs';
 import {e30ReleaseEnabled} from '../vite/e30-release-plugin.mjs';
 import {immutableAssetAliases} from './immutable-asset-aliases.mjs';
 import {compressModelAsset, modelAssetPackage, releaseManifestPaths,transportEncodedAssets,transportHeaders} from './compressed-model-manifests.mjs';
+import {scannerCorePayloadPath} from '../../lib/scanner-core-contract.mjs';
 
 export async function prepareDeploymentAssets(clientDir, serverDir) {
   // Sites' upload currently exposes files excluded by Wrangler's .assetsignore.
@@ -55,9 +56,9 @@ export async function copyPublicAssetPackage(sourceDir,destinationDir,{aliases={
  let files=0,skipped=0,saved=0;
  for(const name of [...new Set([...await assetFiles(sourceDir),...Object.keys(overrides)])]){
   const url='/'+name;if(aliases[url]||omitted.has(url)){skipped++;continue;}
-  const source=overrides[name]??path.join(sourceDir,name),destination=path.join(destinationDir,name);
+  const source=overrides[name]??path.join(sourceDir,name),corePayload=scannerCorePayloadPath(name),destination=path.join(destinationDir,corePayload??name);
   await fs.mkdir(path.dirname(destination),{recursive:true});
-  if(compressed.has(url)){
+  if(compressed.has(url)||corePayload){
    const raw=await fs.readFile(source),packed=compressModelAsset(raw);
    await fs.writeFile(destination,packed);saved+=raw.length-packed.length;
   }else await fs.copyFile(source,destination);

@@ -4,6 +4,7 @@ import { noncommercialResponse } from "../src/site/site-use";
 import { runWithConnectorBinding } from "../lib/connector-context";
 import type { ConnectorBinding } from "../lib/connector-contract.mjs";
 import { expandAssetAliases, type AssetAliasGroup } from "../lib/immutable-asset-aliases";
+import {scannerCoreResponse} from './scanner-core';
 
 declare const __IMMUTABLE_ASSET_ALIAS_GROUPS__: readonly AssetAliasGroup[];
 const assetAliases = expandAssetAliases(__IMMUTABLE_ASSET_ALIAS_GROUPS__);
@@ -13,6 +14,10 @@ const worker = {
     const pathname = new URL(request.url).pathname;
     const restriction = noncommercialResponse(request);
     if (restriction) return secureResponse(request, restriction);
+    if (env.ASSETS) {
+      const core = await scannerCoreResponse(request, env.ASSETS);
+      if (core) return secureResponse(request, core);
+    }
     const asset = assetAliases[pathname];
     if (asset && (request.method === "GET" || request.method === "HEAD")) {
       return secureResponse(request, new Response(null, {
