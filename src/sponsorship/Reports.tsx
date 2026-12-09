@@ -61,7 +61,7 @@ export function CampaignReport({ data }: { data: Workspace }) {
       new Date().toISOString().slice(0, 10),
     );
   return (
-    <section className="sponsor-panel">
+    <section className="sponsor-panel" id="sponsor-performance">
       <h2>Sponsor performance report</h2>
       <label>
         Business

@@ -10,6 +10,7 @@ export function buildReview(command) {
   if (command !== "serve")
     throw Error("Disposable Build Studio review cannot be bundled for release");
   const filename = path.resolve("work/build-studio/review/backend.json");
+  const reviewAccount = process.env.E34_SPONSOR_REVIEW === '1' ? 'studio-moderator@example.invalid' : 'studio-review@example.invalid';
   if (!fs.existsSync(filename))
     throw Error("Start the disposable database review first");
   const candidateRoot=path.resolve('work/525i-service-candidate');
@@ -47,7 +48,7 @@ export function buildReview(command) {
       if (id.endsWith("/src/components/Shell.tsx"))
         return code.replace(
           "<AppRegistration />",
-          '<aside className="local-review-banner">Local review · disposable test data. Sign in: studio-review@example.invalid · password: review-only. The live site is unchanged. Test emails are captured locally.</aside><AppRegistration />',
+          '<aside className="local-review-banner">Preview · Sample data. Sign in: ' + reviewAccount + ' · password: review-only. The live site is unchanged.</aside><AppRegistration />',
         );
     },
     resolveId(id, importer) {

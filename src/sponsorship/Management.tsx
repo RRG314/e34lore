@@ -45,6 +45,7 @@ export function SponsorshipManagement() {
         <DocumentLink series="e34" href="/sponsors">
           Public sponsorship page
         </DocumentLink>
+        <a href="#sponsor-performance">View performance report</a>
         <DocumentLink series="e34" href="/manage/partners">
           Commercial settings & ledger
         </DocumentLink>

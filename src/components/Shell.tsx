@@ -94,7 +94,7 @@ function Site({
 }) {
   const [menu, setMenu] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
-  const { user, authRevision, series } = useApp();
+  const { user, authRevision, series, authReady } = useApp();
   const driven = useDrivenPage({ path: initialPath, query: initialQuery, platformHome: initialHome }, series, preloadDrivingPage, user?.id || 'guest');
   const { path, query, platformHome } = driven.route;
   const owned = useOwnedCars();
@@ -168,6 +168,8 @@ function Site({
             className="icon-button mobile-menu"
             aria-label="Toggle navigation"
             ref={menuButton}
+            disabled={!authReady}
+            aria-busy={!authReady}
             aria-expanded={menu}
             aria-controls="main-navigation"
             onClick={() => setMenu(!menu)}
