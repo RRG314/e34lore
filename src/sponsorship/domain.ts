@@ -76,6 +76,7 @@ export type CampaignTotal = {
   day: string;
   impressions: number;
   clicks: number;
+  recognition_metrics?:Record<string,number>;
 };
 export function campaignTotals(
   rows: CampaignTotal[],
@@ -111,7 +112,7 @@ export function campaignCsv(
       (!through || r.day <= through),
   );
   return [
-    ["Date (UTC)", "Campaign", "Visible impressions", "Outbound clicks"],
+    ["Date (UTC)", "Campaign", "Visible impressions", "Link actions"],
     ...selected.map((r) => [
       r.day,
       campaigns.find((c) => c.id === r.campaign_id)?.title,

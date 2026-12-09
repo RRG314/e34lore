@@ -47,13 +47,13 @@ describe("response security", () => {
         const reference = referencesForSeries(series)[0];
         return (series === 'e34' ? '' : '/' + series) + '/workshop?' + new URLSearchParams({mode:'explore',reference:reference.id,revision:String(reference.revision)});
       });
-      for (const path of ["/", "/?source=app", "/workshop", "/e30/workshop", "/e36", "/e36/workshop", "/vehicles", "/roadmap", "/library?series=e36", "/community/topics", "/community/specialists", "/community/cars/demo/custom-e92-335i", "/community/cars/demo/2002-turbo", ...pinned]) {
+      for (const path of ["/", "/?source=app", "/workshop", "/e30/workshop", "/e36", "/e36/workshop", "/vehicles", "/roadmap", "/sponsors", "/privacy", "/community/specialists/forced-induction-motorsport", "/?utm_source=copy&utm_medium=share&utm_campaign=e34lore-share", "/library?series=e36", "/community/topics", "/community/specialists", "/community/cars/demo/custom-e92-335i", "/community/cars/demo/2002-turbo", ...pinned]) {
         const result = secureResponse(new Request("https://e34lore.com" + path), response());
         expect(result.headers.get("Content-Security-Policy")).toContain("https://cloudflareinsights.com/cdn-cgi/rum");
         expect(append).toHaveBeenLastCalledWith(expect.stringContaining('"spa":false'), {html: true});
       }
       append.mockClear();
-      for (const path of ["/scanner", "/e30/scanner", "/e36/scanner", "/e36/workshop?scan=private", "/garage", "/account", "/manage/analytics", "/community/private-thread", "/community/cars/demo/private-record", "/community/cars/demo/2002-turbo?vehicle=private", "/workshop?configuration_revision=private", "/workshop?mode=build", "/workshop?reference=e34-private-identity", "/workshop?revision=123", "/workshop?mode=explore&mode=build", "/library?series=e36&vehicle=private", "/e99/workshop"]) {
+      for (const path of ["/community/specialists/submissions", "/?utm_source=private-id&utm_medium=share&utm_campaign=e34lore-share", "/?utm_source=copy&utm_medium=share&utm_campaign=e34lore-share&vin=private", "/scanner", "/e30/scanner", "/e36/scanner", "/e36/workshop?scan=private", "/garage", "/account", "/manage/analytics", "/community/private-thread", "/community/cars/demo/private-record", "/community/cars/demo/2002-turbo?vehicle=private", "/workshop?configuration_revision=private", "/workshop?mode=build", "/workshop?reference=e34-private-identity", "/workshop?revision=123", "/workshop?mode=explore&mode=build", "/library?series=e36&vehicle=private", "/e99/workshop"]) {
         const result = secureResponse(new Request("https://e34lore.com" + path), response());
         expect(result.headers.get("Content-Security-Policy")).not.toContain("cloudflareinsights.com");
       }

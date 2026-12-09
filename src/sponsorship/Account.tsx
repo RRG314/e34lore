@@ -1,4 +1,5 @@
 "use client";
+import {SponsorBilling} from "./Billing";
 import { useState } from "react";
 import { useApp } from "../components/context";
 import { DocumentLink } from "../components/DocumentLink";
@@ -381,6 +382,7 @@ export function SponsorAccount({ apply = false }: { apply?: boolean }) {
                   {s.billing_status.replaceAll("_", " ")}
                 </dd>
               </dl>
+              {s.arrangement==='paid'&&s.status==='approved'&&s.billing_period==='monthly'&&<SponsorBilling sponsorId={s.id}/>}
               <DocumentLink series="e34" href="/support">
                 Request a campaign change or contact support
               </DocumentLink>

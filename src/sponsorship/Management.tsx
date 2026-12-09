@@ -1,4 +1,6 @@
 "use client";
+import { SponsorBilling } from "./Billing";
+import { newSponsorToken } from "./domain";
 import { useState, type FormEvent } from "react";
 import { useApp } from "../components/context";
 import { DocumentLink } from "../components/DocumentLink";
@@ -21,6 +23,12 @@ export function SponsorshipManagement() {
     { data, error, reload } = useWorkspace(true, filter, offset);
   const [review, setReview] = useState<Application | null>(null),
     [editor, setEditor] = useState<Editor | null>(null),
+    [approval, setApproval] = useState<{
+      action: "approve_branding" | "approve_recognition";
+      id: string;
+      updated_at?: string;
+      title: string;
+    } | null>(null),
     [notice, setNotice] = useState(""),
     [failure, setFailure] = useState(""),
     [busy, setBusy] = useState(false);
@@ -55,7 +63,40 @@ export function SponsorshipManagement() {
       {data && (
         <>
           <section className="sponsor-panel">
-            <h2>Publication controls</h2>
+            <h2>Sponsor recognition</h2>
+            <p>
+              Recognition is{" "}
+              <strong>{data.recognition_enabled ? "enabled" : "paused"}</strong>
+              . It uses approved business branding and placements. Advertising
+              and retailer links are managed separately.
+            </p>
+            <button
+              className="button outline"
+              disabled={busy}
+              onClick={async () => {
+                const reason = window.prompt(
+                  "Reason for changing sponsor recognition visibility",
+                );
+                if (!reason) return;
+                setBusy(true);
+                try {
+                  await call("sponsor_admin", {
+                    action: "recognition_enable",
+                    p: { enabled: !data.recognition_enabled, reason },
+                  });
+                  reload();
+                } catch (e) {
+                  setFailure((e as Error).message);
+                } finally {
+                  setBusy(false);
+                }
+              }}
+            >
+              {data.recognition_enabled
+                ? "Pause sponsor recognition"
+                : "Enable sponsor recognition"}
+            </button>
+            <h3>Reference advertisements</h3>
             <p>
               Site advertising:{" "}
               <strong>{data.enabled ? "enabled" : "disabled"}</strong>.
@@ -193,11 +234,37 @@ export function SponsorshipManagement() {
           </section>
           <section>
             <h2>Sponsors and agreements</h2>
+            <button
+              className="button outline"
+              onClick={() =>
+                setEditor({
+                  kind: "sponsor",
+                  record: {
+                    id: newSponsorToken(),
+                    name: "",
+                    website_url: "",
+                    status: "draft",
+                    public_description: "",
+                    contract_cents: "0",
+                    currency: "USD",
+                    billing_status: "unbilled",
+                    arrangement: "complimentary",
+                    recognition_status: "inactive",
+                  },
+                })
+              }
+            >
+              Add sponsor
+            </button>
             {data.sponsors.map((s) => (
               <article className="sponsor-panel" key={s.id}>
                 <h3>{s.name}</h3>
                 <p className="sponsor-status">
-                  {s.status} · {s.billing_status.replaceAll("_", " ")}
+                  {s.designation === "founding" ? "Founding Sponsor · " : ""}
+                  {s.recognition_status || "inactive"} ·{" "}
+                  {s.arrangement === "complimentary"
+                    ? "Complimentary"
+                    : s.billing_status.replaceAll("_", " ")}
                 </p>
                 <p>
                   {s.contract_cents === null
@@ -211,11 +278,37 @@ export function SponsorshipManagement() {
                 >
                   Edit agreement
                 </button>
+                {!s.branding_approved_at && s.branding_permission && (
+                  <button
+                    className="button outline"
+                    onClick={() =>
+                      setApproval({
+                        action: "approve_branding",
+                        id: s.id,
+                        updated_at: s.updated_at,
+                        title: s.name,
+                      })
+                    }
+                  >
+                    Approve branding permission
+                  </button>
+                )}
+                {s.arrangement === "paid" &&
+                  s.status === "approved" &&
+                  s.billing_period === "monthly" && (
+                    <SponsorBilling sponsorId={s.id} />
+                  )}
+                {s.branding_approved_at && (
+                  <p className="small">
+                    Branding approved{" "}
+                    {new Date(s.branding_approved_at).toLocaleDateString()}.
+                  </p>
+                )}
               </article>
             ))}
           </section>
           <section>
-            <h2>Reference campaigns</h2>
+            <h2>Placements & campaigns</h2>
             <div className="form-actions">
               <button
                 className="button primary"
@@ -250,12 +343,89 @@ export function SponsorshipManagement() {
                 >
                   Review campaign
                 </button>
+                {c.placement_id === "sponsor_recognition" &&
+                  !c.sponsor_approved_at && (
+                    <button
+                      className="button outline"
+                      onClick={() =>
+                        setApproval({
+                          action: "approve_recognition",
+                          id: c.id,
+                          updated_at: c.updated_at,
+                          title: c.title,
+                        })
+                      }
+                    >
+                      Record business approval
+                    </button>
+                  )}
+                <p className="small">
+                  {c.status} ·{" "}
+                  {c.recognition_slots?.join(" · ") ||
+                    "Reference advertisement"}
+                  {c.sponsor_approved_at ? " · Business approval recorded" : ""}
+                </p>
               </article>
             ))}
           </section>
           <CampaignReport data={data} />
           <PaymentHistory data={data} />
         </>
+      )}
+      {approval && (
+        <Modal
+          title={"Approve " + approval.title}
+          onClose={() => setApproval(null)}
+        >
+          <form
+            className="sponsor-form"
+            onSubmit={async (e) => {
+              e.preventDefault();
+              const f = new FormData(e.currentTarget);
+              setBusy(true);
+              setFailure("");
+              try {
+                await call("sponsor_admin", {
+                  action: approval.action,
+                  p: {
+                    id: approval.id,
+                    expected_updated_at: approval.updated_at,
+                    authorized: f.get("authorized") === "on",
+                    reason: f.get("reason"),
+                  },
+                });
+                setApproval(null);
+                reload();
+              } catch (e) {
+                setFailure((e as Error).message);
+              } finally {
+                setBusy(false);
+              }
+            }}
+          >
+            <p>
+              Check the saved permission evidence and the current text, logo and
+              links before approval.
+            </p>
+            <label>
+              <input type="checkbox" name="authorized" required />
+              The business has authorized this version for publication.
+            </label>
+            <label>
+              Approval record
+              <textarea
+                name="reason"
+                required
+                minLength={10}
+                maxLength={2000}
+              />
+            </label>
+            {failure && <p role="alert">{failure}</p>}
+            <button className="button primary" disabled={busy}>
+              Save approval
+            </button>
+          </form>
+        </Modal>
       )}
       {review && (
         <Modal

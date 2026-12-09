@@ -34,6 +34,10 @@ export type Sponsor = {
   contact_information?: string;
   contract_evidence_url?: string;
   logo_url?: string | null;
+  designation?: 'sponsor'|'founding'; founding_since?: string|null; arrangement?: 'complimentary'|'paid';
+  recognition_status?: 'inactive'|'active'|'archived'; recognition_start?:string|null; recognition_end?:string|null;
+  branding_permission?:string;branding_approved_at?:string|null;benefits?:string;internal_notes?:string;development_discount?:string;
+  public_links?: {phone?:string;appointment?:string;facebook?:string;instagram?:string;builds?:string;featured?:string[]};
   updated_at?: string;
 };
 export type Targeting = {
@@ -45,6 +49,7 @@ export type Targeting = {
 export type Campaign = {
   id: string;
   sponsorship_id: string;
+  placement_id?:string;recognition_slots?:string[];
   title: string;
   body: string;
   destination_url: string;
@@ -76,6 +81,7 @@ export type Workspace = {
   application_count?: number;
   enabled?: boolean;
   placement_enabled?: boolean;
+  recognition_enabled?:boolean;
 };
 export const chassis = ["e30", "e34", "e36"] as const;
 export const currencies = ["USD", "EUR", "GBP", "CAD", "AUD"];

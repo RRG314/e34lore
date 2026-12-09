@@ -1,49 +1,49 @@
 # Sponsorships
 
-Sponsorship publication and enrollment are currently dormant under the site's noncommercial configuration. The following describes the implemented workflow when explicitly enabled; see [commercial controls](affiliate-architecture.md).
+Sponsorships use the existing business directory, private commercial ledger and owner analytics. A sponsor can receive complimentary recognition without a card, Stripe customer, subscription or payment receipt. Website-development work remains a separate agreement.
 
-`/sponsors` explains placements and opens a private request process. Businesses use their existing E34 Lore account at `/sponsors/account`. Administrators review applications, agreements and campaigns at `/manage/sponsors`; the existing `/manage/partners` workspace remains the commercial settings and ledger interface.
+## Places and business identity
 
-## Publication workflow
+`/sponsors` presents current partners and the application process. `/sponsors/account` contains a business’s private applications, campaigns and reports. Administrators manage agreements, branding, placements and reporting at `/manage/sponsors` with a current verified MFA session.
 
-1. A confirmed member submits a business request. Contact details and the proposal are private. Requests are limited to three new applications per account per day and thirty retained requests per account. Members can update submitted, declined or withdrawn requests; requests under review cannot be changed concurrently.
-2. An administrator with a current MFA session reviews it. Acceptance creates a draft sponsor linked to the applicant's account. It does not approve an agreement or publish an advertisement.
-3. Record the agreed fee, currency, billing period, agreement evidence and public business description. Approval requires an amount and agreement evidence. A specialist profile link must match the business website.
-4. Create campaign text, a destination on the sponsor's website, creative permission evidence, UTC start/end times and chassis/reference restrictions. The business reviews and approves that version in its account.
-5. An administrator activates the campaign. Both the existing site advertising switch and the reference-placement switch must be enabled. Publication also requires an approved sponsor, business-approved creative and a current publication window.
+Link the agreement to the existing specialist profile by its slug and matching business website. Recognition can appear below the homepage hero, in the footer, on that business profile, beside a documented featured build, in Build Studio, or alongside relevant technical content. Campaigns select chassis, systems and placement types. A page displays a sponsor once, preferring its relevant content placement over the footer. Private Garage, account, scanner capture and management pages do not display recognition.
 
-Changes to campaign text, destination, dates, chassis, references or images clear business approval. A live campaign returns to draft. Changes to the agreement's fee, website, currency, billing period or account assignment suspend its reference campaigns. Account reassignment also clears prior creative approval. Account deletion removes requests, clears the contact copied from the application, disconnects the account and suspends its campaigns. Business and payment records remain available to authorized financial administration.
+Business recognition and work attribution are separate. Associate only documented customer builds; sponsorship alone does not establish who built a vehicle. The specialist directory’s organic ranking, customer ratings, technical claims and fitment results remain independent.
 
-Application, creative and publication updates produce private account notifications. Emailing applicants and sending invoices are operator actions; this feature does not automatically send email, collect money, create Stripe subscriptions or reactivate the marketplace.
+## Agreements and publication
 
-## Reference matching
+1. Accept an application or add an agreement directly. Record the business, public description, fee, currency, billing period and agreement evidence.
+2. Choose paid or complimentary. Complimentary agreements require a zero fee and remain unbilled. Founding designation and its date are retained independently of current publication status.
+3. Record permission for the exact logo, description, links and associated builds. Approve that branding after checking the evidence. Private notes, agreed benefits and optional development discounts remain in the private agreement record.
+4. Create a placement campaign with dates, chassis, systems, recognition locations and creative permission evidence. Record the business’s approval before making it active.
+5. Activate recognition for the agreement and enable the recognition publication setting. An optional agreement end date and the campaign window both apply.
 
-One text advertisement can appear beside a selected catalog component or after a public repair reference. Scanner confirmation, the interactive repair steps, Workshop, private Garage and account/management pages do not contain these placements. Parts pages use these contextual placements instead of the older general display banners.
+Changing approved branding pauses recognition and removes its approval. Changing campaign creative or targeting removes the campaign’s approval. Reapproval does not silently restore active publication. Revision checks prevent overwriting a newer edit.
 
-Targeting uses public chassis, system, canonical part identity or repair-topic identity. All selected restrictions must match. A campaign cannot combine exact part and exact repair restrictions. Part identities must exist in the catalog; the editor offers existing repair topics. Broad catalog groups are supplemented by the named assembly/component when a cooling reference is identified inside the engine group.
+Recognition has its own publication control. It does not enable advertising networks, affiliate offers or checkout. The application release setting must also permit recognition. Existing noncommercial releases remain unchanged until reviewed for publication. Asset licenses and third-party publication permissions still apply to the resulting site.
 
-Placements name the advertiser and use `rel="sponsored nofollow noopener noreferrer"` with no referrer on outbound links. Public projections exclude application contacts, account identifiers, contracts, prices agreed with the sponsor and staff notes. Advertising does not establish fitment, technical approval or a customer recommendation. Creative and destination claims still require operator review.
+## Measurement and reports
 
-## Reporting and financial records
+Recognition uses anonymous activity totals. It does not set a visitor cookie or store an IP address, VIN, search term, account identity or referrer. One per-page random receipt token prevents duplicate counting on rerenders and retries. Impressions require at least half the placement on screen for one continuous second while the document is visible.
 
-The existing commercial measurement choice controls browser recording. An impression needs at least 50% visibility for one continuous second while the document is visible. A random, per-view UUID prevents a retried impression or click from counting twice. Event receipts contain campaign, event type, time and that random token; they contain no account, IP address, VIN, search terms or referrer. A daily cleanup and cleanup on subsequent events remove old receipts, normally within 24–48 hours. Receipt collection stops at 20,000 rows or the 448 MiB database safeguard. Counters remain estimates and can include automated traffic.
+Reports distinguish visible impressions, placement clicks, profile views, website referrals, booking-link clicks, phone clicks, featured-build views, completed model loads and sharing handoffs. A click does not establish a customer, appointment, purchase or delivered social post. Identifiable staff, marked test accounts and the sponsor’s own account are excluded. Browser automation is excluded where detectable; the totals are not independently audited advertising measurements.
 
-Daily totals reuse `advertising_daily` and its existing 90-day retention. Sponsor accounts can read only their campaigns' totals. The date-filtered CSV contains UTC date, campaign title, visible impressions and outbound clicks. Print opens a separate activity report that excludes applications, private contacts, staff notes, agreements and payment evidence. These figures do not represent unique visitors, orders, conversions or independently audited billable impressions. A suspended/expired or mismatched campaign cannot collect new counts through this endpoint. The old general-ad endpoint excludes reference placements.
+Activity reuses the existing daily campaign aggregates. Reports support UTC date ranges, the previous calendar month, CSV detail and a printable report that can be saved as PDF. Business accounts see their own campaigns. Public responses exclude agreement fees, contact information, ownership IDs, permissions, financial evidence and staff notes.
 
-Payment recording reuses `sponsorship_payments`. Amounts use integer cents, require a unique receipt reference, use the agreement's currency and cannot have a future receipt date. Receipt dates retain the entered calendar day and the operator’s IANA timezone; future-date checks use that timezone. Receipts are immutable; financial adjustments belong in the existing ledger. Currency totals come from the database across all receipts, independently of the bounded recent-receipt list. Billing status is maintained separately from receipts. This is a sponsorship register, not bank reconciliation or tax accounting.
+Receipts expire after 24 hours when subsequent events arrive; the existing cleanup also removes expired receipts. Daily totals are retained for 90 days. Collection stops at 20,000 receipts or the existing 448 MiB database threshold. These safeguards supplement normal storage monitoring.
 
-## Security and capacity
+## Billing
 
-Applications and event receipts use private RLS-enabled tables with direct member/anonymous grants revoked. Narrow RPCs check current confirmed sessions, ownership or administrator MFA. Writes use revision checks. Account exports include the member's sponsorship projection. The existing service worker caches neither these pages nor their account/API responses.
+The `sponsor-billing` Edge Function prepares Stripe-hosted subscription Checkout and Customer Portal in a separate sandbox. Proposed package prices require owner approval before becoming offers. The sandbox cannot use a live Stripe key or process a live event. Test subscriptions do not create production revenue receipts or approve public benefits.
 
-Public HTTPS destinations reject credentials, session parameters and internal hostnames. Text is rendered as text. This feature does not fetch arbitrary submitted URLs, upload advertising files or load third-party ad scripts. Business logos and creative images in the older commercial workspace retain their existing permission requirements; this initial reference format is text.
+The server reads the approved agreement and checks the configured Stripe price against its amount, currency and monthly interval. Clients cannot submit prices, customer identities or return destinations. Confirmed session and agreement ownership checks run before checkout. Creation is rate limited and uses idempotency keys. Signed callbacks are verified against the raw body with a five-minute timestamp tolerance. Current subscription state is retrieved from Stripe, and event IDs prevent replay. Stale observations cannot replace newer billing state. Failed, paused or canceled subscriptions pause paid recognition; payment never overrides the publication review.
 
-Application relation storage has an 8 MiB threshold and writes stop when the database exceeds 448 MiB. These application safeguards do not replace monitoring actual Supabase relation, index, log and storage usage. Existing hosting and database infrastructure are reused without a new paid provider.
+Configure the sandbox with server-only `SPONSOR_BILLING_SANDBOX=enabled`, `SPONSOR_STRIPE_TEST_KEY`, `SPONSOR_STRIPE_TEST_PRICES` and `SPONSOR_STRIPE_WEBHOOK_SECRET`. Keep keys in provider secrets, not source or browser configuration. The price mapping uses currency and integer cents, for example `usd:2500`, mapped to a sandbox Price ID. Register callbacks for Checkout completion, subscription creation/update/deletion and invoice paid/failure. Customer Portal requires an enabled sandbox configuration.
 
-## Release
+Live billing is not enabled by this implementation. Live billing requires a separately reviewed release; replacing the sandbox key cannot enable it. Before accepting real sponsors, approve the packages and agreement terms, verify the business’s Stripe activation and tax obligations, and complete that live-billing review. Complimentary sponsorship must remain independent of that work.
 
-Apply `20261201041939_contextual_sponsorships.sql` after the existing commercial and specialist-directory migrations. The migration adds private application/receipt tables, account ownership and campaign restrictions to the existing commercial records. It does not enable either advertising switch or create a sponsor, contract, payment or campaign.
+## Security and validation
 
-Test request submission/review, business creative approval, changed-content invalidation, exact reference matching, campaign expiry, measurement consent, receipt entry, report exports and account isolation before enabling real placements. Use an agreed campaign brief covering price, dates, placements, creative rights, claims, reporting definitions, changes, cancellation/refund terms and the business contact. Publication requires actual agreement and creative evidence; application acceptance alone supplies neither.
+All agreement, receipt, billing and activity tables are private with RLS enabled. Public APIs return explicit projections; staff actions require verified MFA and member actions require current confirmed sessions. Existing account, Garage and photo records are not migrated.
 
-Disclosure and outbound-link handling follow the [FTC native advertising guidance](https://www.ftc.gov/business-guidance/resources/native-advertising-guide-businesses) and [Google's paid-link guidance](https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links).
+The database suite exercises publication approvals, public/private boundaries, matching, deduplication, owner exclusions, complimentary handling and account analytics. Billing tests cover authorization, server-controlled prices, sandbox enforcement and signature validation. Use the disposable local review backend for browser checks; it never connects its test accounts to hosted member data.

@@ -30,6 +30,7 @@ export function buildReview(command) {
     name: "e34-disposable-build-review",
     enforce: "pre",
     transform(code, id) {
+      if(process.env.E34_SPONSOR_REVIEW==='1' && id.endsWith('/src/site/site-use.ts'))return code.replace('export const recognitionFeaturesEnabled = settings.sponsorRecognition === true;', 'export const recognitionFeaturesEnabled = true;');
       if(id.endsWith('/src/lib/supabase.ts'))return code
         .replace('import { demoFetch }','import { demoFetch, reviewCatalogFetch }')
         .replace('...(demoBackend ? { global: { fetch: demoFetch } } : {}),','...{global:{fetch:demoBackend?demoFetch:reviewCatalogFetch(fetch)}},');

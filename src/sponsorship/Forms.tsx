@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { recognitionSlots } from "./recognition";
 import { sponsorshipUtc } from "./domain";
 import {
   CatalogPartField,
@@ -90,6 +91,27 @@ export function RecordForm({
               website_url: f.get("website_url"),
               public_description: f.get("public_description"),
               business_slug: f.get("business_slug"),
+              designation: f.get("designation"),
+              founding_since: f.get("founding_since") || null,
+              arrangement: f.get("arrangement"),
+              recognition_status: f.get("recognition_status"),
+              recognition_start: f.get("recognition_start") || null,
+              recognition_end: f.get("recognition_end") || null,
+              logo_url: f.get("logo_url") || null,
+              branding_permission: f.get("branding_permission"),
+              benefits: f.get("benefits"),
+              internal_notes: f.get("internal_notes"),
+              development_discount: f.get("development_discount"),
+              public_links: Object.fromEntries([
+                ...[
+                  "appointment",
+                  "phone",
+                  "facebook",
+                  "instagram",
+                  "builds",
+                ].flatMap((k) => (f.get(k) ? [[k, f.get(k)]] : [])),
+                ["featured", f.getAll("featured")],
+              ]),
               status: f.get("status"),
               contract_cents: cents(f.get("amount")),
               currency: f.get("currency"),
@@ -108,7 +130,8 @@ export function RecordForm({
             r = {
               ...(record ? { id: record.id } : {}),
               sponsorship_id: f.get("sponsorship_id"),
-              placement_id: "reference_detail",
+              placement_id: f.get("placement_id"),
+              recognition_slots: f.getAll("recognition_slots"),
               title: f.get("title"),
               body: f.get("body"),
               destination_url: f.get("destination_url"),
@@ -205,6 +228,147 @@ export function RecordForm({
             </small>
           </label>
           <label>
+            Recognition designation
+            <select
+              name="designation"
+              defaultValue={editor.record.designation || "sponsor"}
+            >
+              <option value="sponsor">Sponsor</option>
+              <option value="founding">Founding Sponsor</option>
+            </select>
+          </label>
+          <label>
+            Founding date
+            <input
+              name="founding_since"
+              type="date"
+              defaultValue={editor.record.founding_since || ""}
+            />
+          </label>
+          <label>
+            Arrangement
+            <select
+              name="arrangement"
+              defaultValue={editor.record.arrangement || "paid"}
+            >
+              <option value="complimentary">Complimentary</option>
+              <option value="paid">Paid</option>
+            </select>
+          </label>
+          <label>
+            Recognition status
+            <select
+              name="recognition_status"
+              defaultValue={editor.record.recognition_status || "inactive"}
+            >
+              {["inactive", "active", "archived"].map((s) => (
+                <option key={s}>{s}</option>
+              ))}
+            </select>
+          </label>
+          <label>
+            Start date
+            <input
+              name="recognition_start"
+              type="date"
+              defaultValue={editor.record.recognition_start || ""}
+            />
+          </label>
+          <label>
+            End date (optional)
+            <input
+              name="recognition_end"
+              type="date"
+              defaultValue={editor.record.recognition_end || ""}
+            />
+          </label>
+          <label className="span-all">
+            Business logo URL
+            <input
+              type="url"
+              name="logo_url"
+              defaultValue={editor.record.logo_url || ""}
+            />
+          </label>
+          <label className="span-all">
+            Branding permission evidence
+            <textarea
+              name="branding_permission"
+              maxLength={2000}
+              defaultValue={editor.record.branding_permission}
+            />
+            <small>
+              Record who approved publication, when, and the permitted use.
+              Editing branding pauses recognition until it is approved again.
+            </small>
+          </label>
+          {(
+            ["appointment", "phone", "facebook", "instagram", "builds"] as const
+          ).map((key) => (
+            <label key={key}>
+              {
+                {
+                  appointment: "Appointment URL",
+                  phone: "Business phone",
+                  facebook: "Facebook URL",
+                  instagram: "Instagram URL",
+                  builds: "Customer builds URL",
+                }[key]
+              }
+              <input
+                type={key === "phone" ? "tel" : "url"}
+                name={key}
+                defaultValue={editor.record.public_links?.[key]}
+              />
+            </label>
+          ))}
+          <fieldset className="span-all">
+            <legend>Documented featured builds</legend>
+            {[
+              ["custom-e92-335i", "Custom E92 335i"],
+              ["2002-turbo", "2002 Turbo"],
+            ].map(([slug, label]) => (
+              <label key={slug}>
+                <input
+                  type="checkbox"
+                  name="featured"
+                  value={slug}
+                  defaultChecked={editor.record.public_links?.featured?.includes(
+                    slug,
+                  )}
+                />
+                {label}
+              </label>
+            ))}
+          </fieldset>
+          <label className="span-all">
+            Agreed benefits
+            <textarea
+              name="benefits"
+              maxLength={4000}
+              defaultValue={editor.record.benefits}
+            />
+          </label>
+          <label className="span-all">
+            Private notes
+            <textarea
+              name="internal_notes"
+              maxLength={4000}
+              defaultValue={editor.record.internal_notes}
+            />
+          </label>
+          <label className="span-all">
+            Separate development discount (optional)
+            <textarea
+              name="development_discount"
+              maxLength={2000}
+              defaultValue={editor.record.development_discount}
+            />
+            <small>
+              This does not create a website-development order or charge.
+            </small>
+          </label>
+          <label>
             Agreed fee
             <input
               name="amount"
@@ -270,8 +434,40 @@ export function RecordForm({
           </label>
           {editor.kind === "campaign" ? (
             <>
+              <label>
+                Placement type
+                <select
+                  name="placement_id"
+                  defaultValue={campaign?.placement_id || "sponsor_recognition"}
+                >
+                  <option value="sponsor_recognition">
+                    Sponsor recognition
+                  </option>
+                  <option value="reference_detail">
+                    Reference advertisement
+                  </option>
+                </select>
+              </label>
+              <fieldset className="span-all">
+                <legend>Recognition placements</legend>
+                {recognitionSlots.map((slot) => (
+                  <label key={slot}>
+                    <input
+                      type="checkbox"
+                      name="recognition_slots"
+                      value={slot}
+                      defaultChecked={campaign?.recognition_slots?.includes(
+                        slot,
+                      )}
+                    />
+                    {slot === "build"
+                      ? "Build Studio"
+                      : slot[0].toUpperCase() + slot.slice(1)}
+                  </label>
+                ))}
+              </fieldset>
               <label className="span-all">
-                Advertisement title
+                Placement title
                 <input
                   name="title"
                   required
@@ -280,7 +476,7 @@ export function RecordForm({
                 />
               </label>
               <label className="span-all">
-                Advertisement text
+                Placement text
                 <textarea
                   name="body"
                   required

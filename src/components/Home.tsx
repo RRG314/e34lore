@@ -1,4 +1,5 @@
 "use client";
+import {RecognitionSlot} from "../sponsorship/SponsorRecognition";
 import {SpecialistQuickSearch} from './SpecialistQuickSearch';
 import {FeaturedDemoCards} from './FeaturedDemoCars';
 import { DocumentLink } from "./DocumentLink";
@@ -88,6 +89,7 @@ export function Home() {
         </div>
         <HeroCarousel />
       </section>
+      <RecognitionSlot slot="home"/>
       <section className="lore-owner-callout">
         <div>
           <span className="eyebrow">THE GARAGES</span>

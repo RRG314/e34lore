@@ -2,3 +2,7 @@
 # Owner actions verify Auth and the database session in the handler.
 # Recipient links use expiring tokens; provider callbacks use signed webhooks.
 verify_jwt = false
+
+[functions.sponsor-billing]
+# Checkout verifies confirmed Auth and agreement ownership; callbacks verify Stripe signatures.
+verify_jwt = false

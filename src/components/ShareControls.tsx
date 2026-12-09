@@ -1,4 +1,5 @@
 "use client";
+import {useSponsorActivity} from "../sponsorship/SponsorRecognition";
 import { useEffect, useId, useRef, useState } from "react";
 import { Copy, Share2, Check, ExternalLink } from "lucide-react";
 import { publicShareUrl } from "../domain/identity";
@@ -34,6 +35,7 @@ function Controls({
   copyLabel,
   contentType = "page",
 }: Props) {
+  const sponsorActivity=useSponsorActivity();
   const [destination, setDestination] = useState<string | null>(null),
     [open, setOpen] = useState(false),
     [native, setNative] = useState(false);
@@ -75,7 +77,7 @@ function Controls({
       await navigator.clipboard.writeText(url);
       setCopied(true);
       setMessage("Link copied.");
-      countPublicActivity("share_copy");
+      countPublicActivity("share_copy");sponsorActivity('share');
     } catch {
       setManual(true);
       setOpen(true);
@@ -91,7 +93,7 @@ function Controls({
       await navigator.share({ title, text: description || undefined, url });
       setOpen(false);
       setMessage("Opened on your device.");
-      countPublicActivity("share_native_handoff");
+      countPublicActivity("share_native_handoff");sponsorActivity('share');
     } catch (error) {
       if ((error as Error).name === "AbortError") {
         setMessage("Sharing cancelled.");
@@ -179,7 +181,7 @@ function Controls({
                   rel="noopener noreferrer"
                   referrerPolicy="no-referrer"
                   onClick={() => {
-                    countPublicActivity("share_" + channel);
+                    countPublicActivity("share_" + channel);sponsorActivity('share');
                     setOpen(false);
                   }}
                 >

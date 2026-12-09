@@ -71,6 +71,8 @@ try:
  sql(repo/'tests/catalog-quarantine.sql')
  sql(repo/'tests/analytics-pipeline.sql')
  sql(repo/'tests/audience-retention.sql')
+ sql(repo/'tests/sponsor-recognition.sql')
+ sql(repo/'tests/member-activity.sql')
  sql(repo/'tests/security-policies.sql')
  sql(repo/'tests/specialist-community.sql')
  sql(repo/'tests/moderation-submissions.sql')

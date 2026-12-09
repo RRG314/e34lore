@@ -53,6 +53,7 @@ export const audienceSchema = z.object({
   as_of: instant, complete_before: z.string(), minimum_cohort: count,
   health: z.object({enabled:z.boolean(),collection_started:instant.nullable(),latest_page:instant.nullable(),pages_7d:count,accepted_7d:count,dropped_7d:count}),
   members:z.object({registered:count,confirmed:count,registrations:count,confirmations:count,cars:count,owners_with_cars:count,service_records:count}),
+  member_activity:z.object({started_at:instant,active_members:count,sessions:count,daily:z.array(z.object({day:z.string(),members:count,sessions:count,views:count})),retention:z.array(z.object({day:count,eligible:count,returned:count.nullable(),rate:z.number().nullable()}))}).optional(),
   signup_weeks:z.array(z.object({week:z.string(),registrations:count,confirmed:count})),
   retention:z.array(z.object({day:count,eligible:count,returned:count.nullable(),rate:z.number().min(0).max(100).nullable()})),
 });
@@ -252,6 +253,10 @@ export function summaryText(r: Report) {
     `Historical section opens: ${r.legacy.filter((x) => !x.area.includes(":")).reduce((n, x) => n + x.opens, 0)}.`,
     `Technical searches: ${c.search_pages ? c.searches : "unavailable"}; zero results: ${c.search_pages ? c.zero_results : "unavailable"}.`,
     `Returning browser IDs: ${c.available ? c.returning_browsers : "unavailable"}; IDs rotate after 30 days.`,
+    ...(r.audience?.member_activity ? [
+      `Signed-in public-page activity: ${r.audience.member_activity.active_members} active members; ${r.audience.member_activity.sessions} estimated member sessions. Collection began ${r.audience.member_activity.started_at}. Session estimate uses a 30-minute inactivity gap; guest visits are not included.`,
+      ...r.audience.member_activity.retention.map(row=>`Day ${row.day} member retention: ${row.rate===null?'Not yet reportable':row.rate+'%'}; ${row.eligible} eligible members. Mature signup cohorts only; minimum five; opted-out, staff and test accounts excluded.`),
+    ] : []),
     ...(r.audience ? [
       `External members now: ${r.audience.members.registered} registered, ${r.audience.members.confirmed} confirmed; staff and marked test accounts excluded.`,
       `External Garage adoption now: ${r.audience.members.cars} cars across ${r.audience.members.owners_with_cars} accounts; ${r.audience.members.service_records} service records.`,
@@ -322,6 +327,7 @@ export function activityBreakdown(r: Report) {
 export function businessMetrics(r: Report) {
   const activity = (action?: string) => r.legacy.filter(row => /^e(?:30|34|36):/.test(row.area) && (action ? row.area.endsWith(':' + action) : !row.area.endsWith(':page_view'))).reduce((sum, row) => sum + row.opens, 0);
   return [
+    ...(r.audience?.member_activity ? [{label:'Active signed-in members',value:r.audience.member_activity.active_members,source:'Signed-in public-page visits; staff, tests and opt-outs excluded'},{label:'Member sessions',value:r.audience.member_activity.sessions,source:'30-minute inactivity estimate; since '+r.audience.member_activity.started_at.slice(0,10)}] : []),
     ...(r.traffic ? [
       {label:'Page views',value:r.traffic.daily.reduce((sum,row)=>sum+row.views,0),source:'Automatic page counts; since '+r.traffic.started_at.slice(0,10)},
       {label:'Confirmed members · current',value:r.traffic.accounts.confirmed,source:'Confirmed non-guest accounts; includes test accounts'},
@@ -352,6 +358,12 @@ export function reportCsv(r: Report) {
     for (const row of r.traffic.signup_daily) for (const metric of ['registrations','confirmed'] as const) add('signup_cohort',metric,'',row.day,row[metric],'Retained non-guest signups');
     add('coverage','collection_started','','',r.traffic.started_at,'Automatic page counts');
     add('coverage','limited','','',r.traffic.limited,'Dropped by bounded collection');
+  }
+  if(r.audience?.member_activity){
+    const a=r.audience.member_activity;
+    add('member_activity','active_members','','',a.active_members,'Signed-in public pages; guests, staff, tests and opt-outs excluded');
+    add('member_activity','sessions','','',a.sessions,'Session estimate after 30-minute inactivity gap; since '+a.started_at);
+    for(const row of a.retention)for(const metric of ['eligible','returned','rate'] as const)add('member_retention',metric,String(row.day),'',row[metric],'Completed signup return days; minimum five eligible members');
   }
   if(r.audience){
     for(const [metric,value] of Object.entries(r.audience.members))add('external_members_current',metric,'','',value,'Staff and marked test accounts excluded; retained records');

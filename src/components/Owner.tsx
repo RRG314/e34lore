@@ -643,6 +643,7 @@ function AccountGarage() {
                 (async()=>{const {data,error}=await db.rpc("guidance_account",{operation:"read",payload:{}});if(error)throw error;return ["guidedTaskPreferences",data] as const;})(),
                 (async()=>{const {data,error}=await db.rpc('driver_progression',{operation:'export',payload:{}});if(error)throw error;return ['driverProgress',data] as const;})(),
                 (async()=>{const {data,error}=await db.rpc('driving_account',{operation:'read',payload:{}});if(error)throw error;return ['miniatureSettings',data] as const;})(),
+                (async()=>{const {data,error}=await db.rpc('member_activity_export');if(error)throw error;return ['account_activity',data] as const;})(),
                 (async()=>{const {data,error}=await db.rpc('sponsor_account');if(error)throw error;return ['sponsorships',data] as const;})(),
                 (async()=>{const {data,error}=await db.rpc('maintenance_export');if(error)throw error;return ['maintenance',data] as const;})(),
                 (async () => {const {data,error}=await db.rpc('support_my_export');if(error)throw error;return ['supportConversations',data] as const;})(),

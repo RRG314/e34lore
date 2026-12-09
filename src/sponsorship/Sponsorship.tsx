@@ -1,4 +1,6 @@
 "use client";
+import {commercialFeaturesEnabled} from "../site/site-use";
+import {RecognitionSlot} from "./SponsorRecognition";
 import { useEffect, useState } from "react";
 import { z } from "zod";
 import { db } from "../components/context";
@@ -23,6 +25,7 @@ export function SponsorshipPage() {
     ),
     [unavailable, setUnavailable] = useState(false);
   useEffect(() => {
+    if(!commercialFeaturesEnabled)return;
     let live = true;
     const controller = new AbortController(),
       timer = setTimeout(() => controller.abort(), 8000);
@@ -52,8 +55,8 @@ export function SponsorshipPage() {
     <div className="page sponsorship-page">
       <PageIntro
         eyebrow="BUSINESS & SPONSORSHIP"
-        title="Sponsor E34 Lore"
-        description="Advertise parts, tools and workshop services alongside BMW catalog and repair references."
+        title="Sponsors & automotive partners"
+        description="Support independent BMW reference tools, repair information and owner records."
       >
         <DocumentLink
           series="e34"
@@ -70,6 +73,7 @@ export function SponsorshipPage() {
           Manage your sponsorship
         </DocumentLink>
       </PageIntro>
+      <RecognitionSlot slot="directory"/>
       <div className="sponsor-benefits">
         <article>
           <h2>Relevant placements</h2>
@@ -82,7 +86,7 @@ export function SponsorshipPage() {
         <article>
           <h2>A clear business connection</h2>
           <p>
-            Each advertisement names your business and links to your website.
+            Each placement names your business and links to your website.
             Shops listed in the specialist directory can also link to their
             business profile.
           </p>
@@ -129,7 +133,7 @@ export function SponsorshipPage() {
           any supplied text or images.
         </p>
         <p>
-          Paid placements are labelled Advertisement. Technical sources, fitment
+          Paid advertisements are labelled Advertisement. Sponsor recognition is labelled Sponsor or Founding Sponsor. Technical sources, fitment
           results, repair instructions and customer reviews remain independent.
           Sponsor reports contain campaign totals, not members’ cars, photos,
           VINs or contact details.

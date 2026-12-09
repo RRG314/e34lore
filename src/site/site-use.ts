@@ -4,6 +4,8 @@ if (!["noncommercial-reference", "commercial"].includes(settings.mode)) {
   throw new Error("Invalid site-use configuration.");
 }
 
+export const recognitionFeaturesEnabled = settings.sponsorRecognition === true;
+
 export const commercialFeaturesEnabled = settings.mode === "commercial";
 
 export function commercialUnavailableResponse() {
@@ -19,7 +21,7 @@ export function noncommercialResponse(request: Request): Response | null {
   try { path = decodeURIComponent(new URL(request.url).pathname); }
   catch { return null; }
   path = path.replace(/^\/(?:e30|e34|e36)(?=\/)/, "");
-  if (/^\/sponsors(?:\/|$)/.test(path)) {
+  if (!recognitionFeaturesEnabled && /^\/sponsors(?:\/|$)/.test(path)) {
     if (!["GET", "HEAD"].includes(request.method)) return commercialUnavailableResponse();
     return new Response(null, {
       status: 307,

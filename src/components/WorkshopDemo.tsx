@@ -1,4 +1,5 @@
 "use client";
+import {useSponsorActivity} from "../sponsorship/SponsorRecognition";
 import {track} from "../analytics/client";
 import { DocumentLink } from "./DocumentLink";
 import { useEffect, useRef, useState } from 'react';
@@ -18,6 +19,8 @@ export function WorkshopDemo({ onInteraction, series: requestedSeries, reference
     referenceId?: string;
     showcase?:HeroShowcase;
 }) {
+    const sponsorActivity=useSponsorActivity(),sponsorActivityRef=useRef(sponsorActivity);
+    useEffect(()=>{sponsorActivityRef.current=sponsorActivity;},[sponsorActivity]);
     const host = useRef<HTMLDivElement>(null), renderer = useRef<ReferenceRenderer | null>(null);
     const shell=useRef<HTMLDivElement>(null),fullscreen=useFullscreen();
     const context=useApp();
@@ -50,6 +53,7 @@ export function WorkshopDemo({ onInteraction, series: requestedSeries, reference
                     (text, error = false) => {
                         if (!active) return;
                         setStatus(text);
+                        if(!text&&!error)sponsorActivityRef.current('model_open');
                         setFailed(error);
                     },
                     undefined,

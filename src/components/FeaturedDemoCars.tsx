@@ -1,4 +1,5 @@
 "use client";
+import {RecognitionSlot} from "../sponsorship/SponsorRecognition";
 import {lazy,Suspense,useCallback,useState,type KeyboardEvent} from 'react';
 import {ArrowLeft,ArrowRight,Box,Camera,Maximize2,Play} from 'lucide-react';
 import {DocumentLink} from './DocumentLink';
@@ -35,6 +36,7 @@ export function FeaturedDemoCar({slug}:{slug:string}){
  return <article className="page featured-demo-page">
   <DocumentLink className="back-link" href="/community/cars"><ArrowLeft size={14}/>Featured cars</DocumentLink>
   <header className="featured-demo-intro"><div><span className="featured-demo-badge">Demo</span><h1>{car.title}</h1><p>{car.intro}</p></div><a className="text-link" href={car.source.url} target="_blank" rel="noreferrer">{car.source.label} ↗</a></header>
+  <RecognitionSlot slot="featured"/>
   <div className="featured-demo-tools"><div className="featured-demo-tabs" role="tablist" aria-label="Featured car view">
    <button id="featured-model-tab" role="tab" tabIndex={mode==='model'?0:-1} onKeyDown={changeTab} aria-selected={mode==='model'} aria-controls="featured-model-panel" onClick={()=>setMode('model')}><Box size={17}/>Interactive model</button>
    <button id="featured-photos-tab" role="tab" tabIndex={mode==='photos'?0:-1} onKeyDown={changeTab} aria-selected={mode==='photos'} aria-controls="featured-photos-panel" onClick={()=>setMode('photos')}><Camera size={17}/>Photos <span>{images.length}</span></button>

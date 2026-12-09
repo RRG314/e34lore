@@ -1,7 +1,7 @@
 import { commercialFeaturesEnabled } from './site-use';
 
 /** Published wording is versioned independently of technical review classifications. */
-export const policyRevision = '7 December 2026';
+export const policyRevision = '9 December 2026';
 export const operator = 'E34 Lore, operating as E34 Lore';
 export type PolicySection = {id: string; title: string; paragraphs: string[]};
 export const terms: PolicySection[] = [
@@ -31,6 +31,7 @@ export const terms: PolicySection[] = [
   ]},
 ];
 export const privacy: PolicySection[] = [
+  {id:'account-activity',title:'Account activity totals',paragraphs:['When you browse public pages while signed in, we record an activity day, a count of visits and an estimate of sessions for your account. A new session begins after 30 minutes without a recorded visit. These records do not contain page history, search terms, IP addresses, vehicle details or photos. They are kept for 90 days and used in private aggregate reports. Staff and marked test accounts are excluded. Return-visit rates are shown only for groups of at least five eligible members.','You can turn off account activity totals in Privacy choices. Turning them off deletes your retained activity days. Deleting your account also removes these records. Anonymous public-page counts and Cloudflare’s separate cookie-free traffic measurement are described below.']},
   {id:'specialist-finder',title:'Specialist finder',paragraphs:['Device location is used with your browser’s permission. Nearby search can start automatically if you have already granted it. The location is rounded before searching and is not attached to your account. Town and postal-code queries and coarse map areas use Geoapify. Installations using the optional OpenStreetMap provider use Nominatim and Private.coffee instead. Shared location-result caches expire within 30 days, and business-discovery caches within seven days. Map tiles load from OpenStreetMap, which receives your browser IP address and website origin.','Business facts and approved owner experiences are public. Claims, contact evidence, reports and pending submissions are restricted to their author and authorized staff. A private car, photo or journal is never published by linking it to a directory request. Public photo links load from their original hosts; those hosts receive the viewer’s IP address.']} ,
   {id:'information',title:'Information used to run the service',paragraphs:[
     'E34 Lore, operating as E34 Lore, is responsible for the website’s use of account and community information. Supabase provides account authentication, database and private file storage. Sites and Cloudflare provide hosting and delivery. Resend handles account, support and owner-authorized report email. These providers process information needed to provide their services, including their own security and operational logs.',

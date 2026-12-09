@@ -1,5 +1,8 @@
 // Disposable local review adapter. Never bundled, deployed, or connected to hosted Supabase.
 // PostgREST executes the real migrations/RLS. Auth/Storage transport is a local test fixture.
+import {billingService} from "../../supabase/functions/sponsor-billing/core.mjs";
+import {promisify} from "node:util";
+import {execFile} from "node:child_process";
 import { createServer } from "node:http";
 import { spawn, execFileSync } from "node:child_process";
 import { readFile, writeFile, mkdir, unlink } from "node:fs/promises";
@@ -311,6 +314,22 @@ const server = createServer(async (req, res) => {
       return;
     }
 
+    if(path.pathname.startsWith('/functions/v1/sponsor-billing/')){
+      const configured=process.env.E34_SPONSOR_STRIPE_REVIEW==='1';
+      const request=new Request(base+path.pathname,{method:req.method,headers:req.headers,body:req.method==='POST'?body:undefined});
+      const result=await billingService(request,{enabled:configured,origins,returnOrigin:front,webhookSecret:configured?await readFile(resolve('work/founding-sponsor/webhook-secret'),'utf8').catch(()=>undefined):undefined,
+        prices:configured?JSON.parse(await readFile(resolve('work/founding-sponsor/stripe-test-prices.json'),'utf8')).prices:{},
+        authorize:async()=>!!u,
+        rpc:async(name,args,token)=>{const r=await (token?userClient(token):admin).rpc(name,args);if(r.error)throw r.error;return r.data;},
+        stripe:async(method,endpoint,fields={},idempotency)=>{
+          const args=[method.toLowerCase(),'/v1/'+endpoint,'--project-name','e34lore-sponsorship','--stripe-version','2026-11-18.endive'];
+          for(const [name,value] of Object.entries(fields))args.push('-d',name+'='+value);
+          if(idempotency)args.push('--idempotency',idempotency);
+          const {stdout}=await promisify(execFile)('/opt/homebrew/bin/stripe',args,{timeout:20000,maxBuffer:262144});
+          const data=JSON.parse(stdout);if(data.error||data.livemode===true)throw Error('Sandbox provider request failed.');return data;
+        }});
+      res.writeHead(result.status,Object.fromEntries(result.headers));res.end(Buffer.from(await result.arrayBuffer()));return;
+    }
     if(path.pathname.startsWith('/functions/v1/vehicle-reports/')){
       const request=new Request(base+path.pathname+path.search,{method:req.method,headers:req.headers,body:req.method==='POST'?body:undefined});
       const result=await vehicleReportService(request,{store:vehicleReports,origins,font:()=>readFile(resolve('public/fonts/noto-sans-regular.ttf')),siteOrigin:front,

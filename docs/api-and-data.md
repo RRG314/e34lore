@@ -12,3 +12,11 @@ The browser uses Supabase Auth, PostgREST and Edge Functions. Use the publishabl
 | Support, analytics, and affiliate administration | Staff-only access to private records and controls. Public endpoints expose only the relevant readiness, aggregates or approved offers. |
 
 The SQL baseline lives in [database](../database). [Migrations](../supabase/migrations) extend it and [Edge Functions](../supabase/functions) handle provider integrations and scoped uploads. The standalone demo supplies synthetic catalog reads in memory. It needs neither an Auth session nor a hosted API.
+
+## Sponsorship and audience reports
+
+Approved business recognition is a narrow public projection of the existing private sponsorship ledger. Agreement prices, permissions, staff notes and billing identifiers remain private. The sandbox billing function validates confirmed ownership and server-controlled prices; signed Stripe callbacks cannot approve publication. See [sponsorships](sponsorships.md).
+
+Audience reporting separates automatic public action totals, signed-in member activity and the optional browser sample. Signed-in reporting stores only account/day totals and a 30-minute inactivity session estimate, not page history or Garage content. Members can opt out and erase those activity days in Privacy choices. Records expire after 90 days and cascade on account deletion. Confirmed-member retention uses completed return days with collection coverage and suppresses rates below five eligible members. Cloudflare visits are a separate metric; they must not be relabelled as unique people or combined with member-session totals.
+
+Public Cloudflare measurement also includes approved business-profile paths and the site's fixed sharing campaign. Unknown campaign parameters and private query fields still suppress that beacon. Automatic application action totals cover client-side navigation separately; they are not interchangeable with Cloudflare visit estimates.

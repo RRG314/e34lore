@@ -1,4 +1,5 @@
 "use client";
+import {RecognitionSlot} from "../sponsorship/SponsorRecognition";
 import { useState } from 'react';
 import { Search, ScanLine, Wrench, BookOpen, Car, Users } from 'lucide-react';
 import { manufacturers, seriesDefinitions, seriesHomeHref, seriesHref, seriesIds, type Series } from '../series/registry';
@@ -42,6 +43,7 @@ export function PlatformHome() {
       </div>
       <div className="platform-hero-model"><HeroCarousel allSeries/></div>
     </section>
+    <RecognitionSlot slot="home"/>
     <section className="platform-vehicle-section" aria-labelledby="home-vehicles"><div className="section-heading"><div><span className="eyebrow">THE VEHICLES</span><h2 id="home-vehicles">Choose your BMW.</h2></div><DocumentLink series="e34" className="text-link" href="/vehicles">Browse vehicles &amp; coverage</DocumentLink></div><VehicleEntries ids={available.slice(0,3)}/></section>
     <section className="platform-workbench" aria-labelledby="home-workbench">
       <div><span className="eyebrow">AT THE CAR</span><h2 id="home-workbench">Find the part.<br/>Plan the repair.</h2><p>Start with a photo, a known number or the assembled car. Keep the catalog conditions and manual references with the job.</p>

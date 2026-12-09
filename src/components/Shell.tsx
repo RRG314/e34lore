@@ -1,4 +1,6 @@
 "use client";
+import {recognitionFeaturesEnabled} from "../site/site-use";
+import {RecognitionProvider,RecognitionSlot} from "../sponsorship/SponsorRecognition";
 import { lazy, Suspense, useRef, useState } from "react";
 import { Search, ArrowUpRight, Menu, X, UserRound, ChevronRight, ScanLine } from "lucide-react";
 import { previewFeatures } from "../release/features";
@@ -104,6 +106,7 @@ function Site({
   const advertisements=usePublicAdvertising(section==="parts"?"":publicPath);
   return (
     <PageTravelContext.Provider value={driven.travel}>
+    <RecognitionProvider page={publicPath} series={series} mode={String(query.mode||'')}>
       <AppRegistration />
       <DriverBridge key={"progress:" + accountKey} section={section}/>
       <DrivingAccess key={"drive:" + accountKey} section={section} disabled={section==='reports'||(section==='garage'&&path[1]==='reports')}/>
@@ -295,7 +298,7 @@ function Site({
         ) : section === "partnerships" ? (
           <PartnershipPolicy/>
         ) : section === "sponsors" ? (
-          commercialFeaturesEnabled ? <Suspense fallback={<p className="page">Loading sponsorships…</p>}>{path[1]==="account"?<SponsorAccount key={accountKey} apply={query.apply==="1"}/>:<SponsorshipPage/>}</Suspense> : <PartnershipPolicy/>
+          (commercialFeaturesEnabled || recognitionFeaturesEnabled) ? <Suspense fallback={<p className="page">Loading sponsorships…</p>}>{path[1]==="account"?<SponsorAccount key={accountKey} apply={query.apply==="1"}/>:<SponsorshipPage/>}</Suspense> : <PartnershipPolicy/>
         ) : section === "search" ? (
           <SearchPage initialQuery={query.q} universal={query.scope==='all'} />
         ) : (
@@ -306,11 +309,14 @@ function Site({
             </DocumentLink>
           </div>
         )}
+        <RecognitionSlot slot="technical"/>
+        <RecognitionSlot slot="build"/>
         <AdvertisingSlot ads={advertisements} placement="public_bottom" path={publicPath}/>
       </main>
       <UsageAnalytics path={publicPath}/>
       <Analytics path={publicPath} viewMode={String(query.mode || '')} privateView={section==='reports'||!!query.configuration_revision||path[1]==="repair"||(section==="sponsors"&&path[1]==="account")}/>
       <footer>
+        <RecognitionSlot slot="footer"/>
         <div className="footer-main">
           <DocumentLink series="e34" className="footer-brand" href="/">
             <img src="/brand/e34-grille.svg" alt="" width={104} height={30}/><span>E34 LORE</span>
@@ -332,11 +338,12 @@ function Site({
           <nav className="footer-links" aria-label="Site information">
             <div><span>Reference</span><DocumentLink href="/manual">Mobile manual</DocumentLink><DocumentLink href="/quick-reference">Quick reference</DocumentLink><DocumentLink href="/resources#evidence">Evidence & coverage</DocumentLink><DocumentLink href={series==='e34'?'/resources#credits':'/copyright'}>Credits</DocumentLink></div>
             <div><span>Community & help</span><DocumentLink href="/help">Help &amp; guided tasks</DocumentLink><DocumentLink href="/community/specialists">BMW specialists</DocumentLink><DocumentLink href="/community/policies">Community guidelines</DocumentLink><DocumentLink href="/support">Contact & account help</DocumentLink><DocumentLink href="/app">Install E34 Lore</DocumentLink><DocumentLink href="/roadmap">Roadmap</DocumentLink></div>
-            <div><span>Site policies</span><DocumentLink href="/terms">Terms of use</DocumentLink><DocumentLink href="/privacy">Privacy & choices</DocumentLink><DocumentLink href="/copyright">Copyright & permissions</DocumentLink><DocumentLink href="/partnerships">{commercialFeaturesEnabled ? 'Retailer links & ads' : 'About this site'}</DocumentLink>{commercialFeaturesEnabled && <DocumentLink series="e34" href="/sponsors">Sponsorships</DocumentLink>}</div>
+            <div><span>Site policies</span><DocumentLink href="/terms">Terms of use</DocumentLink><DocumentLink href="/privacy">Privacy & choices</DocumentLink><DocumentLink href="/copyright">Copyright & permissions</DocumentLink><DocumentLink href="/partnerships">{commercialFeaturesEnabled ? 'Retailer links & ads' : 'About this site'}</DocumentLink>{(commercialFeaturesEnabled || recognitionFeaturesEnabled) && <DocumentLink series="e34" href="/sponsors">Sponsorships</DocumentLink>}</div>
           </nav>
           <span className="footer-copyright">© 2026 E34 Lore, operating as E34 Lore. Eligible original work; contributor and third-party rights remain with their owners.</span>
         </div>
       </footer>
+    </RecognitionProvider>
     </PageTravelContext.Provider>
   );
 }

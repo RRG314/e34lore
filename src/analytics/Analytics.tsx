@@ -1,8 +1,9 @@
 "use client";
-import { useEffect, useState } from "react";
+import { randomId } from "../lib/id";
+import { useEffect, useState, useRef } from "react";
 import { useApp, db } from "../components/context";
 import { beginActivityView, countPublicActivity } from "./activity";
-import {sharedArrival} from "../domain/sharing";
+import { sharedArrival } from "../domain/sharing";
 import {
   preferences,
   setPreferences,
@@ -17,27 +18,60 @@ import {
 export function Analytics({
   path,
   privateView = false,
-  viewMode = '',
+  viewMode = "",
 }: {
   path: string;
   privateView?: boolean;
   viewMode?: string;
 }) {
-  const { authReady } = useApp();
+  const { authReady, user } = useApp();
+  const memberView = useRef("");
   useEffect(() => {
-    if(/^\/(?:e(?:30|34|36)\/)?(?:reports|garage\/reports)(?:\/|$)/.test(path))return;
+    if (
+      !authReady ||
+      !user ||
+      user.is_anonymous ||
+      privateView ||
+      navigator.webdriver ||
+      !["e34lore.com", "www.e34lore.com"].includes(location.hostname) ||
+      /^\/(?:manage|account|garage|reports)(?:\/|$)/.test(path)
+    )
+      return;
+    const key = user.id + ":" + path + ":" + viewMode;
+    if (memberView.current === key) return;
+    memberView.current = key;
+    void Promise.resolve(
+      db.rpc("record_member_activity", { view_id: randomId() }),
+    ).catch(() => {});
+  }, [authReady, user, path, viewMode, privateView]);
+  useEffect(() => {
+    if (/^\/(?:e(?:30|34|36)\/)?(?:reports|garage\/reports)(?:\/|$)/.test(path))
+      return;
     beginActivityView();
     countPublicActivity("page_view");
-    const channel=sharedArrival(location.href);
-    if(channel)countPublicActivity("share_arrival_"+channel);
-    if (/^\/(?:e(?:30|34|36)\/)?scanner$/.test(path)) countPublicActivity("scanner_open");
-    const timer = setTimeout(() => { if (document.visibilityState === 'visible') countPublicActivity('engagement'); }, 15000);
-    const error = (event:Event) => countPublicActivity(event.target === window ? 'js_error' : 'asset_error');
-    window.addEventListener('error',error,true);
-    return () => {clearTimeout(timer);window.removeEventListener('error',error,true);};
+    const channel = sharedArrival(location.href);
+    if (channel) countPublicActivity("share_arrival_" + channel);
+    if (/^\/(?:e(?:30|34|36)\/)?scanner$/.test(path))
+      countPublicActivity("scanner_open");
+    const timer = setTimeout(() => {
+      if (document.visibilityState === "visible")
+        countPublicActivity("engagement");
+    }, 15000);
+    const error = (event: Event) =>
+      countPublicActivity(event.target === window ? "js_error" : "asset_error");
+    window.addEventListener("error", error, true);
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener("error", error, true);
+    };
   }, [path, viewMode]);
   useEffect(() => {
-    if(/^\/(?:e(?:30|34|36)\/)?(?:reports|garage\/reports)(?:\/|$)/.test(path)){stopRecording();return;}
+    if (
+      /^\/(?:e(?:30|34|36)\/)?(?:reports|garage\/reports)(?:\/|$)/.test(path)
+    ) {
+      stopRecording();
+      return;
+    }
     let live = true,
       cleanup: undefined | (() => void);
     const run = () => {
@@ -171,6 +205,96 @@ export function AnalyticsPreferences() {
         Remove this browser’s visit history
       </button>
       <p role="status">{message}</p>
+    </div>
+  );
+}
+
+export function MemberActivityPreferences() {
+  const { user } = useApp();
+  if (!user || user.is_anonymous) return null;
+  if (!user.email_confirmed_at)
+    return (
+      <p>
+        Confirm your email to manage account activity reporting. Unconfirmed
+        accounts are not included.
+      </p>
+    );
+  return <ConfirmedMemberActivityPreferences key={user.id} />;
+}
+function ConfirmedMemberActivityPreferences() {
+  const [value, setValue] = useState<boolean | null>(null),
+    [busy, setBusy] = useState(false),
+    [revision, setRevision] = useState(0),
+    [error, setError] = useState("");
+  useEffect(() => {
+    let active = true;
+    Promise.resolve(
+      db.rpc("member_activity_choice").abortSignal(AbortSignal.timeout(8000)),
+    ).then(
+      ({ data, error }) => {
+        if (!active) return;
+        if (error)
+          setError("Your reporting preference could not load. Try again.");
+        else setValue(data === true);
+      },
+      () => {
+        if (active)
+          setError("Your reporting preference could not load. Try again.");
+      },
+    );
+    return () => {
+      active = false;
+    };
+  }, [revision]);
+  return (
+    <div>
+      <h3>Account activity totals</h3>
+      <p>
+        Signed-in visits contribute to private, combined activity and
+        return-visit reports. No page history, IP address, VIN or photo is
+        stored with these totals. Turning this off also removes your retained
+        activity days.
+      </p>
+      {error && (
+        <p role="alert">
+          {error}{" "}
+          {value === null && (
+            <button
+              className="text-link"
+              onClick={() => {
+                setError("");
+                setRevision((v) => v + 1);
+              }}
+            >
+              Try again
+            </button>
+          )}
+        </p>
+      )}
+      <label>
+        <input
+          type="checkbox"
+          checked={value === true}
+          disabled={busy || value === null}
+          onChange={async (e) => {
+            const enabled = e.target.checked;
+            setBusy(true);
+            setError("");
+            try {
+              const r = await db
+                .rpc("member_activity_choice", { enabled })
+                .abortSignal(AbortSignal.timeout(8000));
+              if (r.error) throw r.error;
+              setValue(r.data === true);
+            } catch {
+              setError("Your reporting preference could not save. Try again.");
+            } finally {
+              setBusy(false);
+            }
+          }}
+        />
+        Include my account in activity totals
+      </label>
     </div>
   );
 }

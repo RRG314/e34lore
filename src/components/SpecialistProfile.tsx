@@ -1,6 +1,7 @@
+"use client";
+import {RecognitionSlot,useSponsorActivity} from "../sponsorship/SponsorRecognition";
 import { randomId } from "../lib/id";
 /* eslint-disable @next/next/no-img-element -- Public photo URLs retain creator credit and load without forwarding a referrer or private storage token. */
-"use client";
 import {lazy,Suspense,useMemo,useState} from 'react';
 import {Phone,MapPin,ArrowUpRight,Flag,ShieldCheck,Plus} from 'lucide-react';
 import {db,useApp} from './context';
@@ -16,6 +17,7 @@ type ContributionKind='business'|'experience'|'response'|'correction'|'claim'|'r
 const ProfileMap=lazy(()=>import('./SpecialistMap').then(module=>({default:module.SpecialistMap})));
 const date=(value:string)=>new Date(value).toLocaleDateString(undefined,{year:'numeric',month:'long',day:'numeric'});
 export function BusinessProfilePage({slug,embedded=false}:{slug:string;embedded?:boolean}){
+ const sponsorActivity=useSponsorActivity();
  const [form,setForm]=useState<{kind:ContributionKind;review?:DirectoryReview;replyTo?:string}|null>(null),[revision,setRevision]=useState(0),[offset,setOffset]=useState(0),[order,setOrder]=useState('recent');
  const result=useKeyedResource(slug+':'+revision+':'+offset+':'+order,signal=>loadBusiness(slug,signal,offset,order),{timeoutMs:25000,failureMessage:'This business profile could not load. Please try again.'});
  const b=result.data;
@@ -27,11 +29,12 @@ export function BusinessProfilePage({slug,embedded=false}:{slug:string;embedded?
  return <div className={embedded?'directory-profile':'page directory-profile'}>
   {!embedded&&<DocumentLink className="directory-back" href="/community/specialists">Find a specialist</DocumentLink>}
   <PageIntro eyebrow="AUTOMOTIVE BUSINESS" title={b.name} description={[b.city,b.region,b.country].filter(Boolean).join(', ')} share={false}/>
+  <RecognitionSlot slot="profile"/>
   {b.state==='closed'&&<p className="directory-notice">This business is reported closed.</p>}
   {b.owner_verified&&<p className="directory-owner"><ShieldCheck size={16}/>Business ownership verified</p>}
   <div className="directory-profile-actions">
-   {website&&<a className="button primary" href={website} target="_blank" rel="noopener noreferrer">Business website <ArrowUpRight size={15}/></a>}
-   {phone&&<a className="button outline" href={'tel:'+phone}><Phone size={15}/>{b.details.phone}</a>}
+   {website&&<a className="button primary" href={website} onClick={()=>sponsorActivity('website_click')} target="_blank" rel="noopener noreferrer">Business website <ArrowUpRight size={15}/></a>}
+   {phone&&<a className="button outline" href={'tel:'+phone} onClick={()=>sponsorActivity('phone_click')}><Phone size={15}/>{b.details.phone}</a>}
    {<a className="button outline" href={maps.directions} target="_blank" rel="noopener noreferrer"><MapPin size={15}/>Directions</a>}
    {b.state!=='closed'&&<ReportAction purpose="service-request" label="Prepare a service request" recipient={{name:b.name,email:'',website:website||'',business_id:b.id,phone:b.details.phone,profile_url:'/community/specialists/'+b.slug}}/>}
    {embedded?<a className="button outline" href={'/community/specialists/'+b.slug}>Open profile page</a>:<ShareControls title={b.name} description={[b.city,b.region,b.country].filter(Boolean).join(', ')} href={'/community/specialists/'+b.slug}/>}
