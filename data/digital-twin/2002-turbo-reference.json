@@ -1,0 +1,14 @@
+{
+  "id": "e20-2002-turbo",
+  "revision": 1,
+  "manifestUrl": "/models/e20-lore/r1/manifest.c6f30bc00ee108e0175a96831cb1371272ed87b674ec30a83724e8bf4fc2c630.json",
+  "sha256": "c6f30bc00ee108e0175a96831cb1371272ed87b674ec30a83724e8bf4fc2c630",
+  "renderableCount": 501,
+  "assetBytes": 8051560,
+  "label": "2002 Turbo · Motorsport",
+  "year": 1974,
+  "model": "2002 Turbo",
+  "body": "Two-door sedan",
+  "engine": "M10 turbo",
+  "transmission": "Manual"
+}

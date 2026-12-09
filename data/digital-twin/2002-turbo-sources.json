@@ -1,0 +1,101 @@
+{
+  "vehicle": "BMW 2002 Turbo, 1973–1975, left-hand drive, four-speed manual",
+  "reviewed": "2026-12-09",
+  "sources": [
+    {
+      "id": "bmw-m-turbo",
+      "title": "BMW M: The BMW 2002 turbo",
+      "url": "https://www.bmw-m.com/en/topics/magazine-article-pool/bmw-2002-turbo-e20.html",
+      "use": "Factory appearance, engine arrangement and period photographs; reference only, images not redistributed."
+    },
+    {
+      "id": "bmw-m10",
+      "title": "BMW M: M10 technical data",
+      "url": "https://www.bmw-m.com/en/topics/magazine-article-pool/bmw-m-engines.html",
+      "use": "89 mm bore, 80 mm stroke, four cylinders, two valves per cylinder, mechanical Kugelfischer injection and KKK turbocharging."
+    },
+    {
+      "id": "fia-1663",
+      "title": "FIA homologation form 1663: BMW 2002 turbo",
+      "url": "https://historicdb.fia.com/sites/default/files/car_attachment/1600927801/homologation_form_number_1663_group_2.pdf",
+      "use": "Vehicle dimensions and construction reference. Competition extensions are not applied to the road-car configuration."
+    },
+    {
+      "id": "bmw-brochure",
+      "title": "BMW 2002 turbo sales brochure, February 1974",
+      "url": "https://www.bmw2002faq.com/articles/technical-articles/history-and-reference/bmw-2002-turbo-brochure-february-1974-r395/",
+      "use": "Period factory brochure: wheelbase, tracks, tire size, gearbox, four-piston front discs, rear drums and interior layout. Linked archive; not republished."
+    },
+    {
+      "id": "bmw-handbook",
+      "title": "BMW 2002 turbo owner’s handbook supplement (German)",
+      "url": "https://www.bmw2002faq.com/articles/technical-articles/history-and-reference/bmw-2002-turbo-owners-handbook-supplement-german-r382/",
+      "use": "Archived BMW handbook: reinforced Getrag 242/3 four-speed and optional 235/5 five-speed distinction. Only the four-speed reference is represented; castings and gear profiles are reconstructed."
+    },
+    {
+      "id": "turbo-supplement",
+      "title": "BMW 2002 turbo Technical Supplement",
+      "url": "https://www.bmw2002.co.uk/wp-content/uploads/2012/01/bmw-2002-turbo-technical-supplement.pdf",
+      "use": "Injection, pressure-limiting arrangement and oil plumbing reference. A club compilation, cross-checked where possible; not a dimensioned CAD source."
+    },
+    {
+      "id": "tii-catalog",
+      "title": "The Tii Register: original BMW parts catalog 1502–2002tii",
+      "url": "https://www.2002tii.org/the-original-bmw-parts-catalog-1502-2002tii/",
+      "use": "Common 02 assembly reference. It is not evidence of Turbo-specific part interchange or permission to republish the catalog."
+    },
+    {
+      "id": "rear-photo-1974",
+      "title": "1974 BMW 2002 Turbo rear, photograph by TTTNIS",
+      "url": "https://commons.wikimedia.org/wiki/File:1974_BMW_2002_Turbo_rear.jpg",
+      "use": "Original photographer’s CC0 reference for the rectangular rear lamp layout, rear brightwork, filler cap and spoiler. Reference image is not included in the model bundle."
+    }
+  ],
+  "dimensionsMm": {
+    "length": 4220,
+    "widthExcludingMirrors": 1620,
+    "height": 1410,
+    "wheelbase": 2500,
+    "frontTrack": 1375,
+    "rearTrack": 1362,
+    "engineBore": 89,
+    "engineStroke": 80,
+    "frontDiscDiameter": 256,
+    "rearDrumDiameter": 250
+  },
+  "tires": "185/70 R13 on styled 5.5 J x 13 steel wheels",
+  "assetReview": [
+    {
+      "id": "72a33f305dea40f7b72da6fb1487376c",
+      "title": "1973 BMW 2002 Turbo",
+      "creator": "DisneyCars / supercarmodels",
+      "url": "https://sketchfab.com/3d-models/1973-bmw-2002-turbo-72a33f305dea40f7b72da6fb1487376c",
+      "declaredLicense": "CC-BY-4.0",
+      "decision": "Not used",
+      "reason": "No model origin or authorship statement. The uploader also maintains collections explicitly associated with proprietary games. That does not prove this model is a game extraction, but the available evidence does not clear its provenance."
+    },
+    {
+      "id": "be22631374fd4cf086be3a6271cb6838",
+      "title": "BMW 2002ti",
+      "creator": "Kemal Çolak",
+      "url": "https://sketchfab.com/3d-models/bmw-2002ti-be22631374fd4cf086be3a6271cb6838",
+      "creatorUrl": "https://sketchfab.com/colakart",
+      "declaredLicense": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "decision": "Body source",
+      "evidence": "Creator page and downloaded license agree on title, creator and CC BY 4.0. The archive has individually named modeling objects, Blender-style duplicates and Turkish material names. No game attribution, game-specific part naming, skeleton or proprietary-game notice was found. These checks are consistent with the creator's model; they are not an independent warranty of authorship.",
+      "changes": "Rescaled to period envelope dimensions; opening panels and inner pressings separated. Native glazing, window seals and waistline brightwork fitted to the body; native rear bumper retained. Original mirrors, wheels, round rear lamps and badges replaced. Turbo flares, air dam, rear spoiler, livery, cockpit and mechanical assemblies reconstructed.",
+      "attribution": "Body adapted from BMW 2002ti by Kemal Çolak, CC BY 4.0. Original Turbo reconstruction and mechanical geometry by E34 Lore. No BMW or business endorsement."
+    }
+  ],
+  "configuration": {
+    "paint": "Chamonix white appearance",
+    "livery": "Period Motorsport blue, dark blue and red stripes",
+    "frontBumper": "Omitted on the Turbo road-car reference; front air dam fitted",
+    "rearBrakes": "Drums, not rear discs",
+    "induction": "KKK turbo, Kugelfischer mechanical injection, period charge pipe and inlet pressure limiting valve; no modern intercooler or electronic fuel rail",
+    "businessVariant": "No Forced Induction Motorsport vehicle configuration is asserted. No verified photographs or modification record are attached.",
+    "gearbox": "Reinforced Getrag 242/3 four-speed, based on the BMW handbook supplement. Optional Getrag 235/5 not represented."
+  },
+  "geometryBasis": "Published envelope and selected functional dimensions constrain the reconstruction. Panel curvature, castings, internal clearances, fastener placements, hose bends and harness routing are illustrative or photo-matched, not manufacturer CAD, manufacturing tolerances or certified service instructions."
+}

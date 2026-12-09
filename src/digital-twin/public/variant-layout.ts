@@ -10,7 +10,7 @@ export const EXPLODED_GAP=.025;
 const shellSurface = /^e34body:(?:shell|roof|front-fender-(?:left|right)|rear-quarter-(?:left|right)|rocker-(?:left|right)|(?:front|rear)-bumper)$/;
 const body=(n:Instance, detailed:boolean)=>!!n.assetId?.startsWith('assembled:body-') || detailed&&isExteriorNode(n);
 function family(n: Instance, detailed: boolean) {
- if (/^(?:m20|m42|m50|m30b35|m60b30|m60b40):/.test(n.id) || n.assetId?.startsWith('vehicle-variant:engine:')) return 'engine';
+ if (/^(?:m10|m20|m42|m50|m30b35|m60b30|m60b40):/.test(n.id) || n.assetId?.startsWith('vehicle-variant:engine:')) return 'engine';
  if ((detailed&&n.gearbox) || /^(?:zf-|getrag-)/.test(n.id) || n.assetId?.startsWith('vehicle-variant:transmission:')) return 'transmission';
  if (detailed&&n.id.startsWith('e34trim:') || body(n,detailed)) return 'body';
  return n.systemIds[0] || 'vehicle';

@@ -9,14 +9,19 @@ import { seriesAvailable } from '../series/availability';
 import { modelChoices, photoReference, vehiclePhotos } from '../series/gallery';
 import { referencesForSeries } from '../digital-twin/public/load-reference';
 import {rememberReferenceChoice,useReferenceSelection} from '../vehicle/use-reference-selection';
+import { useSearchParams } from 'next/navigation';
+import { heroShowcases, heroShowcase, type HeroShowcase } from '../hero/showcases';
 
 const WorkshopDemo = lazy(() => import('./WorkshopDemo').then(module => ({ default: module.WorkshopDemo })));
 const availableSeries = seriesIds.filter(seriesAvailable);
 const availableModels = availableSeries.flatMap(series => referencesForSeries(series).map(reference => ({ ...reference, series })));
+type GalleryModel = typeof availableModels[number] & {showcase?:HeroShowcase};
 
 export function HeroCarousel({ allSeries = false }: { allSeries?: boolean }) {
     const context = useApp();
-    const models = allSeries ? availableModels : availableModels.filter(model => model.series === context.series);
+    const params=useSearchParams();
+    const [showcaseChoice,setShowcaseChoice]=useState(()=>allSeries?heroShowcase(params.get('hero'))?.id:null);
+    const models:GalleryModel[] = allSeries ? [...availableModels,...heroShowcases.map(showcase=>({...showcase,series:'e34' as const,showcase}))] : availableModels.filter(model => model.series === context.series);
     const resolution=useReferenceSelection();
     const [choice, setChoice] = useState<{key:string;id:string}|null>(null);
     const [index, setIndex] = useState(0);
@@ -25,9 +30,9 @@ export function HeroCarousel({ allSeries = false }: { allSeries?: boolean }) {
     const [reduced, setReduced] = useState(true);
     const [hidden, setHidden] = useState(false);
     const stop = useCallback(() => setPaused(true), [setPaused]);
-    const selected = context.vehicleReady ? models.find(model=>model.id===(choice?.key===resolution.key?choice.id:resolution.selected?.id)) : undefined;
+    const selected = showcaseChoice ? models.find(model=>model.id===showcaseChoice) : context.vehicleReady ? models.find(model=>model.id===(choice?.key===resolution.key?choice.id:resolution.selected?.id)) : undefined;
     const series = selected?.series || context.series;
-    const photos = vehiclePhotos[series];
+    const photos = selected?.showcase ? [] : vehiclePhotos[series];
     const count = photos.length + 1;
     const photo = index ? photos[(index - 1) % photos.length] : null;
     const matchingReference = photo ? photoReference(photo, referencesForSeries(series)) : undefined;
@@ -48,12 +53,20 @@ export function HeroCarousel({ allSeries = false }: { allSeries?: boolean }) {
         };
     }, []);
     useEffect(() => {
-        if (!rotating) return;
+        if (!rotating||count<2) return;
         const timer = setTimeout(() => setIndex(value => (value + 1) % count), index === 0 ? 10000 : 7000);
         return () => clearTimeout(timer);
     }, [rotating, index, count]);
 
+    function updateShowcaseUrl(id?:string) {
+        if(!allSeries)return;
+        const url=new URL(window.location.href);
+        if(id)url.searchParams.set('hero',id);else url.searchParams.delete('hero');
+        window.history.replaceState(window.history.state,'',url.pathname+url.search+url.hash);
+    }
     function chooseSeries(next: Series) {
+        updateShowcaseUrl();
+        setShowcaseChoice(null);
         stop();
         setIndex(0);
         const reference=models.find(model => model.id === seriesDefinitions[next].reference)||models.find(model => model.series === next);
@@ -63,6 +76,9 @@ export function HeroCarousel({ allSeries = false }: { allSeries?: boolean }) {
         if (!models.some(model => model.id === id)) return;
         stop();
         const next=models.find(model=>model.id===id)!;
+        if(next.showcase){updateShowcaseUrl(next.showcase.id);setShowcaseChoice(next.showcase.id);setIndex(0);return;}
+        updateShowcaseUrl();
+        setShowcaseChoice(null);
         setChoice({key:resolution.key,id});
         rememberReferenceChoice(next.series,id,next.series===context.series?context.vehicle:undefined);
         context.selectSeries(next.series);
@@ -76,13 +92,13 @@ export function HeroCarousel({ allSeries = false }: { allSeries?: boolean }) {
         return '/workshop?' + new URLSearchParams({ mode: 'explore', reference: id, revision: String(revision) });
     }
 
-    return <section className="hero-photo" aria-roledescription="carousel" aria-label={allSeries ? 'Explore BMW vehicles' : 'Explore the BMW ' + series.toUpperCase()}
+    return <section id={allSeries?'hero-vehicles':undefined} className={'hero-photo'+(selected?.showcase?' hero-showcase':'')} aria-roledescription="carousel" aria-label={allSeries ? 'Explore BMW vehicles' : 'Explore the BMW ' + series.toUpperCase()}
         onPointerEnter={event => { if (event.pointerType === 'mouse') setHovered(true); }}
         onPointerLeave={event => { if (event.pointerType === 'mouse') setHovered(false); }}
         onFocusCapture={event => { if (!(event.target as HTMLElement).closest('[data-rotation-toggle]')) stop(); }}>
         <div className="hero-gallery-toolbar">
             {allSeries && <div className="hero-chassis-tabs" role="group" aria-label="Gallery chassis">{availableSeries.map(id =>
-                <button key={id} aria-pressed={series === id} onClick={() => chooseSeries(id)}>{id.toUpperCase()}</button>)}</div>}
+                <button key={id} aria-pressed={!selected?.showcase&&series === id} onClick={() => chooseSeries(id)}>{id.toUpperCase()}</button>)}</div>}
             <div className="hero-gallery-choice">
                 <button aria-label="Previous interactive car" onClick={() => chooseModel(models[(modelIndex - 1 + models.length) % models.length].id)} disabled={models.length < 2}><ChevronLeft size={17}/></button>
                 <label><span>3D reference</span><select aria-label="Interactive car" value={selected?.id || ''} onChange={event => chooseModel(event.target.value)}>
@@ -92,6 +108,7 @@ export function HeroCarousel({ allSeries = false }: { allSeries?: boolean }) {
                             {model.label}{!model.available ? ' · Coming soon' : ''}
                         </option>)}
                     </optgroup>)}
+                    {allSeries&&<optgroup label="Classic demonstration">{heroShowcases.map(vehicle=><option key={vehicle.id} value={vehicle.id}>{vehicle.label}</option>)}</optgroup>}
                 </select></label>
                 <button aria-label="Next interactive car" onClick={() => chooseModel(models[(modelIndex + 1) % models.length].id)} disabled={models.length < 2}><ChevronRight size={17}/></button>
             </div>
@@ -101,7 +118,7 @@ export function HeroCarousel({ allSeries = false }: { allSeries?: boolean }) {
                 <img key={photo.id} src={photo.localPath} alt={photo.alt} width={photo.width} height={photo.height}/>
                 <div className="photo-top"><span>BMW {series.toUpperCase()}</span><span>{photo.bodyStyle.toUpperCase()}</span></div>
             </div> : selected ? <Suspense fallback={<div className="hero-demo-placeholder" role="status">Loading the interactive {series.toUpperCase()}…</div>}>
-                <WorkshopDemo key={selected.id} series={selected.series} referenceId={selected.id} onInteraction={stop}/>
+                <WorkshopDemo key={selected.id} series={selected.series} referenceId={selected.id} showcase={selected.showcase} onInteraction={stop}/>
             </Suspense> : <div className="hero-demo-placeholder">{context.vehicleReady?'3D model coming soon for this configuration. Catalogs and manuals are available in the technical library.':'Loading your vehicle…'}</div>}
         </div>
         <div className="photo-bottom" aria-live={rotating ? 'off' : 'polite'}>
@@ -114,16 +131,16 @@ export function HeroCarousel({ allSeries = false }: { allSeries?: boolean }) {
                     <a href={photo.licenseUrl} target="_blank" rel="noreferrer" title={photo.changes}>{photo.license}</a> · <span title={photo.changes}>Resized</span>
                 </div>
             </> : selected && <>
-                <p><strong>{series.toUpperCase()} · {selected.year} {selected.label}</strong><br/>Interactive car {modelIndex + 1} of {models.length}</p>
-                <DocumentLink series={selected.series} className="hero-workshop-link" href={workshopHref(selected.id, selected.revision)}>Explore the full car</DocumentLink>
+                <p><strong>{selected.showcase?`${selected.showcase.years} · ${selected.label}`:`${series.toUpperCase()} · ${selected.year} ${selected.label}`}</strong><br/>Interactive car {modelIndex + 1} of {models.length}</p>
+                {selected.showcase?<span className="hero-workshop-link">Open an assembly in the viewer to explore its parts.</span>:<DocumentLink series={selected.series} className="hero-workshop-link" href={workshopHref(selected.id, selected.revision)}>Explore the full car</DocumentLink>}
             </>}
         </div>
         <div className="hero-carousel-controls">
-            <button aria-label="Previous hero slide" onClick={() => advance(-1)}><ChevronLeft size={18}/></button>
+            <button aria-label="Previous hero slide" disabled={count<2} onClick={() => advance(-1)}><ChevronLeft size={18}/></button>
             <button className="hero-show-model" aria-current={index === 0 ? 'true' : undefined} onClick={() => { stop(); setIndex(0); }}>3D car</button>
-            <span>{series.toUpperCase()} · {photos.length} photos</span>
-            <button aria-label="Next hero slide" onClick={() => advance(1)}><ChevronRight size={18}/></button>
-            <button data-rotation-toggle aria-label={paused || reduced ? 'Play slideshow' : 'Pause slideshow'} onClick={() => {
+            <span>{selected?.showcase?'2002 Turbo':`${series.toUpperCase()} · ${photos.length} photos`}</span>
+            <button aria-label="Next hero slide" disabled={count<2} onClick={() => advance(1)}><ChevronRight size={18}/></button>
+            <button data-rotation-toggle disabled={count<2} aria-label={paused || reduced ? 'Play slideshow' : 'Pause slideshow'} onClick={() => {
                 if (reduced) { setReduced(false); setPaused(false); }
                 else setPaused(value => !value);
             }}>{paused || reduced ? <Play size={15}/> : <Pause size={15}/>}</button>

@@ -12,6 +12,18 @@ const json = async p => JSON.parse(await fs.readFile(p, 'utf8'));
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const registry = await json('data/ip/rights-families.json');
 const overrides = new Map();
+const turboRelease=await json('data/digital-twin/2002-turbo-reference.json');
+const turboSources=await json('data/digital-twin/2002-turbo-sources.json');
+const turboManifest=await json('public'+turboRelease.manifestUrl);
+const bodySource=turboSources.assetReview.find(asset=>asset.decision==='Body source');
+const turboRights={license:'CC BY 4.0',licenseUrl:'https://creativecommons.org/licenses/by/4.0/',sourceRecord:'data/digital-twin/2002-turbo-sources.json',
+ attribution:bodySource.attribution,permittedUses:'Share and adapt with attribution under CC BY 4.0. Preserve the included MgOpen font notice for geometric lettering.',
+ ownership:'Source artist retains body rights; reconstruction offered to the extent applicable. No claim over manufacturer designs or marks.',
+ aiStatus:'Source artist body and procedural project reconstruction.',review:bodySource.evidence};
+for(const asset of turboManifest.assets)overrides.set('public'+asset.url,{...turboRights,assetId:asset.id,
+ family:asset.id==='body:2002ti'?'model-derivative':'generated-geometry',creator:asset.id==='body:2002ti'?'Kemal Çolak; E34 Lore adaptation':'E34 Lore procedural reconstruction',
+ source:asset.id==='body:2002ti'?bodySource.url:'tools/build-2002-turbo.mjs',changes:bodySource.changes});
+for(const file of [turboRelease.manifestUrl,'/models/e20-lore/r1/NOTICE.txt'])overrides.set('public'+file,{...turboRights,family:'model-derivative',creator:'Kemal Çolak; E34 Lore',source:bodySource.url,changes:bodySource.changes});
 for (const p of await json('data/driving/props.json')) overrides.set('public'+p.file, {
   family:'model-derivative',creator:p.creator,source:p.source,license:p.license,licenseUrl:p.licenseUrl,
   sourceRecord:'data/driving/props.json',attribution:`${p.title} by ${p.creator}; ${p.source}; ${p.licenseUrl}`,

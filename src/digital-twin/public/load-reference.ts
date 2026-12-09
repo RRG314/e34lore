@@ -64,6 +64,9 @@ export async function loadReference(signal: AbortSignal, revision?: string | num
     const release = referenceRelease(revision,reference);
     if (!release)
         throw Error('That saved reference is not available.');
+    return loadPinnedReference(signal,release);
+}
+export async function loadPinnedReference(signal:AbortSignal,release:{id:string;revision:number;manifestUrl:string;sha256:string}){
     signal.throwIfAborted();
     const key=[release.id,release.revision,release.sha256].join(':');
     if(referenceCache.has(key))return referenceCache.get(key)!;

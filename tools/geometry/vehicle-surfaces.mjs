@@ -71,7 +71,7 @@ export function bumperPath(front, x, halfWidth, radius, sideEnd, t, bow=.010, si
   return [lerp(start,sideEnd,v),sign*(halfWidth-sideInset*smooth(v))];
 }
 
-function bumperPoint(profile,u,v) {
+export function bumperPoint(profile,u,v) {
   const {front,x,width,radius,sideEnd,yMin,yMax,crown=.008,bow,bottomTuck=0,sideInset,sideSweep=0}=profile;
   const [px,z]=bumperPath(front,x,width,radius,sideEnd-front*sideSweep*(1-v),u,bow,sideInset);
   const angle=v*Math.PI;

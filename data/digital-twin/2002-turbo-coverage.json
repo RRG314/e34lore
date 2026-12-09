@@ -1,0 +1,5157 @@
+{
+  "vehicle": "BMW 2002 Turbo, 1973–1975, left-hand drive, four-speed manual",
+  "release": {
+    "id": "e20-2002-turbo",
+    "revision": 1,
+    "manifestUrl": "/models/e20-lore/r1/manifest.c6f30bc00ee108e0175a96831cb1371272ed87b674ec30a83724e8bf4fc2c630.json",
+    "sha256": "c6f30bc00ee108e0175a96831cb1371272ed87b674ec30a83724e8bf4fc2c630",
+    "renderableCount": 501,
+    "assetBytes": 8051560,
+    "label": "2002 Turbo · Motorsport",
+    "year": 1974,
+    "model": "2002 Turbo",
+    "body": "Two-door sedan",
+    "engine": "M10 turbo",
+    "transmission": "Manual"
+  },
+  "sourceArchive": {
+    "gltfSha256": "149e4406ec4b13c91d552d9f2af548fafe6d34207e21e16602b70289ba117ec0",
+    "bufferSha256": "2c4dba2dc66b2041395c698827e41070b83159ff23e8ecdba20f84f00b4a05da",
+    "licenseSha256": "263162a59cbaeb17d09afafde714e2e80a25044c21f8c7025c6a27d8bebef438"
+  },
+  "componentCount": 501,
+  "assemblyCount": 53,
+  "triangles": 568197,
+  "meshCount": 834,
+  "textureBytes": 0,
+  "textureCount": 0,
+  "installedBounds": {
+    "min": [
+      -2.2202638685703278,
+      -4.959106458812812e-9,
+      -0.8880002126097679
+    ],
+    "max": [
+      1.9994999915361404,
+      1.4097832515835762,
+      0.8880001530051231
+    ]
+  },
+  "systems": [
+    {
+      "id": "system:body",
+      "name": "Body, opening panels and trim",
+      "components": 126
+    },
+    {
+      "id": "system:glazing",
+      "name": "Glass and window seals",
+      "components": 8
+    },
+    {
+      "id": "system:structure",
+      "name": "Floor and body structure",
+      "components": 16
+    },
+    {
+      "id": "system:engine",
+      "name": "M10 engine",
+      "components": 119
+    },
+    {
+      "id": "system:turbo",
+      "name": "KKK turbocharger",
+      "components": 16
+    },
+    {
+      "id": "system:transmission",
+      "name": "Clutch and four-speed gearbox",
+      "components": 29
+    },
+    {
+      "id": "system:driveline",
+      "name": "Driveshaft and final drive",
+      "components": 11
+    },
+    {
+      "id": "system:suspension",
+      "name": "Suspension",
+      "components": 36
+    },
+    {
+      "id": "system:front-suspension",
+      "name": "Front suspension",
+      "components": 17
+    },
+    {
+      "id": "system:rear-suspension",
+      "name": "Rear suspension",
+      "components": 12
+    },
+    {
+      "id": "system:steering",
+      "name": "Steering box and linkage",
+      "components": 6
+    },
+    {
+      "id": "system:wheels",
+      "name": "Wheels and tires",
+      "components": 12
+    },
+    {
+      "id": "system:brakes",
+      "name": "Disc and drum brakes",
+      "components": 41
+    },
+    {
+      "id": "system:cooling",
+      "name": "Cooling system",
+      "components": 12
+    },
+    {
+      "id": "system:lubrication",
+      "name": "Lubrication",
+      "components": 6
+    },
+    {
+      "id": "system:fuel",
+      "name": "Fuel delivery and injection",
+      "components": 15
+    },
+    {
+      "id": "system:exhaust",
+      "name": "Exhaust",
+      "components": 4
+    },
+    {
+      "id": "system:interior",
+      "name": "Interior",
+      "components": 70
+    },
+    {
+      "id": "system:hvac",
+      "name": "Heating and ventilation",
+      "components": 8
+    },
+    {
+      "id": "system:electrical",
+      "name": "Electrical",
+      "components": 32
+    },
+    {
+      "id": "system:luggage",
+      "name": "Trunk and spare wheel",
+      "components": 7
+    }
+  ],
+  "geometryBasisCounts": {
+    "published-dimensions": 19,
+    "photo-matched": 101,
+    "illustrative": 381
+  },
+  "components": [
+    {
+      "id": "e20:body:shell",
+      "name": "Roof, pillars and rear-quarter body structure",
+      "parentId": "e20:body",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:trunk",
+      "name": "Trunk lid",
+      "parentId": "e20:body",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:hood",
+      "name": "Front-hinged hood",
+      "parentId": "e20:body",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:hood:inner-skin",
+      "name": "Hood inner pressing",
+      "parentId": "e20:body:hood",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:trunk:inner-skin",
+      "name": "Trunk-lid inner pressing",
+      "parentId": "e20:body:trunk",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:hood:reinforcement",
+      "name": "Hood inner reinforcement and edge returns",
+      "parentId": "e20:body:hood",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:trunk:reinforcement",
+      "name": "Trunk-lid inner frame and hinge arms",
+      "parentId": "e20:body:trunk",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:trunk-seal",
+      "name": "Trunk opening seal and gutter edge",
+      "parentId": "e20:body",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:b-pillar-left",
+      "name": "Door-post structure and glazing division",
+      "parentId": "e20:body",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:fender-left",
+      "name": "Left front fender",
+      "parentId": "e20:body",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:door-left",
+      "name": "Left door",
+      "parentId": "e20:body",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:door-left:inner-shell",
+      "name": "Door inner frame and window aperture return",
+      "parentId": "e20:body:door-left",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:door-left:door-glass",
+      "name": "Door glass",
+      "parentId": "e20:body:door-left",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:door-left:door-window-brightwork",
+      "name": "Door window brightwork",
+      "parentId": "e20:body:door-left",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:door-left:vent-window-frame",
+      "name": "Vent-window frame",
+      "parentId": "e20:body:door-left",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:quarter-glass-left",
+      "name": "Rear quarter glass",
+      "parentId": "e20:body",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:quarter-brightwork-left",
+      "name": "Rear side-window brightwork",
+      "parentId": "e20:body",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:quarter-seal-left",
+      "name": "Rear side-window rubber seal",
+      "parentId": "e20:body",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:waist-trim-front-left",
+      "name": "Fitted waistline brightwork",
+      "parentId": "e20:body",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:waist-trim-rear-left",
+      "name": "Fitted waistline brightwork",
+      "parentId": "e20:body",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:door-left:waist-trim",
+      "name": "Door waistline brightwork",
+      "parentId": "e20:body:door-left",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:door-left:exterior-mirror",
+      "name": "Exterior mirror, mounting stem and glass",
+      "parentId": "e20:body:door-left",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:door-left:exterior-door-handle",
+      "name": "Exterior door handle and lock",
+      "parentId": "e20:body:door-left",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:flare-front-left",
+      "name": "Front bolt-on wheel-arch extension",
+      "parentId": "e20:body",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:flare-front-left:screw-1",
+      "name": "Wheel-arch extension fixing screw",
+      "parentId": "e20:body:flare-front-left",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:flare-front-left:screw-2",
+      "name": "Wheel-arch extension fixing screw",
+      "parentId": "e20:body:flare-front-left",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:flare-front-left:screw-3",
+      "name": "Wheel-arch extension fixing screw",
+      "parentId": "e20:body:flare-front-left",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:flare-front-left:screw-4",
+      "name": "Wheel-arch extension fixing screw",
+      "parentId": "e20:body:flare-front-left",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:flare-front-left:screw-5",
+      "name": "Wheel-arch extension fixing screw",
+      "parentId": "e20:body:flare-front-left",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:flare-front-left:screw-6",
+      "name": "Wheel-arch extension fixing screw",
+      "parentId": "e20:body:flare-front-left",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:flare-front-left:screw-7",
+      "name": "Wheel-arch extension fixing screw",
+      "parentId": "e20:body:flare-front-left",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:flare-front-left:screw-8",
+      "name": "Wheel-arch extension fixing screw",
+      "parentId": "e20:body:flare-front-left",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:flare-front-left:screw-9",
+      "name": "Wheel-arch extension fixing screw",
+      "parentId": "e20:body:flare-front-left",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:flare-rear-left",
+      "name": "Rear bolt-on wheel-arch extension",
+      "parentId": "e20:body",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:flare-rear-left:screw-1",
+      "name": "Wheel-arch extension fixing screw",
+      "parentId": "e20:body:flare-rear-left",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:flare-rear-left:screw-2",
+      "name": "Wheel-arch extension fixing screw",
+      "parentId": "e20:body:flare-rear-left",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:flare-rear-left:screw-3",
+      "name": "Wheel-arch extension fixing screw",
+      "parentId": "e20:body:flare-rear-left",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:flare-rear-left:screw-4",
+      "name": "Wheel-arch extension fixing screw",
+      "parentId": "e20:body:flare-rear-left",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:flare-rear-left:screw-5",
+      "name": "Wheel-arch extension fixing screw",
+      "parentId": "e20:body:flare-rear-left",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:flare-rear-left:screw-6",
+      "name": "Wheel-arch extension fixing screw",
+      "parentId": "e20:body:flare-rear-left",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:flare-rear-left:screw-7",
+      "name": "Wheel-arch extension fixing screw",
+      "parentId": "e20:body:flare-rear-left",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:flare-rear-left:screw-8",
+      "name": "Wheel-arch extension fixing screw",
+      "parentId": "e20:body:flare-rear-left",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:flare-rear-left:screw-9",
+      "name": "Wheel-arch extension fixing screw",
+      "parentId": "e20:body:flare-rear-left",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:livery:door-left",
+      "name": "Motorsport flank stripes",
+      "parentId": "e20:body:door-left",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:livery:rear-left",
+      "name": "Motorsport flank stripes",
+      "parentId": "e20:body",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:livery:rear-tail-left",
+      "name": "Motorsport flank stripes",
+      "parentId": "e20:body",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:livery:turbo-stripes-left",
+      "name": "Swept Motorsport stripes behind front wheel",
+      "parentId": "e20:body:door-left",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:door-left:hinge-0",
+      "name": "Door hinge and hinge pin",
+      "parentId": "e20:body:door-left",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:door-left:hinge-1",
+      "name": "Door hinge and hinge pin",
+      "parentId": "e20:body:door-left",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:door-left:latch",
+      "name": "Door latch and striker recess",
+      "parentId": "e20:body:door-left",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:b-pillar-right",
+      "name": "Door-post structure and glazing division",
+      "parentId": "e20:body",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:fender-right",
+      "name": "Right front fender",
+      "parentId": "e20:body",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:door-right",
+      "name": "Right door",
+      "parentId": "e20:body",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:door-right:inner-shell",
+      "name": "Door inner frame and window aperture return",
+      "parentId": "e20:body:door-right",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:door-right:door-glass",
+      "name": "Door glass",
+      "parentId": "e20:body:door-right",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:door-right:door-window-brightwork",
+      "name": "Door window brightwork",
+      "parentId": "e20:body:door-right",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:door-right:vent-window-frame",
+      "name": "Vent-window frame",
+      "parentId": "e20:body:door-right",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:quarter-glass-right",
+      "name": "Rear quarter glass",
+      "parentId": "e20:body",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:quarter-brightwork-right",
+      "name": "Rear side-window brightwork",
+      "parentId": "e20:body",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:quarter-seal-right",
+      "name": "Rear side-window rubber seal",
+      "parentId": "e20:body",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:waist-trim-front-right",
+      "name": "Fitted waistline brightwork",
+      "parentId": "e20:body",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:waist-trim-rear-right",
+      "name": "Fitted waistline brightwork",
+      "parentId": "e20:body",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:door-right:waist-trim",
+      "name": "Door waistline brightwork",
+      "parentId": "e20:body:door-right",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:door-right:exterior-mirror",
+      "name": "Exterior mirror, mounting stem and glass",
+      "parentId": "e20:body:door-right",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:door-right:exterior-door-handle",
+      "name": "Exterior door handle and lock",
+      "parentId": "e20:body:door-right",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:flare-front-right",
+      "name": "Front bolt-on wheel-arch extension",
+      "parentId": "e20:body",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:flare-front-right:screw-1",
+      "name": "Wheel-arch extension fixing screw",
+      "parentId": "e20:body:flare-front-right",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:flare-front-right:screw-2",
+      "name": "Wheel-arch extension fixing screw",
+      "parentId": "e20:body:flare-front-right",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:flare-front-right:screw-3",
+      "name": "Wheel-arch extension fixing screw",
+      "parentId": "e20:body:flare-front-right",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:flare-front-right:screw-4",
+      "name": "Wheel-arch extension fixing screw",
+      "parentId": "e20:body:flare-front-right",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:flare-front-right:screw-5",
+      "name": "Wheel-arch extension fixing screw",
+      "parentId": "e20:body:flare-front-right",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:flare-front-right:screw-6",
+      "name": "Wheel-arch extension fixing screw",
+      "parentId": "e20:body:flare-front-right",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:flare-front-right:screw-7",
+      "name": "Wheel-arch extension fixing screw",
+      "parentId": "e20:body:flare-front-right",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:flare-front-right:screw-8",
+      "name": "Wheel-arch extension fixing screw",
+      "parentId": "e20:body:flare-front-right",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:flare-front-right:screw-9",
+      "name": "Wheel-arch extension fixing screw",
+      "parentId": "e20:body:flare-front-right",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:flare-rear-right",
+      "name": "Rear bolt-on wheel-arch extension",
+      "parentId": "e20:body",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:flare-rear-right:screw-1",
+      "name": "Wheel-arch extension fixing screw",
+      "parentId": "e20:body:flare-rear-right",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:flare-rear-right:screw-2",
+      "name": "Wheel-arch extension fixing screw",
+      "parentId": "e20:body:flare-rear-right",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:flare-rear-right:screw-3",
+      "name": "Wheel-arch extension fixing screw",
+      "parentId": "e20:body:flare-rear-right",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:flare-rear-right:screw-4",
+      "name": "Wheel-arch extension fixing screw",
+      "parentId": "e20:body:flare-rear-right",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:flare-rear-right:screw-5",
+      "name": "Wheel-arch extension fixing screw",
+      "parentId": "e20:body:flare-rear-right",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:flare-rear-right:screw-6",
+      "name": "Wheel-arch extension fixing screw",
+      "parentId": "e20:body:flare-rear-right",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:flare-rear-right:screw-7",
+      "name": "Wheel-arch extension fixing screw",
+      "parentId": "e20:body:flare-rear-right",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:flare-rear-right:screw-8",
+      "name": "Wheel-arch extension fixing screw",
+      "parentId": "e20:body:flare-rear-right",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:flare-rear-right:screw-9",
+      "name": "Wheel-arch extension fixing screw",
+      "parentId": "e20:body:flare-rear-right",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:livery:door-right",
+      "name": "Motorsport flank stripes",
+      "parentId": "e20:body:door-right",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:livery:rear-right",
+      "name": "Motorsport flank stripes",
+      "parentId": "e20:body",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:livery:rear-tail-right",
+      "name": "Motorsport flank stripes",
+      "parentId": "e20:body",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:livery:turbo-stripes-right",
+      "name": "Swept Motorsport stripes behind front wheel",
+      "parentId": "e20:body:door-right",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:door-right:hinge-0",
+      "name": "Door hinge and hinge pin",
+      "parentId": "e20:body:door-right",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:door-right:hinge-1",
+      "name": "Door hinge and hinge pin",
+      "parentId": "e20:body:door-right",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:door-right:latch",
+      "name": "Door latch and striker recess",
+      "parentId": "e20:body:door-right",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:windshield",
+      "name": "Windshield",
+      "parentId": "e20:body",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:windshield-surround",
+      "name": "Windshield rubber seal",
+      "parentId": "e20:body",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:rear-window",
+      "name": "Rear window",
+      "parentId": "e20:body",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:rear-window-surround",
+      "name": "Rear-window seal",
+      "parentId": "e20:body",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:cowl",
+      "name": "Cowl fresh-air intake grille",
+      "parentId": "e20:body:hood",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:wipers",
+      "name": "Wiper arms and blades",
+      "parentId": "e20:body",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:air-dam",
+      "name": "Turbo front air dam and cooling openings",
+      "parentId": "e20:body",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:rear-bumper",
+      "name": "Rear chrome bumper",
+      "parentId": "e20:body",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:rear-bumper-rubber",
+      "name": "Rear bumper rubber insert",
+      "parentId": "e20:body:rear-bumper",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:rear-spoiler",
+      "name": "Flexible Turbo rear spoiler",
+      "parentId": "e20:body:trunk",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:grille",
+      "name": "Black front grille and kidney inserts",
+      "parentId": "e20:body",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:grille-surround",
+      "name": "Kidney bright surrounds",
+      "parentId": "e20:body",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:grille-frames",
+      "name": "Black grille frames",
+      "parentId": "e20:body",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:grille-fins",
+      "name": "Fine horizontal grille fins",
+      "parentId": "e20:body",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:headlamp-left",
+      "name": "H4 headlamp reflector and retaining ring",
+      "parentId": "e20:body",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:headlamp-lens-left",
+      "name": "Fluted H4 headlamp lens",
+      "parentId": "e20:body",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:headlamp-lens-left:fluting",
+      "name": "Headlamp lens fluting and reflector detail",
+      "parentId": "e20:body:headlamp-lens-left",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:turn-signal-left",
+      "name": "Front corner indicator lens",
+      "parentId": "e20:body",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:turn-signal-surround-left",
+      "name": "Front corner indicator surround",
+      "parentId": "e20:body",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:tail-lamp-left",
+      "name": "Four-chamber rectangular rear lamp",
+      "parentId": "e20:body",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:headlamp-right",
+      "name": "H4 headlamp reflector and retaining ring",
+      "parentId": "e20:body",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:headlamp-lens-right",
+      "name": "Fluted H4 headlamp lens",
+      "parentId": "e20:body",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:headlamp-lens-right:fluting",
+      "name": "Headlamp lens fluting and reflector detail",
+      "parentId": "e20:body:headlamp-lens-right",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:turn-signal-right",
+      "name": "Front corner indicator lens",
+      "parentId": "e20:body",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:turn-signal-surround-right",
+      "name": "Front corner indicator surround",
+      "parentId": "e20:body",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:tail-lamp-right",
+      "name": "Four-chamber rectangular rear lamp",
+      "parentId": "e20:body",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:roundel-hood",
+      "name": "Hood roundel",
+      "parentId": "e20:body:hood",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:trunk-lock",
+      "name": "Trunk lock and latch",
+      "parentId": "e20:body:trunk",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:turbo-badge",
+      "name": "Turbo rear badge",
+      "parentId": "e20:body:trunk",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:model-badge",
+      "name": "2002 rear model badge",
+      "parentId": "e20:body:trunk",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:roundel-rear",
+      "name": "Rear body roundel",
+      "parentId": "e20:body",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:license-plate",
+      "name": "Rear number plate backing",
+      "parentId": "e20:body",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "wheel:front-left:tire",
+      "name": "185/70 R13 tire",
+      "parentId": "wheel:front-left",
+      "basis": "published-dimensions",
+      "sourceIds": [
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "wheel:front-left:rim",
+      "name": "Styled 5.5 J x 13 steel wheel",
+      "parentId": "wheel:front-left",
+      "basis": "published-dimensions",
+      "sourceIds": [
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "wheel:front-left:nuts",
+      "name": "Four wheel nuts and valve stem",
+      "parentId": "wheel:front-left",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "wheel:front-right:tire",
+      "name": "185/70 R13 tire",
+      "parentId": "wheel:front-right",
+      "basis": "published-dimensions",
+      "sourceIds": [
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "wheel:front-right:rim",
+      "name": "Styled 5.5 J x 13 steel wheel",
+      "parentId": "wheel:front-right",
+      "basis": "published-dimensions",
+      "sourceIds": [
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "wheel:front-right:nuts",
+      "name": "Four wheel nuts and valve stem",
+      "parentId": "wheel:front-right",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "wheel:rear-left:tire",
+      "name": "185/70 R13 tire",
+      "parentId": "wheel:rear-left",
+      "basis": "published-dimensions",
+      "sourceIds": [
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "wheel:rear-left:rim",
+      "name": "Styled 5.5 J x 13 steel wheel",
+      "parentId": "wheel:rear-left",
+      "basis": "published-dimensions",
+      "sourceIds": [
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "wheel:rear-left:nuts",
+      "name": "Four wheel nuts and valve stem",
+      "parentId": "wheel:rear-left",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "wheel:rear-right:tire",
+      "name": "185/70 R13 tire",
+      "parentId": "wheel:rear-right",
+      "basis": "published-dimensions",
+      "sourceIds": [
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "wheel:rear-right:rim",
+      "name": "Styled 5.5 J x 13 steel wheel",
+      "parentId": "wheel:rear-right",
+      "basis": "published-dimensions",
+      "sourceIds": [
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "wheel:rear-right:nuts",
+      "name": "Four wheel nuts and valve stem",
+      "parentId": "wheel:rear-right",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "m10:block",
+      "name": "Four-cylinder M10 iron block",
+      "parentId": "m10:bottom-end",
+      "basis": "published-dimensions",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:crankshaft",
+      "name": "Five-bearing crankshaft with eight counterweights",
+      "parentId": "m10:bottom-end",
+      "basis": "published-dimensions",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:main-cap-1",
+      "name": "Main bearing cap 1",
+      "parentId": "m10:bottom-end",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:main-bolts-1",
+      "name": "Main cap 1 fasteners",
+      "parentId": "m10:bottom-end",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:main-shell-1",
+      "name": "Main bearing shell pair 1",
+      "parentId": "m10:bottom-end",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:main-cap-2",
+      "name": "Main bearing cap 2",
+      "parentId": "m10:bottom-end",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:main-bolts-2",
+      "name": "Main cap 2 fasteners",
+      "parentId": "m10:bottom-end",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:main-shell-2",
+      "name": "Main bearing shell pair 2",
+      "parentId": "m10:bottom-end",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:main-cap-3",
+      "name": "Main bearing cap 3",
+      "parentId": "m10:bottom-end",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:main-bolts-3",
+      "name": "Main cap 3 fasteners",
+      "parentId": "m10:bottom-end",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:main-shell-3",
+      "name": "Main bearing shell pair 3",
+      "parentId": "m10:bottom-end",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:main-cap-4",
+      "name": "Main bearing cap 4",
+      "parentId": "m10:bottom-end",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:main-bolts-4",
+      "name": "Main cap 4 fasteners",
+      "parentId": "m10:bottom-end",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:main-shell-4",
+      "name": "Main bearing shell pair 4",
+      "parentId": "m10:bottom-end",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:main-cap-5",
+      "name": "Main bearing cap 5",
+      "parentId": "m10:bottom-end",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:main-bolts-5",
+      "name": "Main cap 5 fasteners",
+      "parentId": "m10:bottom-end",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:main-shell-5",
+      "name": "Main bearing shell pair 5",
+      "parentId": "m10:bottom-end",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:piston-1",
+      "name": "Piston 1, low-compression crown",
+      "parentId": "m10:piston-assembly-1",
+      "basis": "published-dimensions",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:piston-ring-1-1",
+      "name": "Piston 1 ring 1",
+      "parentId": "m10:piston-assembly-1",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:piston-ring-1-2",
+      "name": "Piston 1 ring 2",
+      "parentId": "m10:piston-assembly-1",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:piston-ring-1-3",
+      "name": "Piston 1 ring 3",
+      "parentId": "m10:piston-assembly-1",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:gudgeon-pin-1",
+      "name": "Piston 1 wrist pin and circlips",
+      "parentId": "m10:piston-assembly-1",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:connecting-rod-1",
+      "name": "Forged connecting rod 1",
+      "parentId": "m10:piston-assembly-1",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:rod-cap-1",
+      "name": "Connecting rod 1 cap and bolts",
+      "parentId": "m10:piston-assembly-1",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:piston-2",
+      "name": "Piston 2, low-compression crown",
+      "parentId": "m10:piston-assembly-2",
+      "basis": "published-dimensions",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:piston-ring-2-1",
+      "name": "Piston 2 ring 1",
+      "parentId": "m10:piston-assembly-2",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:piston-ring-2-2",
+      "name": "Piston 2 ring 2",
+      "parentId": "m10:piston-assembly-2",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:piston-ring-2-3",
+      "name": "Piston 2 ring 3",
+      "parentId": "m10:piston-assembly-2",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:gudgeon-pin-2",
+      "name": "Piston 2 wrist pin and circlips",
+      "parentId": "m10:piston-assembly-2",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:connecting-rod-2",
+      "name": "Forged connecting rod 2",
+      "parentId": "m10:piston-assembly-2",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:rod-cap-2",
+      "name": "Connecting rod 2 cap and bolts",
+      "parentId": "m10:piston-assembly-2",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:piston-3",
+      "name": "Piston 3, low-compression crown",
+      "parentId": "m10:piston-assembly-3",
+      "basis": "published-dimensions",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:piston-ring-3-1",
+      "name": "Piston 3 ring 1",
+      "parentId": "m10:piston-assembly-3",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:piston-ring-3-2",
+      "name": "Piston 3 ring 2",
+      "parentId": "m10:piston-assembly-3",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:piston-ring-3-3",
+      "name": "Piston 3 ring 3",
+      "parentId": "m10:piston-assembly-3",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:gudgeon-pin-3",
+      "name": "Piston 3 wrist pin and circlips",
+      "parentId": "m10:piston-assembly-3",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:connecting-rod-3",
+      "name": "Forged connecting rod 3",
+      "parentId": "m10:piston-assembly-3",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:rod-cap-3",
+      "name": "Connecting rod 3 cap and bolts",
+      "parentId": "m10:piston-assembly-3",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:piston-4",
+      "name": "Piston 4, low-compression crown",
+      "parentId": "m10:piston-assembly-4",
+      "basis": "published-dimensions",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:piston-ring-4-1",
+      "name": "Piston 4 ring 1",
+      "parentId": "m10:piston-assembly-4",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:piston-ring-4-2",
+      "name": "Piston 4 ring 2",
+      "parentId": "m10:piston-assembly-4",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:piston-ring-4-3",
+      "name": "Piston 4 ring 3",
+      "parentId": "m10:piston-assembly-4",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:gudgeon-pin-4",
+      "name": "Piston 4 wrist pin and circlips",
+      "parentId": "m10:piston-assembly-4",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:connecting-rod-4",
+      "name": "Forged connecting rod 4",
+      "parentId": "m10:piston-assembly-4",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:rod-cap-4",
+      "name": "Connecting rod 4 cap and bolts",
+      "parentId": "m10:piston-assembly-4",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:head-gasket",
+      "name": "Cylinder-head gasket",
+      "parentId": "m10:top-end",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:cylinder-head",
+      "name": "Aluminium cylinder head",
+      "parentId": "m10:top-end",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:camshaft",
+      "name": "Single overhead camshaft",
+      "parentId": "m10:top-end",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:rocker-shaft--1",
+      "name": "Rocker shaft intake",
+      "parentId": "m10:top-end",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:valve--1-1",
+      "name": "Intake valve 1",
+      "parentId": "m10:valve-stack--1-1",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:valve-spring--1-1",
+      "name": "Valve spring and upper retainer",
+      "parentId": "m10:valve-stack--1-1",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:rocker--1-1",
+      "name": "Rocker arm and eccentric adjuster",
+      "parentId": "m10:valve-stack--1-1",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:valve--1-2",
+      "name": "Intake valve 2",
+      "parentId": "m10:valve-stack--1-2",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:valve-spring--1-2",
+      "name": "Valve spring and upper retainer",
+      "parentId": "m10:valve-stack--1-2",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:rocker--1-2",
+      "name": "Rocker arm and eccentric adjuster",
+      "parentId": "m10:valve-stack--1-2",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:valve--1-3",
+      "name": "Intake valve 3",
+      "parentId": "m10:valve-stack--1-3",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:valve-spring--1-3",
+      "name": "Valve spring and upper retainer",
+      "parentId": "m10:valve-stack--1-3",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:rocker--1-3",
+      "name": "Rocker arm and eccentric adjuster",
+      "parentId": "m10:valve-stack--1-3",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:valve--1-4",
+      "name": "Intake valve 4",
+      "parentId": "m10:valve-stack--1-4",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:valve-spring--1-4",
+      "name": "Valve spring and upper retainer",
+      "parentId": "m10:valve-stack--1-4",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:rocker--1-4",
+      "name": "Rocker arm and eccentric adjuster",
+      "parentId": "m10:valve-stack--1-4",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:rocker-shaft-1",
+      "name": "Rocker shaft exhaust",
+      "parentId": "m10:top-end",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:valve-1-1",
+      "name": "Exhaust valve 1",
+      "parentId": "m10:valve-stack-1-1",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:valve-spring-1-1",
+      "name": "Valve spring and upper retainer",
+      "parentId": "m10:valve-stack-1-1",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:rocker-1-1",
+      "name": "Rocker arm and eccentric adjuster",
+      "parentId": "m10:valve-stack-1-1",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:valve-1-2",
+      "name": "Exhaust valve 2",
+      "parentId": "m10:valve-stack-1-2",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:valve-spring-1-2",
+      "name": "Valve spring and upper retainer",
+      "parentId": "m10:valve-stack-1-2",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:rocker-1-2",
+      "name": "Rocker arm and eccentric adjuster",
+      "parentId": "m10:valve-stack-1-2",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:valve-1-3",
+      "name": "Exhaust valve 3",
+      "parentId": "m10:valve-stack-1-3",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:valve-spring-1-3",
+      "name": "Valve spring and upper retainer",
+      "parentId": "m10:valve-stack-1-3",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:rocker-1-3",
+      "name": "Rocker arm and eccentric adjuster",
+      "parentId": "m10:valve-stack-1-3",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:valve-1-4",
+      "name": "Exhaust valve 4",
+      "parentId": "m10:valve-stack-1-4",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:valve-spring-1-4",
+      "name": "Valve spring and upper retainer",
+      "parentId": "m10:valve-stack-1-4",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:rocker-1-4",
+      "name": "Rocker arm and eccentric adjuster",
+      "parentId": "m10:valve-stack-1-4",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:valve-cover",
+      "name": "Ribbed M10 cam cover",
+      "parentId": "m10:top-end",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:cover-gasket",
+      "name": "Cam-cover perimeter gasket",
+      "parentId": "m10:top-end",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:oil-filler",
+      "name": "Oil filler cap",
+      "parentId": "m10:top-end",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:head-fasteners",
+      "name": "Cylinder-head bolts and washers",
+      "parentId": "m10:top-end",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:cover-fasteners",
+      "name": "Cam-cover nuts and sealing washers",
+      "parentId": "m10:top-end",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:timing-cover",
+      "name": "Upper and lower timing cover",
+      "parentId": "m10:timing",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:timing-chain",
+      "name": "Duplex timing chain",
+      "parentId": "m10:timing",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:crank-sprocket",
+      "name": "Crankshaft chain sprocket",
+      "parentId": "m10:timing",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:cam-sprocket",
+      "name": "Camshaft chain sprocket",
+      "parentId": "m10:timing",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:chain-guide",
+      "name": "Timing chain guide and tensioner",
+      "parentId": "m10:timing",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:oil-pan",
+      "name": "Pressed-steel oil pan and sump",
+      "parentId": "m10:lubrication",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:sump-gasket",
+      "name": "Oil-pan flange gasket",
+      "parentId": "m10:lubrication",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:oil-pump",
+      "name": "Eaton oil-pump body and pickup",
+      "parentId": "m10:lubrication",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:oil-pump-chain",
+      "name": "Oil-pump chain and sprocket",
+      "parentId": "m10:lubrication",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:drain-plug",
+      "name": "Sump drain plug and sealing ring",
+      "parentId": "m10:lubrication",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:oil-filter",
+      "name": "Spin-on oil-filter canister and head",
+      "parentId": "m10:lubrication",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:starter",
+      "name": "Starter motor and solenoid",
+      "parentId": "m10:engine",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:alternator",
+      "name": "Alternator with cooling slots and bracket",
+      "parentId": "m10:engine",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:distributor",
+      "name": "Distributor body, cap and rotor",
+      "parentId": "m10:engine",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:spark-plug-1",
+      "name": "Spark plug 1",
+      "parentId": "m10:top-end",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:ignition-lead-1",
+      "name": "Ignition lead 1",
+      "parentId": "m10:engine",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:spark-plug-2",
+      "name": "Spark plug 2",
+      "parentId": "m10:top-end",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:ignition-lead-2",
+      "name": "Ignition lead 2",
+      "parentId": "m10:engine",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:spark-plug-3",
+      "name": "Spark plug 3",
+      "parentId": "m10:top-end",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:ignition-lead-3",
+      "name": "Ignition lead 3",
+      "parentId": "m10:engine",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:spark-plug-4",
+      "name": "Spark plug 4",
+      "parentId": "m10:top-end",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:ignition-lead-4",
+      "name": "Ignition lead 4",
+      "parentId": "m10:engine",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:water-pump",
+      "name": "Water-pump casting and shaft",
+      "parentId": "m10:engine",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:water-pump-impeller",
+      "name": "Water-pump impeller",
+      "parentId": "m10:engine",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:pulleys",
+      "name": "Crankshaft and water-pump V-belt pulleys",
+      "parentId": "m10:engine",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:alternator-pulley",
+      "name": "Alternator pulley, shaft and fan",
+      "parentId": "m10:engine",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:accessory-belt",
+      "name": "Alternator and water-pump V-belt",
+      "parentId": "m10:engine",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:rear-main-seal",
+      "name": "Rear main-seal carrier and crankshaft flange",
+      "parentId": "m10:bottom-end",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:coolant-neck",
+      "name": "Cylinder-head coolant outlet and heater union",
+      "parentId": "m10:engine",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:mechanical-injection-pump",
+      "name": "Kugelfischer PL04 injection pump",
+      "parentId": "m10:injection",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:pump-drive",
+      "name": "Injection-pump toothed drive belt and guard",
+      "parentId": "m10:injection",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:throttle-linkage",
+      "name": "Mechanical throttle and injection-pump linkage",
+      "parentId": "m10:injection",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:injector-1",
+      "name": "Mechanical injection valve 1",
+      "parentId": "m10:injection",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:pressure-line-1",
+      "name": "High-pressure steel injection line 1",
+      "parentId": "m10:injection",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:intake-runner-1",
+      "name": "Intake runner 1",
+      "parentId": "m10:injection",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:injector-2",
+      "name": "Mechanical injection valve 2",
+      "parentId": "m10:injection",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:pressure-line-2",
+      "name": "High-pressure steel injection line 2",
+      "parentId": "m10:injection",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:intake-runner-2",
+      "name": "Intake runner 2",
+      "parentId": "m10:injection",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:injector-3",
+      "name": "Mechanical injection valve 3",
+      "parentId": "m10:injection",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:pressure-line-3",
+      "name": "High-pressure steel injection line 3",
+      "parentId": "m10:injection",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:intake-runner-3",
+      "name": "Intake runner 3",
+      "parentId": "m10:injection",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:injector-4",
+      "name": "Mechanical injection valve 4",
+      "parentId": "m10:injection",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:pressure-line-4",
+      "name": "High-pressure steel injection line 4",
+      "parentId": "m10:injection",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:intake-runner-4",
+      "name": "Intake runner 4",
+      "parentId": "m10:injection",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:intake-plenum",
+      "name": "Mechanical-injection intake plenum",
+      "parentId": "m10:injection",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:throttle",
+      "name": "Throttle butterfly and housing",
+      "parentId": "m10:injection",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m10",
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "m10:turbo:compressor-housing",
+      "name": "KKK compressor volute and inlet",
+      "parentId": "m10:turbo",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "turbo-supplement"
+      ]
+    },
+    {
+      "id": "m10:turbo:turbine-housing",
+      "name": "KKK cast-iron turbine scroll",
+      "parentId": "m10:turbo",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "turbo-supplement"
+      ]
+    },
+    {
+      "id": "m10:turbo:bearing-housing",
+      "name": "Turbocharger centre bearing housing",
+      "parentId": "m10:turbo",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "turbo-supplement"
+      ]
+    },
+    {
+      "id": "m10:turbo:compressor-wheel",
+      "name": "Compressor wheel with curved blades",
+      "parentId": "m10:turbo",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "turbo-supplement"
+      ]
+    },
+    {
+      "id": "m10:turbo:shaft",
+      "name": "Turbocharger shaft and thrust collar",
+      "parentId": "m10:turbo",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "turbo-supplement"
+      ]
+    },
+    {
+      "id": "m10:turbo:turbine-wheel",
+      "name": "Turbine wheel and blade ring",
+      "parentId": "m10:turbo",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "turbo-supplement"
+      ]
+    },
+    {
+      "id": "m10:turbo:bearing-bushes",
+      "name": "Turbocharger journal bushes and thrust bearing",
+      "parentId": "m10:turbo",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "turbo-supplement"
+      ]
+    },
+    {
+      "id": "m10:turbo:clamping-hardware",
+      "name": "Turbocharger housing clamps and studs",
+      "parentId": "m10:turbo",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "turbo-supplement"
+      ]
+    },
+    {
+      "id": "m10:turbo:exhaust-manifold",
+      "name": "Turbo exhaust manifold and four port flanges",
+      "parentId": "m10:turbo",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "turbo-supplement"
+      ]
+    },
+    {
+      "id": "m10:turbo:charge-pipe",
+      "name": "Period compressor-to-plenum charge pipe",
+      "parentId": "m10:turbo",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "turbo-supplement"
+      ]
+    },
+    {
+      "id": "m10:turbo:pressure-limiter",
+      "name": "Inlet pressure-limiting valve",
+      "parentId": "m10:turbo",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "turbo-supplement"
+      ]
+    },
+    {
+      "id": "m10:turbo:oil-supply",
+      "name": "Turbo oil supply line and banjo fittings",
+      "parentId": "m10:turbo",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "turbo-supplement"
+      ]
+    },
+    {
+      "id": "m10:turbo:oil-return",
+      "name": "Gravity oil-return pipe to sump",
+      "parentId": "m10:turbo",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "turbo-supplement"
+      ]
+    },
+    {
+      "id": "m10:turbo:air-inlet",
+      "name": "Air-filter to compressor inlet hose",
+      "parentId": "m10:turbo",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "turbo-supplement"
+      ]
+    },
+    {
+      "id": "m10:turbo:hose-clamps",
+      "name": "Charge-pipe and inlet hose clamps",
+      "parentId": "m10:turbo",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "turbo-supplement"
+      ]
+    },
+    {
+      "id": "m10:turbo:pressure-signals",
+      "name": "Boost gauge and injection pressure signal hoses",
+      "parentId": "m10:turbo",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "turbo-supplement"
+      ]
+    },
+    {
+      "id": "m10:air-cleaner",
+      "name": "Cylindrical air-filter housing",
+      "parentId": "m10:engine",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "m10:air-filter",
+      "name": "Pleated air-filter element",
+      "parentId": "m10:air-cleaner",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "m10:mount--1",
+      "name": "Engine mounting arm and rubber isolator",
+      "parentId": "m10:engine",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "m10:mount-1",
+      "name": "Engine mounting arm and rubber isolator",
+      "parentId": "m10:engine",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:clutch:flywheel",
+      "name": "Flywheel and ring gear",
+      "parentId": "e20:clutch",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:clutch:disc",
+      "name": "228 mm sprung clutch disc",
+      "parentId": "e20:clutch",
+      "basis": "published-dimensions",
+      "sourceIds": [
+        "turbo-supplement"
+      ]
+    },
+    {
+      "id": "e20:clutch:pressure-plate",
+      "name": "Clutch pressure plate",
+      "parentId": "e20:clutch",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "getrag-242:bellhousing",
+      "name": "Ribbed clutch bellhousing",
+      "parentId": "getrag-242:assembly",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "getrag-242:case--1",
+      "name": "Gearbox case, left half",
+      "parentId": "getrag-242:assembly",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "getrag-242:case-1",
+      "name": "Gearbox case, right half",
+      "parentId": "getrag-242:assembly",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "getrag-242:tail",
+      "name": "Gearbox rear housing and output flange",
+      "parentId": "getrag-242:assembly",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "getrag-242:input-shaft",
+      "name": "Input shaft and clutch splines",
+      "parentId": "getrag-242:assembly",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "getrag-242:output-shaft",
+      "name": "Mainshaft and rear bearing",
+      "parentId": "getrag-242:assembly",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "getrag-242:layshaft",
+      "name": "Countershaft",
+      "parentId": "getrag-242:assembly",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "getrag-242:gear-1-main",
+      "name": "Gear 1, mainshaft",
+      "parentId": "getrag-242:assembly",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "getrag-242:gear-1-counter",
+      "name": "Gear 1, countershaft",
+      "parentId": "getrag-242:assembly",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "getrag-242:synchro-1",
+      "name": "Synchronizer sleeve 1",
+      "parentId": "getrag-242:assembly",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "getrag-242:gear-2-main",
+      "name": "Gear 2, mainshaft",
+      "parentId": "getrag-242:assembly",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "getrag-242:gear-2-counter",
+      "name": "Gear 2, countershaft",
+      "parentId": "getrag-242:assembly",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "getrag-242:synchro-2",
+      "name": "Synchronizer sleeve 2",
+      "parentId": "getrag-242:assembly",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "getrag-242:gear-3-main",
+      "name": "Gear 3, mainshaft",
+      "parentId": "getrag-242:assembly",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "getrag-242:gear-3-counter",
+      "name": "Gear 3, countershaft",
+      "parentId": "getrag-242:assembly",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "getrag-242:synchro-3",
+      "name": "Synchronizer sleeve 3",
+      "parentId": "getrag-242:assembly",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "getrag-242:gear-4-main",
+      "name": "Gear 4, mainshaft",
+      "parentId": "getrag-242:assembly",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "getrag-242:gear-4-counter",
+      "name": "Gear 4, countershaft",
+      "parentId": "getrag-242:assembly",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "getrag-242:synchro-4",
+      "name": "Synchronizer sleeve 4",
+      "parentId": "getrag-242:assembly",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "getrag-242:reverse-idler",
+      "name": "Reverse idler gear and spindle",
+      "parentId": "getrag-242:assembly",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "getrag-242:selectors",
+      "name": "Selector rails and shift forks",
+      "parentId": "getrag-242:assembly",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "getrag-242:top-cover",
+      "name": "Gearbox top cover and fasteners",
+      "parentId": "getrag-242:assembly",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "getrag-242:release",
+      "name": "Clutch release bearing, fork and slave cylinder",
+      "parentId": "e20:clutch",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "getrag-242:mount",
+      "name": "Transmission crossmember and rubber mounts",
+      "parentId": "getrag-242:assembly",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:propeller:tube-0",
+      "name": "Driveshaft tube 1",
+      "parentId": "e20:propeller",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:propeller:tube-1",
+      "name": "Driveshaft tube 2",
+      "parentId": "e20:propeller",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:propeller:flex-disc",
+      "name": "Flexible coupling, six sleeves and alternating bolts",
+      "parentId": "e20:propeller",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:propeller:center-support",
+      "name": "Driveshaft center bearing and rubber mount",
+      "parentId": "e20:propeller",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:differential:case",
+      "name": "Differential housing",
+      "parentId": "e20:differential",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:differential:cover",
+      "name": "Rear cover and mounting bush",
+      "parentId": "e20:differential",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:differential:crown",
+      "name": "37-tooth crown wheel and differential carrier",
+      "parentId": "e20:differential",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:differential:pinion",
+      "name": "11-tooth input pinion and bearing pair",
+      "parentId": "e20:differential",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:differential:lsd",
+      "name": "Limited-slip clutch packs and side gears",
+      "parentId": "e20:differential",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:halfshaft:-1",
+      "name": "Rear half shaft and two CV joints",
+      "parentId": "e20:differential",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:halfshaft:1",
+      "name": "Rear half shaft and two CV joints",
+      "parentId": "e20:differential",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:structure:floor",
+      "name": "Floor pan and crossmembers",
+      "parentId": "e20:structure",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:structure:tunnel",
+      "name": "Raised transmission tunnel",
+      "parentId": "e20:structure",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:structure:bulkhead",
+      "name": "Engine-bay bulkhead and transmission aperture",
+      "parentId": "e20:structure",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:structure:rear-bulkhead",
+      "name": "Rear-seat bulkhead and parcel shelf",
+      "parentId": "e20:structure",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:structure:front-rail--1",
+      "name": "Front chassis rail",
+      "parentId": "e20:structure",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:structure:strut-tower--1",
+      "name": "Front inner fender and strut tower",
+      "parentId": "e20:structure",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:structure:rear-wheelhouse--1",
+      "name": "Rear wheelhouse and shock support",
+      "parentId": "e20:structure",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:structure:front-rail-1",
+      "name": "Front chassis rail",
+      "parentId": "e20:structure",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:structure:strut-tower-1",
+      "name": "Front inner fender and strut tower",
+      "parentId": "e20:structure",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:structure:rear-wheelhouse-1",
+      "name": "Rear wheelhouse and shock support",
+      "parentId": "e20:structure",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:front-axle:crossmember",
+      "name": "Front axle carrier",
+      "parentId": "e20:front-axle",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:front-left:strut:tube",
+      "name": "Strut housing and steering knuckle",
+      "parentId": "e20:front-left:strut",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:front-left:strut:insert",
+      "name": "Damper insert and piston rod",
+      "parentId": "e20:front-left:strut",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:front-left:strut:spring",
+      "name": "Front coil spring",
+      "parentId": "e20:front-left:strut",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:front-left:strut:seats",
+      "name": "Spring seats and isolators",
+      "parentId": "e20:front-left:strut",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:front-left:strut:mount",
+      "name": "Upper strut mount, bearing and three studs",
+      "parentId": "e20:front-left:strut",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:front-left:control-arm",
+      "name": "Lower control arm and ball joint",
+      "parentId": "e20:front-axle",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:front-left:radius-rod",
+      "name": "Front tension/radius rod and bushes",
+      "parentId": "e20:front-axle",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:front-right:strut:tube",
+      "name": "Strut housing and steering knuckle",
+      "parentId": "e20:front-right:strut",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:front-right:strut:insert",
+      "name": "Damper insert and piston rod",
+      "parentId": "e20:front-right:strut",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:front-right:strut:spring",
+      "name": "Front coil spring",
+      "parentId": "e20:front-right:strut",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:front-right:strut:seats",
+      "name": "Spring seats and isolators",
+      "parentId": "e20:front-right:strut",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:front-right:strut:mount",
+      "name": "Upper strut mount, bearing and three studs",
+      "parentId": "e20:front-right:strut",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:front-right:control-arm",
+      "name": "Lower control arm and ball joint",
+      "parentId": "e20:front-axle",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:front-right:radius-rod",
+      "name": "Front tension/radius rod and bushes",
+      "parentId": "e20:front-axle",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:steering:box",
+      "name": "ZF-Gemmer steering box and pitman arm",
+      "parentId": "e20:front-axle",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:steering:center-link",
+      "name": "Steering centre link and idler arm",
+      "parentId": "e20:front-axle",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:steering:tie-rod--1",
+      "name": "Tie rod, adjuster sleeve and ball joints",
+      "parentId": "e20:front-axle",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:steering:tie-rod-1",
+      "name": "Tie rod, adjuster sleeve and ball joints",
+      "parentId": "e20:front-axle",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:front-axle:antiroll",
+      "name": "Front anti-roll bar and mounting clamps",
+      "parentId": "e20:front-axle",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:rear-axle:carrier",
+      "name": "Rubber-mounted rear axle carrier",
+      "parentId": "e20:rear-axle",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:rear-left:arm:casting",
+      "name": "Semi-trailing arm weldment and bushes",
+      "parentId": "e20:rear-left:arm",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:rear-left:arm:spring",
+      "name": "Rear coil spring",
+      "parentId": "e20:rear-axle",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:rear-left:arm:spring-pads",
+      "name": "Rear spring pads",
+      "parentId": "e20:rear-axle",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:rear-left:arm:damper",
+      "name": "Rear damper, rod and dust cover",
+      "parentId": "e20:rear-axle",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:rear-left:arm:shock-mount",
+      "name": "Rear damper upper mount and fixings",
+      "parentId": "e20:rear-axle",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:rear-right:arm:casting",
+      "name": "Semi-trailing arm weldment and bushes",
+      "parentId": "e20:rear-right:arm",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:rear-right:arm:spring",
+      "name": "Rear coil spring",
+      "parentId": "e20:rear-axle",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:rear-right:arm:spring-pads",
+      "name": "Rear spring pads",
+      "parentId": "e20:rear-axle",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:rear-right:arm:damper",
+      "name": "Rear damper, rod and dust cover",
+      "parentId": "e20:rear-axle",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:rear-right:arm:shock-mount",
+      "name": "Rear damper upper mount and fixings",
+      "parentId": "e20:rear-axle",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:rear-axle:antiroll",
+      "name": "Rear anti-roll bar and drop links",
+      "parentId": "e20:rear-axle",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:brake:front-left:hub",
+      "name": "Wheel hub and bearing set",
+      "parentId": "e20:brake:front-left",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:brake:front-left:disc",
+      "name": "256 mm ventilated front brake disc",
+      "parentId": "e20:brake:front-left",
+      "basis": "published-dimensions",
+      "sourceIds": [
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:brake:front-left:caliper--1",
+      "name": "Fixed four-piston caliper half",
+      "parentId": "e20:brake:front-left",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:brake:front-left:caliper-1",
+      "name": "Fixed four-piston caliper half",
+      "parentId": "e20:brake:front-left",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:brake:front-left:pad--1",
+      "name": "Front brake pad and backing plate",
+      "parentId": "e20:brake:front-left",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:brake:front-left:pad-1",
+      "name": "Front brake pad and backing plate",
+      "parentId": "e20:brake:front-left",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:brake:front-left:pins",
+      "name": "Pad retaining pins, spring and bleed screws",
+      "parentId": "e20:brake:front-left",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:brake:front-right:hub",
+      "name": "Wheel hub and bearing set",
+      "parentId": "e20:brake:front-right",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:brake:front-right:disc",
+      "name": "256 mm ventilated front brake disc",
+      "parentId": "e20:brake:front-right",
+      "basis": "published-dimensions",
+      "sourceIds": [
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:brake:front-right:caliper--1",
+      "name": "Fixed four-piston caliper half",
+      "parentId": "e20:brake:front-right",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:brake:front-right:caliper-1",
+      "name": "Fixed four-piston caliper half",
+      "parentId": "e20:brake:front-right",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:brake:front-right:pad--1",
+      "name": "Front brake pad and backing plate",
+      "parentId": "e20:brake:front-right",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:brake:front-right:pad-1",
+      "name": "Front brake pad and backing plate",
+      "parentId": "e20:brake:front-right",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:brake:front-right:pins",
+      "name": "Pad retaining pins, spring and bleed screws",
+      "parentId": "e20:brake:front-right",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:brake:rear-left:hub",
+      "name": "Wheel hub and bearing set",
+      "parentId": "e20:brake:rear-left",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:brake:rear-left:drum",
+      "name": "250 mm rear brake drum",
+      "parentId": "e20:brake:rear-left",
+      "basis": "published-dimensions",
+      "sourceIds": [
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:brake:rear-left:backplate",
+      "name": "Rear drum brake backing plate",
+      "parentId": "e20:brake:rear-left",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:brake:rear-left:shoe--1",
+      "name": "Rear brake shoe and friction lining",
+      "parentId": "e20:brake:rear-left",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:brake:rear-left:shoe-1",
+      "name": "Rear brake shoe and friction lining",
+      "parentId": "e20:brake:rear-left",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:brake:rear-left:wheel-cylinder",
+      "name": "Rear wheel cylinder and dust boots",
+      "parentId": "e20:brake:rear-left",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:brake:rear-left:springs",
+      "name": "Shoe return springs, hold-down pins and adjusters",
+      "parentId": "e20:brake:rear-left",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:brake:rear-left:parking-lever",
+      "name": "Mechanical parking-brake lever and cable end",
+      "parentId": "e20:brake:rear-left",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:brake:rear-right:hub",
+      "name": "Wheel hub and bearing set",
+      "parentId": "e20:brake:rear-right",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:brake:rear-right:drum",
+      "name": "250 mm rear brake drum",
+      "parentId": "e20:brake:rear-right",
+      "basis": "published-dimensions",
+      "sourceIds": [
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:brake:rear-right:backplate",
+      "name": "Rear drum brake backing plate",
+      "parentId": "e20:brake:rear-right",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:brake:rear-right:shoe--1",
+      "name": "Rear brake shoe and friction lining",
+      "parentId": "e20:brake:rear-right",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:brake:rear-right:shoe-1",
+      "name": "Rear brake shoe and friction lining",
+      "parentId": "e20:brake:rear-right",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:brake:rear-right:wheel-cylinder",
+      "name": "Rear wheel cylinder and dust boots",
+      "parentId": "e20:brake:rear-right",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:brake:rear-right:springs",
+      "name": "Shoe return springs, hold-down pins and adjusters",
+      "parentId": "e20:brake:rear-right",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:brake:rear-right:parking-lever",
+      "name": "Mechanical parking-brake lever and cable end",
+      "parentId": "e20:brake:rear-right",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:brakes:servo",
+      "name": "Brake vacuum servo, master cylinder and reservoir",
+      "parentId": "e20:brakes",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:brakes:line-0",
+      "name": "Brake hydraulic pipe 1",
+      "parentId": "e20:brakes",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:brakes:line-1",
+      "name": "Brake hydraulic pipe 2",
+      "parentId": "e20:brakes",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:brakes:line-2",
+      "name": "Brake hydraulic pipe 3",
+      "parentId": "e20:brakes",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:brakes:line-3",
+      "name": "Brake hydraulic pipe 4",
+      "parentId": "e20:brakes",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:brakes:hose-front--1",
+      "name": "Flexible brake hose and retaining bracket",
+      "parentId": "e20:brakes",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:brakes:hose-front-1",
+      "name": "Flexible brake hose and retaining bracket",
+      "parentId": "e20:brakes",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:brakes:hose-rear--1",
+      "name": "Flexible brake hose and retaining bracket",
+      "parentId": "e20:brakes",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:brakes:hose-rear-1",
+      "name": "Flexible brake hose and retaining bracket",
+      "parentId": "e20:brakes",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:brakes:parking-cables",
+      "name": "Parking-brake cables and equalizer",
+      "parentId": "e20:brakes",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:cooling:radiator",
+      "name": "Radiator, tanks and finned core",
+      "parentId": "e20:cooling",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:cooling:fan",
+      "name": "Mechanically driven cooling fan",
+      "parentId": "e20:cooling",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:cooling:thermostat",
+      "name": "External thermostat and three hose connections",
+      "parentId": "e20:cooling",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:cooling:hose-0",
+      "name": "Coolant hose 1",
+      "parentId": "e20:cooling",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:cooling:hose-1",
+      "name": "Coolant hose 2",
+      "parentId": "e20:cooling",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:cooling:hose-2",
+      "name": "Coolant hose 3",
+      "parentId": "e20:cooling",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:cooling:hose-3",
+      "name": "Coolant hose 4",
+      "parentId": "e20:cooling",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:cooling:hose-4",
+      "name": "Coolant hose 5",
+      "parentId": "e20:cooling",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:cooling:oil-cooler",
+      "name": "Front-mounted engine oil cooler and pipes",
+      "parentId": "e20:cooling",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:fuel:tank",
+      "name": "70-litre fuel tank and mounting flange",
+      "parentId": "e20:fuel",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:fuel:sender",
+      "name": "Tank pickup and fuel-level sender",
+      "parentId": "e20:fuel",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:fuel:filler",
+      "name": "Fuel filler neck, hose and cap",
+      "parentId": "e20:fuel",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:fuel:pump",
+      "name": "Electric delivery pump, filter and bracket",
+      "parentId": "e20:fuel",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:fuel:line-0",
+      "name": "Fuel supply line",
+      "parentId": "e20:fuel",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:fuel:line-1",
+      "name": "Fuel return line",
+      "parentId": "e20:fuel",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:exhaust:downpipe",
+      "name": "Turbo turbine outlet and front exhaust pipe",
+      "parentId": "e20:exhaust",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:exhaust:centre",
+      "name": "Centre silencer and pipe",
+      "parentId": "e20:exhaust",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:exhaust:rear",
+      "name": "Rear silencer and tailpipe",
+      "parentId": "e20:exhaust",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:exhaust:mounts",
+      "name": "Exhaust clamps and rubber hangers",
+      "parentId": "e20:exhaust",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:electrical:battery",
+      "name": "12 V battery, clamp and cables",
+      "parentId": "e20:electrical",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:electrical:fuse-box",
+      "name": "Fuse box and ignition relay housing",
+      "parentId": "e20:electrical",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:electrical:washer",
+      "name": "Washer reservoir, pump and supply hose",
+      "parentId": "e20:electrical",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:electrical:loom-bay",
+      "name": "Engine-bay main loom",
+      "parentId": "e20:electrical",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:electrical:loom-engine",
+      "name": "Starter, alternator and ignition loom",
+      "parentId": "e20:electrical",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:electrical:loom-cabin",
+      "name": "Dashboard and instrument loom",
+      "parentId": "e20:electrical",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:electrical:loom-rear",
+      "name": "Rear body and lighting loom",
+      "parentId": "e20:electrical",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:dashboard:pad",
+      "name": "Moulded dashboard upper pad",
+      "parentId": "e20:dashboard",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:dashboard:cluster-hood",
+      "name": "Main instrument binnacle and red fascia",
+      "parentId": "e20:dashboard",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:dashboard:cluster",
+      "name": "Speedometer, tachometer and combined instruments",
+      "parentId": "e20:dashboard",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:dashboard:auxiliary-gauges",
+      "name": "Clock and Turbo boost gauge",
+      "parentId": "e20:dashboard",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:dashboard:glovebox",
+      "name": "Passenger glove-box door, latch and hinges",
+      "parentId": "e20:dashboard",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:dashboard:glovebox-bin",
+      "name": "Glove-box storage bin",
+      "parentId": "e20:dashboard",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:dashboard:grab-rail",
+      "name": "Passenger dashboard grab rail",
+      "parentId": "e20:dashboard",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:dashboard:heater-controls",
+      "name": "Heating and fresh-air control sliders",
+      "parentId": "e20:dashboard",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:dashboard:lower-panels",
+      "name": "Lower dashboard trim and knee panels",
+      "parentId": "e20:dashboard",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:dashboard:top-return",
+      "name": "Dashboard return beneath the windscreen seal",
+      "parentId": "e20:dashboard",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:dashboard:demisters",
+      "name": "Windscreen demister slots and dashboard outlets",
+      "parentId": "e20:dashboard",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:interior:rearview-mirror",
+      "name": "Interior rear-view mirror, stem and header mounting",
+      "parentId": "e20:interior",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:console:sides",
+      "name": "Formed center-console side cheeks and radio surround",
+      "parentId": "e20:console",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:console:shift-boot",
+      "name": "Rubber concertina gear-lever gaiter",
+      "parentId": "e20:console",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:console:gear-lever",
+      "name": "Four-speed manual gear lever and rounded knob",
+      "parentId": "e20:console",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:console:handbrake",
+      "name": "Handbrake lever, button and gaiter",
+      "parentId": "e20:console",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:console:shift-linkage",
+      "name": "Shift lever carrier and selector rod",
+      "parentId": "e20:console",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:interior:carpet",
+      "name": "Formed cabin carpet and footwells",
+      "parentId": "e20:interior",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:seat:left:rails",
+      "name": "Seat runner pair and release bar",
+      "parentId": "e20:seat:left",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:seat:left:cushion",
+      "name": "Contoured sports-seat cushion and bolsters",
+      "parentId": "e20:seat:left",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:seat:left:backrest",
+      "name": "Sports-seat backrest and side bolsters",
+      "parentId": "e20:seat:left",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:seat:left:headrest",
+      "name": "Head restraint and two chromed supports",
+      "parentId": "e20:seat:left",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:door-left:card",
+      "name": "Door trim card with period horizontal pleats",
+      "parentId": "e20:body:door-left",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:door-left:armrest",
+      "name": "Door pull and armrest",
+      "parentId": "e20:body:door-left",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:door-left:window-crank",
+      "name": "Manual window crank and knob",
+      "parentId": "e20:body:door-left",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:door-left:inside-release",
+      "name": "Interior door release and locking pin",
+      "parentId": "e20:body:door-left",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:door-left:card-fixings",
+      "name": "Door trim retaining clips and handle screws",
+      "parentId": "e20:body:door-left",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:interior:rear-quarter-trim-left",
+      "name": "Rear interior quarter trim and armrest",
+      "parentId": "e20:interior",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:interior:sill-left",
+      "name": "Interior sill cover and scuff strip",
+      "parentId": "e20:interior",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:interior:belt-left",
+      "name": "Retracted front seat belt, upper guide and buckle",
+      "parentId": "e20:interior",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:seat:right:rails",
+      "name": "Seat runner pair and release bar",
+      "parentId": "e20:seat:right",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:seat:right:cushion",
+      "name": "Contoured sports-seat cushion and bolsters",
+      "parentId": "e20:seat:right",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:seat:right:backrest",
+      "name": "Sports-seat backrest and side bolsters",
+      "parentId": "e20:seat:right",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:seat:right:headrest",
+      "name": "Head restraint and two chromed supports",
+      "parentId": "e20:seat:right",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:door-right:card",
+      "name": "Door trim card with period horizontal pleats",
+      "parentId": "e20:body:door-right",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:door-right:armrest",
+      "name": "Door pull and armrest",
+      "parentId": "e20:body:door-right",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:door-right:window-crank",
+      "name": "Manual window crank and knob",
+      "parentId": "e20:body:door-right",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:door-right:inside-release",
+      "name": "Interior door release and locking pin",
+      "parentId": "e20:body:door-right",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:body:door-right:card-fixings",
+      "name": "Door trim retaining clips and handle screws",
+      "parentId": "e20:body:door-right",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:interior:rear-quarter-trim-right",
+      "name": "Rear interior quarter trim and armrest",
+      "parentId": "e20:interior",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:interior:sill-right",
+      "name": "Interior sill cover and scuff strip",
+      "parentId": "e20:interior",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:interior:belt-right",
+      "name": "Retracted front seat belt, upper guide and buckle",
+      "parentId": "e20:interior",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:interior:rear-cushion",
+      "name": "Rear bench seat cushion",
+      "parentId": "e20:interior",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:interior:rear-backrest",
+      "name": "Rear bench backrest",
+      "parentId": "e20:interior",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:interior:parcel-trim",
+      "name": "Rear parcel shelf trim and ventilation outlets",
+      "parentId": "e20:interior",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:interior:steering-wheel",
+      "name": "Three-spoke sports steering wheel",
+      "parentId": "e20:interior",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:interior:steering-column",
+      "name": "Steering column, shrouds and column stalk",
+      "parentId": "e20:interior",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:pedals:box",
+      "name": "Pedal box and pivot shaft",
+      "parentId": "e20:pedals",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:pedals:clutch",
+      "name": "Clutch pedal",
+      "parentId": "e20:pedals",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:pedals:brake",
+      "name": "Brake pedal",
+      "parentId": "e20:pedals",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:pedals:accelerator",
+      "name": "Accelerator pedal",
+      "parentId": "e20:pedals",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:interior:headliner",
+      "name": "Body-fitted headliner",
+      "parentId": "e20:interior",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:interior:pillar-a-left",
+      "name": "A-pillar inner trim",
+      "parentId": "e20:interior",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:interior:pillar-c-left",
+      "name": "C-pillar inner trim",
+      "parentId": "e20:interior",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:interior:pillar-b-left",
+      "name": "B-pillar inner trim and belt mounting cover",
+      "parentId": "e20:interior",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:interior:visor-left",
+      "name": "Stowed sun visor and retained hinge",
+      "parentId": "e20:interior",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:interior:grab-handle-left",
+      "name": "Roof grab handle and attached mounting pads",
+      "parentId": "e20:interior",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:interior:pillar-a-right",
+      "name": "A-pillar inner trim",
+      "parentId": "e20:interior",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:interior:pillar-c-right",
+      "name": "C-pillar inner trim",
+      "parentId": "e20:interior",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:interior:pillar-b-right",
+      "name": "B-pillar inner trim and belt mounting cover",
+      "parentId": "e20:interior",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:interior:visor-right",
+      "name": "Stowed sun visor and retained hinge",
+      "parentId": "e20:interior",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:interior:grab-handle-right",
+      "name": "Roof grab handle and attached mounting pads",
+      "parentId": "e20:interior",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:heater:case--1",
+      "name": "Heater box left case half",
+      "parentId": "e20:heater",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:heater:case-1",
+      "name": "Heater box right case half",
+      "parentId": "e20:heater",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:heater:core",
+      "name": "Heater matrix, fins and hose stubs",
+      "parentId": "e20:heater",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:heater:blower",
+      "name": "Heater blower motor and centrifugal wheel",
+      "parentId": "e20:heater",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:heater:ducts",
+      "name": "Demister ducts, footwell outlets and seals",
+      "parentId": "e20:heater",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:heater:clips",
+      "name": "Heater case spring clips and perimeter foam",
+      "parentId": "e20:heater",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:luggage:floor",
+      "name": "Trunk floor and fuel-tank mounting ledge",
+      "parentId": "e20:luggage",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:luggage:spare",
+      "name": "Spare steel wheel and 185/70 R13 tire",
+      "parentId": "e20:luggage",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:luggage:carpet",
+      "name": "Removable trunk floor board and covering",
+      "parentId": "e20:luggage",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:luggage:forward-lining",
+      "name": "Raised forward trunk lining over spring supports",
+      "parentId": "e20:luggage",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:luggage:trim",
+      "name": "Trunk side lining and rear lamp covers",
+      "parentId": "e20:luggage",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:luggage:jack",
+      "name": "Period jack and wheel brace",
+      "parentId": "e20:luggage",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    }
+  ],
+  "limits": [
+    "Published envelope and selected functional dimensions constrain the reconstruction. Panel curvature, castings, internal clearances, fastener placements, hose bends and harness routing are illustrative or photo-matched, not manufacturer CAD, manufacturing tolerances or certified service instructions.",
+    "No OEM catalog bindings, repair instructions, scanner recognition claims or maintenance database are supplied for this demonstration vehicle.",
+    "The represented harness branches do not establish circuit diagrams or pinouts.",
+    "This is a road-car reference, not a reconstruction of a business-owned vehicle."
+  ]
+}

@@ -2,25 +2,33 @@
 import {track} from "../analytics/client";
 import { DocumentLink } from "./DocumentLink";
 import { useEffect, useRef, useState } from 'react';
-import { ArrowUpRight, RotateCcw } from 'lucide-react';
+import { ArrowUpRight, RotateCcw, Maximize2, Minimize2 } from 'lucide-react';
 import { useApp } from './context';
 import { canOpenPanels, defaultView, toggleOpening, type OpeningPanel, type ReferenceModel } from '../digital-twin/public/model';
-import { loadReference } from '../digital-twin/public/load-reference';
+import { loadReference, loadPinnedReference } from '../digital-twin/public/load-reference';
 import { seriesDefinitions, type Series } from '../series/registry';
 import type { ReferenceRenderer } from '../digital-twin/public/renderer';
 import {CameraControls} from '../digital-twin/public/CameraControls';
-export function WorkshopDemo({ onInteraction, series: requestedSeries, referenceId: requestedReference }: {
+import type {HeroShowcase} from '../hero/showcases';
+import {ShowcaseControls} from '../hero/ShowcaseControls';
+import {useFullscreen} from './useFullscreen';
+export function WorkshopDemo({ onInteraction, series: requestedSeries, referenceId: requestedReference,showcase }: {
     onInteraction: () => void;
     series?: Series;
     referenceId?: string;
+    showcase?:HeroShowcase;
 }) {
     const host = useRef<HTMLDivElement>(null), renderer = useRef<ReferenceRenderer | null>(null);
+    const shell=useRef<HTMLDivElement>(null),fullscreen=useFullscreen();
     const context=useApp();
     const series = requestedSeries || context.series;
     const referenceId = requestedReference || seriesDefinitions[series].reference;
     const seriesCode = series.toUpperCase();
     const [model, setModel] = useState<ReferenceModel | null>(null);
-    const [view, setView] = useState(defaultView), [status, setStatus] = useState('Loading the 3D ' + seriesCode + '…'), [failed, setFailed] = useState(false), [retry, setRetry] = useState(0);
+    const lastFraming=useRef('');
+    const [resetVersion,setResetVersion]=useState(0);
+    const loadingLabel=showcase?'Loading the BMW 2002 Turbo…':'Loading the 3D '+seriesCode+'…';
+    const [view, setView] = useState(defaultView), [status, setStatus] = useState(loadingLabel), [failed, setFailed] = useState(false), [retry, setRetry] = useState(0);
     useEffect(() => {
         let active = true;
         const abort = new AbortController();
@@ -29,14 +37,14 @@ export function WorkshopDemo({ onInteraction, series: requestedSeries, reference
             track('component_select', 'node:' + id);
             onInteraction();
         };
-        Promise.all([loadReference(abort.signal, undefined, referenceId), import('../digital-twin/public/renderer')])
+        Promise.all([showcase?loadPinnedReference(abort.signal,showcase):loadReference(abort.signal, undefined, referenceId), import('../digital-twin/public/renderer')])
             .then(([loadedModel, module]) => {
                 if (!active || !host.current) return;
                 setModel(loadedModel);
                 renderer.current = new module.ReferenceRenderer(host.current, loadedModel, defaultView(),
-                    id => {
+                    (id,isolate) => {
                         select(id);
-                        setView(view => ({ ...view, selected: id }));
+                        setView(view => ({ ...view, selected: id,...(showcase&&isolate?{isolated:id,internals:true}:{}) }));
                     },
                     (text, error = false) => {
                         if (!active) return;
@@ -61,12 +69,24 @@ export function WorkshopDemo({ onInteraction, series: requestedSeries, reference
             renderer.current?.dispose();
             renderer.current = null;
         };
-    }, [retry, onInteraction, referenceId]);
-    useEffect(() => { renderer.current?.update(view); }, [view]);
+    }, [retry, onInteraction, referenceId,showcase]);
+    useEffect(() => {
+        renderer.current?.update(view);
+        const framing=JSON.stringify([view.scope,view.isolated,view.explosion,view.assemblyExplosions]);
+        if(showcase&&framing!==lastFraming.current)renderer.current?.fit();
+        lastFraming.current=framing;
+    }, [view,showcase]);
+    useEffect(() => {
+        if (!showcase || view.cabin) return;
+        const frame = requestAnimationFrame(() => renderer.current?.fit());
+        return () => cancelAnimationFrame(frame);
+    }, [fullscreen.expanded, showcase, view.cabin]);
     const selected = model?.nodes.find(n => n.id === view.selected);
     function reassemble() {
         onInteraction();
         setView(defaultView());
+        setResetVersion(value=>value+1);
+        renderer.current?.setSteering(0);
         requestAnimationFrame(() => renderer.current?.viewpoint('overview'));
     }
     function choosePanel(panel: OpeningPanel) {
@@ -79,18 +99,20 @@ export function WorkshopDemo({ onInteraction, series: requestedSeries, reference
         if (opening && camera) requestAnimationFrame(() => renderer.current?.restoreCamera({ ...camera, fov: 48 }));
         else if (view.cabin) requestAnimationFrame(() => renderer.current?.viewpoint('overview'));
     }
-    return <div className="hero-workshop-demo" onPointerDown={onInteraction} onWheel={onInteraction} onKeyDown={onInteraction}>
+    return <div ref={shell} tabIndex={fullscreen.expanded?-1:undefined} className={'hero-workshop-demo'+(showcase?' showcase-demo':'')+(fullscreen.expanded?' showcase-expanded':'')}
+      {...(fullscreen.fallback?{role:'dialog','aria-modal':true,'aria-label':showcase?.title??'Interactive vehicle'}:{})} onPointerDown={onInteraction} onWheel={onInteraction} onKeyDown={onInteraction}>
         <div className="hero-demo-stage">
             <div className="hero-demo-canvas" ref={host}/>
-            <div className="hero-demo-label"><span className="eyebrow">EXPLORE THE {seriesCode}</span></div>
+            <div className="hero-demo-label"><span className="eyebrow">{showcase?showcase.title.toUpperCase():'EXPLORE THE '+seriesCode}</span></div>
+            {showcase&&<button className="showcase-expand" aria-label={fullscreen.expanded?'Close expanded vehicle':'Expand 2002 Turbo viewer'} onClick={()=>void fullscreen.toggle(shell.current)}>{fullscreen.expanded?<Minimize2 size={18}/>:<Maximize2 size={18}/>}</button>}
             {status && <div className="hero-demo-loading" role="status"><span>{status}</span>{failed && <button className="button outline" onClick={() => {
-                setStatus('Loading the 3D ' + seriesCode + '…');
+                setStatus(loadingLabel);
                 setFailed(false);
                 setModel(null);
                 setView(defaultView());
                 setRetry(r => r + 1);
             }}>Retry 3D preview</button>}</div>}
-            {selected && <DocumentLink series={series} className="hero-demo-part" href={'/workshop?' + new URLSearchParams({ reference: referenceId, node: selected.id })}>
+            {selected && !showcase && <DocumentLink series={series} className="hero-demo-part" href={'/workshop?' + new URLSearchParams({ reference: referenceId, node: selected.id })}>
                 {selected.name.replace(/ reference$| envelope only$/g, '')} <ArrowUpRight size={13}/>
             </DocumentLink>}
         </div>
@@ -121,5 +143,6 @@ export function WorkshopDemo({ onInteraction, series: requestedSeries, reference
             </select>}
             <button aria-label="Reassemble demo car" title="Reassemble" onClick={reassemble}><RotateCcw size={16}/></button>
         </div>
+        {showcase&&model&&<ShowcaseControls key={resetVersion} model={model} view={view} setView={setView} renderer={renderer} ready={!status}/>}
     </div>;
 }

@@ -13,7 +13,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { isGearboxInspection, bodyTrimScope, brakeHydraulicsScope, engineCutaway, isEngineInspection, engineBayScope, frontSuspensionScope, rearSuspensionScope, gearboxCutaway, visibleNodes, isExteriorNode,enclosingParts, canOpenPanels, openingIsActive,hasExplosion,scopedExplosion, type ReferenceModel, type ReaderView, type Viewpoint, type Vec } from './model';
+import { isGearboxInspection, bodyTrimScope, brakeHydraulicsScope, engineCutaway, isEngineInspection, engineBayScope, frontSuspensionScope, rearSuspensionScope, gearboxCutaway, visibleNodes, isExteriorNode,enclosingParts, canOpenPanels, openingIsActive,hasExplosion,scopedExplosion, members, type ReferenceModel, type ReaderView, type Viewpoint, type Vec } from './model';
 import { installedBounds, offsets, referenceFrame, servicePivotTransforms, openingPose,linkageTransform } from './layout';
 import { isWiringNode, isWiringScope, wiringAsset } from '../../data/wiring-routes';
 import { wiringGeometry } from './wiring-model';
@@ -126,6 +126,13 @@ export class ReferenceRenderer {
     private gestures=new Map<number,{x:number;y:number;button:number}>();
     private cleanup: (() => void)[] = [];
     private loaded = false;
+    private loadStarted=performance.now();
+    private drawSamples:number[]=[];
+    private animationSamples:number[]=[];
+    private previousAnimated=false;
+    private steeringAngle=0;
+    private steeredIds=new Set<string>();
+    private steeringGroups:(NonNullable<ReferenceModel['steering']>['groups'][number]&{members:string[]})[]=[];
     private wiringLoaded = false;
     private buildAppearance:BuildAppearance|null=null;
     private wheelGeneration=0;
@@ -141,6 +148,8 @@ export class ReferenceRenderer {
     private tyreRadius:number;
     constructor(private host: HTMLElement, private model: ReferenceModel, view: ReaderView, private select: (id: string, isolate: boolean) => void, private status: (message: string, failed?: boolean) => void,private appearanceStatus:(message:string)=>void=()=>{},private openPanel?:(id:string)=>void) {
         this.view = view;
+        this.steeringGroups=(model.steering?.groups??[]).map(group=>({...group,members:[...new Set(group.ids.flatMap(id=>[...members(model,id)]))]}));
+        for(const group of this.steeringGroups)for(const id of group.members)this.steeredIds.add(id);
         this.wheelFrames=wheelFrames(model);
         this.tyreRadius=this.wheelFrames.values().next().value?.radius??.32375;
         if(model.nodes.some(node=>node.id==='system:m20-engine')){
@@ -286,6 +295,10 @@ export class ReferenceRenderer {
                 }
             }
             this.loaded = true;
+            const geometry=new Set<T.BufferGeometry>();
+            for(const root of this.roots)root.traverse(object=>{if(object instanceof T.Mesh)geometry.add(object.geometry);});
+            this.renderer.domElement.dataset.decodedGeometryBytes=String([...geometry].reduce((bytes,g)=>bytes+(g.index?.array.byteLength??0)+Object.values(g.attributes).reduce((sum,a)=>sum+a.array.byteLength,0),0));
+            this.renderer.domElement.dataset.modelReadyMs=(performance.now()-this.loadStarted).toFixed(1);
             this.applyAppearance();
             void this.loadBuildWheels();
             this.update(this.view);
@@ -309,6 +322,11 @@ export class ReferenceRenderer {
         }
     }
     setBuildAppearance(appearance:BuildAppearance|null){this.buildAppearance=appearance;this.applyAppearance();void this.loadBuildWheels();this.update(this.view);}
+    setSteering(degrees:number){
+        if(!this.model.steering)return;
+        this.steeringAngle=T.MathUtils.clamp(Number.isFinite(degrees)?degrees:0,-this.model.steering.maxAngle,this.model.steering.maxAngle);
+        this.update(this.view);
+    }
     private updateContactShadows() {
         // The fixed light frustum covers the installed vehicle. Displaced
         // assemblies can extend past it and cause streaked shadow edges.
@@ -469,6 +487,7 @@ export class ReferenceRenderer {
         const axisZ = new T.Vector3(0,0,1);
         for (const [id, object] of this.objects) {
             object.visible = visible.has(id);
+            if(this.steeredIds.has(id))object.quaternion.copy(this.closedRotations.get(id)!);
             const scaleY = assembly?.scaleY.get(id);
             if (scaleY !== undefined || this.serviceScaleY.has(id)) {
                 const targetScale = scaleY ?? 1;
@@ -776,11 +795,22 @@ export class ReferenceRenderer {
     }
     private invalidate = () => { if (!this.frame && !this.disposed)
         this.frame = requestAnimationFrame(this.render); };
+    private updateSteering(){
+        if(!this.model.steering||this.partsMoving||this.view.scope!=='vehicle'||hasExplosion(this.view)||this.view.assemblyService)return;
+        for(const group of this.steeringGroups){
+            const {rotation,transform}=openingPose({id:'steering',label:'Steering',pivot:group.pivot,axis:group.axis,angle:this.steeringAngle*group.ratio,slide:[0,0,0]},1);
+            for(const id of group.members){
+                const object=this.objects.get(id),base=this.partTargets.get(id),closed=this.closedRotations.get(id);
+                if(object&&base&&closed){object.position.copy(base).applyMatrix4(transform);object.quaternion.copy(closed).premultiply(rotation);}
+            }
+        }
+    }
     private render = (now: number) => {
         this.frame = 0;
         if (this.disposed)
             return;
-        const dt = Math.min(.05, this.last ? (now - this.last) / 1000 : .016);
+        const interval=this.last?now-this.last:0;
+        const dt = Math.min(.05, interval?interval/1000:.016);
         this.last = now;
         let moving = false;
         // A panel requested for access has to reach its open pose before the parts move.
@@ -854,8 +884,16 @@ export class ReferenceRenderer {
         }
         const near=T.MathUtils.clamp(this.camera.position.distanceTo(this.controls.target)*.005,.0002,.003);
         if(Math.abs(near-this.camera.near)>.00001){this.camera.near=near;this.camera.updateProjectionMatrix();}
+        this.updateSteering();
+        const drawStarted=performance.now();
         this.renderer.render(this.scene, this.camera);
+        this.drawSamples.push(performance.now()-drawStarted);if(this.drawSamples.length>120)this.drawSamples.shift();
+        if(moving&&this.previousAnimated&&interval>0&&interval<200){this.animationSamples.push(interval);if(this.animationSamples.length>120)this.animationSamples.shift();}
+        this.previousAnimated=moving;
         const d = this.renderer.domElement.dataset;
+        if(this.model.steering)d.steeringDegrees=String(this.view.scope==='vehicle'&&!hasExplosion(this.view)?this.steeringAngle:0);
+        d.renderCpuMs=(this.drawSamples.reduce((a,b)=>a+b,0)/this.drawSamples.length).toFixed(2);
+        if(this.animationSamples.length)d.animationFps=(1000/(this.animationSamples.reduce((a,b)=>a+b,0)/this.animationSamples.length)).toFixed(1);
         d.visualDetail=this.detailedVisuals?'shaped-parts':'accepted-reference';d.contactShadows=String(this.renderer.shadowMap.enabled);d.gpuDrawCalls=String(this.renderer.info.render.calls);d.buildPaintNodes=this.paintNodes;
         d.buildWheelPackage=this.wheelPackage;d.buildWheelQuality=this.wheelQuality;d.gpuTriangles=String(this.renderer.info.render.triangles);d.buildWheelStatus=this.wheelStatus;d.buildPaint=this.buildAppearance?.paint.enabled?this.buildAppearance.paint.color:'reference';d.buildMaterials=String(this.materials.filter(m=>m.userData.buildRole).length);d.gpuGeometries=String(this.renderer.info.memory.geometries);d.gpuTextures=String(this.renderer.info.memory.textures);
         d.cameraPosition = this.camera.position.toArray().map(n => n.toFixed(5)).join(',');
@@ -874,11 +912,14 @@ export class ReferenceRenderer {
         d.renderedParts = String([...this.objects.values()].filter(o => o.visible).length);
         d.renderFrames = String(Number(d.renderFrames || 0) + 1);
         const samples = new Set(['wheel:front-left','wheel:rear-right','e34body:front-door-left','e34body:front-door-right','e34body:rear-door-left','e34body:rear-door-right','e30body:door-left','e30body:door-right','e30body:hood','e30body:trunk','e30body:front-fender-left','e30body:front-fender-right','e30body:rear-quarter-left','e30body:rear-quarter-right','e30body:roof','e30body:front-bumper','e30body:rear-bumper','m50:block','m50:cylinder-head','m50:piston:1','m50:water-pump']);
+        if(this.view.selected)samples.add(this.view.selected);
+        for(const panel of this.model.openingPanels??[])samples.add(panel.id);
+        for(const id of this.steeredIds)samples.add(id);
         if (this.view.assemblyService) {
             for (const id of assemblyScene(this.view.assemblyService).parts) samples.add(id);
         }
         d.sampledPartPositions = JSON.stringify([...this.objects.entries()].filter(([id, o]) => o.visible && samples.has(id)).map(([id, o]) => ({ id, position: o.position.toArray().map(n => +n.toFixed(6)),
-            ...(this.serviceRotations.has(id) && {rotation:o.quaternion.toArray().map(n => +n.toFixed(6))}),
+            ...((this.serviceRotations.has(id)||this.steeredIds.has(id)) && {rotation:o.quaternion.toArray().map(n => +n.toFixed(6))}),
             ...(this.serviceScaleY.has(id) && {scaleY:+o.scale.y.toFixed(4)}) })));
         if (moving)
             this.invalidate();

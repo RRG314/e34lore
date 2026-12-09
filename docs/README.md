@@ -8,6 +8,7 @@
 | Component-to-repair lookup | [Repair relationships](repair-relationships.md) |
 | Application and database | [Architecture](architecture.md), [API and data](api-and-data.md) |
 | Workshop models and OEM references | [Workshop](public-workshop.md), [Model notes](digital-twin-workshop.md), [Catalog](owned-catalog.md) |
+| BMW 2002 Turbo hero demonstration | [Vehicle, sources and geometry](2002-turbo.md) |
 | Part Scanner | [Part Scanner](scanner/README.md) |
 | Community and My Garage | [Community](community-architecture.md), [Member records](member-cars-and-management.md) |
 | Specialist discovery and business contributions | [Specialist directory](specialist-directory.md) |

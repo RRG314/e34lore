@@ -18,6 +18,35 @@
 @media(max-width:900px){.header-actions .mobile-scanner{display:inline-flex;min-width:44px;min-height:44px}.header-actions{gap:4px}.header-actions .garage-link{display:none}.main-nav.open .narrow-garage-link{display:flex}.header-actions .icon-button,.header-actions .account-button{width:44px;height:44px}}
 @media(max-width:380px){.site-header .brand{min-width:0}.site-header .brand-type{display:none}.site-header .brand{gap:5px}.header-actions{gap:0}.site-header{gap:6px}}
 .hero-demo-controls select{max-width:9.5rem;min-width:0;border:1px solid var(--line);border-radius:0;background:var(--white);font:inherit}
+.hero-showcase .hero-slide-media{height:auto;aspect-ratio:auto;overflow:visible}
+.showcase-demo{height:auto}
+.showcase-demo .hero-demo-stage{height:360px;flex:none}
+.showcase-demo .hero-demo-label .eyebrow{font-size:12px;letter-spacing:.08em}
+.showcase-expand{position:absolute;top:12px;right:12px;display:grid;place-items:center;width:38px;height:38px;background:var(--paper);border:1px solid var(--line);z-index:2}
+.showcase-inspection{padding:14px;background:var(--paper);border-top:1px solid var(--line);font-size:14px;line-height:1.6;min-width:0}
+.showcase-tool-row{display:flex;align-items:end;gap:12px;margin-bottom:12px}
+.showcase-tool-row>label{display:flex;flex:1;min-width:0;flex-direction:column;gap:4px;font-size:13px}
+.showcase-tool-row select,.showcase-part-browser input,.showcase-part-browser select{width:100%;min-width:0;min-height:40px;font:inherit;color:var(--ink);background:var(--white);border:1px solid var(--line);padding:8px}
+.showcase-visibility>label.checkbox{flex-direction:row;align-items:center;min-height:40px}
+.showcase-visibility>label.checkbox input{width:17px;height:17px;margin:0 4px 0 0}
+.showcase-actions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.showcase-actions .button{font-size:13px;padding:8px 10px;min-height:40px}
+.showcase-part-browser,.showcase-sources{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+.showcase-part-browser summary,.showcase-sources summary{cursor:pointer;font-weight:600;min-height:32px}
+.showcase-part-browser label{display:block;margin:8px 0}
+.showcase-part-browser select{min-height:140px}
+.showcase-component{padding:12px;margin-top:12px;background:var(--white);border:1px solid var(--line)}
+.showcase-component>strong{font-size:16px;line-height:1.4;display:block}
+.showcase-component p,.showcase-sources p{margin:8px 0;font-size:14px}
+.showcase-evidence{display:block;font-size:12px;color:var(--muted);margin-top:4px}
+.showcase-source-links{display:flex;gap:8px;flex-wrap:wrap}
+.showcase-source-links a,.showcase-sources a{text-decoration:underline;text-underline-offset:3px;font-size:12px}
+.showcase-expanded{position:fixed;inset:0;z-index:1100;display:grid;grid-template-columns:minmax(0,1fr) 340px;grid-template-rows:minmax(0,1fr) auto auto;width:100%;height:100dvh;padding:0;background:var(--paper);outline:none}
+.showcase-expanded .hero-demo-stage{grid-column:1;grid-row:1;height:auto;min-height:0}
+.showcase-expanded .camera-navigation{grid-column:1;grid-row:2}
+.showcase-expanded .hero-demo-controls{grid-column:1;grid-row:3;font-size:14px}
+.showcase-expanded .showcase-inspection{grid-column:2;grid-row:1/4;overflow:auto;border-top:0;border-left:1px solid var(--line)}
+@media(max-width:700px){.showcase-demo .hero-demo-stage{height:300px}.showcase-tool-row{gap:8px}.showcase-tool-row>label{font-size:14px}.showcase-tool-row select,.showcase-part-browser input,.showcase-part-browser select{font-size:16px}.showcase-expanded{display:flex;flex-direction:column}.showcase-expanded .hero-demo-stage{height:auto;flex:1;min-height:180px}.showcase-expanded .showcase-inspection{max-height:43dvh;overflow:auto;flex:none;border-left:0;border-top:1px solid var(--line)}.showcase-expanded .camera-navigation-help{display:none}.showcase-expanded .hero-demo-controls{font-size:12px}.showcase-demo .hero-demo-controls{font-size:12px;flex-wrap:wrap}.showcase-demo .hero-demo-controls select{max-width:8rem;font-size:13px}}
 @media(max-width:700px){.hero-demo-controls select{min-height:36px;max-width:6.25rem}}
 
 /* Shared platform navigation and entry pages. Vehicle tools retain their own layouts. */
@@ -274,3 +303,4 @@
 .search-scopes { display: flex; gap: 10px; flex-wrap: wrap; margin: 20px 0; }
 .search-scopes a { display: inline-flex; align-items: center; min-height: 42px; padding: 8px 15px; border: 1px solid var(--line); font-size: 14px; }
 .search-scopes a[aria-current] { background: var(--ink); color: white; border-color: var(--ink); }
+.showcase-steering{display:grid;grid-template-columns:auto minmax(70px,1fr);gap:5px 10px;align-items:center;font-size:13px;padding:4px 0 12px}.showcase-steering input{width:100%;min-width:0;accent-color:var(--accent)}.showcase-steering button{grid-column:2;justify-self:start;font-size:12px;min-height:32px}
