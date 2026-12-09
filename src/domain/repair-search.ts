@@ -2,7 +2,7 @@ import { manualChapters, manualGuides, manualSource } from "../data/manual";
 import { quickSymptoms } from "../data/catalog";
 import { manualJobs } from "../data/manual-jobs";
 import { chapterSystems } from "../data/manual-navigation";
-import type { SearchRecord } from "./search";
+import {repairRelationshipQuery, type SearchRecord} from "./search";
 
 const guideTopics: Record<string, string> = {
   "m50-engine-oil-and-filter": "engine oil change oil filter oil service cartridge sump drain plug",
@@ -16,6 +16,7 @@ const guideTopics: Record<string, string> = {
   "battery-connections-first-check": "no start no crank wont start does not crank dead battery starter clicks battery cable ground strap charging",
   "front-strut-component-identification": "front strut shock absorber upper mount suspension shimmy vibration",
   "engine-air-filter-replacement": "engine air filter intake air filter airbox air cleaner",
+  "e34-cabin-filter-replacement": "cabin air filter microfilter pollen filter glovebox heater ventilation HVAC",
   "windshield-wiper-blade-replacement": "front wiper blade windshield wiper windscreen wiper streaking chatter",
   "accessory-drive-belt-inspection": "accessory drive belt serpentine belt alternator belt fan belt squeal v belt poly ribbed",
   "brake-fluid-level-inspection": "brake fluid clutch fluid reservoir low brake fluid",
@@ -154,6 +155,7 @@ const indexed = repairSearchRecords.map((record) => ({
 }));
 
 export function searchRepairReferences(query: string, engine = "", system = "") {
+  query=repairRelationshipQuery(query)?.term??query;
   const queryWords = [...new Set(words(query).filter((word) => !filler.has(word)))];
   const terms = queryWords.filter((word) => !vehicleToken.test(word));
   const selectedEngine = engine || queryWords.find((word) => /^(?:m\d{1,2}(?:tu)?|s38)$/.test(word))?.toUpperCase();

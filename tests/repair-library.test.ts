@@ -2,11 +2,14 @@ import { describe, expect, it, vi } from 'vitest';
 vi.mock('../src/digital-twin/public/local-e30-reference',async()=>({default:(await import('../data/digital-twin/e30-candidate.json')).default,localE30Variants:[],localE30Archives:[]}));
 vi.mock('../src/digital-twin/public/local-e36-reference',async()=>({default:(await import('../data/digital-twin/e36-reference.json')).default}));
 vi.mock('../src/digital-twin/public/local-e36-compact',()=>({default:{id:'e36-318ti-compact-manual',revision:1,label:'318ti Compact · Manual',year:1995,model:'318ti',body:'Hatchback',engine:'M42B18',transmission:'Manual',manifestUrl:'/models/e36-lore/r1/manifest.'+'0'.repeat(64)+'.json',sha256:'0'.repeat(64)}}));
-vi.mock('../src/digital-twin/public/local-reference-candidate',async()=>({default:(await import('../data/digital-twin/525i-service-release.json')).default,localReferenceArchives:[],localGeometryChecks:[]}));
-import {assemblyProcedures} from '../src/digital-twin/public/assembly-service';
+vi.mock('../src/digital-twin/public/local-reference-candidate',async()=>({default:{...(await import('../data/digital-twin/525i-service-release.json')).default,revision:1065},localReferenceArchives:[],localGeometryChecks:[]}));
+vi.mock('../src/digital-twin/public/local-e34-detail',async()=>({default:(await import('../data/digital-twin/vehicle-references.json')).default.filter(r=>r.body==='Touring').map(r=>({...r,revision:r.transmission==='Manual'?2125:2126})),localE34DetailArchives:[]}));
+import {assemblyScene,assemblyProcedures} from '../src/digital-twin/public/assembly-service';
 import {guidedRepairsForTopic} from '../src/digital-twin/public/assembly-links';
 import { manualChapters, manualGuides } from '../src/data/manual';
 import { manualJobs } from '../src/data/manual-jobs';
+import { chapterGuides } from '../src/data/manual-navigation';
+import { guidesForSeries } from '../src/repair/library';
 import { browseRepairTopics, manualTopicHref, repairTopic, repairTopics, topicForGuide, topicGuide } from '../src/repair/library';
 import { attachRepairContext, repairComposeContext, repairComposeDefaults, repairContributionHref, repairDraftKey, repairFromObservations, repairMarker, repairObservationFilter, repairOwnerPostsHref } from '../src/repair/community';
 import { communityBoardHref, communityBoardLabel, communityBoardSelection } from '../src/community/boards';
@@ -17,6 +20,13 @@ import sources from '../src/references/starter-sources.json';
 import { externalReferenceUrl } from '../supabase/functions/_shared/external-reference.mjs';
 
 describe('job-based repair library', () => {
+  it('finds the current Touring procedures from their actual manual chapters',()=>{
+    const guides=guidesForSeries('e34');
+    expect(chapterGuides('330',guides).map(g=>g.slug)).toContain('e34-touring-sls-accumulator-left');
+    expect(chapterGuides('240',guides).map(g=>g.slug)).toContain('e34-touring-zf-5hp18-pan');
+    expect(chapterGuides('230',guides).map(g=>g.slug)).toContain('e34-touring-zf-manual-oil');
+    expect(chapterGuides('230',guides).map(g=>g.slug)).not.toContain('e34-touring-zf-5hp18-pan');
+  });
   it('connects every guided procedure to a discoverable repair page and its original instructions',()=>{
     for(const job of Object.values(assemblyProcedures)){
       const series=job.modelId.startsWith('e30-')?'e30':job.modelId.startsWith('e36-')?'e36':'e34';
@@ -156,5 +166,61 @@ describe('guided repair documents',()=>{
    expect(serviceGuide(guide!.slug)?.revision,job.id).toMatch(/^[a-f0-9]{24}$/);
    expect(guidedRepairsForTopic(guide!.slug,series).some(row=>row.job.modelId===job.modelId&&row.job.guide===job.guide&&(job.guide===job.topic||row.job.id===job.id)),job.id).toBe(true);
   }
+ });
+});
+
+// Written instructions and the model share one step identity, including access and refit.
+describe('E34 engine and IHKR III service sequences',()=>{
+ it('keeps each authored procedure, tool list and manual page aligned with the 3D sequence',()=>{
+  const ids=['m50-engine-oil-and-filter','m50-spark-plug-replacement','e34-cabin-filter-replacement','e34-blower-motor','e34-blower-series-resistor','e34-heater-core'] as const;
+  for(const id of ids){
+   const guide=manualGuides.find(guide=>guide.slug===id)!;
+   const job=assemblyProcedures[id];
+   expect(manualGuides.filter(guide=>guide.slug===id),id).toHaveLength(1);
+   expect(guide.steps.length,id).toBe(job.steps.length);
+   expect(guide.jobSupport?.steps.length,id).toBe(job.steps.length);
+   guide.steps.forEach((step,index)=>{
+    expect(job.steps[index].action,id).toBe(step.title);
+    expect(step.check.length,id).toBeGreaterThan(15);
+    expect(job.steps[index].manual?.href,id).toBe(guide.jobSupport!.steps[index].source.href);
+   });
+   for(const page of guide.jobSupport!.steps.map(step=>step.source).filter(page=>page.pdf)){
+    const chapter=page.href.match(/^\/manual\/([^?]+)/)?.[1];
+    const source=manualChapters.find(source=>source.id===chapter)!;
+    expect(source,page.href).toBeDefined();
+    expect(page.pdf!,page.href).toBeGreaterThanOrEqual(source.pdfStart);
+    expect(page.pdf!,page.href).toBeLessThanOrEqual(source.pdfEnd);
+    expect(page.printed,page.href).toContain(chapter+'-'+(page.pdf!-source.pdfStart+1));
+   }
+  }
+ });
+ it('returns all moved components and opening panels to their installed state',()=>{
+  for(const id of ['m50-engine-oil-and-filter','m50-spark-plug-replacement','e34-cabin-filter-replacement','e34-blower-motor','e34-blower-series-resistor','e34-heater-core'] as const){
+   const job=assemblyProcedures[id],scene=assemblyScene({id,completed:job.steps.length});
+   expect([...scene.offsets.values()].every(offset=>offset.every(value=>value===0)),id).toBe(true);
+   expect(scene.openPanels.length,id).toBe(0);
+  }
+ });
+ it('opens the oil housing and releases coils before removing their service parts',()=>{
+  const oil=assemblyProcedures['m50-engine-oil-and-filter'];
+  expect(oil.steps[1].move?.some(([id])=>id==='m50:oil-filter-bolt')).toBe(true);
+  expect(oil.steps[2].move?.some(([id])=>id==='m50:oil-filter-cover')).toBe(true);
+  expect(oil.steps.flatMap(step=>step.move??[]).some(([id])=>id==='m50:oil-filter-housing')).toBe(false);
+  const plugs=assemblyProcedures['m50-spark-plug-replacement'];
+  expect(plugs.steps[3].move?.filter(([id])=>/^m50:ignition-coil:/.test(id))).toHaveLength(6);
+  expect(plugs.steps[4].move?.filter(([id])=>/^m50:spark-plug:/.test(id))).toHaveLength(6);
+  expect(oil.steps[5].description).toMatch(/22 Nm for the M8/);
+ });
+ it('uses E34 glovebox clamps and IHKR III access without opening the refrigerant circuit',()=>{
+  const filter=assemblyProcedures['e34-cabin-filter-replacement'];
+  expect(filter.steps[1].description).toMatch(/pivot clamps/);
+  expect(filter.steps[3].focus.filter(id=>id.includes('duct-screw-'))).toHaveLength(2);
+  const blower=assemblyProcedures['e34-blower-motor'];
+  expect(blower.steps[2].focus.filter(id=>id.includes('cowl-screw-'))).toHaveLength(6);
+  const core=assemblyProcedures['e34-heater-core'];
+  expect(core.steps.flatMap(step=>step.move??[]).some(([id])=>id.includes('evaporator'))).toBe(false);
+  expect(core.steps[4].description).toMatch(/do not add it to IHKR III/);
+  expect(core.steps[8].description).toMatch(/verified specification supplied/);
+  expect(assemblyProcedures['e34-blower-series-resistor'].before).toMatch(/IHKR III/);
  });
 });

@@ -50,24 +50,16 @@ Tool sizes, torque values and production restrictions come from the linked sourc
 
 Manifests and model files use immutable, hash-checked URLs. The reader retains up to four validated manifests. Catalog page and search caches are bounded to 24 and six entries. Broad assembly bindings keep their source-option count without fetching every parts list; opening an assembly loads its own positions. Drawings already embedded in a static catalog page need no database request. Earlier snapshots use their existing public drawing records only when the diagram is opened, with a bounded five-minute cache and a source-context filter.
 
-The current four principal references contain 38 asset references, representing 37 unique model files and about 77 MiB of geometry in total. Shared bytes are reused by immutable URL. A car's declared geometry is about 17–24 MiB; the viewer loads the current car and optional systems rather than all vehicles together. No additional mesh or texture pack is required for these Workshop changes.
-
+Model and catalog assets are shared by immutable URL. The viewer loads the selected car and requested systems rather than every vehicle together. Asset totals depend on the released reference pins; the packaging check measures the complete release against its hosting limit.
 The renderer draws on changes and releases graphics resources when closed. Explore, Catalog and Repair do not create additional WebGL viewers or refetch the manifest on each mode change. Build and miniature driving use their existing representations; this interface does not make another copy of the full car for a selected part.
 
 These changes require no database migration, account transfer or media move. Catalog and model coverage remain distinct. A catalog binding can cover an assembly with many ordering positions; it is not a count of exact OEM replicas.
 
 ## Coverage
 
-The principal reference manifests declare the following geometry and catalog bindings. These counts describe the model data, not measured fidelity or verified fitment for every production car.
+Current reference revisions, modeled part counts and guided-job coverage are generated in the [feature inventory](feature-inventory.md#reference-and-repair-coverage). Those counts describe source data, not measured fidelity or verified fitment.
 
-| Reference | Modeled nodes | Catalog bindings | Bindings marked as individual components |
-| --- | ---: | ---: | ---: |
-| E34 525i automatic | 1,274 | 1,270 | 846 |
-| E30 325i manual | 1,219 | 1,219 | 825 |
-| E36 325i Coupe manual | 1,373 | 1,373 | 444 |
-| E36 318ti Compact manual | 1,322 | 1,322 | 286 |
-
-An individual-component binding may still contain several production-specific ordering options. Assembly bindings, supplied-with parts and reference geometry make up the remaining coverage. Not every shape is dimension checked, every source position has its own mesh, or every repair topic has an interactive procedure. Exact coverage appears in the component's expanded details; the assembly catalog and source manual remain available where an individual model or authored procedure is missing.
+An individual-component binding can contain several production-specific ordering options. Assembly bindings, supplied-with parts and reference geometry make up other coverage. Not every shape is dimension checked, every source position has its own mesh, or every repair topic has an interactive procedure. Expanded component details retain the source catalog and manual where an individual model or authored procedure is missing.
 
 ## Interaction references
 

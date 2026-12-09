@@ -102,3 +102,13 @@
  .workshop-part-actions{gap:5px;margin-block:6px}.workshop-part-actions button{padding:7px 9px;min-height:38px}
  .workshop-component-panel .component-summary-actions .button{clear:none;margin:0;padding:8px;min-height:38px}
 }
+
+.component-repairs { margin-block: 1.25rem; border-block: 1px solid var(--border); padding-block: 1rem; overflow-wrap: anywhere; }
+.component-repairs h3 { margin-top: 0; }
+.component-repairs h4 { margin: 1rem 0 .5rem; }
+.component-repairs details { margin-block: .5rem; }
+.component-repairs summary { cursor: pointer; padding-block: .5rem; font-weight: 600; }
+.component-repairs .button { margin-block: .5rem; }
+.component-repair-steps { padding-left: 1.25rem; }
+.component-repair-steps > li { margin-block: 1rem; }
+.component-repair-steps p { margin-block: .35rem; }

@@ -17,6 +17,7 @@ function family(job:AssemblyProcedure){
  if(/strut|rear-shock|front-arms|rear-arm|rear-spring|tie-rods|stabilizer/.test(job.id))return 'suspension';
  if(/air-filter|air-cleaner|engine-oil|spark-plug|valve-cover/.test(job.id))return 'engine';
  if(/hvac/.test(scope))return 'climate';
+ if(/level-control/.test(scope))return 'suspension';
  if(/roof|trim|interior/.test(scope))return 'body';
  return /brake/.test(scope)?'brakes':/suspension|steering/.test(scope)?'suspension':/cooling|engine-bay/.test(scope)?'cooling':/engine/.test(scope)?'engine':'drivetrain';
 }
@@ -34,6 +35,7 @@ function cautions(job:AssemblyProcedure){
  const warnings=['Match the installed assembly, fastener type and grade to the cited procedure before tightening.'];
  if(/strut|spring/.test(job.id))warnings.push('Support the suspension and unload the spring with the specified compressor before releasing its retaining hardware.');
  if(/brake/.test(job.id))warnings.push('Control brake dust, keep friction surfaces clean and support the caliper without loading its hose. Establish a firm pedal and correct parking-brake operation before driving.');
+ if(/level-control/.test(job.scope))warnings.push('Hydraulic LAD retains pressure with the engine stopped. Discharge it at the regulator before opening a line. Use only the reservoir-marked fluid and never open a sealed pressure accumulator.');
  if(/fan|pump|thermostat/.test(job.id))warnings.push('Work with the engine stopped and cool. Keep hands clear of the fan and never open a hot pressurised cooling system.');
  if(/getrag|clutch|sump|shaft|bearing|differential|strut|spring|arm|tie|link/.test(job.id))warnings.push('Use rated supports at the specified lift points. Support each heavy assembly independently; a jack alone is insufficient.');
  if(/getrag/.test(job.id))warnings.push('Use the specified holding and press fixtures. Record selective parts and verify the manual’s end-play and bearing checks before closing the case.');
@@ -58,12 +60,15 @@ export function assemblyWalkthroughs(series:Series,base:readonly ManualGuide[],j
   if(prior&&prior.steps.length===job.steps.length&&prior.steps.every((step,i)=>step.title===job.steps[i].action))continue;
   const compact=job.modelId===e36CompactId;
   if(series==='e36'&&!compact)throw Error('E36 guided repair diverges from its written procedure: '+job.id);
-  const model=compact?'1995 E36 318ti Compact with M42 and Getrag S5D 250G':series==='e30'?'1991 E30 325i Coupe with M20 and Getrag 260':'1995 E34 525i Sedan with M50TU and A4S 310R';
+  const touring=job.modelId.startsWith('e34-530i-touring-');
+  const model=compact?'1995 E36 318ti Compact with M42 and Getrag S5D 250G':series==='e30'?'1991 E30 325i Coupe with M20 and Getrag 260':touring?'1995 E34 530i Touring with M60B30':'1995 E34 525i Sedan with M50TU and A4S 310R';
   const before=job.before??model+'. '+(job.side?'The model shows the '+job.side+' side. ':'')+'Match the installed parts and production version to the manual.';
   const sources=[...new Map([...job.manuals,...job.steps.flatMap(step=>step.manual?[step.manual]:[])].map(link=>[link.href,link])).values()];
   const sourceSha=compact?e36CompactEvidenceSha:series==='e34'||job.manuals[0].title.startsWith('Bentley')?bentley:bmwE30;
   const tools=[...new Set(job.steps.flatMap(step=>step.tools?[step.tools]:[]))];
-  const g:ManualGuide={slug,title:job.title+(job.side?' · '+job.side+' side':''),system:family(job),engines:[compact?'M42':series==='e30'?'M20':'M50TU'],level:/air-cleaner/.test(job.id)?'Beginner':/getrag|clutch|bearing|strut|spring|arm/.test(job.id)?'Advanced':'Intermediate',kind:'replacement',reviewStatus:'draft',sourceChecked:true,
+  const g:ManualGuide={slug,title:job.title+(job.side?' · '+job.side+' side':''),system:family(job),engines:[...(job.engines??[compact?'M42':series==='e30'?'M20':'M50TU'])],
+   ...(touring?{referenceIds:[...new Set(jobs.filter(candidate=>(candidate.guide??candidate.topic)===slug).map(candidate=>candidate.modelId))]}:{}),
+   level:/air-cleaner/.test(job.id)?'Beginner':/getrag|clutch|bearing|strut|spring|arm|sls/.test(job.id)?'Advanced':'Intermediate',kind:'replacement',reviewStatus:'draft',sourceChecked:true,
    summary:'Remove and refit the illustrated '+job.title.toLowerCase()+'. '+job.completed,
    duration:duration(job),durationBasis:'Planning estimate for the stated assembly. Access, corrosion, inspection and additional repairs can extend the work.',applicability:before,
    source:{id:'guided-'+slug,title:job.manuals[0].title,section:job.manuals[0].title,pdfPages:[]},

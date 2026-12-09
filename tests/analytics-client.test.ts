@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { beginActivityView, countPublicActivity } from "../src/analytics/activity";
 import {activityPage} from '../src/analytics/routes';
+import {validEnvelope} from '../supabase/functions/_shared/analytics-contract.mjs';
 const mocks = vi.hoisted(() => ({ rpc: vi.fn(), session: vi.fn() }));
 vi.mock("../src/lib/supabase", () => ({
   db: { rpc: mocks.rpc, auth: { getSession: mocks.session } },
@@ -71,6 +72,20 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 describe("consent-aware client collection", () => {
+  it('counts navigation between public threads without transmitting thread addresses',()=>{
+    net.mockClear();
+    for(const id of ['12345678-1234-1234-1234-123456789abc','12345678-1234-1234-1234-123456789abd']){
+      Object.assign(location,{pathname:'/community/'+id,search:''});beginActivityView();countPublicActivity('page_view');
+    }
+    expect(net).toHaveBeenCalledTimes(2);expect(JSON.stringify(net.mock.calls)).not.toContain('12345678');
+  });
+  it('counts fixed sharing actions without URLs, recipients or member identifiers',()=>{
+    Object.assign(location,{pathname:'/e30/workshop',search:'?vehicle=private&access_token=secret'});
+    beginActivityView();countPublicActivity('share_copy');countPublicActivity('share_arrival_email');countPublicActivity('share_arrival_email');countPublicActivity('share_arrival_secret-recipient');
+    expect(net).toHaveBeenCalledTimes(2);
+    expect(JSON.stringify(net.mock.calls)).not.toMatch(/private|secret|recipient|Authorization/);
+    expect(JSON.parse(net.mock.calls[1][1].body)).toMatchObject({action_name:'share_arrival_email',resource_name:'/e30/workshop'});
+  });
   it("counts all chassis, safe private sections and SPA returns without identities", () => {
     for (const series of ['e30', 'e34', 'e36']) {
       Object.assign(location, {pathname: '/' + series + '/workshop', search: ''});
@@ -112,6 +127,8 @@ describe("consent-aware client collection", () => {
   });
   it('never transmits private paths, raw queries, external URLs or record IDs',()=>{
     expect(activityPage('https://other.example/garage','https://e34lore.com')).toBeNull();
+    expect(activityPage('/reports/share/'+ 'a'.repeat(64),'https://e34lore.com')).toBeNull();
+    expect(activityPage('/garage/reports?id=private','https://e34lore.com')).toBeNull();
     expect(activityPage('/garage/car/secret-vin?photo=private','https://e34lore.com')).toEqual({resource:'/garage',series:'e34',mode:'browse'});
     expect(activityPage('/e36/workshop?mode=repair&vehicle=private','https://e34lore.com')).toEqual({resource:'/e36/workshop',series:'e36',mode:'repair'});
     expect(activityPage('/community/threads/private-identifier','https://e34lore.com')?.resource).toBe('/community/threads');
@@ -151,6 +168,7 @@ describe("consent-aware client collection", () => {
     await flush();
     expect(net).toHaveBeenCalledTimes(1);
     const payload = JSON.parse(net.mock.calls[0][1].body);
+    expect(validEnvelope(payload)).toBe(true);
     expect(payload.events.map((e: { name: string }) => e.name)).toEqual([
       "page_view",
       "explode",
@@ -158,6 +176,18 @@ describe("consent-aware client collection", () => {
     expect(payload.referrer).toBe("forum.example.com");
     expect(JSON.stringify(payload)).not.toContain("PRIVATE");
     cleanup();
+  });
+  it('sends the departing public page when navigation races session lookup',async()=>{
+    setPreferences({revision:2,traffic:true,search:false,performance:false});
+    const cleanup=await startRecording('/workshop');
+    let finish!:(value:unknown)=>void;
+    mocks.session.mockImplementationOnce(()=>new Promise(resolve=>{finish=resolve;}));
+    cleanup();
+    stopRecording();
+    finish({data:{session:null}});
+    await new Promise(resolve=>setTimeout(resolve,0));
+    expect(net).toHaveBeenCalledTimes(1);
+    expect(validEnvelope(JSON.parse(net.mock.calls[0][1].body))).toBe(true);
   });
   it("drops queued events immediately when preferences change", async () => {
     setPreferences({

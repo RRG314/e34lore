@@ -9,13 +9,14 @@ export function diagnosticDiscussionHref(series: Series, symptom: string, compon
   return '/community/new?' + query;
 }
 
-export function diagnosticHandoff(series: Series, symptom: string, summary: string, observations: Observation[] = []) {
-  return { series, symptom, summary: summary.slice(0, 20000), observations: observations.slice(0, 20) };
+export function diagnosticHandoff(series: Series, symptom: string, summary: string, observations: Observation[] = [], owner?:string) {
+  return { series, symptom, summary: summary.slice(0, 20000), observations: observations.slice(0, 20),...(owner===undefined?{}:{owner,at:Date.now()}) };
 }
 
-export function readDiagnosticHandoff(value: unknown, series: Series, symptom: string) {
+export function readDiagnosticHandoff(value: unknown, series: Series, symptom: string, owner?:string) {
   if (!value || typeof value !== 'object' || Array.isArray(value)) return null;
   const record = value as Record<string, unknown>;
+  if(owner!==undefined&&(record.owner!==owner||typeof record.at!=='number'||record.at>Date.now()||Date.now()-record.at>1800000))return null;
   // Older drafts did not record a chassis. Do not import them into the E36 editor.
   if (record.symptom !== symptom || typeof record.summary !== 'string' ||
       (record.series === undefined ? series === 'e36' : record.series !== series)) return null;

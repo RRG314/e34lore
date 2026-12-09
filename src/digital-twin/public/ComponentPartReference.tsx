@@ -1,4 +1,5 @@
 "use client";
+import {seriesHref} from '../../series/registry';
 import {PartMedia} from '../../components/PartMedia';
 import { ComponentCoverage } from '../../components/ComponentCoverage';
 import type { Journey } from '../../domain/repair-journey';
@@ -19,17 +20,23 @@ import { ServiceLinks } from './CatalogProcedures';
 import {specsForNode,supplementalServiceLinks} from '../../servicing/repair-specs';
 import { WorkshopServicePanel } from './WorkshopServicePanel';
 import { formatPartNumber } from '../../domain/fitment';
+import {ReportAction} from '../../reports/ReportAction';
+import {ComponentRepairs} from '../../repair/ComponentRepairs';
+import {repairRelationshipIndex} from '../../repair/relationships';
+import type {AssemblyProcedure} from './assembly-service';
 const labels = { component: 'Component', assembly: 'Assembly · several service items', 'supplied-with': 'Listed with its parent assembly', set: 'Listed as a repair set', reference: 'Display reference' };
-export function ComponentPartReference({ node, initialPosition, referenceRevision, catalog=defaultCatalog,referenceId,assetSha256,visible,navigation,expanded=true,onExpand,onChoose,onDiagram }: {
+export function ComponentPartReference({ node, initialPosition, referenceRevision, catalog=defaultCatalog,referenceId,assetSha256,visible,navigation,expanded=true,onExpand,onChoose,onDiagram,services=[],onStartRepair }: {
     node: ReferenceNode;
     initialPosition?: string;
     referenceRevision?:number;
     catalog?:CatalogIndex;referenceId?:string;assetSha256?:string;visible?:boolean;navigation?:Journey;
     expanded?:boolean;onExpand?:()=>void;onChoose?:(choice:CatalogChoice)=>void;onDiagram?:(assembly:string,position?:string)=>void;
+    services?:readonly AssemblyProcedure[];onStartRepair?:(job:AssemblyProcedure)=>void;
 }) {
     const componentCatalog=catalog,href=(id:string,position?:string)=>catalogHref(id,position,catalog);
     const binding = bindingFor(node.id,catalog), { toast,series } = useApp(),owned=useOwnedCars();
     const journey=navigation||{vehicle:owned.activeId};
+    const relatedRepairs=referenceId&&referenceRevision?repairRelationshipIndex.find(referenceId,referenceRevision,[node.id]):[];
     const [communityOpen,setCommunityOpen]=useState(false);
     const [rows, setRows] = useState<CatalogChoice[]>([]), [selected, setSelected] = useState(''), [error, setError] = useState(''), [loading, setLoading] = useState(true), [retry, setRetry] = useState(0), [filter, setFilter] = useState(''), [limit, setLimit] = useState(8);
     // eslint-disable-next-line react-hooks/set-state-in-effect -- Clear source records at a component/catalog boundary before the cancellable external fetch.
@@ -52,7 +59,7 @@ export function ComponentPartReference({ node, initialPosition, referenceRevisio
         referenceId,
         modelRevision: referenceRevision,
     };
-    const servicePanel=<WorkshopServicePanel series={series} node={node} binding={binding} referenceId={referenceId} navigation={journey} component={component}/>;
+    const servicePanel=<>{referenceId&&referenceRevision&&<ComponentRepairs referenceId={referenceId} revision={referenceRevision} nodeIds={[node.id]} available={services} component={component} navigation={journey} onStart={onStartRepair}/>}<WorkshopServicePanel series={series} node={node} binding={binding} referenceId={referenceId} navigation={journey} component={component}/></>;
     async function copy(number: string) { try {
         await navigator.clipboard.writeText(number);
         toast('BMW part number copied.');
@@ -81,7 +88,7 @@ export function ComponentPartReference({ node, initialPosition, referenceRevisio
       {rows.length>1&&rows.length<=20&&<label>Catalog option<select aria-label="Component catalog option" value={selected} onChange={event=>{setSelected(event.target.value);const choice=rows.find(row=>row.id===event.target.value);if(choice)onChoose?.(choice);}}><option value="">Choose a catalog position</option>{rows.map(row=><option key={row.id} value={row.id}>{row.number} · {row.name}</option>)}</select></label>}
       {!displayedNumber&&binding.positions.length>0&&<p>{loading?'Loading catalog options…':`${uniqueNumbers.size} source-listed numbers`}</p>}
       {error&&<p role="status">{error}</p>}
-      <div className="component-summary-actions"><button className="button outline" onClick={onExpand}>Expand details</button>{binding.assemblyIds.length>0&&<button className="button outline" onClick={()=>onDiagram?.(active?.assemblyId||binding.assemblyIds[0],active?.id)}>View diagram</button>}</div>
+      <div className="component-summary-actions"><button className="button outline" onClick={onExpand}>Expand details</button>{relatedRepairs.length>0&&<button className="button outline" onClick={onExpand}>Related repairs ({relatedRepairs.length})</button>}{binding.assemblyIds.length>0&&<button className="button outline" onClick={()=>onDiagram?.(active?.assemblyId||binding.assemblyIds[0],active?.id)}>View diagram</button>}</div>
     </div>;
     return <><h2>{binding.title}</h2>{binding.title.toLowerCase() !== node.name.toLowerCase() && !/envelope only/.test(node.name) && <p className="component-instance">{node.name}</p>}{binding.kind!=='component'&&<span className="component-kind">{labels[binding.kind]}</span>}
  {(binding.positions.length>0||displayedNumber)&&<dl><dt>{binding.kind === 'supplied-with' ? 'Parent assembly BMW number' : binding.kind === 'set' ? 'Repair set BMW number' : 'BMW part number'}</dt><dd>{displayedNumber ? <span className="reference-oem">{formatPartNumber(displayedNumber)}<button aria-label="Copy BMW part number" onClick={() => copy(displayedNumber)}><Copy size={14}/></button></span> : <span>{loading ? 'Loading catalog records…' : error ? 'Catalog details unavailable' : uniqueNumbers.size + ' catalog numbers — choose below'}</span>}</dd><dt>Source selection</dt><dd>{componentCatalog.context.name}</dd></dl>}
@@ -105,7 +112,8 @@ export function ComponentPartReference({ node, initialPosition, referenceRevisio
   <ServiceLinks guideIds={extraGuides} manual={extraManual} navigation={journey} vehicleOverride={owned.selected?.configuration} component={component}/>
  </details>}
  {!!binding.assemblyIds.length&&<details className="component-source-assemblies"><summary>Related catalog assemblies</summary>{binding.assemblyIds.map(id => onDiagram?<button key={id} className="text-link" onClick={()=>onDiagram(id)}>{componentCatalog.assemblies[id].title}<ArrowUpRight size={13}/></button>:<DocumentLink key={id} href={href(id)}>{componentCatalog.assemblies[id].title}<ArrowUpRight size={13}/></DocumentLink>)}</details>}
- <ShareControls title={binding.title + ' · E34 Lore'} href={'/workshop?' + new URLSearchParams({ node: node.id,...(referenceRevision?{model_revision:String(referenceRevision)}:{}),...(referenceId?{reference:referenceId}:{}), ...(active ? { catalog_position: active.id } : {}) }).toString()}/>
+ <ShareControls title={binding.title + ' · E34 Lore'} contentType="component" href={seriesHref('/workshop?' + new URLSearchParams({ node: node.id,...(referenceRevision?{model_revision:String(referenceRevision)}:{}),...(referenceId?{reference:referenceId}:{}), ...(active ? { catalog_position: active.id } : {}) }).toString(),series)}/>
+ <ReportAction purpose="service-request" vehicle={navigation?.vehicle} reference={{title:active?.name||binding.title,number:active?.number||displayedNumber||undefined,href:'https://e34lore.com'+(referenceId?.startsWith('e30-')?'/e30':referenceId?.startsWith('e36-')?'/e36':'')+'/workshop?'+new URLSearchParams({node:node.id,...(referenceId?{reference:referenceId}:{}),...(active?{catalog_position:active.id}:{})}).toString(),verification:'reference'}}/>
  {active && <><WhereToBuy key={'offer-' + active.id} partId={active.partId} positionId={active.id}/><details onToggle={event=>setCommunityOpen(event.currentTarget.open)}><summary>Owner repairs and discussions</summary>{communityOpen&&<><RelatedJournalEntries key={'journal-' + active.partId} kind="part" id={active.partId}/><RelatedDiscussions key={'discussion-' + active.partId} kind="part" id={active.partId} referenceId={referenceId} related={[...relatedGuides.map(id=>({kind:'guide' as const,id})),...node.systemIds.map(id=>({kind:'component' as const,id:id.replace(/^system:/,'').replace(/^hvac$/,'climate')}))]}/></>}</details></>}
  {!active && <DocumentLink className="reference-related-guide" href={'/community/new?title=' + encodeURIComponent('Help identifying ' + binding.title)}>Ask the community about this assembly <ArrowUpRight size={14}/></DocumentLink>}
  </>;

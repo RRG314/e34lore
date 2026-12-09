@@ -43,6 +43,8 @@ describe("public sharing boundary", () => {
     );
   });
   it('shares E30 repair and manual links with their exact locations',()=>{
+    expect(publicShareUrl('/e36/workshop?mode=explore&reference=e36-325i-coupe-manual&vehicle=private'))
+      .toBe('https://e34lore.com/e36/workshop?reference=e36-325i-coupe-manual&mode=explore');
     expect(publicShareUrl('/e30/workshop?mode=repair&service=e30-air-cleaner&model_revision=1203&vehicle=private&scan=private'))
       .toBe('https://e34lore.com/e30/workshop?model_revision=1203&mode=repair&service=e30-air-cleaner');
     expect(publicShareUrl('/e30/manual/13?pdf=272')).toBe('https://e34lore.com/e30/manual/13?pdf=272');
@@ -101,4 +103,13 @@ it('shares the platform directory and selected library without private vehicle r
  expect(publicShareUrl('/e30/electrical?vehicle=private-car')).toBe('https://e34lore.com/e30/electrical');
  expect(publicShareUrl('/app?scan=private-scan')).toBe('https://e34lore.com/app');
  expect(publicShareUrl('/e36/workshop?mode=repair&service=e36-clutch&vehicle=private-car')).toContain('mode=repair&service=e36-clutch');
+});
+
+it('refuses unsafe origins and private identity in public query values',()=>{
+ for(const input of ['javascript:alert(1)','https://elsewhere.test/workshop','https://user:password@e34lore.com/workshop','/workshop?mode=build','/reports/share/'+'a'.repeat(64),'/community/specialists/submissions'])expect(publicShareUrl(input)).toBeNull();
+ expect(publicShareUrl('http://192.168.12.235:5173/e30/workshop?configuration_revision=private&node=part:oil-filter')).toBe('https://e34lore.com/e30/workshop?node=part%3Aoil-filter');
+ expect(publicShareUrl('/parts/catalog?q=owner@example.test&vehicle=private')).toBe('https://e34lore.com/parts/catalog');
+ expect(publicShareUrl('/parts/catalog?q=WBABF4320SEK00000')).toBe('https://e34lore.com/parts/catalog');
+ expect(publicShareUrl('/builds/12345678-1234-1234-1234-123456789abc')).toContain('/builds/');
+ expect(publicShareUrl('/community/specialists/rmw')).toBe('https://e34lore.com/community/specialists/rmw');
 });

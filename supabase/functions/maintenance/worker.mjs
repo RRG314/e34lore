@@ -190,6 +190,12 @@ export function maintenanceEmail(
 }
 export function runtimeStore(admin) {
   return {
+    async reportCleanup(){
+      const r=await admin.rpc('vehicle_report_runtime',{op:'cleanup',p:{}});
+      if(r.error||!r.data?.length)return;
+      const removed=await admin.storage.from('vehicle-report-evidence').remove(r.data);
+      if(!removed.error)await admin.rpc('vehicle_report_runtime',{op:'cleaned',p:{paths:r.data}});
+    },
     async rpc(op, p = {}) {
       const r = await admin.rpc("maintenance_runtime", { op, p });
       if (r.error) throw Error(r.error.message);
@@ -214,6 +220,7 @@ export async function runMaintenance({
     cursor = (await store.rpc("enabled")).evaluation_cursor || null;
   await store.rpc("job", { stage: "start", now: clock });
   try {
+    if(!onlyUser&&store.reportCleanup)await store.reportCleanup().catch(()=>{});
     const evaluationDeadline =
       start + Math.min(15000, Math.floor(budgetMs * 0.4));
     do {

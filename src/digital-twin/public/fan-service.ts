@@ -27,7 +27,7 @@ function fanService(e30:boolean) {
   const boltTool = 'T30 for the BMW M6 ISA screws shown. Match the bit or socket to the fitted hardware.';
   const primary = e30?e30Cowl:bentley;
   const method = e30?m20Fan:bentley;
-  const open: AssemblyStep = { action:'Open the hood',access:[hood],focus:[hood],panels:[[hood,true]],frame:[hood,...fitted],
+  const open: AssemblyStep = { action:'Open the hood',componentRoles:[{parts:[hood],role:'open',requirement:'required'}],access:[hood],focus:[hood],panels:[[hood,true]],frame:[hood,...fitted],
   description:'Let the engine cool fully. Switch off the ignition, remove the key and disconnect the negative battery cable before working near the fan. Secure the hood open.',
   tools:'10 mm wrench for the original battery clamp',manual:method };
   const remove: AssemblyStep[] = [
@@ -37,7 +37,7 @@ function fanService(e30:boolean) {
     { action:'Release both shroud rivets',access:[...fasteners],focus:fasteners,frame:fitted,move:move(fasteners,[0,.12,.15]),
       description:'Lift the center pins, then remove the expanding rivets. Free any hose or lead clipped to the shroud and leave its connections intact.',
       tools:'Plastic trim lever or small flat screwdriver',manual:primary },
-    { action:'Lift out the fan and shroud together',access:[wheel,clutch,shroud],focus:[wheel,shroud],frame:fitted,
+    { action:'Lift out the fan and shroud together',componentRoles:[{parts:[wheel,clutch,shroud],role:'remove',requirement:'required'}],access:[wheel,clutch,shroud],focus:[wheel,shroud],frame:fitted,
       move:[...move(fan,fanOff),...move([shroud],raise)],
       description:'Lift the fan and shroud together, clearing the lower locating tabs. Guide the assembly past the radiator fins. Keep the viscous clutch upright. The radiator and hoses stay connected.',
       manual:method },
@@ -46,16 +46,16 @@ function fanService(e30:boolean) {
     { action:'Remove the four fan screws',focus:bolts,frame:[...fan,shroud],move:move(bolts,[.150,.420,.06]),
       description:'Place the assembly in a stable upright position. Record which side of the blade faces the radiator. Remove the four screws and retain the washers where fitted.',
       tools:boltTool,manual:method },
-    { action:'Separate the fan from the clutch',focus:[wheel,clutch],frame:[...fan,shroud],
+    { action:'Separate the fan from the clutch',componentRoles:[{parts:[wheel,clutch],role:'inspect'},{parts:[wheel],role:'replace',requirement:'conditional',condition:'Replace the fan if its hub or blades are cracked.'}],focus:[wheel,clutch],frame:[...fan,shroud],
       move:[[wheel,[.13,.364,.17]],[clutch,[-.10,.344,-.21]]],
       description:'Lift the fan off its pilot. Inspect the hub and blades for cracks and compare the bolt pattern, centering pilot and nut on the replacement clutch. Replace a cracked fan.',
       manual:method },
-    { action:'Seat the fan and tighten its screws',focus:[wheel,...bolts],frame:[...fan,shroud],move:move(fan,fanOff),
+    { action:'Seat the fan and tighten its screws',componentRoles:[{parts:[wheel,...bolts],role:'reassemble',requirement:'required'}],focus:[wheel,...bolts],frame:[...fan,shroud],move:move(fan,fanOff),
       description:'Face the blade the same way as the original, center it on the pilot and start the screws by hand. Tighten the original M6 fan-to-clutch screws evenly to 10 N·m.',
       tools:boltTool+' Use a low-range torque wrench.',manual:e30?e30Torque:bentley },
   ];
   const reinstall: AssemblyStep[] = [
-    { action:'Lower the fan and shroud into place',focus:[wheel,shroud],frame:fitted,
+    { action:'Lower the fan and shroud into place',componentRoles:[{parts:[wheel,shroud],role:'install',requirement:'required'}],focus:[wheel,shroud],frame:fitted,
       move:[...move(fan,[.013,0,0]),...move([shroud],installed)],
       description:'Lower both parts past the radiator. Seat the lower shroud tabs before fastening the top. Keep the fan supported at the water-pump spindle.',
       manual:method },

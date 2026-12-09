@@ -28,7 +28,9 @@ const cabinSchema = z.object({
 });
 const panelSchema = z.object({
     id:z.string().max(240), label:z.string().max(60), requires:z.string().max(240).optional(), follows:z.string().max(240).optional(),
-    pivot:vec, axis:vec, dropBeforeSlide:z.literal(true).optional(), angle:z.number().finite().min(-180).max(180), slide:vec,
+    pivot:vec, axis:vec, dropBeforeSlide:z.literal(true).optional(), liftBeforeSlide:z.literal(true).optional(), angle:z.number().finite().min(-180).max(180), slide:vec,
+    exclusiveWith:z.array(z.string().max(240)).max(3).optional(),
+    coupled:z.object({whenOpen:z.string().max(240),angle:z.number().finite().min(-180).max(180),slide:vec}).optional(),
     camera:cabinPose.optional(),
 });
 export const referenceSchema = z.object({ schemaVersion: z.union([z.literal(1),z.literal(2)]), units:z.literal('m').optional(), id: z.string(), revision: z.number().int().positive(), reference: z.string(), mechanicalExplosion:z.boolean().optional(), explosionLayout:z.literal('components').optional(), exteriorOnly:z.literal(true).optional(), studioLighting:z.literal(true).optional(), cabin:cabinSchema.optional(), openingPanels: z.array(panelSchema).max(20).optional(), assets: z.array(z.object({ id: z.string(), url: z.string().refine(value => isModelAssetPath(value, 'glb'), 'Invalid model asset path'), bytes: z.number().int().positive().max(8 * 1024 * 1024), sha256: z.string().regex(/^[a-f0-9]{64}$/) })).max(10), catalog:catalogIndexSchema.optional(), vehicleReference:z.object({id:z.string(),year:z.number(),model:z.string(),body:z.string(),engine:z.string(),transmission:z.string()}).optional(), credits:z.array(z.object({author:z.string(),url:z.string().url(),license:z.string(),licenseUrl:z.string().url()})).max(3).optional(), nodes: z.array(nodeSchema).max(1500), credit: z.object({ author: z.string(), url: z.string().url(), license: z.string(), licenseUrl: z.string().url() }), limits: z.string() });
@@ -69,12 +71,16 @@ export function toggleOpening(model:ReferenceModel,view:ReaderView,id:string):Re
     const open=view.openPanels??[];
     return {...view,openPanels:open.includes(id)
         ? open.filter(part=>part!==id&&model.openingPanels?.find(entry=>entry.id===part)?.requires!==id)
-        : [...new Set([...open,...(panel.requires?[panel.requires]:[]),id])]};
+        : [...new Set([...open.filter(part=>!panel.exclusiveWith?.includes(part)),...(panel.requires?[panel.requires]:[]),id])]};
 }
 /** Linked fittings follow their driver without adding another saved control state. */
 export function openingIsActive(model:ReferenceModel,panel:OpeningPanel,open:readonly string[]):boolean {
     const driver=panel.follows?model.openingPanels?.find(entry=>entry.id===panel.follows):undefined;
-    return driver?openingIsActive(model,driver,open):open.includes(panel.id)&&(!panel.requires||open.includes(panel.requires));
+    return driver?openingIsActive(model,driver,open):(open.includes(panel.id)||!!panel.coupled&&open.includes(panel.coupled.whenOpen))&&(!panel.requires||open.includes(panel.requires));
+}
+/** A second roof panel can lift its neighbour without changing the saved control. */
+export function openingMotion(panel:OpeningPanel,open:readonly string[]):OpeningPanel {
+    return panel.coupled&&open.includes(panel.coupled.whenOpen)?{...panel,angle:panel.coupled.angle,slide:panel.coupled.slide}:panel;
 }
 export function gearboxCutaway(view: ReaderView) {
     return !view.assemblyService && isGearboxInspection(view.scope) && view.internals && scopedExplosion(view) === 0;
@@ -179,6 +185,8 @@ export function parseReference(value: unknown) { const m = referenceSchema.parse
             || (panel.requires&&(!panelIds.has(panel.requires)||m.openingPanels?.find(entry=>entry.id===panel.requires)?.requires)))
             throw Error('Invalid opening panel');
         if(panel.follows&&(!panelIds.has(panel.follows)||panel.follows===panel.id||m.openingPanels?.find(entry=>entry.id===panel.follows)?.follows))throw Error('Invalid opening driver');
+        if(panel.exclusiveWith?.some(id=>id===panel.id||!panelIds.has(id))||panel.coupled&&
+            (panel.coupled.whenOpen===panel.id||!panelIds.has(panel.coupled.whenOpen)))throw Error('Invalid coupled opening');
     }
     for(const node of m.nodes)if(node.linkage){
         const link=node.linkage,length=Math.hypot(...link.fixed.map((v,i)=>v-link.moving[i]));

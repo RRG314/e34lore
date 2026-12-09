@@ -16,8 +16,9 @@ import {SponsorPlacements} from '../sponsorship/Placements';
 import {catalogSponsorSystem} from '../sponsorship/domain';
 import {PartCompatibility} from '../components/PartCompatibility';
 import {CatalogProcedureLinks} from '../digital-twin/public/CatalogProcedures';
+import {ReportAction} from '../reports/ReportAction';
 import {referenceRelease,referencesForSeries} from '../digital-twin/public/load-reference';
-import {resolveVehicleReference,referenceCandidates} from '../vehicle/reference-context';
+import {resolveVehicleReference,referenceCandidates,comparisonReferenceChoices} from '../vehicle/reference-context';
 import {sourceDrawingAdapter,preferredCatalogContext,preferredCatalogPosition,orderingNotes,formatCatalogCondition,catalogContextMatch,catalogProductionDateStatus,type CatalogPosition,type SourceDrawing,type CatalogAssembly} from '../domain/catalog';
 import {catalogOrderingRows,catalogPositionAllowed} from '../lib/catalog-integrity';
 import {useVehicleCatalog} from '../lib/use-vehicle-catalog';
@@ -96,7 +97,8 @@ export function ComponentWorkspace({anchor,selected,vehicle,navigation,onSelect,
  const matchingReferences=vehicle.model?referenceCandidates(vehicleReferences,vehicle):vehicleReferences;
  const pinned=explicitReference?referenceRelease(context.modelRevision??undefined,explicitReference):null;
  const explicit=pinned&&"label" in pinned&&seriesForModel(pinned.id)===series?pinned:undefined;
- const allowedReferences=explicit&&!matchingReferences.some(r=>r.id===explicit.id)?[explicit,...matchingReferences]:matchingReferences;
+ const comparisonReferences=comparisonReferenceChoices(vehicleReferences,vehicle);
+ const allowedReferences=explicit&&!comparisonReferences.some(r=>r.id===explicit.id)?[explicit,...comparisonReferences]:comparisonReferences;
  const reference=explicit||automatic;
  const catalogHref=componentHref({partId:selected.id,positionId:position?.id||selected.positionId,assemblyId:position?.assembly_id||selected.assemblyId,catalogContextId:position?.context_id||selected.contextId,referenceId:reference?.id,modelRevision:context.modelRevision||undefined},navigation);
  const pick=(id:string)=>{const p=records.find(p=>p.id===id);if(p)onSelect({id:p.part_id,name:p.parts.name,number_normalized:p.parts.number_normalized,positionId:p.id,assemblyId:p.assembly_id,contextId:p.context_id})};
@@ -110,6 +112,7 @@ export function ComponentWorkspace({anchor,selected,vehicle,navigation,onSelect,
     <a href="#scan-service">Repair &amp; tools</a>
     {scannerAction}
   </nav>
+  <ReportAction vehicle={navigation.vehicle} purpose="service-request" reference={{title:selected.name,number:selected.number_normalized,href:'https://e34lore.com'+(series==='e34'?'':'/'+series)+componentHref({partId:selected.id,positionId:position?.id||selected.positionId,assemblyId:position?.assembly_id||selected.assemblyId,catalogContextId:position?.context_id||selected.contextId,referenceId:reference?.id}),verification:scannerAction?'suggestion':'reference'}}/>
   {choices.length>1&&<label>Catalog illustration source<select value={choice} onChange={e=>setChoice(e.target.value)}>{choices.map(c=><option key={c.position.id} value={c.position.id}>{inventory.rows.find(x=>x.id===c.position.context_id)?.name} · {c.assembly.title}</option>)}</select></label>}
   <div id="scan-comparison"><PartComparison series={series} key={selected.number_normalized} number={selected.number_normalized} name={selected.name} drawing={adapted} positionId={position?.id} sourceLabel={inventory.rows.find(c=>c.id===source?.position.context_id)?.name} loading={inventory.loading || loading || (!!source && loaded?.key!==source.assembly.id)} error={error||inventory.error} onRetry={()=>{if(inventory.error)inventory.retry();setRetry(n=>n+1);}}/></div>
   {source&&source.position.context_id!==preferredCatalogContext(inventory.rows,vehicle)?.id&&vehicle.model&&<p className="small">This illustration comes from {inventory.rows.find(c=>c.id===source.position.context_id)?.name||'a different source vehicle'}. Check the application evidence for your car below.</p>}
@@ -122,7 +125,7 @@ export function ComponentWorkspace({anchor,selected,vehicle,navigation,onSelect,
       configuration:positionContext?.name||'Configuration not recorded',
       restrictions:orderingNotes(position).map(note=>note.name+': '+formatCatalogCondition(note.name,note.value)).join(' · ')||'No production or equipment restrictions recorded; check the original source.',
     }:undefined}/></div>
-  <section id="scan-location"><h3>Location in your car</h3><label>Reference model<select value={reference?.id||''} onChange={e=>setReference(e.target.value)}><option value="">Choose a reference model</option>{allowedReferences.map(r=><option key={r.id} value={r.id}>{r.label}</option>)}</select></label>
+  <section id="scan-location"><h3>Location in your car</h3>{vehicle.model&&!matchingReferences.length&&!reference&&<p>No 3D reference matches this configuration. Choose a car below to compare its layout.</p>}<label>Reference model<select value={reference?.id||''} onChange={e=>setReference(e.target.value)}><option value="">Choose a reference model</option>{allowedReferences.map(r=><option key={r.id} value={r.id}>{r.label}</option>)}</select></label>
   {reference?<><button type="button" className="button outline" aria-expanded={showLocation} aria-controls="scan-location-preview" onClick={()=>setShowLocation(show=>!show)}>{showLocation?'Hide 3D part location':'Show 3D part location'}</button><div id="scan-location-preview" hidden={!showLocation}>{showLocation&&<Suspense fallback={<p role="status">Loading the interactive car…</p>}><Car key={reference.id+':'+selected.id} embedded initialVehicle={navigation.vehicle} initialScan={navigation.scan} initialPart={selected.id} initialCatalogPosition={('contextId' in reference&&reference.contextId===position?.context_id)?position?.id:undefined} initialSystem="vehicle" initialReference={reference.id} initialModelRevision={context.modelRevision?String(context.modelRevision):undefined}/></Suspense>}</div></>:<p>Choose the model and transmission to show the matching interactive car.</p>}
   </section>
   <details className="scan-source-details"><summary>Full assembly diagram & part list</summary><h3>OEM assembly diagram</h3><p>The complete assembly stays visible. Select a numbered position to inspect its part.</p>

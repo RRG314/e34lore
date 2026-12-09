@@ -11,8 +11,10 @@ import { editorials } from "../../src/community/content";
 import { formatPartNumber } from "../../src/domain/fitment";
 import { referenceSections } from "../../src/data/quick-reference";
 import { e30ManualGroups } from "../../src/series/e30-factory-index";
-import { socialImage } from "../../src/lib/site-metadata";
+import { socialImageFor } from "../../src/lib/site-metadata";
 import { commercialFeaturesEnabled } from "../../src/site/site-use";
+import {publicShareUrl} from "../../src/domain/identity";
+import {publicContentMetadata} from "../../src/lib/public-content-metadata";
 const titles: Record<string, string> = {
   help: "Help & guided tasks",
   terms: 'Terms of use', privacy: 'Privacy & your information', copyright: 'Copyright & permissions',
@@ -34,6 +36,7 @@ const titles: Record<string, string> = {
   marketplace: "Parts exchange · Coming soon",
   diagnostics: "Diagnostic workbench",
   garage: "My Garage",
+  reports: "Private vehicle report",
   account: "Your account",
   app: "Install E34 Lore",
   resources: "Sources & reference library",
@@ -51,7 +54,8 @@ export async function generateMetadata({
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }): Promise<Metadata> {
   const [{ path: requested }, query] = await Promise.all([params, searchParams]);
-  const { series, path } = seriesRoute(requested);
+  const {series:routeSeries,path}=seriesRoute(requested);
+  const series=!isTechnicalSection(path[0])&&isSeries(query.series)?query.series:routeSeries;
   const guide = guidesForSeries(series).find(
     (g) => path[0] === "guides" && g.slug === path[1],
   );
@@ -62,14 +66,18 @@ export async function generateMetadata({
     (e) =>
       path[0] === "community" && path[1] === "topics" && e.slug === path[2],
   );
-  const canonicalPath = !path.length && isSeries(requested[0]) ? "/"+series : (series===defaultSeries?"":"/"+series) + "/" + path.map(encodeURIComponent).join("/");
+  const canonicalPath = path[0]==='reports'?'/reports':!path.length && isSeries(requested[0]) ? "/"+series : (series===defaultSeries?"":"/"+series) + "/" + path.map(encodeURIComponent).join("/");
   const partId = typeof query.part === "string" ? query.part : "";
   const bmwNumber = path[0] === "parts" && path[1] === "catalog"
     ? /^bmw-(\d{11})$/.exec(partId)?.[1] || parts.find((part) => part.id === partId)?.number
     : undefined;
   const partLink = bmwNumber ? (series===defaultSeries?"":"/"+series)+"/parts/catalog?part=" + encodeURIComponent(partId) : undefined;
   const reference = path[0] === "quick-reference" ? referenceSections.find((item) => item.id === path[1]) : undefined;
-  const title = bmwNumber
+  const publicContent=await publicContentMetadata(path);
+  const socialImage=socialImageFor(series);
+  const queryString=new URLSearchParams(Object.entries(query).flatMap(([key,value])=>typeof value==='string'?[[key,value]]:[]));
+  const canonical=publicShareUrl(canonicalPath+(queryString.size?'?'+queryString:''))||partLink||canonicalPath;
+  const title = publicContent ? publicContent.title+" · E34 Lore" : bmwNumber
     ? "BMW " + formatPartNumber(bmwNumber) + " · E34 Lore"
     : (guide?.title ||
         (path[0] === "repairs" ? repairTopic(path[1],series)?.title : undefined) ||
@@ -83,6 +91,7 @@ export async function generateMetadata({
         (path[0] === "garage" && path[1] === "vins" ? "Private VIN registry" : undefined) ||
         reference?.title ||
         (path[0] === "manage" && path[1] === "support" ? "Private support inbox" : undefined) ||
+        (path[0] === "garage" && path[1] === "reports" ? "Vehicle reports" : undefined) ||
         (path[0] === "manage" && path[1] === "analytics" ? "Website analytics" : undefined) ||
         (path[0] === "manage" && path[1] === "security" ? "Security status" : undefined) ||
         (path[0] === "manage" && path[1] === "partners" ? "Affiliates & advertising" : undefined) ||
@@ -91,20 +100,20 @@ export async function generateMetadata({
         (titles[path[0]] && (["workshop","search","quick-reference"].includes(path[0]) ? titles[path[0]].replaceAll("E34",series.toUpperCase()) : titles[path[0]])) ||
         series.toUpperCase()+" reference") + " · E34 Lore";
   const policyDescriptions:Record<string,string>={terms:'E34 Lore terms of use, contribution permissions, reference limitations and community responsibilities.',privacy:'How E34 Lore uses account and garage information, publication choices, optional measurements and deletion controls.',copyright:'Copyright, third-party credits, contribution rights and permission or removal requests for E34 Lore.'};
-  const description = bmwNumber
+  const description = publicContent ? publicContent.description : bmwNumber
     ? "BMW "+series.toUpperCase()+" catalog record for part " + formatPartNumber(bmwNumber) + ". Check source positions and application notes."
     : guide?.summary || article?.summary || editorial?.summary || reference?.detail || policyDescriptions[path[0]] || (!commercialFeaturesEnabled && ['partnerships','sponsors'].includes(path[0]) ? 'An independent, noncommercial BMW reference and community. Free vehicle references, owner records and credited sources.' : undefined) || (path[0]==="sponsors"?"Business sponsorships, relevant BMW part and repair placements, campaign reporting and private applications.":undefined) ||
       (path[0]==='community'&&path[1]==='specialists'?'Find sourced BMW workshop listings, owner recommendations and ways to suggest a specialist or listing correction.':undefined) ||
       (path[0]==="roadmap"?"The direction of E34 Lore: connected BMW references, owner knowledge, component identification and interactive repair tools.":path[0]==="support"?"Contact E34 Lore privately about your account, reference information or a website problem.":undefined) ||
       (["vehicles","library","roadmap"].includes(path[0]) ? "BMW E30, E34 and E36 workshops, service references, catalog coverage and development." : "BMW "+series.toUpperCase()+" repair references, OEM catalogs and owner projects.");
   return {
-    alternates: { canonical: partLink || canonicalPath },
+    alternates: { canonical },
     title,
     description,
-    openGraph: { title, description, url: partLink || canonicalPath, siteName: "E34 Lore", images: [socialImage] },
+    openGraph: { title, description, url: canonical, siteName: "E34 Lore", images: [socialImage] },
     twitter: { card: "summary_large_image", title, description, images: [socialImage.url] },
     robots:
-      ["search", "scanner", "garage", "account", "admin", "manage", "shop", "marketplace"].includes(path[0]) || (path[0]==="sponsors"&&path[1]==="account") || (path[0]==="specialists"&&path[1]==="submissions") || (path[0]==="community"&&path[1]==="specialists"&&path[2]==="submissions") ||
+      publicContent===null || ["reports", "search", "scanner", "garage", "account", "admin", "manage", "shop", "marketplace"].includes(path[0]) || (path[0]==="sponsors"&&path[1]==="account") || (path[0]==="specialists"&&path[1]==="submissions") || (path[0]==="community"&&path[1]==="specialists"&&path[2]==="submissions") ||
 (path[0] === "workshop" && (["assets", "inspections", "repair"].includes(path[1])||query.mode==='build')) ||
       (path[0] === "community" &&
         ["settings", "admin", "new"].includes(path[1]))
@@ -136,10 +145,11 @@ export default async function Route({
   if (path[0] === "models" && path[1]?.startsWith(series + "-") && displayModel(path[1]) !== path[1])
     redirect("/" + series + "/models/" + encodeURIComponent(displayModel(path[1])));
   if (heldRoute(path, process.env.NODE_ENV, query.task)) notFound();
+  if(path[0]==='reports'&&!(path.length===3&&path[1]==='share'&&/^[a-f0-9]{64}$/.test(path[2])))notFound();
   if (path[0] === "garages" && path.length === 1) redirect("/community/garages");
   if (
     ![
-      "vehicles", "library", "specialists", "help",
+      "reports", "vehicles", "library", "specialists", "help",
       "scanner",
       "terms", "privacy", "copyright",
       "roadmap",

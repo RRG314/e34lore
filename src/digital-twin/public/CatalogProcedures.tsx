@@ -5,8 +5,8 @@ import {seriesHref, type Series} from '../../series/registry';
 import {guidesForSeries} from '../../repair/library';
 import {useEffect,useState} from "react";
 import {loadReference,referencesForSeries} from "./load-reference";
-import {assemblyCatalogParts,availableAssemblyServices,type AssemblyProcedure} from "./assembly-service";
-import {guidedRepairHref} from "./assembly-links";
+import {availableAssemblyServices,type AssemblyProcedure} from "./assembly-service";
+import {ComponentRepairs} from "../../repair/ComponentRepairs";
 import {componentGuideHref, componentWorkshopHref, requestedComponent, type ComponentContext} from "../../servicing/context";
 import { ServiceOverview } from "../../servicing/ServiceOverview";
 import { previewFeatures } from "../../release/features";
@@ -68,9 +68,7 @@ export function CatalogProcedureLinks({ partId, positionId, assemblyId, catalogC
  const index=hasReference ? current?.catalog : series==='e34' ? componentCatalog : null;
  const links = index ? catalogProcedures(partId,positionId,assemblyId,partNumber,index) : { nodes:[], manual:[], guides:[] };
  const matchedNodes = reference.nodeId && links.nodes.includes(reference.nodeId) ? [reference.nodeId] : links.nodes;
- const matchingRepairs = current?.services.filter(service=>assemblyCatalogParts(service).some(node=>matchedNodes.includes(node))) ?? [];
- const guided = matchingRepairs.filter(service=>service.side!=='right' ||
-    !matchingRepairs.some(other=>other.side==='left'&&other.scope===service.scope&&other.topic===service.topic));
+
  const number = partNumber || partId;
  const specs = specsForPart(series,number,reference.id);
  const sharedGuide = series==='e30' ? e30GuidesByNumber[number.replace(/^bmw-/, '')] : undefined;
@@ -89,7 +87,8 @@ export function CatalogProcedureLinks({ partId, positionId, assemblyId, catalogC
  };
  return <>
   {current?.error && <p role="status">The selected model’s links could not load. <button type="button" className="text-link" onClick={()=>setRetry(n=>n+1)}>Retry model links</button></p>}
-  {index && guided.map(job=><DocumentLink key={job.id} className="button primary" series={series} href={guidedRepairHref(job,index.modelRevision,context,component)}>{guided.length===1?'Open guided 3D repair':job.title+' in 3D'} <ArrowUpRight size={15}/></DocumentLink>)}
+  {index&&reference.id&&catalogContextId&&catalogContextId!==index.context.id&&<p>This catalog position belongs to a different vehicle reference. Choose the matching reference to see its repairs.</p>}
+  {index&&reference.id&&(!catalogContextId||catalogContextId===index.context.id)&&<ComponentRepairs referenceId={reference.id} revision={index.modelRevision} nodeIds={matchedNodes} available={current?.services??[]} component={component} navigation={context}/>}
   {specs.map(job=><RepairSpecCard key={job.id} job={job} compact entry="catalog" component={component} navigation={context}/>)}
   {(guideIds.length>0||manual.length>0)&&<ServiceLinks guideIds={guideIds} manual={manual.slice(0,4)} navigation={context} vehicleOverride={vehicleOverride} seriesOverride={series} component={component}/>} {nodeId&&!specs.length&&<DocumentLink className="button outline full" series={series} href={componentWorkshopHref(component,context)}>View related model reference <ArrowUpRight size={15}/></DocumentLink>}</>;
 }

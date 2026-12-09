@@ -1,6 +1,6 @@
 # Part Scanner
 
-The [Part Scanner](https://e34lore.com/scanner) identifies possible BMW components from a photo or a readable marking. It supports both vehicle generations.
+The [Part Scanner](https://e34lore.com/scanner) identifies possible BMW components from a photo or a readable marking. It uses the selected E30, E34 or E36 vehicle context.
 
 1. Add one clear photo of a single part. Add another angle of the same part if needed. When the photo comparison is inconclusive, the scanner checks for readable markings.
 2. Compare the suggestions with the catalog drawing and the part number. A visual match gives a component category. Check the OEM identity and applicability against the catalog.

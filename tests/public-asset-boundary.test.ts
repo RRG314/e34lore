@@ -35,7 +35,7 @@ describe('asset release boundaries',()=>{
       expect(await fs.readFile(path.join(dest,'sw.js'),'utf8')).toBe('current worker');
       expect(await fs.readFile(path.join(source,'sw.js'),'utf8')).toBe('old worker');
       expect(await fs.readFile(path.join(dest,'favicon.svg'),'utf8')).toBe('release branding');
-      expect(Object.keys(applicationAssetOverrides({release:true}))).toEqual(['sw.js','manifest.webmanifest','offline.html']);
+      expect(Object.keys(applicationAssetOverrides({release:true}))).toEqual(['sw.js','manifest.webmanifest','offline.html','fonts/noto-sans-regular.ttf','fonts/noto-sans-OFL.txt']);
       expect(applicationAssetOverrides({release:false})).toEqual({});
     }finally{await fs.rm(root,{recursive:true,force:true});}
   });
@@ -44,12 +44,12 @@ describe('asset release boundaries',()=>{
     try{
       await fs.mkdir(path.join(root,'public'));await fs.mkdir(path.join(root,'data/ip'),{recursive:true});
       const files:Record<string,string>={'scanner-runtime/generated.js':'not present in source checkout'};
-      for(const name of ['sw.js','manifest.webmanifest','offline.html']){
-        await fs.writeFile(path.join(root,'public',name),name);
+      for(const name of ['sw.js','manifest.webmanifest','offline.html','fonts/noto-sans-regular.ttf','fonts/noto-sans-OFL.txt']){
+        await fs.mkdir(path.dirname(path.join(root,'public',name)),{recursive:true});await fs.writeFile(path.join(root,'public',name),name);
         files[name]=createHash('sha256').update(name).digest('hex');
       }
       await fs.writeFile(path.join(root,'data/ip/public-assets.json'),JSON.stringify({files}));
-      expect(await checkApplicationAssets(root)).toBe(3);
+      expect(await checkApplicationAssets(root)).toBe(5);
       await fs.writeFile(path.join(root,'public/sw.js'),'unreviewed worker');
       await expect(checkApplicationAssets(root)).rejects.toThrow('without provenance');
     }finally{await fs.rm(root,{recursive:true,force:true});}

@@ -71,7 +71,7 @@ export function AccountPage({initialMethod}:{initialMethod?:string}) {
       setMessage("Sign-in was not completed. Please try again or use email.");
     let next: string | null = null;
     try {
-      next = sessionStorage.getItem("e34.auth.next");
+      next = query.get("next") || sessionStorage.getItem("e34.auth.next");
     } catch {}
     if (user && next) {
       try {
@@ -267,6 +267,7 @@ export function AccountPage({initialMethod}:{initialMethod?:string}) {
                   "Check your inbox for a one-time sign-in link. Open it in this browser. You can close this form after signing in.",
                 );
               } else {
+                const requestedReturn = new URLSearchParams(location.search).get("next");
                 const { data: signedIn, error } = await withTimeout(db.auth.signInWithPassword({
                   email,
                   password,
@@ -274,7 +275,7 @@ export function AccountPage({initialMethod}:{initialMethod?:string}) {
                 if (error) throw error;
                 if(!signedIn.user)throw new Error("Sign-in could not be confirmed. Please try again.");
                 countPublicActivity('account_signin');
-                const next = new URLSearchParams(location.search).get("next");
+                const next = requestedReturn;
                 const { data: identity } = await withTimeout(db
                   .from("profiles")
                   .select("username")
@@ -564,7 +565,7 @@ function AccountGarage() {
       !confirm(
         "Delete this " +
           (table === "owned_vehicles"
-            ? "vehicle and its service records"
+            ? "vehicle, its photos, service records and reports (including shared links)"
             : "record") +
           "?",
       )
@@ -584,6 +585,7 @@ function AccountGarage() {
       >
         <div className="inline-tags">
           <DocumentLink className="button outline" href="/garage/vins">VIN registry</DocumentLink>
+          <DocumentLink className="button outline" href="/garage/reports">Vehicle reports</DocumentLink>
           <DocumentLink className="button outline" href="/garage/maintenance?tab=settings"><Bell size={16}/>Notifications</DocumentLink>
           <button
             id="garage-export"
@@ -637,11 +639,12 @@ function AccountGarage() {
                 ],
               ];
               const exports = await Promise.allSettled([
+                (async()=>{const {data,error}=await db.rpc('vehicle_reports',{op:'export',p:{}});if(error)throw error;return ['vehicleReports',data] as const;})(),
                 (async()=>{const {data,error}=await db.rpc("guidance_account",{operation:"read",payload:{}});if(error)throw error;return ["guidedTaskPreferences",data] as const;})(),
                 (async()=>{const {data,error}=await db.rpc('driver_progression',{operation:'export',payload:{}});if(error)throw error;return ['driverProgress',data] as const;})(),
                 (async()=>{const {data,error}=await db.rpc('driving_account',{operation:'read',payload:{}});if(error)throw error;return ['miniatureSettings',data] as const;})(),
                 (async()=>{const {data,error}=await db.rpc('sponsor_account');if(error)throw error;return ['sponsorships',data] as const;})(),
-                (async()=>{const {data,error}=await db.rpc('maintenance_read');if(error)throw error;return ['maintenance',data] as const;})(),
+                (async()=>{const {data,error}=await db.rpc('maintenance_export');if(error)throw error;return ['maintenance',data] as const;})(),
                 (async () => {const {data,error}=await db.rpc('support_my_export');if(error)throw error;return ['supportConversations',data] as const;})(),
                 (async () => {const {data,error}=await db.rpc('my_garage_profile_photo');if(error)throw error;return ['garageProfilePicture',data] as const;})(),
                 (async () => {

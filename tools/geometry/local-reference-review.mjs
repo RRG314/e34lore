@@ -20,6 +20,22 @@ export async function replaceJson(path, value) {
   await fs.writeFile(path + '.tmp', JSON.stringify(value, null, 2) + '\n');
   await fs.rename(path + '.tmp', path);
 }
+export function linkAssemblyManuals(model, procedures, geometryParts) {
+  for (const job of Object.values(procedures).filter(job => job.modelId === model.id && (job.minimumRevision ?? 0) <= model.revision)) {
+    for (const id of geometryParts(job)) {
+      const node = model.nodes.find(node => node.id === id), binding = model.catalog?.bindings[id];
+      assert(node?.assetId && binding, 'Missing repair component reference: ' + job.id + ' / ' + id);
+      node.guideIds = [...new Set([...node.guideIds, job.guide])];
+      binding.guideIds = [...new Set([...binding.guideIds, job.guide])];
+      for (const manual of job.manuals.filter(link => link.href.startsWith('/manual/'))) {
+        if (binding.manual.some(link => link.href === manual.href)) continue;
+        const url = new URL(manual.href, 'https://e34lore.com'), page = Number(url.searchParams.get('pdf') || url.searchParams.get('page') || 0);
+        binding.manual.push({chapter: url.pathname.split('/').at(-1), page, pdf: page,
+          printed: manual.title, title: manual.title, href: manual.href, guides: [job.guide]});
+      }
+    }
+  }
+}
 export async function localReferenceTools() {
   const bundle = await build({
     stdin: { contents: `export {parseReference,members,visibleNodes,defaultView,resolveInitial} from './src/digital-twin/public/model.ts';

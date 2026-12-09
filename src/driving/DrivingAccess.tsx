@@ -6,17 +6,23 @@ import { useApp } from "../lib/app-state";
 import { Flag } from "lucide-react";
 import { drivingAccessRequest,drivingStorageKey, type DrivingPanelTab } from "./access";
 import { useHydrated } from "../hooks/use-hydrated";
+import { usePageTravel } from "./PageTravel";
 import "./driving.css";
 const DrivingLayer = lazy(() => import("./DrivingLayer"));
-export function DrivingAccess({ section }: { section: string }) {
+export function DrivingAccess({ section, disabled=false }: { section: string; disabled?: boolean }) {
   const hydrated = useHydrated();
+  const setDrivingPresent = usePageTravel()?.setDrivingPresent;
   const { user, authReady } = useApp(),
     account = user && !user.is_anonymous ? user.id : "";
   const [open, setOpen] = useState(false),
     [initialSettings, setInitialSettings] = useState(true),
     [initialTab, setInitialTab] = useState<DrivingPanelTab>("drive");
   useEffect(() => {
-    if (!authReady) return;
+    setDrivingPresent?.(open&&!disabled);
+    return () => setDrivingPresent?.(false);
+  }, [open, disabled, setDrivingPresent]);
+  useEffect(() => {
+    if (!authReady||disabled) return;
     if(['1','track'].includes(new URLSearchParams(location.search).get('driving')||''))return;
     try {
       if (
@@ -30,8 +36,9 @@ export function DrivingAccess({ section }: { section: string }) {
         setOpen(true);
       }
     } catch {}
-  }, [account, authReady]);
+  }, [account, authReady, disabled]);
   useEffect(() => {
+    if(disabled)return;
     const show = (event?: Event) => {
       const request = drivingAccessRequest(event);
       setInitialSettings(request.settings);
@@ -48,7 +55,8 @@ export function DrivingAccess({ section }: { section: string }) {
     }
     window.addEventListener("e34-driving-settings", show);
     return () => window.removeEventListener("e34-driving-settings", show);
-  }, []);
+  }, [disabled]);
+  if(disabled)return null;
   return open ? (
     <Suspense
       fallback={

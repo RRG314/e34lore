@@ -25,6 +25,10 @@ const componentNames=[
  ['gearbox','transmission'],['wiring harness','wire harness','loom'],
 ];
 const componentText=(text:string)=>text.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+export function repairRelationshipQuery(query: string) {
+  const match = query.trim().match(/^(?:repairs?|procedures?|jobs?)\s+(involving|requiring|for)\s+(?:the\s+)?(.+)$/i);
+  return match ? {term: match[2].replace(/\s+removal$/i, '').trim(), access: match[1].toLowerCase() === 'requiring'} : null;
+}
 /** Matching terms share vocabulary without turning a symptom into a part diagnosis. */
 export function componentSearchScore(text:string,query:string,number?:string|null){
  const q=componentText(query),value=componentText(text);if(!q)return 0;
@@ -41,6 +45,7 @@ export function componentSearchScore(text:string,query:string,number?:string|nul
  return score;
 }
 export function getSearchTerms(query: string) {
+  query=repairRelationshipQuery(query)?.term??query;
   return [
     ...new Set(
       query

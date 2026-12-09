@@ -1,3 +1,5 @@
+import {e34EngineHvacServices,type E34EngineHvacServiceId} from './e34-engine-hvac-service';
+import {touringServices,type TouringServiceId} from './e34-touring-service';
 import { coolantServices } from './coolant-service';
 import { driveshaftServices } from './driveshaft-service';
 import { rearFinalDriveServices } from './rear-final-drive-service';
@@ -24,6 +26,7 @@ const sumpManual = {
 export type ManualLink = { title: string; href: string };
 
 export type AssemblyPivot = { between: [string, string]; degrees: number };
+export type ComponentRole = 'remove' | 'disconnect' | 'reposition' | 'inspect' | 'replace' | 'install' | 'reassemble' | 'open';
 
 export type AssemblyStep = {
   action: string;
@@ -39,6 +42,7 @@ export type AssemblyStep = {
   panels?: [string, boolean][];
   tools?: string;
   manual?: ManualLink;
+  componentRoles?: readonly {parts: readonly string[];role: ComponentRole;requirement?: 'required' | 'optional' | 'conditional';condition?: string}[];
 };
 
 export type AssemblyServiceId = 'e34-sump' | 'e30-clutch' | 'e30-getrag' | 'e34-front-brakes' | 'e30-front-brakes' | 'e34-rear-brakes' | 'e30-rear-brakes'
@@ -49,12 +53,13 @@ export type AssemblyServiceId = 'e34-sump' | 'e30-clutch' | 'e30-getrag' | 'e34-
   | 'e30-center-bearing' | 'e34-center-bearing' | 'e30-flex-disc' | 'e34-flex-disc'
   | 'e30-rear-differential' | 'e34-rear-differential'
   | 'e30-left-halfshaft' | 'e30-right-halfshaft' | 'e34-left-halfshaft' | 'e34-right-halfshaft'
-  | RearSuspensionServiceId | RearWheelBearingServiceId | FrontHubServiceId | AirCleanerServiceId | E36ServiceId | E36CompactServiceId;
+  | TouringServiceId | E34EngineHvacServiceId | RearSuspensionServiceId | RearWheelBearingServiceId | FrontHubServiceId | AirCleanerServiceId | E36ServiceId | E36CompactServiceId;
 export type AssemblyProgress = { id: AssemblyServiceId; completed: number };
 
 export type AssemblyProcedure = {
   id: AssemblyServiceId;
   modelId: string;
+  engines?: readonly string[];
   scope: string;
   side?: 'left' | 'right';
   topic?: string;
@@ -116,7 +121,7 @@ const sump: AssemblyProcedure = {
 const procedureDefinitions: Record<AssemblyServiceId,AssemblyProcedure> = { 'e34-sump': sump, 'e30-clutch': clutchService, 'e30-getrag': getragService, 'e34-front-brakes': frontBrakeService, 'e30-front-brakes': e30FrontBrakeService,
   'e30-rear-brakes': e30RearBrakeService, 'e34-rear-brakes': e34RearBrakeService, ...frontAxleServices,
   'e30-cooling-fan':e30CoolingFanService, 'e34-cooling-fan':e34CoolingFanService, ...coolantServices, ...driveshaftServices, ...rearFinalDriveServices,
-  ...rearSuspensionServices, ...rearWheelBearingServices, ...frontHubServices, ...airCleanerServices, ...e36Services,...e36CompactServices };
+  ...rearSuspensionServices, ...rearWheelBearingServices, ...frontHubServices, ...airCleanerServices, ...e34EngineHvacServices, ...touringServices, ...e36Services,...e36CompactServices };
 const repairTopics:Partial<Record<AssemblyServiceId,string>>={
  'e30-clutch':'e30-m20-clutch','e30-front-brakes':'e30-front-brake-pads-discs','e30-rear-brakes':'e30-rear-brake-pads-discs',
  'e30-front-strut':'e30-front-strut','e30-front-arms':'e30-front-control-arm','e30-front-tie-rods':'e30-tie-rod',

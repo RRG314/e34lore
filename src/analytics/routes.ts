@@ -24,6 +24,7 @@ export function activityPage(href: string, origin: string): ActivityPage | null 
     const requestedSeries=url.searchParams.get('series') || '';
     const series = path.match(/^\/(e30|e34|e36)(?=\/|$)/)?.[1] || (['e30','e34','e36'].includes(requestedSeries)?requestedSeries:'e34');
     const local = path.replace(/^\/e(?:30|34|36)(?=\/|$)/, '') || '/';
+    if(/^\/(?:reports|garage\/reports)(?:\/|$)/.test(local))return null;
     const mode = local === '/workshop/repair' || url.searchParams.get('mode') === 'repair' ? 'repair'
       : local === '/workshop' && url.searchParams.get('mode') === 'build' ? 'build' : 'browse';
     let resource: string;

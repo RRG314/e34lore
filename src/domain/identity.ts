@@ -21,7 +21,11 @@ export function publicShareUrl(input: string, previewOrigin?: string): string | 
   } catch {
     return null;
   }
+  const localHost = /^(?:localhost|127\.0\.0\.1|\[::1\]|192\.168\.\d{1,3}\.\d{1,3}|10\.\d{1,3}\.\d{1,3}\.\d{1,3}|172\.(?:1[6-9]|2\d|3[01])\.\d{1,3}\.\d{1,3})$/.test(url.hostname);
+  if (!['https:', 'http:'].includes(url.protocol) || url.username || url.password ||
+      (!['e34lore.com', 'www.e34lore.com'].includes(url.hostname) && !localHost)) return null;
   const path = url.pathname;
+  if (url.searchParams.get('mode') === 'build') return null;
   if (['/e34','/vehicles','/library'].includes(path.replace(/\/$/,''))) {
     const out = new URL(path,origin), series=url.searchParams.get('series');
     if(path.replace(/\/$/,'')==='/library' && ['e34','e30','e36'].includes(series||'')) out.searchParams.set('series',series!);
@@ -33,7 +37,7 @@ export function publicShareUrl(input: string, previewOrigin?: string): string | 
   if (["/roadmap","/roadmap/","/support","/support/"].includes(route)) return new URL(path,origin).href;
   if(['/electrical','/electrical/','/app','/app/'].includes(route)) return new URL(path,origin).href;
   if (
-    !/^\/(?:$|repairs(?:\/[^/]+)?\/?$|guides(?:\/[^/]+)?\/?$|reference(?:\/[^/]+)?\/?$|encyclopedia\/?$|workshop\/?$|manual(?:\/[^/]+)?\/?$|quick-reference(?:\/(?:fluids|fuses|locations))?\/?$|parts(?:\/[^/]+)?\/?$|models(?:\/[^/]+)?\/?$|articles(?:\/[^/]+)?\/?$|resources\/?$|partnerships\/?$|garages(?:\/[^/]+){0,2}\/?$|community(?:\/(?:cars|topics(?:\/[^/]+)?|policies|[0-9a-f-]{36}))?\/?$)/.test(
+    !/^\/(?:$|repairs(?:\/[^/]+)?\/?$|guides(?:\/[^/]+)?\/?$|reference(?:\/[^/]+)?\/?$|encyclopedia\/?$|workshop\/?$|manual(?:\/[^/]+)?\/?$|quick-reference(?:\/(?:fluids|fuses|locations))?\/?$|parts(?:\/[^/]+)?\/?$|models(?:\/[^/]+)?\/?$|articles(?:\/[^/]+)?\/?$|resources\/?$|partnerships\/?$|builds(?:\/[0-9a-f-]{36})?\/?$|garages(?:\/[^/]+){0,2}\/?$|community(?:\/(?:cars|garages|specialists(?:\/(?!submissions(?:\/|$))[a-z0-9-]{1,120})?|topics(?:\/[^/]+)?|policies|[0-9a-f-]{36}))?\/?$)/.test(
       route,
     )
   )
@@ -42,7 +46,7 @@ export function publicShareUrl(input: string, previewOrigin?: string): string | 
   const community = /^\/community(?:\/|$)/.test(route);
   const workshop = /^\/workshop\/?$/.test(route);
   for (const key of [
-    ...(workshop ? ["node", "configuration_revision", "catalog_position", "model_revision", "reference"] : []),
+    ...(workshop ? ["node", "catalog_position", "model_revision", "reference"] : []),
     ...(route.startsWith("/parts/") ? ["node","reference","model_revision"] : []),
     "part",
     "drawing",
@@ -56,7 +60,6 @@ export function publicShareUrl(input: string, previewOrigin?: string): string | 
     "revision",
     "step",
     "reply",
-    "journal",
     "system",
     "track",
     "category",
@@ -64,7 +67,7 @@ export function publicShareUrl(input: string, previewOrigin?: string): string | 
     ...(!community?["q"]:[]),
   ]) {
     const value = url.searchParams.get(key);
-    if (value && value.length <= 200 && !/[\u0000-\u001f]/.test(value))
+    if (value && value.length <= 200 && !/[\u0000-\u001f@]/.test(value) && !/(?:^|[^a-z0-9])[a-hj-npr-z0-9]{17}(?:$|[^a-z0-9])/i.test(value))
       out.searchParams.set(key, value);
   }
   if (community) {
@@ -75,6 +78,7 @@ export function publicShareUrl(input: string, previewOrigin?: string): string | 
       if (value && /^[a-z0-9-]{1,48}$/.test(value)) out.searchParams.set(key,value);
     }
   }
+  if (workshop && url.searchParams.get('mode')==='explore') out.searchParams.set('mode','explore');
   if (workshop && url.searchParams.get('mode')==='repair') {
     out.searchParams.set('mode','repair');
     const service = url.searchParams.get('service');

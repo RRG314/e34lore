@@ -4,7 +4,7 @@ import path from 'node:path';
 import {createHash} from 'node:crypto';
 
 export function local525iFit(command) {
-  if(command!=='serve'||process.env.E34_BUILD_REVIEW==='1')return null;
+  if(command!=='serve')return null;
   const root=path.resolve('work/525i-service-candidate');
   const filename=path.join(root,'fit-review.json');
   if(!fs.existsSync(filename))return null;
@@ -30,8 +30,12 @@ export function local525iFit(command) {
     resolveId(source,importer){if(importer&&source.endsWith('/local-reference-candidate'))return id;},
     load(source){if(source===id)return 'export default '+JSON.stringify(receipt.release)+';export const localGeometryChecks=[];export const localReferenceArchives='+JSON.stringify(archives.map(entry=>entry.release))+';';},
     configureServer(server){
-      server.watcher.add(filename);
-      server.watcher.on('change',changed=>{if(path.resolve(changed)===filename)void server.restart();});
+      // Generated work folders are excluded from Vite's source watcher.
+      const changed=(current,previous)=>{
+        if(current.mtimeMs>0&&current.mtimeMs!==previous.mtimeMs)void server.restart();
+      };
+      fs.watchFile(filename,{persistent:false,interval:1000},changed);
+      server.httpServer?.once('close',()=>fs.unwatchFile(filename,changed));
       server.middlewares.use((req,res,next)=>{
         const file=files.get(new URL(req.url||'/','http://localhost').pathname);
         if(!file)return next();

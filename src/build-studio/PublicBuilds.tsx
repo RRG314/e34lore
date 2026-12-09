@@ -289,6 +289,7 @@ function PublicBuild({ id }: { id: string }) {
       <PageIntro
         eyebrow="PUBLIC BUILD"
         title={s.title}
+        share={Boolean(result.row.published&&!result.row.hidden)}
         description={s.description}
       />
       <p>

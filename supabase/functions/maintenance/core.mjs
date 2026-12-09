@@ -66,6 +66,7 @@ export async function maintenanceService(
       if (request.method !== "POST" || !workerKey || token !== workerKey)
         return reply(403, { error: "Worker authorization required." });
       await cleanup(admin, store);
+      await store.reportCleanup().catch(()=>{});
       const job = await store.rpc("enabled");
       if (!enabled || !job.enabled) return reply(200, { disabled: true });
       if (job.delivery_scope === "test" && !job.test_user_id)

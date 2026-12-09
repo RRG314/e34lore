@@ -1,6 +1,8 @@
-import heroPhotos from "../data/hero-photos.json";
+import images from "../data/vehicle-images.json";
+import type { Series } from "../series/registry";
 
-export const socialImage = {
-  url: heroPhotos[0].localPath,
-  alt: heroPhotos[0].title,
-};
+export function socialImageFor(series: Series) {
+  const image = images[series];
+  return { url: image.src, alt: image.alt };
+}
+export const socialImage = socialImageFor("e34");

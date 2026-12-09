@@ -277,12 +277,24 @@ export async function flush(keepalive = false) {
   let recover = false;
   try {
     const session = await db.auth.getSession();
-    if (sentGeneration !== generation) return;
+    if (sentGeneration !== generation) {
+      // Route cleanup may finish its public-page batch after the next page starts.
+      // A changed choice, erased ID or expired identity still discards that batch.
+      const current=preferences();
+      let saved;
+      try {saved=JSON.parse(localStorage.getItem(visitorKey)||'null');} catch {}
+      if(!keepalive || !current.traffic || saved?.id!==context.visitor || saved.expires<=Date.now()
+        || batch.some(event=>!current[categoryFor(event.name) as 'traffic'|'search'|'performance']))return;
+    }
     const ua = navigator.userAgent;
     const body = {
       revision: POLICY_REVISION,
       visitor: context.visitor,
-      consent: context.consent,
+      consent: {
+        traffic: context.consent.traffic,
+        search: context.consent.search,
+        performance: context.consent.performance,
+      },
       events: batch,
       device: /iPad|Tablet/i.test(ua)
         ? "tablet"

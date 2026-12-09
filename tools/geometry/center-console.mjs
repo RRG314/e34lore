@@ -232,7 +232,7 @@ function strokes(group, mat, paths, x, z, height, size, width = size * .12) {
   surface(group, mat, positions);
 }
 
-function gate(group, footprint, height, laneZ) {
+function gate(group, footprint, height, laneZ, legend = 'PRND321') {
   const lane = rect(footprint.x, laneZ, footprint.length - .023, .024, .007);
   const lo = lane.x - lane.length / 2, hi = lane.x + lane.length / 2;
   const upper = outline(resize(footprint, .003)), lower = outline(footprint);
@@ -244,8 +244,8 @@ function gate(group, footprint, height, laneZ) {
     const y = height(x) - .004;
     cylinder(group, button, [x, y, laneZ - .0095], [x, y, laneZ + .0095], .00053, .00053, 5);
   }
-  [...'PRND321'].forEach((letter, i) => {
-    const x = lerp(hi - .018, lo + .012, i / 6);
+  [...legend].forEach((letter, i) => {
+    const x = lerp(hi - .018, lo + .012, i / (legend.length - 1));
     strokes(group, marking, glyphs[letter], x, laneZ - .028, p => height(p) + .0008, .009);
   });
   const park = hi - .014;
@@ -346,7 +346,7 @@ function lighter(group, at, height) {
   strokes(group, marking, [[[0, 0], [.78, 0]], [[.78, .17], [.78, .74]]], x, z - .005, flat(y + .0124), .012, .0008);
 }
 
-export function e34Console(part) {
+export function e34Console(part, { automaticLegend = 'PRND321' } = {}) {
   const rear = 'e34trim:center-console', front = 'e34trim:storing-partition';
   const bezel = 'e34trim:selector-bezel', lever = 'e34sys:gear-lever';
 
@@ -403,7 +403,7 @@ export function e34Console(part) {
     deck(group, walnut, outline(inner), deckHeight, [outline(resize(gateTop, .001))],
       [...new Set([...frontProfile.map(([x]) => x), ...Array.from({ length: 44 }, (_, i) => .054 + .0071 * i)])].sort((a, b) => a - b));
   });
-  part(bezel, group => gate(group, gateTop, x => deckHeight(x) + .007, z));
+  part(bezel, group => gate(group, gateTop, x => deckHeight(x) + .007, z, automaticLegend));
   part(lever, group => stem(group, stemX, z, deckHeight, handleY - .009));
   part('e34trim:selector-grip', group => tGrip(group, stemX, handleY, z, .102));
   part('e34trim:parking-brake-finisher', group => well(group, brake, back, .012, vinyl));

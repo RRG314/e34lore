@@ -1141,18 +1141,6 @@
     ]
   },
   {
-    "guide": "m50-engine-oil-and-filter",
-    "revision": "82ff9afad8ff10385bc7b214",
-    "title": "Change the oil and cartridge filter on an M50 525i",
-    "steps": [
-      "Confirm the filter, seals and tightening values",
-      "Drain the sump and refit the plug",
-      "Replace the cartridge and seals",
-      "Refill by the dipstick",
-      "Check pressure, leaks and final level"
-    ]
-  },
-  {
     "guide": "factory-halogen-headlight-bulb",
     "revision": "f965f2e354ac0411f4f45edf",
     "title": "Replace a factory twist-lock halogen headlight bulb",
@@ -1182,18 +1170,6 @@
       "Record where the glass stopped",
       "Separate the glass support from the drive",
       "Choose the next source and protect the car"
-    ]
-  },
-  {
-    "guide": "m50-spark-plug-replacement",
-    "revision": "fe74da78e64e651cbd52fdfb",
-    "title": "Replace the M50 or M50TU spark plugs",
-    "steps": [
-      "Confirm plug fit and reach",
-      "Expose the coils and record their wiring",
-      "Inspect each well before removing the plug",
-      "Start threads by hand and seat the plugs",
-      "Reconnect and check idle"
     ]
   },
   {
@@ -1245,17 +1221,6 @@
       "Fit the new belt and release the tensioner",
       "Hand-turn twice and confirm the marks",
       "Reassemble, refill and check for leaks"
-    ]
-  },
-  {
-    "guide": "e34-cabin-filter-replacement",
-    "revision": "6ecc4a024e44fbd1ba41d5ff",
-    "title": "Replace the HVAC cabin microfilter",
-    "steps": [
-      "Confirm the filter housing",
-      "Make space at the glovebox and center console",
-      "Remove the duct and open the housing",
-      "Seat the replacement and verify air delivery"
     ]
   },
   {
@@ -1379,6 +1344,102 @@
       "Center the disc and torque the pressure plate",
       "Refit release hardware and gearbox",
       "Verify disengagement before road testing"
+    ]
+  },
+  {
+    "guide": "m50-engine-oil-and-filter",
+    "revision": "d2fd29981bafc31865a6b2cb",
+    "title": "Change the M50 engine oil and filter",
+    "steps": [
+      "Prepare the car and identify the cover",
+      "Release the filter-cover screw",
+      "Lift the cover and cartridge",
+      "Drain the sump",
+      "Fit the cartridge and new seals",
+      "Tighten by thread and cover type",
+      "Refill and check oil pressure",
+      "Check the settled level and record the service"
+    ]
+  },
+  {
+    "guide": "m50-spark-plug-replacement",
+    "revision": "67fc97bbfd6496b797243a05",
+    "title": "Replace the M50 or M50TU spark plugs",
+    "steps": [
+      "Identify the plugs and isolate the engine",
+      "Release the engine-cover fasteners",
+      "Lift the coil cover",
+      "Release and lift the six coils",
+      "Clean the wells and remove the plugs",
+      "Install the matching plugs by hand",
+      "Refit coils, grounds and connectors",
+      "Restore the cover and caps",
+      "Check running and save the record"
+    ]
+  },
+  {
+    "guide": "e34-cabin-filter-replacement",
+    "revision": "89aa2a2668616c82d011c41c",
+    "title": "Replace the E34 cabin microfilter",
+    "steps": [
+      "Check the case and prepare the passenger footwell",
+      "Release the glovebox straps and pivot clamps",
+      "Remove carpet trim and the panel above the glovebox",
+      "Release the two duct screws",
+      "Open the filter cover and withdraw the element",
+      "Clean the opening and fit the new filter",
+      "Refit the cover, duct and glovebox",
+      "Test air delivery and record the change"
+    ]
+  },
+  {
+    "guide": "e34-blower-motor",
+    "revision": "b121cba629f8516080a706c3",
+    "title": "Remove and refit the E34 blower motor",
+    "steps": [
+      "Isolate power and identify cowl access",
+      "Move the harness cover clear",
+      "Remove all six splash-shield screws",
+      "Release the blower cover",
+      "Disconnect and release the motor",
+      "Lift out the twin-wheel blower",
+      "Seat the motor and reconnect it",
+      "Close the housing and restore the splash shield",
+      "Restore harness routing and any tank access",
+      "Test every blower speed and air outlet"
+    ]
+  },
+  {
+    "guide": "e34-blower-series-resistor",
+    "revision": "0f41868e0a5a12983cadb463",
+    "title": "Replace the IHKR II/III blower resistor",
+    "steps": [
+      "Confirm the fault and heater system",
+      "Remove the left carpeted console panel",
+      "Unplug and release the resistor pack",
+      "Seat the replacement and reconnect",
+      "Restore the trim and test all speeds",
+      "Record the fault and repair"
+    ]
+  },
+  {
+    "guide": "e34-heater-core",
+    "revision": "46c2e5e1c602da8fc5d777cd",
+    "title": "Replace the E34 heater core",
+    "steps": [
+      "Identify the heater and drain coolant",
+      "Disconnect the three bulkhead heater hoses",
+      "Remove the center console",
+      "Remove the glovebox and side access trim",
+      "Unplug sensors and remove the rear air duct",
+      "Release and remove the heater cover",
+      "Disconnect the heater pipes and old seals",
+      "Withdraw the core to the right",
+      "Seat the matrix and renew pipe O-rings",
+      "Restore the cover, controls, sensors and duct",
+      "Reconnect hoses, fill and bleed",
+      "Check for leaks before closing the interior",
+      "Record the core, seals and coolant"
     ]
   },
   {
@@ -1983,6 +2044,270 @@
       "Seat the new filter",
       "Lower the lid and secure the clips",
       "Check the housing and close the hood"
+    ]
+  },
+  {
+    "guide": "e34-touring-front-brakes-left",
+    "revision": "5d364e0e0c2626c50fd4f0d3",
+    "title": "Front brake service · left side",
+    "steps": [
+      "Start front brake service",
+      "Remove the front wheel",
+      "Remove the guide bolt caps",
+      "Withdraw the guide bolts",
+      "Unplug the wear sensor",
+      "Unhook the anti-rattle clip",
+      "Lift and support the caliper",
+      "Remove and inspect the pads",
+      "Unbolt the pad carrier",
+      "Lift off the pad carrier",
+      "Remove the disc screw",
+      "Pull the disc off the hub",
+      "Seat the replacement disc",
+      "Tighten the disc screw",
+      "Refit the carrier and bolts",
+      "Seat the pads and wear sensor",
+      "Lower the caliper into place",
+      "Install the guide bolts",
+      "Refit the caps and spring clip",
+      "Reinstall the wheel"
+    ]
+  },
+  {
+    "guide": "e34-touring-rear-brakes-left",
+    "revision": "89ace78a50cfa536a65053fa",
+    "title": "Rear brake & parking brake service · left side",
+    "steps": [
+      "Prepare for rear brake service",
+      "Remove the rear wheel",
+      "Inspect the brake hose and pad installation",
+      "Pull off the guide bolt caps",
+      "Withdraw both guide bolts",
+      "Unhook the caliper spring",
+      "Lift and support the caliper",
+      "Remove and inspect the pads",
+      "Remove the carrier bolts",
+      "Lift off the carrier",
+      "Remove the disc retaining screw",
+      "Pull the rotor off the hub",
+      "Unhook the upper return spring",
+      "Unlock both shoe retainers",
+      "Remove the pins and hold-down springs",
+      "Lift out the connected shoes",
+      "Separate the lower spring and adjuster",
+      "Assemble the shoes, spring and adjuster",
+      "Seat the shoe set on the backing plate",
+      "Insert the shoe retainers",
+      "Lock both shoe retainers",
+      "Refit the upper return spring",
+      "Seat the rear rotor",
+      "Tighten the rotor screw",
+      "Seat the carrier",
+      "Tighten the carrier bolts",
+      "Fit the pads",
+      "Seat the caliper on the carrier",
+      "Tighten the guide bolts",
+      "Refit the guide bolt caps",
+      "Refit the caliper spring",
+      "Set both star-wheel adjusters",
+      "Balance the cables and refit the wheel"
+    ]
+  },
+  {
+    "guide": "e34-touring-sls-strut-left",
+    "revision": "444168d5c757b8b424d6847e",
+    "title": "Hydraulic rear strut and spring service · left side",
+    "steps": [
+      "Identify the hydraulic strut and support the car",
+      "Release stored LAD pressure",
+      "Remove the rear wheel",
+      "Disconnect and cap the strut pressure hose",
+      "Expose the Touring upper strut mounting",
+      "Release the three upper mount nuts",
+      "Release the lower mounting bolt",
+      "Withdraw the complete hydraulic strut",
+      "Restrain the spring at the bench",
+      "Remove the rod nut and upper seat",
+      "Lift off the restrained spring and protective parts",
+      "Assemble the strut with matched seats and new locking nut",
+      "Release the compressor and offer the strut to the body",
+      "Reconnect the lower eye and hydraulic hose",
+      "Restore the wheel and tighten at normal ride position",
+      "Fill, bleed and verify the Touring ride height",
+      "Refit cargo trim and record the repair"
+    ]
+  },
+  {
+    "guide": "e34-touring-sls-accumulator-left",
+    "revision": "4703fa7ffe44b460a36d7e58",
+    "title": "LAD pressure accumulator replacement · left side",
+    "steps": [
+      "Identify the accumulator and support the car",
+      "Discharge the hydraulic circuit",
+      "Release and cap the hydraulic connections",
+      "Release the accumulator mounting hardware",
+      "Remove and inspect the pressure vessel and bracket",
+      "Fit the matching accumulator and bracket",
+      "Reconnect the lines with their applicable torque",
+      "Fill, bleed, settle and check height",
+      "Check both sides and save the service record"
+    ]
+  },
+  {
+    "guide": "e34-touring-front-brakes-right",
+    "revision": "7d0966adecf8445468900595",
+    "title": "Front brake service · right side",
+    "steps": [
+      "Start front brake service",
+      "Remove the front wheel",
+      "Remove the guide bolt caps",
+      "Withdraw the guide bolts",
+      "Inspect the brake hose and pad installation",
+      "Unhook the anti-rattle clip",
+      "Lift and support the caliper",
+      "Remove and inspect the pads",
+      "Unbolt the pad carrier",
+      "Lift off the pad carrier",
+      "Remove the disc screw",
+      "Pull the disc off the hub",
+      "Seat the replacement disc",
+      "Tighten the disc screw",
+      "Refit the carrier and bolts",
+      "Seat the pads",
+      "Lower the caliper into place",
+      "Install the guide bolts",
+      "Refit the caps and spring clip",
+      "Reinstall the wheel"
+    ]
+  },
+  {
+    "guide": "e34-touring-rear-brakes-right",
+    "revision": "71e5eeaf62f08d1152ee7055",
+    "title": "Rear brake & parking brake service · right side",
+    "steps": [
+      "Prepare for rear brake service",
+      "Remove the rear wheel",
+      "Unplug the right rear wear sensor",
+      "Pull off the guide bolt caps",
+      "Withdraw both guide bolts",
+      "Unhook the caliper spring",
+      "Lift and support the caliper",
+      "Remove and inspect the pads",
+      "Remove the carrier bolts",
+      "Lift off the carrier",
+      "Remove the disc retaining screw",
+      "Pull the rotor off the hub",
+      "Unhook the upper return spring",
+      "Unlock both shoe retainers",
+      "Remove the pins and hold-down springs",
+      "Lift out the connected shoes",
+      "Separate the lower spring and adjuster",
+      "Assemble the shoes, spring and adjuster",
+      "Seat the shoe set on the backing plate",
+      "Insert the shoe retainers",
+      "Lock both shoe retainers",
+      "Refit the upper return spring",
+      "Seat the rear rotor",
+      "Tighten the rotor screw",
+      "Seat the carrier",
+      "Tighten the carrier bolts",
+      "Fit the pads and wear sensor",
+      "Seat the caliper on the carrier",
+      "Tighten the guide bolts",
+      "Refit the guide bolt caps",
+      "Refit the caliper spring and connect the sensor",
+      "Set both star-wheel adjusters",
+      "Balance the cables and refit the wheel"
+    ]
+  },
+  {
+    "guide": "e34-touring-sls-strut-right",
+    "revision": "83a519d1cf1606a5ad14de76",
+    "title": "Hydraulic rear strut and spring service · right side",
+    "steps": [
+      "Identify the hydraulic strut and support the car",
+      "Release stored LAD pressure",
+      "Remove the rear wheel",
+      "Disconnect and cap the strut pressure hose",
+      "Expose the Touring upper strut mounting",
+      "Release the three upper mount nuts",
+      "Release the lower mounting bolt",
+      "Withdraw the complete hydraulic strut",
+      "Restrain the spring at the bench",
+      "Remove the rod nut and upper seat",
+      "Lift off the restrained spring and protective parts",
+      "Assemble the strut with matched seats and new locking nut",
+      "Release the compressor and offer the strut to the body",
+      "Reconnect the lower eye and hydraulic hose",
+      "Restore the wheel and tighten at normal ride position",
+      "Fill, bleed and verify the Touring ride height",
+      "Refit cargo trim and record the repair"
+    ]
+  },
+  {
+    "guide": "e34-touring-sls-accumulator-right",
+    "revision": "cee56fe138fd24cc8afcf321",
+    "title": "LAD pressure accumulator replacement · right side",
+    "steps": [
+      "Identify the accumulator and support the car",
+      "Discharge the hydraulic circuit",
+      "Release and cap the hydraulic connections",
+      "Release the accumulator mounting hardware",
+      "Remove and inspect the pressure vessel and bracket",
+      "Fit the matching accumulator and bracket",
+      "Reconnect the lines with their applicable torque",
+      "Fill, bleed, settle and check height",
+      "Check both sides and save the service record"
+    ]
+  },
+  {
+    "guide": "e34-touring-sls-regulator",
+    "revision": "14ffc583fbb1e92045cadc25",
+    "title": "LAD height regulator removal and refit",
+    "steps": [
+      "Support the car and inspect the height-control linkage",
+      "Discharge stored hydraulic pressure",
+      "Support and lower the rear exhaust for access",
+      "Disconnect the regulator link and hydraulic branches",
+      "Remove the regulator and bracket",
+      "Mount the valve and reconnect the marked branches",
+      "Restore the exhaust and bleed the circuit",
+      "Set the Touring height and reconnect the control link",
+      "Verify response, leaks and clearance"
+    ]
+  },
+  {
+    "guide": "e34-touring-zf-5hp18-pan",
+    "revision": "412a13948411ff5cf6b1895e",
+    "title": "ZF 5HP18 pan and filter service",
+    "steps": [
+      "Identify the 5HP18 and prepare a level work area",
+      "Check fill access before draining",
+      "Remove the drain plug and sealing ring",
+      "Release the eight sump clamp bolts and clamps",
+      "Lower the pan and separate the gasket",
+      "Release the strainer screws",
+      "Lower the filter and outlet seal",
+      "Clean the sump and both magnets",
+      "Fit the new filter, O-ring and screws",
+      "Seat the magnets, new gasket and sump",
+      "Restore the eight clamps and tighten the sump",
+      "Refit the drain plug with a new ring",
+      "Fill and establish the warm ATF level",
+      "Close the fill port and verify the repair"
+    ]
+  },
+  {
+    "guide": "e34-touring-zf-manual-oil",
+    "revision": "83bc1b47f277d3581e7a0028",
+    "title": "ZF S5D 310Z oil service",
+    "steps": [
+      "Identify the gearbox and lubricant",
+      "Release the fill plug first",
+      "Drain and inspect the oil",
+      "Refit the drain plug",
+      "Fill the level gearbox",
+      "Close the fill port and check for leaks"
     ]
   },
   {

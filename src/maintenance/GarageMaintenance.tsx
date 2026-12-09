@@ -14,6 +14,7 @@ import {
   expenseTotals,
 } from "../../supabase/functions/_shared/maintenance.mjs";
 import { media } from "./api";
+import { ReportAction } from "../reports/ReportAction";
 import { maintenanceResourceLinks } from "./resources";
 import {
   TaskForm,
@@ -720,6 +721,7 @@ export function GarageMaintenance({
                       .join(" · ")}
                   </p>
                   <div className="maintenance-actions">
+                    {!s.voided_at && <ReportAction vehicle={s.vehicle_id} service={s.id} purpose="history" />}
                     {car && !s.voided_at && (
                       <button
                         className="text-link"

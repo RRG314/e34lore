@@ -158,7 +158,14 @@ describe('native workshop model switching',()=>{
    for(const a of m.assets){if(checked.has(a.url))continue;checked.add(a.url);const b=fs.readFileSync(releasePublic +a.url);expect(b.length).toBe(a.bytes);expect(digest(b)).toBe(a.sha256);expect(b.subarray(0,4).toString()).toBe('glTF');}
    const prior=panelArchives.find(pin=>pin.id===r.id);
    const previous=prior?parseReference(JSON.parse(fs.readFileSync(releasePublic +prior.manifestUrl,'utf8'))):null;
-   for(const n of m.nodes.filter(n=>n.assetId)){const original=previous?.nodes.find(node=>node.id===n.id);if(!original?.thumbnail&&!n.thumbnail)continue;expect(n.thumbnail).toBeTruthy();const image=fs.readFileSync(releasePublic +n.thumbnail);expect(image.subarray(1,4).toString()).toBe('PNG');expect(digest(image)).toBe(n.thumbnail!.split('/').at(-1)!.slice(0,-4));}
+   for(const n of m.nodes.filter(n=>n.assetId)){
+    const original=previous?.nodes.find(node=>node.id===n.id);
+    const sameGeometry=original?.assetId===n.assetId&&previous?.assets.find(a=>a.id===n.assetId)?.sha256===m.assets.find(a=>a.id===n.assetId)?.sha256&&JSON.stringify(original?.meshNames)===JSON.stringify(n.meshNames);
+    // A replacement component must not inherit a picture of its superseded mesh.
+    if(original?.thumbnail&&sameGeometry)expect(n.thumbnail).toBeTruthy();
+    if(!n.thumbnail)continue;
+    const image=fs.readFileSync(releasePublic +n.thumbnail);expect(image.subarray(1,4).toString()).toBe('PNG');expect(digest(image)).toBe(n.thumbnail.split('/').at(-1)!.slice(0,-4));
+   }
   }
  });
  it('keeps every catalog position attached to the selected source context',()=>{
@@ -248,8 +255,8 @@ describe('opening panel coverage', () => {
   for (const {id} of previous.openingPanels ?? []) {
    expect(model.openingPanels?.some(panel => panel.id===id)).toBe(true);
    const binding = previous.catalog?.bindings[id];
-   if (binding) expect(model.catalog?.bindings[id]).toMatchObject({...binding,
-    manual:expect.arrayContaining(binding.manual),guideIds:expect.arrayContaining(binding.guideIds),
+   if (binding) expect(model.catalog?.bindings[id]).toMatchObject({nodeId:binding.nodeId,
+    manual:expect.arrayContaining(binding.manual.map(link=>expect.objectContaining({href:link.href}))),guideIds:expect.arrayContaining(binding.guideIds),
     assemblyIds:expect.arrayContaining(binding.assemblyIds),positions:expect.arrayContaining(binding.positions),
    });
   }

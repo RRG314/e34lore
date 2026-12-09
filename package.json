@@ -16,21 +16,25 @@
     "test": "vitest run",
     "test:e2e": "node tests/e2e.mjs",
     "test:import": "python3 -m unittest discover -s tests -p 'test_*.py'",
-    "check": "npm run typecheck && npm run analytics:registry:check && npm test && npm run test:import && npm run build",
+    "check": "npm run typecheck && npm run docs:check && npm run analytics:registry:check && npm test && npm run test:import && npm run build",
     "test:security:db": "python3 scripts/test-security-db.py",
     "test:security:http": "node tests/security-http.mjs",
     "test:affiliates:db": "bash scripts/test-affiliate-database.sh",
     "test:affiliates:http": "node tests/affiliate-http.mjs",
     "analytics:registry:check": "node --experimental-strip-types scripts/build-analytics-registry.mjs --check",
-    "ip:inventory": "node scripts/ip/build-inventory.mjs"
+    "ip:inventory": "node scripts/ip/build-inventory.mjs",
+    "docs:update": "node scripts/check-documentation.mjs --write",
+    "docs:check": "node scripts/check-documentation.mjs"
   },
   "dependencies": {
     "@huggingface/transformers": "4.3.2",
     "@noble/hashes": "2.4.0",
+    "@pdf-lib/fontkit": "1.1.1",
     "@supabase/supabase-js": "2.119.0",
-    "lucide-react": "^1.31.0",
     "leaflet": "1.9.4",
+    "lucide-react": "^1.31.0",
     "next": "16.4.5",
+    "pdf-lib": "1.17.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "recharts": "^3.8.0",
@@ -44,8 +48,8 @@
     "@cloudflare/vite-plugin": "1.67.0",
     "@cloudflare/workers-types": "5.20261101.1",
     "@tailwindcss/postcss": "4.2.1",
-    "@types/node": "22.19.19",
     "@types/leaflet": "1.9.23",
+    "@types/node": "22.19.19",
     "@types/react": "19.2.14",
     "@types/react-dom": "19.2.3",
     "@types/three": "0.187.0",
@@ -69,7 +73,7 @@
   "type": "module",
   "overrides": {
     "@typescript-eslint/typescript-estree": {
-      "minimatch": "11.0.8"
+      "minimatch": "11.0.11"
     },
     "satori": {
       "fflate": "0.7.5"

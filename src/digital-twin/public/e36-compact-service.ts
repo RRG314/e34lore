@@ -62,7 +62,7 @@ function sourceLink(link:ManualLink):ManualLink{
  return link;
 }
 function pose(step:AssemblyStep):AssemblyStep{
- return {...step,focus:step.focus.map(partId),frame:step.frame?.map(partId),access:step.access?.map(partId),
+ return {...step,componentRoles:step.componentRoles?.map(relation=>({...relation,parts:relation.parts.map(partId)})),focus:step.focus.map(partId),frame:step.frame?.map(partId),access:step.access?.map(partId),
   move:step.move?.map(([id,offset])=>[partId(id),offset]),rotateX:step.rotateX?.map(([id,value])=>[partId(id),value]),rotateZ:step.rotateZ?.map(([id,value])=>[partId(id),value]),scaleY:step.scaleY?.map(([id,value])=>[partId(id),value]),pivot:step.pivot&&{...step.pivot,between:step.pivot.between.map(partId) as [string,string],parts:step.pivot.parts.map(partId)},manual:step.manual&&sourceLink(step.manual)};
 }
 const own=new Set<string>(['e36-engine-oil','e36-coolant-service','e36-thermostat','e36-water-pump','e36-cabin-microfilter','e36-left-rear-arm','e36-right-rear-arm','e36-rear-differential']);

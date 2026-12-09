@@ -3834,6 +3834,18 @@
     "kind": "guide"
   },
   {
+    "id": "/guides/e34-blower-motor",
+    "path": "/guides/e34-blower-motor",
+    "title": "E34 · Remove and refit the E34 blower motor",
+    "kind": "guide"
+  },
+  {
+    "id": "/guides/e34-blower-series-resistor",
+    "path": "/guides/e34-blower-series-resistor",
+    "title": "E34 · Replace the IHKR II/III blower resistor",
+    "kind": "guide"
+  },
+  {
     "id": "/guides/e34-blower-speed-diagnosis",
     "path": "/guides/e34-blower-speed-diagnosis",
     "title": "E34 · Diagnose a blower that only works on high",
@@ -3842,7 +3854,7 @@
   {
     "id": "/guides/e34-cabin-filter-replacement",
     "path": "/guides/e34-cabin-filter-replacement",
-    "title": "E34 · Replace the HVAC cabin microfilter",
+    "title": "E34 · Replace the E34 cabin microfilter",
     "kind": "guide"
   },
   {
@@ -3897,6 +3909,12 @@
     "id": "/guides/e34-front-tie-rods",
     "path": "/guides/e34-front-tie-rods",
     "title": "E34 · Outer tie rod service · right side",
+    "kind": "guide"
+  },
+  {
+    "id": "/guides/e34-heater-core",
+    "path": "/guides/e34-heater-core",
+    "title": "E34 · Replace the E34 heater core",
     "kind": "guide"
   },
   {
@@ -3996,6 +4014,72 @@
     "kind": "guide"
   },
   {
+    "id": "/guides/e34-touring-front-brakes-left",
+    "path": "/guides/e34-touring-front-brakes-left",
+    "title": "E34 · Front brake service · left side",
+    "kind": "guide"
+  },
+  {
+    "id": "/guides/e34-touring-front-brakes-right",
+    "path": "/guides/e34-touring-front-brakes-right",
+    "title": "E34 · Front brake service · right side",
+    "kind": "guide"
+  },
+  {
+    "id": "/guides/e34-touring-rear-brakes-left",
+    "path": "/guides/e34-touring-rear-brakes-left",
+    "title": "E34 · Rear brake & parking brake service · left side",
+    "kind": "guide"
+  },
+  {
+    "id": "/guides/e34-touring-rear-brakes-right",
+    "path": "/guides/e34-touring-rear-brakes-right",
+    "title": "E34 · Rear brake & parking brake service · right side",
+    "kind": "guide"
+  },
+  {
+    "id": "/guides/e34-touring-sls-accumulator-left",
+    "path": "/guides/e34-touring-sls-accumulator-left",
+    "title": "E34 · LAD pressure accumulator replacement · left side",
+    "kind": "guide"
+  },
+  {
+    "id": "/guides/e34-touring-sls-accumulator-right",
+    "path": "/guides/e34-touring-sls-accumulator-right",
+    "title": "E34 · LAD pressure accumulator replacement · right side",
+    "kind": "guide"
+  },
+  {
+    "id": "/guides/e34-touring-sls-regulator",
+    "path": "/guides/e34-touring-sls-regulator",
+    "title": "E34 · LAD height regulator removal and refit",
+    "kind": "guide"
+  },
+  {
+    "id": "/guides/e34-touring-sls-strut-left",
+    "path": "/guides/e34-touring-sls-strut-left",
+    "title": "E34 · Hydraulic rear strut and spring service · left side",
+    "kind": "guide"
+  },
+  {
+    "id": "/guides/e34-touring-sls-strut-right",
+    "path": "/guides/e34-touring-sls-strut-right",
+    "title": "E34 · Hydraulic rear strut and spring service · right side",
+    "kind": "guide"
+  },
+  {
+    "id": "/guides/e34-touring-zf-5hp18-pan",
+    "path": "/guides/e34-touring-zf-5hp18-pan",
+    "title": "E34 · ZF 5HP18 pan and filter service",
+    "kind": "guide"
+  },
+  {
+    "id": "/guides/e34-touring-zf-manual-oil",
+    "path": "/guides/e34-touring-zf-manual-oil",
+    "title": "E34 · ZF S5D 310Z oil service",
+    "kind": "guide"
+  },
+  {
     "id": "/guides/e34-water-pump",
     "path": "/guides/e34-water-pump",
     "title": "E34 · Water pump replacement",
@@ -4064,7 +4148,7 @@
   {
     "id": "/guides/m50-engine-oil-and-filter",
     "path": "/guides/m50-engine-oil-and-filter",
-    "title": "E34 · Change the oil and cartridge filter on an M50 525i",
+    "title": "E34 · Change the M50 engine oil and filter",
     "kind": "guide"
   },
   {
@@ -6396,6 +6480,24 @@
     "kind": "page"
   },
   {
+    "id": "/repairs/e34-blower-motor",
+    "path": "/repairs/e34-blower-motor",
+    "title": "E34 · Remove and refit the E34 blower motor",
+    "kind": "page"
+  },
+  {
+    "id": "/repairs/e34-blower-series-resistor",
+    "path": "/repairs/e34-blower-series-resistor",
+    "title": "E34 · Replace the IHKR II/III blower resistor",
+    "kind": "page"
+  },
+  {
+    "id": "/repairs/e34-cabin-filter-replacement",
+    "path": "/repairs/e34-cabin-filter-replacement",
+    "title": "E34 · Replace the E34 cabin microfilter",
+    "kind": "page"
+  },
+  {
     "id": "/repairs/e34-center-bearing",
     "path": "/repairs/e34-center-bearing",
     "title": "E34 · Driveshaft center support bearing",
@@ -6447,6 +6549,12 @@
     "id": "/repairs/e34-front-tie-rods",
     "path": "/repairs/e34-front-tie-rods",
     "title": "E34 · Outer tie rod service · right side",
+    "kind": "page"
+  },
+  {
+    "id": "/repairs/e34-heater-core",
+    "path": "/repairs/e34-heater-core",
+    "title": "E34 · Replace the E34 heater core",
     "kind": "page"
   },
   {
@@ -6546,9 +6654,87 @@
     "kind": "page"
   },
   {
+    "id": "/repairs/e34-touring-front-brakes-left",
+    "path": "/repairs/e34-touring-front-brakes-left",
+    "title": "E34 · Front brake service · left side",
+    "kind": "page"
+  },
+  {
+    "id": "/repairs/e34-touring-front-brakes-right",
+    "path": "/repairs/e34-touring-front-brakes-right",
+    "title": "E34 · Front brake service · right side",
+    "kind": "page"
+  },
+  {
+    "id": "/repairs/e34-touring-rear-brakes-left",
+    "path": "/repairs/e34-touring-rear-brakes-left",
+    "title": "E34 · Rear brake & parking brake service · left side",
+    "kind": "page"
+  },
+  {
+    "id": "/repairs/e34-touring-rear-brakes-right",
+    "path": "/repairs/e34-touring-rear-brakes-right",
+    "title": "E34 · Rear brake & parking brake service · right side",
+    "kind": "page"
+  },
+  {
+    "id": "/repairs/e34-touring-sls-accumulator-left",
+    "path": "/repairs/e34-touring-sls-accumulator-left",
+    "title": "E34 · LAD pressure accumulator replacement · left side",
+    "kind": "page"
+  },
+  {
+    "id": "/repairs/e34-touring-sls-accumulator-right",
+    "path": "/repairs/e34-touring-sls-accumulator-right",
+    "title": "E34 · LAD pressure accumulator replacement · right side",
+    "kind": "page"
+  },
+  {
+    "id": "/repairs/e34-touring-sls-regulator",
+    "path": "/repairs/e34-touring-sls-regulator",
+    "title": "E34 · LAD height regulator removal and refit",
+    "kind": "page"
+  },
+  {
+    "id": "/repairs/e34-touring-sls-strut-left",
+    "path": "/repairs/e34-touring-sls-strut-left",
+    "title": "E34 · Hydraulic rear strut and spring service · left side",
+    "kind": "page"
+  },
+  {
+    "id": "/repairs/e34-touring-sls-strut-right",
+    "path": "/repairs/e34-touring-sls-strut-right",
+    "title": "E34 · Hydraulic rear strut and spring service · right side",
+    "kind": "page"
+  },
+  {
+    "id": "/repairs/e34-touring-zf-5hp18-pan",
+    "path": "/repairs/e34-touring-zf-5hp18-pan",
+    "title": "E34 · ZF 5HP18 pan and filter service",
+    "kind": "page"
+  },
+  {
+    "id": "/repairs/e34-touring-zf-manual-oil",
+    "path": "/repairs/e34-touring-zf-manual-oil",
+    "title": "E34 · ZF S5D 310Z oil service",
+    "kind": "page"
+  },
+  {
     "id": "/repairs/e34-water-pump",
     "path": "/repairs/e34-water-pump",
     "title": "E34 · Water pump replacement",
+    "kind": "page"
+  },
+  {
+    "id": "/repairs/m50-engine-oil-and-filter",
+    "path": "/repairs/m50-engine-oil-and-filter",
+    "title": "E34 · Change the M50 engine oil and filter",
+    "kind": "page"
+  },
+  {
+    "id": "/repairs/m50-spark-plug-replacement",
+    "path": "/repairs/m50-spark-plug-replacement",
+    "title": "E34 · Replace the M50 or M50TU spark plugs",
     "kind": "page"
   },
   {

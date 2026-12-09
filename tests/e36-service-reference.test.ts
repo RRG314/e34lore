@@ -358,8 +358,8 @@ describe.skipIf(!receipt||receipt.release.revision<43)('E36 generated model inte
   try{
    for(const command of ['serve','build']){
     const plugin=e36ReleasePlugin(command,{publicDir:resolve(modelRoot),release:true})!;
-    const module=plugin.resolveId('./local-e36-reference','src/digital-twin/public/load-reference.ts');
-    expect(JSON.parse(plugin.load(module)!.replace(/^export default /,'').replace(/;$/,''))).toEqual(e36Release);
+    const referenceModule=plugin.resolveId('./local-e36-reference','src/digital-twin/public/load-reference.ts');
+    expect(JSON.parse(plugin.load(referenceModule)!.replace(/^export default /,'').replace(/;$/,''))).toEqual(e36Release);
    }
   }finally{vi.unstubAllEnvs();}
  });

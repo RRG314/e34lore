@@ -26,9 +26,13 @@ import {
   activityBreakdown,
   type Report,
   siteActivitySchema,
+  audienceSchema,
+  type Audience,
   type SiteActivity,
 } from "./report";
 import "./analytics.css";
+import {sharingBreakdown} from "../domain/sharing";
+import {publicActivityLabels} from "./activity";
 type Row = Record<string, string | number | null>;
 function Table({
   rows,
@@ -123,6 +127,7 @@ function Table({
 const tabs = [
   "Overview",
   "Pages & accounts",
+  "Retention & audience",
   "Activity",
   "Opt-in visits",
   "Search",
@@ -135,6 +140,30 @@ const tabs = [
   "Opportunities",
   "Collection & privacy",
 ];
+function AudienceReport({audience}:{audience:Audience}) {
+  const {health,members}=audience;
+  return <section>
+    <h2>Retention & audience</h2>
+    <h3>External members</h3>
+    <p>Staff and marked test accounts are excluded from these figures. The public member count includes all confirmed registered accounts and is shown separately in Pages & accounts.</p>
+    <Table rows={[
+      {metric:'Registered · now',count:members.registered},{metric:'Confirmed · now',count:members.confirmed},
+      {metric:'Registered in selected dates',count:members.registrations},{metric:'Confirmed in selected dates',count:members.confirmations},
+      {metric:'Saved cars · now',count:members.cars},{metric:'Accounts with saved cars · now',count:members.owners_with_cars},
+      {metric:'Service records · now',count:members.service_records},
+    ]} columns={[["metric","Metric"],["count","Count"]]}/>
+    <h3>Browser retention</h3>
+    <p>For browsers first observed in the selected dates, the share that returned on exactly Day 1, 7 or 28 (UTC). Only completed return days with collection coverage qualify. The current partial day is excluded. At least {audience.minimum_cohort} eligible browser IDs are required to show a rate.</p>
+    <Table rows={audience.retention.map(row=>({day:'Day '+row.day,eligible:row.eligible,returned:row.returned,rate:row.rate===null?'Not yet reportable':row.rate+'%'}))} columns={[["day","Return day"],["eligible","Eligible IDs"],["returned","Returned IDs"],["rate","Retention"]]}/>
+    <p className="analytics-caption">This is the optional browser sample, not all visitors or account retention. IDs expire after 30 days; Day 30 cannot be measured reliably. New collection needs time to mature. Deleted history and browser resets affect the sample.</p>
+    <h3>Signup cohorts</h3>
+    <Table rows={audience.signup_weeks} columns={[["week","Week beginning (UTC)"],["registrations","Registered"],["confirmed","Now confirmed"]]}/>
+    <h3>Collection health</h3>
+    <p>{health.enabled?'Optional collection is enabled.':'Optional collection is paused.'} {health.pages_7d===0?'No optional public-page observations arrived in the last seven days. Retention and detailed journeys are unavailable for that period.':`${health.pages_7d.toLocaleString()} optional public-page observations arrived in the last seven days.`}</p>
+    <p>Latest accepted page: {health.latest_page?new Date(health.latest_page).toLocaleString():'None recorded'}. {health.dropped_7d} events were rejected by collection limits in the last seven days. These health figures use the current seven-day window.</p>
+    <p>Automatic page and feature counts continue independently. Cloudflare supplies visits, devices, countries and referring websites. Neither source can reconstruct historical retention.</p>
+  </section>;
+}
 function PageActivity({traffic}: {traffic:SiteActivity}) {
   const pages = new Map<string,{title:string;resource:string;views:number;engaged:number;actions:number}>();
   for (const row of traffic.rows) {
@@ -154,7 +183,10 @@ function PageActivity({traffic}: {traffic:SiteActivity}) {
     <h3>Devices, installed app and repair use</h3>
     <Table rows={traffic.rows.filter(row=>row.action==='page_view')} columns={[["title","Page"],["chassis","Chassis"],["view_mode","Mode"],["device","Device"],["app","Browser or app"],["events","Views"]]}/>
     <h3>Feature use and failures</h3>
-    <Table rows={traffic.rows.filter(row=>!['page_view','engagement'].includes(row.action)).map(row=>({...row,action:row.action.replaceAll('_',' ')}))} columns={[["title","Page"],["chassis","Chassis"],["action","Action"],["device","Device"],["events","Count"]]}/>
+    <Table rows={traffic.rows.filter(row=>!['page_view','engagement'].includes(row.action)).map(row=>({...row,action:publicActivityLabels[row.action]||row.action.replaceAll('_',' ')}))} columns={[["title","Page"],["chassis","Chassis"],["action","Action"],["device","Device"],["events","Count"]]}/>
+    <h3>Public sharing</h3>
+    <p>Sharing actions open a composer, copy a link or hand it to a device. They do not confirm that a message was sent or a post was published. Arrivals count tagged page openings, including repeat visits; they are not unique people.</p>
+    <Table rows={sharingBreakdown(traffic.rows)} columns={[["channel","Channel"],["actions","Sharing actions"],["arrivals","Tagged arrivals"]]}/>
     <h3>Accounts now</h3>
     <dl className="analytics-sources">
       <div><dt>Confirmed members</dt><dd>{traffic.accounts.confirmed} · the same rule used by the public member count.</dd></div>
@@ -188,6 +220,7 @@ function PrintableReport({report}: {report: Report}) {
       </tr>)}</tbody>
     </table>
     {report.traffic && <PageActivity traffic={report.traffic}/>}
+    {report.audience && <AudienceReport audience={report.audience}/>}
     <h2>Report notes</h2>
     <p>Visitors, traffic sources and countries are reported separately in Cloudflare Web Analytics.
       Supabase API requests are not visitors. Basic activity counts are automatic; detailed session observations are an opt-in sample.
@@ -242,15 +275,17 @@ export function AnalyticsDashboard() {
         })
         .abortSignal(abort.signal)),
       Promise.resolve(db.rpc('site_activity_report',{first_day:range.first,last_day:range.last}).abortSignal(abort.signal)),
+      Promise.resolve(db.rpc('audience_report',{first_day:range.first,last_day:range.last}).abortSignal(abort.signal)),
     ])
-      .then(([{ data, error }, activity]) => {
+      .then(([{ data, error }, activity, audience]) => {
         if (!live) return;
         if (error) {
           setError(error.message);
           return;
         }
         const traffic = !activity.error ? siteActivitySchema.safeParse(activity.data) : null;
-        const parsed = reportSchema.safeParse({...data,traffic:traffic?.success?traffic.data:null});
+        const audienceResult=!audience.error?audienceSchema.safeParse(audience.data):null;
+        const parsed = reportSchema.safeParse({...data,traffic:traffic?.success?traffic.data:null,audience:audienceResult?.success?audienceResult.data:null});
         if (!parsed.success) {
           setError("The analytics report was incomplete. Please refresh.");
           return;
@@ -465,7 +500,7 @@ export function AnalyticsDashboard() {
               Backend health in Supabase
             </a>
           </div>
-          {!["Overview", "Activity", "Pages & accounts"].includes(tab) && <div
+          {!["Overview", "Activity", "Pages & accounts", "Retention & audience"].includes(tab) && <div
             className={"analytics-status " + (report.enabled ? "active" : "")}
           >
             <Shield size={17} />
@@ -507,6 +542,7 @@ export function AnalyticsDashboard() {
             <DocumentLink className="text-link" href="/manage/partners">Advertising and affiliate status</DocumentLink>
           </section>}
           {tab === 'Pages & accounts' && (report.traffic ? <PageActivity traffic={report.traffic}/> : <Notice>The page-level report could not load. Refresh or check the reporting service.</Notice>)}
+          {tab === 'Retention & audience' && (report.audience?<AudienceReport audience={report.audience}/>:<Notice>The audience report could not load. Refresh or check the reporting service.</Notice>)}
           {tab === "Activity" && (
             <>
               <h2>Public activity</h2>

@@ -68,7 +68,7 @@ export function drivingPageIndex(route: PageRoute) {
   if (["community", "garages", "builds", "specialists"].includes(section)) {
     if (
       route.path.some((part) =>
-        ["new", "edit", "settings", "manage", "admin"].includes(part),
+        ["new", "edit", "settings", "manage", "admin", "submissions"].includes(part),
       )
     )
       return -1;
@@ -98,6 +98,22 @@ export function drivingRoute(href: string): PageRoute {
     query: Object.fromEntries(url.searchParams),
     platformHome: url.pathname === "/",
   };
+}
+
+/** Preserve the driving workspace only for ordinary, same-chassis public links. */
+export function drivingNavigationPage(href: string, currentHref: string, series: Series): DrivePage | null {
+  const current = new URL(currentHref), url = new URL(href, current);
+  if (url.origin !== current.origin || url.username || url.password || url.hash) return null;
+  const explicitSeries = /^\/(e30|e34|e36)(?:\/|$)/.exec(url.pathname)?.[1];
+  if ((explicitSeries && explicitSeries !== series) ||
+      (url.searchParams.has("series") && url.searchParams.get("series") !== series)) return null;
+  const index = drivingPageIndex(drivingRoute(url.pathname + url.search));
+  return index < 0 ? null : { ...drivingPages(series)[index], href: url.pathname + url.search };
+}
+
+/** Scroll positions can be clamped when the destination document is shorter. */
+export function pageEntryY(viewportFraction: number, offset: number, height: number) {
+  return offset + viewportFraction * height;
 }
 
 export const pageEdgeMargin = (carLength: number) => carLength * 0.2;

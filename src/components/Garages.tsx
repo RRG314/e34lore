@@ -409,7 +409,7 @@ export function GaragesPage({
       </a>}
       <PageIntro
         eyebrow={entryId ? "SHARED CAR STORY" : "COMMUNITY"}
-        share={Boolean(ownerId)}
+        share={Boolean(ownerId)&&(!entryId||Boolean(entry?.published&&!entry.hidden))}
         title={
           entry?.title ||
           (entryId

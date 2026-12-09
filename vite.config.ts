@@ -4,6 +4,7 @@ import {e30ReleasePlugin} from "./scripts/vite/e30-release-plugin.mjs";
 import {e36CompactPreviewPlugin} from "./scripts/vite/e36-compact-preview-plugin.mjs";
 import {e36ReleasePlugin,e36ReleaseEnabled} from "./scripts/vite/e36-release-plugin.mjs";
 import {local525iFit} from "./scripts/vite/525i-fit-preview-plugin.mjs";
+import {localE34Detail} from "./scripts/vite/e34-detail-preview-plugin.mjs";
 import{buildReview}from"./scripts/vite/build-review-plugin.mjs";
 import { defineConfig, loadEnv, type Plugin } from "vite";
 import { existsSync, readFileSync, realpathSync } from "node:fs";
@@ -157,7 +158,7 @@ export default defineConfig(async ({ command, mode }) => {
         },
       ],
     },
-    plugins: [localManagementOnly, buildReview(command), content.release && local525iFit(command), content.release && e30ReleasePlugin(command, content.publicDir), e36ReleasePlugin(command,content), e36CompactPreviewPlugin(command,content),
+    plugins: [localManagementOnly, buildReview(command), content.release && local525iFit(command), content.release && localE34Detail(command), content.release && e30ReleasePlugin(command, content.publicDir), e36ReleasePlugin(command,content), e36CompactPreviewPlugin(command,content),
       scannerRuntimeDev(content.publicDir, content.release),
       vinext(),
       sites({ mockAuth: !managedLinux && browserBackend.mode !== "demo" }),

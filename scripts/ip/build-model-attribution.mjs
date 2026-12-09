@@ -14,8 +14,9 @@ const active = await Promise.all([
  'public-reference', '525i-service-release', '525i-automatic-reference',
  'e30-candidate', 'e30-vehicle-references',
  ...(process.env.E34_E36_BUILD==='1'?['e36-reference']:[]),
+ ...(process.env.E34_E36_COMPACT_BUILD==='1'?['e36-compact-reference']:[]),
 ].map(readPin));
-const releases = [...new Set([...archives, ...panelArchives, ...registry, ...active.flat()].map(pin => pin.manifestUrl))];
+const releases = [...new Set([...archives, ...panelArchives, ...registry, ...active.flat()].filter(pin=>!pin.previewOnly).map(pin => pin.manifestUrl))];
 for (const manifest of releases) {
  const model = JSON.parse(await fs.readFile(publicDir + manifest, 'utf8'));
  for (const asset of model.assets) {

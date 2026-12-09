@@ -1,10 +1,10 @@
 import { assemblyScene, type AssemblyPivot } from './assembly-service';
 import {planFor,separationOffset} from './explosion';
 import { Box3, Matrix4, Quaternion, Vector3 } from 'three';
-import { canOpenPanels, openingIsActive, members, visibleNodes, type OpeningPanel, type ReferenceModel, type ReaderView, type ReferenceNode, type Vec } from './model';
+import { canOpenPanels, openingIsActive, openingMotion, members, visibleNodes, type OpeningPanel, type ReferenceModel, type ReaderView, type ReferenceNode, type Vec } from './model';
 export function openingPose(panel:OpeningPanel,progress:number,pivotShiftY=0){
-    const slideProgress=panel.angle===0?progress:Math.min(progress*2.4,1);
-    const turnProgress=panel.slide.some(Boolean)?Math.max(0,(progress-.22)/.78):progress;
+    const slideProgress=panel.liftBeforeSlide?Math.max(0,(progress-.30)/.70):panel.angle===0?progress:Math.min(progress*2.4,1);
+    const turnProgress=panel.liftBeforeSlide?Math.min(1,progress/.30):panel.slide.some(Boolean)?Math.max(0,(progress-.22)/.78):progress;
     const rotation=new Quaternion().setFromAxisAngle(new Vector3(...panel.axis).normalize(),panel.angle*Math.PI/180*turnProgress);
     const pivot=new Vector3(...panel.pivot);pivot.y+=pivotShiftY;
     const shift=new Vector3(...panel.slide).multiplyScalar(slideProgress);
@@ -38,7 +38,7 @@ function openingBoundsTransforms(model:ReferenceModel,view:ReaderView){
     const result=new Map<string,Matrix4>();
     if((!canOpenPanels(view)&&!view.assemblyService)||!view.openPanels?.length)return result;
     const nodes=new Map(model.nodes.map(node=>[node.id,node]));
-    const poses=new Map((model.openingPanels??[]).filter(panel=>openingIsActive(model,panel,view.openPanels!)).map(panel=>[panel.id,openingPose(panel,1).transform]));
+    const poses=new Map((model.openingPanels??[]).filter(panel=>openingIsActive(model,panel,view.openPanels!)).map(panel=>[panel.id,openingPose(openingMotion(panel,view.openPanels!),1).transform]));
     for(const node of model.nodes){
         const transform=openingTransformForNode(node,nodes,poses);
         if(transform)result.set(node.id,transform);

@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { useApp, db } from "../components/context";
 import { beginActivityView, countPublicActivity } from "./activity";
+import {sharedArrival} from "../domain/sharing";
 import {
   preferences,
   setPreferences,
@@ -24,8 +25,11 @@ export function Analytics({
 }) {
   const { authReady } = useApp();
   useEffect(() => {
+    if(/^\/(?:e(?:30|34|36)\/)?(?:reports|garage\/reports)(?:\/|$)/.test(path))return;
     beginActivityView();
     countPublicActivity("page_view");
+    const channel=sharedArrival(location.href);
+    if(channel)countPublicActivity("share_arrival_"+channel);
     if (/^\/(?:e(?:30|34|36)\/)?scanner$/.test(path)) countPublicActivity("scanner_open");
     const timer = setTimeout(() => { if (document.visibilityState === 'visible') countPublicActivity('engagement'); }, 15000);
     const error = (event:Event) => countPublicActivity(event.target === window ? 'js_error' : 'asset_error');
@@ -33,6 +37,7 @@ export function Analytics({
     return () => {clearTimeout(timer);window.removeEventListener('error',error,true);};
   }, [path, viewMode]);
   useEffect(() => {
+    if(/^\/(?:e(?:30|34|36)\/)?(?:reports|garage\/reports)(?:\/|$)/.test(path)){stopRecording();return;}
     let live = true,
       cleanup: undefined | (() => void);
     const run = () => {

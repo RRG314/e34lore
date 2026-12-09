@@ -1,7 +1,9 @@
 import backend, { demoBackend } from "../lib/backend";
 import {activityPage} from './routes';
+import {shareActivityLabels} from '../domain/sharing';
 
 export const publicActivityLabels: Readonly<Record<string, string>> = {
+  ...shareActivityLabels,
   guidance_first_action: "First useful action after opening a guide",
   guidance_first_15s: "First guided action within 15 seconds",
   guidance_first_60s: "First guided action within one minute",
@@ -57,7 +59,7 @@ let view = '';
 export function beginActivityView() {
   if (typeof location === 'undefined') return;
   const next = activityPage(location.href || location.pathname + location.search, location.origin);
-  const key = next && JSON.stringify(next);
+  const key = next && JSON.stringify([location.pathname,next]);
   // React effect replay is the same view. Returning to a route later is a new view.
   if (!key || view === key) return;
   view = key; counted.clear();
@@ -72,7 +74,7 @@ export function countPublicActivity(action: string, selectedSeries?: string) {
   if (selectedSeries && ['e30','e34','e36'].includes(selectedSeries)) page.series = selectedSeries;
   const key = JSON.stringify(page) + ':' + action;
   const now = Date.now();
-  const once = action === 'page_view' || action === 'engagement' || action === 'scanner_open';
+  const once = action === 'page_view' || action === 'engagement' || action === 'scanner_open' || action.startsWith('share_arrival_');
   const last = counted.get(key);
   if (last !== undefined && (once || now - last < 1000)) return;
   counted.set(key, now);
