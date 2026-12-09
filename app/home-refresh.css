@@ -210,9 +210,10 @@
   .site-identity strong { font-size: 23px; }
   .site-identity span { font-size: 10px; }
   .site-header > .header-actions { grid-column: 2; }
+  .site-header > .main-nav { grid-column: 1 / -1; min-width: 0; }
   .main-nav { display: none; }
   .header-actions .mobile-menu { display: inline-flex; }
-  .main-nav.open { display: flex; position: absolute; top: 100%; left: 0; right: 0; width: auto; height: auto; flex-direction: column; align-items: stretch; gap: 0; padding: 12px; z-index: 100; background: var(--white); border-bottom: 1px solid var(--line); }
+  .main-nav.open { display: flex; position: absolute; top: 100%; left: 0; right: 0; width: auto; height: auto; max-height: min(60dvh, 36rem); overflow-y: auto; overscroll-behavior: contain; flex-direction: column; align-items: stretch; gap: 0; padding: 12px; z-index: 100; background: var(--white); border-bottom: 1px solid var(--line); }
   .main-nav.open > a, .main-nav.open .nav-group summary { height: auto; min-height: 46px; padding: 12px; }
   .main-nav.open .nav-group { height: auto; }
   .main-nav.open .nav-group-links { position: static; width: auto; box-shadow: none; border: 0; border-left: 2px solid var(--line); margin: 0 12px 12px; }
