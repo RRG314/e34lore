@@ -78,6 +78,7 @@ export function publicShareUrl(input: string, previewOrigin?: string): string | 
       if (value && /^[a-z0-9-]{1,48}$/.test(value)) out.searchParams.set(key,value);
     }
   }
+  if (workshop && url.searchParams.get('mode')==='explore') out.searchParams.set('mode','explore');
   if (workshop && url.searchParams.get('mode')==='repair') {
     out.searchParams.set('mode','repair');
     const service = url.searchParams.get('service');

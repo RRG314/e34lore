@@ -43,6 +43,8 @@ describe("public sharing boundary", () => {
     );
   });
   it('shares E30 repair and manual links with their exact locations',()=>{
+    expect(publicShareUrl('/e36/workshop?mode=explore&reference=e36-325i-coupe-manual&vehicle=private'))
+      .toBe('https://e34lore.com/e36/workshop?reference=e36-325i-coupe-manual&mode=explore');
     expect(publicShareUrl('/e30/workshop?mode=repair&service=e30-air-cleaner&model_revision=1203&vehicle=private&scan=private'))
       .toBe('https://e34lore.com/e30/workshop?model_revision=1203&mode=repair&service=e30-air-cleaner');
     expect(publicShareUrl('/e30/manual/13?pdf=272')).toBe('https://e34lore.com/e30/manual/13?pdf=272');
