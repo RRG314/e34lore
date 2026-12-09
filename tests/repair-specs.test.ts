@@ -102,3 +102,11 @@ describe('linked repair specifications', () => {
     expect(requestedComponent(Object.fromEntries(url.searchParams))).toEqual(component);
   });
 });
+
+
+it('preserves the E34 heater-core catalog number and manual-topic route to its new guide',()=>{
+ const [core]=specsForPart('e34','64118351171','e34-525i-sedan-automatic');
+ expect(core?.guide).toBe('e34-heater-core');
+ expect(repairModelNode(core,{partId:'bmw-64118351171'})).toBe('e34hvac:heater-core');
+ expect(specsForTopic('e34','640-job-auxiliary-pump-and-heater-core').some(spec=>spec.guide==='e34-heater-core')).toBe(true);
+});

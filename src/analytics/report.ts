@@ -49,8 +49,17 @@ export const siteActivitySchema = z.object({
   signup_daily:z.array(z.object({day:z.string(),registrations:count,confirmed:count})),
 });
 export type SiteActivity = z.infer<typeof siteActivitySchema>;
+export const audienceSchema = z.object({
+  as_of: instant, complete_before: z.string(), minimum_cohort: count,
+  health: z.object({enabled:z.boolean(),collection_started:instant.nullable(),latest_page:instant.nullable(),pages_7d:count,accepted_7d:count,dropped_7d:count}),
+  members:z.object({registered:count,confirmed:count,registrations:count,confirmations:count,cars:count,owners_with_cars:count,service_records:count}),
+  signup_weeks:z.array(z.object({week:z.string(),registrations:count,confirmed:count})),
+  retention:z.array(z.object({day:count,eligible:count,returned:count.nullable(),rate:z.number().min(0).max(100).nullable()})),
+});
+export type Audience = z.infer<typeof audienceSchema>;
 export const reportSchema = z.object({
   traffic: siteActivitySchema.nullable().optional(),
+  audience: audienceSchema.nullable().optional(),
   revision: z.literal(2),
   enabled: z.boolean(),
   approved_at: instant.nullable(),
@@ -243,6 +252,13 @@ export function summaryText(r: Report) {
     `Historical section opens: ${r.legacy.filter((x) => !x.area.includes(":")).reduce((n, x) => n + x.opens, 0)}.`,
     `Technical searches: ${c.search_pages ? c.searches : "unavailable"}; zero results: ${c.search_pages ? c.zero_results : "unavailable"}.`,
     `Returning browser IDs: ${c.available ? c.returning_browsers : "unavailable"}; IDs rotate after 30 days.`,
+    ...(r.audience ? [
+      `External members now: ${r.audience.members.registered} registered, ${r.audience.members.confirmed} confirmed; staff and marked test accounts excluded.`,
+      `External Garage adoption now: ${r.audience.members.cars} cars across ${r.audience.members.owners_with_cars} accounts; ${r.audience.members.service_records} service records.`,
+      ...r.audience.retention.map(row=>`Day ${row.day} browser retention: ${row.rate===null?'Not yet reportable':row.rate+'%'}; ${row.eligible} eligible IDs${row.returned===null?'':', '+row.returned+' returned'}. Exact UTC return day; opted-in sample; at least 5 mature IDs required.`),
+      'Retention follows cohorts first observed in the selected dates through completed UTC days in that period. It is not account retention or a measurement of all visitors. Browser IDs expire after 30 days; Day 30 is unavailable.',
+      `Collection health: ${r.audience.health.pages_7d} optional public views in the last 7 days; ${r.audience.health.dropped_7d} rejected events. Latest accepted page: ${r.audience.health.latest_page??'none'}.`,
+    ] : ['Audience report unavailable.']),
     `Community: ${Object.entries(r.community)
       .map(([k, v]) => k.replaceAll("_", " ") + ": " + v)
       .join("; ")}.`,
@@ -337,12 +353,30 @@ export function reportCsv(r: Report) {
     add('coverage','collection_started','','',r.traffic.started_at,'Automatic page counts');
     add('coverage','limited','','',r.traffic.limited,'Dropped by bounded collection');
   }
+  if(r.audience){
+    for(const [metric,value] of Object.entries(r.audience.members))add('external_members_current',metric,'','',value,'Staff and marked test accounts excluded; retained records');
+    for(const row of r.audience.retention){
+      add('optional_retention','day_'+row.day+'_eligible','','',row.eligible,'Mature first-observed cohorts; exact UTC return day');
+      add('optional_retention','day_'+row.day+'_returned','','',row.returned,'Not reportable below 5 eligible IDs');
+      add('optional_retention','day_'+row.day+'_percent','','',row.rate,'Opt-in browsers, not people or all visitors');
+    }
+    for(const row of r.audience.signup_weeks)for(const metric of ['registrations','confirmed'] as const)add('external_signup_week',metric,'',row.week,row[metric],'Staff and marked test accounts excluded');
+    for(const [metric,value] of Object.entries(r.audience.health))add('collection_health',metric,'','',value===null?null:String(value),'Optional sample; last 7 days independent of selected range');
+  }
   for (const row of r.legacy) {
     const [chassis, action] = row.area.split(':');
     add(action ? 'automatic_activity' : 'optional_section_opens', publicActivityLabels[action] || row.area, action ? chassis : '', row.day, row.opens, action ? 'Automatic daily counters' : 'Optional section counters');
   }
   for (const [metric, value] of Object.entries(r.community)) add('community', metric, '', '', value, 'Retained operational records');
   for (const row of r.current.daily) for (const metric of ['views', 'sessions', 'browsers'] as const) add('optional_browser_sample', metric, '', row.day, row[metric], 'Opt-in sample; not total visitors');
+  for(const section of ['pages','acquisition','interactions','entries','exits','topics','errors','performance','model_load'] as const){
+    for(const row of r.current[section]??[]){
+      const label=String(row.title??row.resource??row.topic??row.referrer??row.campaign??row.metric??row.name??section);
+      for(const [metric,value] of Object.entries(row))if(typeof value==='number')add('optional_'+section,label+' · '+metric,'','',value,'Opt-in sample; not total visitors');
+    }
+  }
+  for(const funnel of r.current.funnels??[])funnel.steps.forEach((value,index)=>add('optional_journey',funnel.name+' · step '+(index+1),'','',value,'Ordered observed session actions; not confirmed real-world repairs or purchases'));
+  for(const row of r.search_console?.rows??[])for(const metric of ['clicks','impressions','position'])if(typeof row[metric]==='number')add('search_visibility',String(row.dimension)+' · '+String(row.key)+' · '+metric,'',String(row.day),row[metric],'Search Console; dimension totals overlap and must not be summed');
   return rows.map(row => row.map(value => {
     let text = value === null ? '' : String(value);
     if (/^\s*[=+@]/.test(text) || /^\s*-(?!\d)/.test(text) || /^[\t\r]/.test(text)) text = "'" + text;

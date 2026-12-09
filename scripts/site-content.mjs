@@ -3,7 +3,7 @@ import { resolve } from "node:path";
 
 // Application update files follow the checked-in source, while licensed media
 // and immutable models continue to come from the reviewed release pack.
-export const applicationAssets = ['sw.js', 'manifest.webmanifest', 'offline.html'];
+export const applicationAssets = ['sw.js', 'manifest.webmanifest', 'offline.html','fonts/noto-sans-regular.ttf','fonts/noto-sans-OFL.txt'];
 export function applicationAssetOverrides(content) {
   return content.release ? Object.fromEntries(applicationAssets.map(name => [name, resolve('public', name)])) : {};
 }

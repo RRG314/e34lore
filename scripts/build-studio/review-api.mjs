@@ -12,10 +12,12 @@ import { scannerMedia } from "../../supabase/functions/scanner-media/core.mjs";
 import {maintenanceService} from '../../supabase/functions/maintenance/core.mjs';
 import {runMaintenance,runtimeStore} from '../../supabase/functions/maintenance/worker.mjs';
 import {specialistService} from '../../supabase/functions/specialists/core.mjs';
+import {vehicleReportService,reportStore} from '../../supabase/functions/vehicle-reports/core.mjs';
+import {Webhook} from 'svix';
 import {specialistStore} from '../../supabase/functions/specialists/store.mjs';
 import {geoapifyProvider,openStreetMapProvider} from '../../supabase/functions/specialists/providers.mjs';
 import {registerReviewWheels} from "./review-wheels.mjs";
-import { registerReviewReferences, registerE30ReviewReferences,registerE36ReviewReferences,registerCompactReviewReferences,registerPinnedReviewReferences } from "./review-references.mjs";
+import { registerReviewReferences, registerE30ReviewReferences,registerE36ReviewReferences,registerCompactReviewReferences,registerPinnedReviewReferences,registerE34DetailReviewReferences } from "./review-references.mjs";
 const socket = process.env.E34_REVIEW_SOCKET,
   pg = process.env.E34_REVIEW_PG;
 if (
@@ -66,6 +68,7 @@ await registerE30ReviewReferences(sql);
 await registerE36ReviewReferences(sql);
 await registerPinnedReviewReferences(sql);
 await registerCompactReviewReferences(sql);
+await registerE34DetailReviewReferences(sql);
 registerReviewWheels(sql);
 for (const u of users) {
   sql(
@@ -202,6 +205,9 @@ const origins = [front, "http://127.0.0.1:3012", "http://localhost:3012"];
 const directoryConfig=await readFile(root+'/directory-provider.json','utf8').then(JSON.parse).catch(()=>null);
 const directoryStore=specialistStore(admin),directoryProvider=directoryConfig?.apiKey?geoapifyProvider(directoryConfig):openStreetMapProvider();
 const capturedMaintenance={email:{send:async(payload,id)=>{await writeFile(root+"/maintenance-"+id+".json",JSON.stringify(payload),{mode:0o600});return {id:"local-capture-"+id};}},push:{send:async()=>{}}};
+const vehicleReports=reportStore(admin),reportWebhookSecret='whsec_'+randomBytes(32).toString('base64');
+await writeFile(root+'/report-webhook-key',reportWebhookSecret,{mode:0o600});
+const capturedReports={send:async(payload,id)=>{if(payload.to?.[0]==='reject@report-test.invalid'){const error=new Error('Local simulated rejection');error.status=422;throw error;}if(payload.to?.[0]==='uncertain@report-test.invalid')throw new Error('Local simulated connection interruption');const name=id.replace(/[^a-z0-9-]/gi,'-');await writeFile(root+'/report-email-'+name+'.json',JSON.stringify({...payload,from:'E34 Lore <support@mail.e34lore.com>'}),{mode:0o600});return {id:'local-capture-'+name};}};
 const maintenanceTimer=setInterval(()=>{runMaintenance({store:runtimeStore(admin),...capturedMaintenance,budgetMs:5000}).catch(()=>{});},60000);maintenanceTimer.unref();
 const server = createServer(async (req, res) => {
   try {
@@ -305,6 +311,13 @@ const server = createServer(async (req, res) => {
       return;
     }
 
+    if(path.pathname.startsWith('/functions/v1/vehicle-reports/')){
+      const request=new Request(base+path.pathname+path.search,{method:req.method,headers:req.headers,body:req.method==='POST'?body:undefined});
+      const result=await vehicleReportService(request,{store:vehicleReports,origins,font:()=>readFile(resolve('public/fonts/noto-sans-regular.ttf')),siteOrigin:front,
+        authorize:async()=>u?{id:u.id,client:userClient(req.headers.authorization?.slice(7)||'')}:null,
+        email:capturedReports,verifyWebhook:async(raw,headers)=>{await new Webhook(reportWebhookSecret).verify(raw,{'svix-id':headers.get('svix-id'),'svix-timestamp':headers.get('svix-timestamp'),'svix-signature':headers.get('svix-signature')});return JSON.parse(raw);}});
+      res.writeHead(result.status,Object.fromEntries(result.headers));res.end(Buffer.from(await result.arrayBuffer()));return;
+    }
     if(path.pathname.startsWith('/functions/v1/maintenance/')){
       const request=new Request(base+path.pathname+path.search,{method:req.method,headers:req.headers,body:['POST','DELETE'].includes(req.method)?body:undefined});
       const result=await maintenanceService(request,{admin,origins,enabled:false,previewRun:async(userId,p)=>{const now=new Date(p.now||Date.now());if(!Number.isFinite(+now)||Math.abs(+now-Date.now())>366*86400000)throw Error('Choose a preview date within one year.');const result=await runMaintenance({store:runtimeStore(admin),onlyUser:userId,now,...capturedMaintenance});return {message:result.processed+' local reminder batches processed. Email is captured locally; nothing was sent.'};}});
@@ -333,6 +346,15 @@ const server = createServer(async (req, res) => {
       return;
     }
 
+    if(path.pathname.startsWith('/storage/v1/object/')&&path.pathname.includes('/vehicle-report-evidence')){
+      if(c?.role!=='service_role')return reply(403,{error:'Private storage'});
+      const match=/^\/storage\/v1\/object\/(?:authenticated\/)?vehicle-report-evidence(?:\/(.*))?$/.exec(path.pathname),name=decodeURIComponent(match?.[1]||''),safe=/^[a-f0-9-]{36}\/[a-f0-9]{64}\.jpg$/;
+      if(!match)return reply(404,{error:'Not found'});
+      if(req.method==='GET'&&safe.test(name)){try{const bytes=await readFile(root+'/report-evidence/'+name);res.writeHead(200,{'Content-Type':'image/jpeg','Cache-Control':'no-store'});res.end(bytes);}catch{reply(404,{error:'Not found'});}return;}
+      if(req.method==='POST'&&safe.test(name)){await mkdir(root+'/report-evidence/'+name.split('/')[0],{recursive:true,mode:0o700});try{await writeFile(root+'/report-evidence/'+name,body,{flag:'wx',mode:0o600});return reply(200,{Key:'vehicle-report-evidence/'+name});}catch{return reply(409,{statusCode:'409',error:'Duplicate',message:'Already stored'});}}
+      if(req.method==='DELETE'){const names=JSON.parse(body).prefixes;if(!Array.isArray(names)||names.some(n=>!safe.test(n)))return reply(400,{error:'Invalid paths'});for(const n of names)await unlink(root+'/report-evidence/'+n).catch(()=>{});return reply(200,names.map(name=>({name})));}
+      return reply(404,{error:'Not found'});
+    }
     if(path.pathname.startsWith('/storage/v1/object/')&&path.pathname.includes('/maintenance-documents')){
       const match=/^\/storage\/v1\/object\/(sign\/)?maintenance-documents(?:\/(.*))?$/.exec(path.pathname),signed=!!match?.[1],name=decodeURIComponent(match?.[2]||''),safe=/^[0-9a-f-]{36}\/[0-9a-f-]{36}$/i;
       if(!match)return reply(404,{error:'Not found'});

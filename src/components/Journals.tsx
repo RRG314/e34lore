@@ -11,6 +11,7 @@ import { guideRevision, guideStepContext } from "../domain/walkthrough";
 import { CatalogPartField, type PartIdentity } from "./CatalogPartField";
 import { RelatedDiscussions } from "./RelatedDiscussions";
 import { ReportButton } from "./ReportButton";
+import { ReportAction } from "../reports/ReportAction";
 
 type Entry = {
   id: string;
@@ -206,6 +207,7 @@ function AccountJournal({
                 </p>
               )}
               <div className="post-actions">
+                <ReportAction vehicle={vehicleId} journal={entry.id} purpose="restoration" />
                 <button className="text-link" onClick={() => setEdit(entry)}>
                   <Pencil size={14} />
                   Edit private update

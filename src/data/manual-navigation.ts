@@ -1,4 +1,5 @@
-import { manualChapters, manualGuides } from "./manual";
+import { manualChapters, manualGuides, type ManualGuide } from "./manual";
+import { guideManualLinks } from "../domain/guide-support";
 import { systems } from "./catalog";
 export function chapterSystems(id: string): string[] {
   const c = manualChapters.find((c) => c.id === id);
@@ -12,11 +13,12 @@ export function chapterSystems(id: string): string[] {
   if (id === "300") return ["suspension", "brakes"];
   return c && systems.some((s) => s.id === c.system) ? [c.system] : [];
 }
-export function chapterGuides(id: string) {
+export function chapterGuides(id: string, guides: readonly ManualGuide[] = manualGuides) {
   const c = manualChapters.find((c) => c.id === id);
   return c
-    ? manualGuides.filter((g) =>
-        g.source.pdfPages.some((p) => p >= c.pdfStart && p <= c.pdfEnd),
+    ? guides.filter((g) =>
+        g.source.pdfPages.some((p) => p >= c.pdfStart && p <= c.pdfEnd) ||
+        guideManualLinks(g).some(link => /^\/manual\/([^/?#]+)(?:[?#]|$)/.exec(link.href)?.[1] === id),
       )
     : [];
 }

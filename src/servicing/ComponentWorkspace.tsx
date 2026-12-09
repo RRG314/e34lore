@@ -16,6 +16,7 @@ import {SponsorPlacements} from '../sponsorship/Placements';
 import {catalogSponsorSystem} from '../sponsorship/domain';
 import {PartCompatibility} from '../components/PartCompatibility';
 import {CatalogProcedureLinks} from '../digital-twin/public/CatalogProcedures';
+import {ReportAction} from '../reports/ReportAction';
 import {referenceRelease,referencesForSeries} from '../digital-twin/public/load-reference';
 import {resolveVehicleReference,referenceCandidates} from '../vehicle/reference-context';
 import {sourceDrawingAdapter,preferredCatalogContext,preferredCatalogPosition,orderingNotes,formatCatalogCondition,catalogContextMatch,catalogProductionDateStatus,type CatalogPosition,type SourceDrawing,type CatalogAssembly} from '../domain/catalog';
@@ -110,6 +111,7 @@ export function ComponentWorkspace({anchor,selected,vehicle,navigation,onSelect,
     <a href="#scan-service">Repair &amp; tools</a>
     {scannerAction}
   </nav>
+  <ReportAction vehicle={navigation.vehicle} purpose="service-request" reference={{title:selected.name,number:selected.number_normalized,href:'https://e34lore.com'+(series==='e34'?'':'/'+series)+componentHref({partId:selected.id,positionId:position?.id||selected.positionId,assemblyId:position?.assembly_id||selected.assemblyId,catalogContextId:position?.context_id||selected.contextId,referenceId:reference?.id}),verification:scannerAction?'suggestion':'reference'}}/>
   {choices.length>1&&<label>Catalog illustration source<select value={choice} onChange={e=>setChoice(e.target.value)}>{choices.map(c=><option key={c.position.id} value={c.position.id}>{inventory.rows.find(x=>x.id===c.position.context_id)?.name} · {c.assembly.title}</option>)}</select></label>}
   <div id="scan-comparison"><PartComparison series={series} key={selected.number_normalized} number={selected.number_normalized} name={selected.name} drawing={adapted} positionId={position?.id} sourceLabel={inventory.rows.find(c=>c.id===source?.position.context_id)?.name} loading={inventory.loading || loading || (!!source && loaded?.key!==source.assembly.id)} error={error||inventory.error} onRetry={()=>{if(inventory.error)inventory.retry();setRetry(n=>n+1);}}/></div>
   {source&&source.position.context_id!==preferredCatalogContext(inventory.rows,vehicle)?.id&&vehicle.model&&<p className="small">This illustration comes from {inventory.rows.find(c=>c.id===source.position.context_id)?.name||'a different source vehicle'}. Check the application evidence for your car below.</p>}

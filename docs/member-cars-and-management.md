@@ -1,6 +1,6 @@
 # My Garage and member cars
 
-My Garage holds a member's E30 and E34 vehicles in one account. Each car can have service records, installed parts, journal entries, build projects, saved identifications and photos.
+My Garage holds a member's E30, E34 and E36 vehicles in one account. Each car can have service records, installed parts, journal entries, build projects, saved identifications and photos.
 
 ## Saving and reopening work
 

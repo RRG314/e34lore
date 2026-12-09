@@ -9,6 +9,7 @@ import {publicShareUrl} from '../src/domain/identity';
 import {catalogProcedures} from '../src/digital-twin/public/catalog';
 import {guidedRepairHref} from '../src/digital-twin/public/assembly-links';
 import {assemblyProcedures} from '../src/digital-twin/public/assembly-service';
+import {assemblyWalkthroughs} from '../src/repair/assembly-walkthroughs';
 import {garageIdentificationHref,requestedJourney} from '../src/domain/repair-journey';
 import {seriesHref,switchSeriesHref,seriesHomeHref,seriesIds} from '../src/series/registry';
 const guide=manualGuides.find(g=>g.slug===repairPlan.guide)!;
@@ -88,7 +89,7 @@ describe('one existing component context',()=>{
  it('does not infer service instructions from an unrelated source position',()=>{expect(catalogProcedures(context.partId,'unrelated')).toEqual({nodes:[],guides:[],manual:[]});});
 });
 describe('source-bound component servicing',()=>{
- it('provides source-specific parts and tools for every step of the five source-checked maintenance procedures',()=>{for(const slug of ['m50-engine-oil-and-filter','m50-spark-plug-replacement','m50-valve-cover-gasket','engine-air-filter-replacement','accessory-drive-belt-inspection']){const guide=manualGuides.find(g=>g.slug===slug)!;expect(guide.jobSupport?.steps.length).toBe(guide.steps.length);expect(guide.jobSupport?.requiredParts.length).toBeGreaterThan(0);expect(guide.jobSupport?.stopConditions.length).toBeGreaterThan(0);for(const [index,step]of guide.jobSupport!.steps.entries()){expect(step.number).toBe(index+1);expect(step.tools.length).toBeGreaterThan(0);for(const tool of step.tools)expect(guide.tools,slug+' step '+step.number).toContain(tool);expect(step.source.href).toMatch(/^\/manual\/\d+\?pdf=\d+$/);}expect(toolList(guide).some(tool=>tool.stepNumbers?.length)).toBe(true);expect(guide.reviewStatus).toBe('draft');}});
+ it('provides source-specific parts and tools for every step of the five source-checked maintenance procedures',()=>{for(const slug of ['m50-engine-oil-and-filter','m50-spark-plug-replacement','m50-valve-cover-gasket','engine-air-filter-replacement','accessory-drive-belt-inspection']){const guide=manualGuides.find(g=>g.slug===slug)!;expect(guide.jobSupport?.steps.length).toBe(guide.steps.length);expect(guide.jobSupport?.requiredParts.length).toBeGreaterThan(0);expect(guide.jobSupport?.stopConditions.length).toBeGreaterThan(0);for(const [index,step]of guide.jobSupport!.steps.entries()){expect(step.number).toBe(index+1);expect(step.tools.length>0||step.noToolsRequired===true,slug+' step '+step.number+' tool requirements').toBe(true);for(const tool of step.tools)expect(guide.tools,slug+' step '+step.number).toContain(tool);expect(step.source.href).toMatch(/^(?:\/manual\/\d+\?pdf=\d+$|https:\/\/workshop-manuals\.com\/bmw\/5_series_e34\/525i_m50_sal\/)/);if(step.source.href.startsWith('https://'))expect(guide.evidence?.some(source=>source.href===step.source.href)).toBe(true);else {expect(guide.source.id).toBe('bentley-e34-upload');expect(step.source.pdf).toBeGreaterThan(0);expect(step.source.pdf).toBeLessThanOrEqual(472);}}expect(toolList(guide).some(tool=>tool.stepNumbers?.length)).toBe(true);expect(guide.reviewStatus).toBe('draft');}});
  it('pins the current immutable guide revision and refuses to apply current steps to an archive',()=>{expect(serviceGuide(repairPlan.guide,repairPlan.revision)?.guide).toBe(guide);expect(serviceGuide(repairPlan.guide,'0'.repeat(24))).toBeNull();});
  it('consolidates tools while retaining every operation assignment',()=>{const tools=toolList(guide);expect(new Set(tools.map(t=>t.id)).size).toBe(tools.length);for(const op of repairPlan.operations){expect(tools.some(t=>t.operations.includes(op.id))).toBe(true);}expect(tools.find(t=>t.id==='m6-extraction')?.specification).toContain('M6');expect(tools.find(t=>t.id==='sockets')?.specification).toBeNull();expect(tools.find(t=>t.id==='sockets')?.operations).toEqual(['loosen-pulley','pulley','nuts']);});
  it('uses the full prerequisite closure, in source order, without treating later reassembly as prior access',()=>{expect(prerequisites('pump').map(o=>o.id)).toEqual(['identify','cold-drain','fan-shroud','hoses','loosen-pulley','belt','pulley','nuts']);expect(()=>prerequisites('absent')).toThrow('Unknown');const bad=structuredClone(repairPlan.operations);bad[0].requires=['pump'];expect(()=>prerequisites('pump',bad)).toThrow('cycle');});
@@ -100,4 +101,16 @@ describe('personal repair budget snapshots',()=>{
  it('keeps missing values unknown and rounds decimal money without binary float multiplication',()=>{expect(moneyInput('')).toBeNull();expect(moneyInput('0')).toBe(0);expect(moneyInput('1.01')).toBe(101);expect(()=>moneyInput('1.001')).toThrow();expect(()=>moneyInput('-5')).toThrow();});
  it('excludes owned tools and never presents a missing quote as a zero-cost repair',()=>{const result=sumBudget([{id:'parts',name:'Parts',cents:12001,owned:false},{id:'tool',name:'Wrench',cents:null,owned:true},{id:'coolant',name:'Coolant',cents:null,owned:false}]);expect(result).toEqual({known:12001,total:null,missing:['Coolant']});expect(laborBudget('2.5','85.50')).toBe(21375);expect(laborBudget('','85.50')).toBeNull();});
  it('saves the entered estimate and exact guide revision as a private journal snapshot without marking repair completion',()=>{const line={id:'parts',name:'Parts',cents:10000,owned:false};const entry=budgetJournal({title:guide.title,guide:guide.slug,revision:repairPlan.revision,currency:'USD',lines:[line],hours:'',rate:'',at:'2026-11-08T22:00:00Z'});line.cents=20000;expect(entry.body).toContain('USD 100.00');expect(entry.body).toContain(repairPlan.revision);expect(entry.body).toContain('not retailer quotes');expect(entry.body).toContain('does not record a completed repair');expect(entry.cost).toBe(100);});
+});
+
+describe('Touring repair applicability',()=>{
+ const guide=assemblyWalkthroughs('e34',[],Object.values(assemblyProcedures)).find(g=>g.slug==='e34-touring-zf-5hp18-pan')!;
+ const car={...emptyVehicle,model:'530i',engine:'M60B30',body:'Touring',transmission:'Automatic',year:'1995',market:'USA'};
+ it('accepts the specified Touring while rejecting a sedan, different engine and manual gearbox',()=>{
+  expect(guide).toBeDefined();
+  expect(serviceApplicability(guide,car).status).toBe('conditional');
+  for(const change of [{body:'Sedan'},{engine:'M60B40'},{transmission:'Manual'},{model:'525i',engine:'M50TU'}])
+   expect(serviceApplicability(guide,{...car,...change}).status).toBe('incompatible');
+  expect(serviceApplicability(guide,{...car,body:''}).status).toBe('unknown');
+ });
 });

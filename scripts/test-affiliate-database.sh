@@ -13,7 +13,7 @@ cleanup() {
 trap cleanup EXIT
 mkdir -m 700 "$work/socket"
 "$E34_POSTGRES_BIN/initdb" -D "$work/db" -U postgres --auth=trust --encoding=UTF8 --no-locale >/dev/null
-"$E34_POSTGRES_BIN/pg_ctl" -D "$work/db" -o "-c listen_addresses='' -k $work/socket" -l "$work/db.log" -w start >/dev/null
+"$E34_POSTGRES_BIN/pg_ctl" -D "$work/db" -o "-c listen_addresses='' -c shared_buffers=16MB -c max_connections=20 -c min_wal_size=32MB -c max_wal_size=64MB -k $work/socket" -l "$work/db.log" -w start >/dev/null
 "$E34_POSTGRES_BIN/createdb" -h "$work/socket" -U postgres e34_commercial
 sql() { "$E34_POSTGRES_BIN/psql" -X -q -v ON_ERROR_STOP=1 -h "$work/socket" -U postgres -d e34_commercial "$@"; }
 sql <<'SQL'

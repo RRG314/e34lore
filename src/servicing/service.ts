@@ -4,6 +4,8 @@ import { repairPlan, type RepairOperation } from '../repair/plan';
 import { guidesForSeries } from '../repair/library';
 import { seriesForModel } from '../series/registry';
 import type { Vehicle } from '../data/catalog';
+import {referencesForSeries} from '../digital-twin/public/load-reference';
+import {engineMatches} from '../vehicle/reference-context';
 export type ToolCategory='essential'|'special'|'measuring'|'safety'|'consumable'|'optional'|'reference';
 export type ToolRequirement={id:string;name:string;category:ToolCategory;operations:string[];stepNumbers?:number[];source:string;specification:string|null};
 const aliases:Record<string,[string,string,ToolCategory,string|null]>={
@@ -59,7 +61,14 @@ export function serviceGuide(slug:string,revision?:string){
  return {guide,revision:current.revision,tools:toolList(guide),operations:slug===repairPlan.guide?repairPlan.operations:[]};
 }
 export function serviceApplicability(guide:ManualGuide,vehicle:Vehicle):{status:'conditional'|'incompatible'|'unknown';message:string}{
- if(vehicle.engine&&guide.engines.length&&!guide.engines.includes(vehicle.engine))return{status:'incompatible',message:'This procedure does not cover the selected engine.'};
+ if(guide.referenceIds?.length){
+  const references=guide.referenceIds.flatMap(id=>referencesForSeries(seriesForModel(id)).filter(reference=>reference.id===id));
+  const candidates=references.filter(r=>(!vehicle.model||vehicle.model===r.model)&&(!vehicle.body||vehicle.body===r.body)
+   &&(!vehicle.transmission||vehicle.transmission.toLowerCase()===r.transmission.toLowerCase())&&(!vehicle.engine||engineMatches(r.engine,vehicle.engine)));
+  if(!candidates.length)return{status:'incompatible',message:'This procedure covers a different model, body, engine or transmission.'};
+  if(!vehicle.body)return{status:'unknown',message:'Choose the body style, then confirm the installed assembly against this procedure.'};
+ }
+ if(!guide.referenceIds?.length&&vehicle.engine&&guide.engines.length&&!guide.engines.includes(vehicle.engine))return{status:'incompatible',message:'This procedure does not cover the selected engine.'};
  if(vehicle.market&&vehicle.market!=='USA')return{status:'unknown',message:'Confirm that this reference covers the selected market.'};
  if(!vehicle.engine||!vehicle.year||!vehicle.model)return{status:'unknown',message:'Select the engine, model and year, then confirm the installed hardware against the procedure.'};
  if(guide.slug===repairPlan.guide&&(vehicle.model!=='525i'||!/^199[1-5]$/.test(vehicle.year)))return{status:'incompatible',message:'This pump sequence covers the U.S. 1991–95 525i M50/M50TU installation.'};

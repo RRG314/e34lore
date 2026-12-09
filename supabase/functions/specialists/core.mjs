@@ -53,7 +53,7 @@ export async function specialistService(request,{store,provider,origins,rateLimi
       }
       let discovery='not_requested',truncated=false;
       if(lat!==undefined){
-        const key=`${provider.name||'openstreetmap'}:places:${Math.round(lat*10)/10}:${Math.round(lon*10)/10}:${Math.ceil(radius/10)*10}`;
+        const key=`${provider.name||'openstreetmap'}:places:v2:${lat.toFixed(2)}:${lon.toFixed(2)}:${Math.ceil(radius/10)*10}`;
         let found=await store.cacheGet(key);
         if(found)discovery='cached';
         else if(await store.claim('places')){

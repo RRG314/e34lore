@@ -7,7 +7,8 @@ import {
   ArrowLeft,
   ArrowRight,
 } from "lucide-react";
-import { manualChapters, manualGuides, manualSource } from "../data/manual";
+import { manualChapters, manualSource } from "../data/manual";
+import { guidesForSeries } from "../repair/library";
 import {
   chapterSystems,
   chapterGuides,
@@ -33,6 +34,7 @@ export function ManualLibrary(props: ManualProps) {
   return Reader ? <Reader {...props}/> : <Empty title="No manual reference for this vehicle">Choose another vehicle reference.</Empty>;
 }
 function IndexedManualLibrary({ chapterId, initialQuery = "",pdfPage }: ManualProps) {
+  const manualGuides = guidesForSeries('e34');
   const [query, setQuery] = useState(initialQuery.slice(0, 160)),
     [system, setSystem] = useState("");
   const chapter = manualChapters.find((c) => c.id === chapterId),
@@ -72,7 +74,7 @@ function IndexedManualLibrary({ chapterId, initialQuery = "",pdfPage }: ManualPr
   if (selected) {
     const locator=manualPageLocator(selected,pdfPage);
     const jobs = manualJobs(selected.id);
-    const guides = chapterGuides(selected.id),
+    const guides = chapterGuides(selected.id, manualGuides),
       orientation = sourceOrientations[selected.id],
       index = manualChapters.findIndex((c) => c.id === selected.id),
       related = assemblies.filter((a) =>
@@ -387,8 +389,8 @@ function IndexedManualLibrary({ chapterId, initialQuery = "",pdfPage }: ManualPr
               <small>
                 {sourceOrientations[c.id]
                   ? "Original source orientation available"
-                  : chapterGuides(c.id).length
-                    ? chapterGuides(c.id).length + " linked walkthroughs"
+                  : chapterGuides(c.id, manualGuides).length
+                    ? chapterGuides(c.id, manualGuides).length + " linked walkthroughs"
                     : "Source chapter indexed"}
               </small>
             </div>

@@ -1,0 +1,4 @@
+[functions.vehicle-reports]
+# Owner actions verify Auth and the database session in the handler.
+# Recipient links use expiring tokens; provider callbacks use signed webhooks.
+verify_jwt = false

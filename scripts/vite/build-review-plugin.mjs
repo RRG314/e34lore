@@ -16,7 +16,7 @@ export function buildReview(command) {
   const candidateFile=path.join(candidateRoot,'release.json');
   const wheelModule='\0e34-local-wheel-packages';
   const candidateModule='\0e34-local-525i-candidate';
-  const candidateEnabled=()=>fs.existsSync(candidateFile);
+  const candidateEnabled=()=>!fs.existsSync(path.join(candidateRoot,'fit-review.json'))&&fs.existsSync(candidateFile);
   const e30Root = path.resolve("work/e30/assets");
   const e30ReleaseFile = path.resolve("work/e30/release.json");
   const e30ArchivesFile = path.resolve("work/e30/releases.json");
@@ -46,7 +46,7 @@ export function buildReview(command) {
       if (id.endsWith("/src/components/Shell.tsx"))
         return code.replace(
           "<AppRegistration />",
-          '<aside className="local-review-banner">Local review · disposable test data. Sign in: studio-review@example.invalid · password: review-only. The live site is unchanged.</aside><AppRegistration />',
+          '<aside className="local-review-banner">Local review · disposable test data. Sign in: studio-review@example.invalid · password: review-only. The live site is unchanged. Test emails are captured locally.</aside><AppRegistration />',
         );
     },
     resolveId(id, importer) {

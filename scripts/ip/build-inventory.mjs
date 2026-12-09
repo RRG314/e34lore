@@ -35,6 +35,9 @@ for (const image of Object.values(await json('src/data/vehicle-images.json'))) {
     permittedUses:'Preserve the model notices and applicable source licenses; this image does not grant additional rights over unrelated components.',
     ownership:'Model creators retain their applicable rights; no new ownership claim over manufacturer designs.' });
 }
+const e36Thumbnail=await json('src/data/vehicle-images.json');
+overrides.set('public/assets/vehicles/e36-325i-reference.jpg', {...overrides.get('public'+e36Thumbnail.e36.src),changes:'Earlier rendered view of the same licensed E36 coupe reference.'});
+for(const name of ['noto-sans-regular.ttf','noto-sans-OFL.txt'])overrides.set('public/fonts/'+name,{family:'font',creator:'The Noto Project Authors',source:'https://github.com/notofonts/noto-fonts',license:'OFL-1.1',licenseUrl:'https://openfontlicense.org/',sourceRecord:'public/fonts/noto-sans-OFL.txt',attribution:'Noto Sans · The Noto Project Authors · SIL Open Font License 1.1',changes:'Unmodified font; report PDFs embed a subset.',permittedUses:'Use, embed and redistribute under the SIL Open Font License 1.1.'});
 for (const p of (await json(assetPath('public/scanner/reference-index.json'))).records.filter(p => !p.synthetic)) {
   photo(`public${p.thumbnail}`, { ...p.provenance, sourceRecord: 'public/scanner/reference-index.json' });
 }

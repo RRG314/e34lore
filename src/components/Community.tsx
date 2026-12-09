@@ -29,7 +29,7 @@ import { AdviceFeedback, CommunityTagPicker, ProposeReview, type AdviceSummary }
 import { boardForCategory, communityBoardHref, communityBoardLabel, communityBoards, communityBoardSelection, communityReplyHref, type CommunityBoardSelection } from '../community/boards';
 type DiscussionSummary={body:string;engine:string|null;id:string;author_id:string;title:string;category:string;model_id:string|null;created_at:string;posts:{count:number}[];accepted_answers:{post_id:string}[]};
 type Reply=ContributionSnapshot&{id:string;thread_id:string;author_id:string;created_at:string;content_version:number;in_reply_to_post_id:string|null;hidden:boolean};
-type DiscussionRecord=ContributionSnapshot&{starter_topic_id:string|null;tag_ids:string[];id:string;author_id:string;title:string;category:string;created_at:string;content_version:number;locked:boolean;article_slug:string|null;diagnostic_slug:string|null;node_id:string|null;configuration_revision_id:string|null;catalog_position_id:string|null;guide_revision:string|null;guide_step:number|null;build_id:string|null;journal_update_id:string|null;manual_chapter_id:string|null;garage:{id:string;user_id:string;title:string}|null;tags:string[]};
+type DiscussionRecord=ContributionSnapshot&{hidden:boolean;starter_topic_id:string|null;tag_ids:string[];id:string;author_id:string;title:string;category:string;created_at:string;content_version:number;locked:boolean;article_slug:string|null;diagnostic_slug:string|null;node_id:string|null;configuration_revision_id:string|null;catalog_position_id:string|null;guide_revision:string|null;guide_step:number|null;build_id:string|null;journal_update_id:string|null;manual_chapter_id:string|null;garage:{id:string;user_id:string;title:string}|null;tags:string[]};
 const categories = communityCategories.map((c) => c.name);
 const date = (value: string) =>
   new Date(value).toLocaleDateString("en-US", {
@@ -428,7 +428,7 @@ function QuestionForm({boardSelection}:{boardSelection:CommunityBoardSelection})
       try {
         const handoff = readDiagnosticHandoff(JSON.parse(
           sessionStorage.getItem(diagnosticHandoffKey) || "null",
-        ), series, p.get('symptom')!);
+        ), series, p.get('symptom')!,user?.id||'guest');
         if (handoff) {
           setDraft((d) => ({ ...d, ...handoff }));
           sessionStorage.removeItem(diagnosticHandoffKey);
@@ -1186,6 +1186,7 @@ function Discussion({id,boardSelection}:{id:string;boardSelection:CommunityBoard
           "COMMUNITY"
         }
         title={thread.title}
+        share={!thread.hidden}
         description={
           "Started by " +
           (names[thread.author_id] || "Member") +
@@ -1340,11 +1341,11 @@ function Discussion({id,boardSelection}:{id:string;boardSelection:CommunityBoard
                       History · v{p.content_version}
                     </button>
                     <ReportButton type="post" id={p.id} />
-                    <ShareControls
+                    {!thread.hidden&&!p.hidden&&<ShareControls
                       title={thread.title}
                       copyLabel="Copy reply link"
                       href={seriesHref(communityReplyHref(id,p.id,boardSelection),series)}
-                    />
+                    />}
                     <ProposeReview post={p} />
                     <MemberControls
                       id={p.author_id}

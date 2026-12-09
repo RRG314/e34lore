@@ -1,6 +1,8 @@
 // Read-only checks against the owned production Site or a loopback Worker.
 // Never follows a referral, loads an ad, creates an offer or simulates a sale.
 import assert from "node:assert/strict";
+import settings from "../data/site-use.json" with {type:"json"};
+const noncommercial=settings.mode==='noncommercial-reference';
 const origin = process.env.E34_TEST_ORIGIN || "http://127.0.0.1:3003";
 assert.ok(["e34lore.com", "www.e34lore.com", "127.0.0.1", "localhost"].includes(new URL(origin).hostname));
 const hosted = process.env.E34_TEST_HOSTED_READONLY === "1";
@@ -28,13 +30,14 @@ for (const [name, body] of [["public_affiliate_retailers", {}], ["public_affilia
   assert.equal(response.status, 200, name);
   const rows = await response.json();
   assert.ok(Array.isArray(rows) && rows.length <= 20);
+  if(noncommercial)assert.equal(rows.length,0,"Dormant programs expose no public offers");
   assert.doesNotMatch(JSON.stringify(rows), /"(?:commission|contact_information|secret_reference|public_parameters|approval_evidence_url)"/);
   for (const row of rows) assert.match(row.link_id, /^[a-f0-9-]{36}$/);
   checks++;
 }
 for (const id of ["invalid", "ea340000-0000-4000-8000-000000000999"]) {
   const response = await request(origin + "/go/" + id + "?url=https://example.org&count=1");
-  assert.equal(response.status, 404); assert.equal(response.headers.get("location"), null);
+  assert.equal(response.status, noncommercial ? 410 : 404); assert.equal(response.headers.get("location"), null);
   assert.equal(response.headers.get("cache-control"), "no-store"); checks++;
 }
 const denied = await request(origin + "/api/affiliate/check", { method: "POST", headers: { "Content-Type": "application/json" }, body: '{"linkId":"ea340000-0000-4000-8000-000000000999"}' });
@@ -44,9 +47,12 @@ for (const path of ["/partnerships", "/parts/catalog?part=bmw-11511315559", "/ma
   const html = await response.text();
   assert.doesNotMatch(html, /<script[^>]+src=["'][^"']*(?:adsbygoogle\.js|googlesyndication\.com\/pagead)/i, "No ad-serving script");
   if (path === "/manage/partners") { assert.match(html, /noindex/); assert.doesNotMatch(html, /commission_cents|contact_information/); }
-  if (path === "/partnerships") { assert.match(html, /may earn a commission/); assert.match(html, /does not sell/); }
+  if (path === "/partnerships") { assert.match(html, noncommercial ? /noncommercial|non-commercial|does not serve advertising|does not display advertising/i : /may earn a commission/); }
   checks++;
 }
 const ads = await request(origin + "/ads.txt"); assert.equal(ads.status, 200);
-assert.match(await ads.text(), /google\.com, pub-8181130301726385, DIRECT, f08c47fec0942fa0/); checks++;
+const sellers=await ads.text();
+if(noncommercial)assert.equal(sellers.split(/\r?\n/).filter(line=>line.trim()&&!line.trim().startsWith("#")).length,0);
+else assert.match(sellers,/^[a-z0-9.-]+,\s*(?:pub-)?[a-z0-9_-]+,\s*(?:DIRECT|RESELLER),/mi);
+checks++;
 console.log(`PASS: ${checks} affiliate HTTP checks; no referrals, ads, purchases or authenticated writes triggered.`);

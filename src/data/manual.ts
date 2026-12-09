@@ -6,6 +6,7 @@
 import { serviceProcedures } from "./service-procedures.ts";
 import { projectWalkthroughs } from "./project-walkthroughs.ts";
 import { maintenanceGuides } from "./maintenance-guides.ts";
+import {e34EngineHvacGuides} from "./e34-engine-hvac-guides.ts";
 
 export type ManualChapter = {
   id: string;
@@ -22,6 +23,7 @@ export type ManualGuide = {
   title: string;
   system: string;
   engines: string[];
+  referenceIds?: string[];
   level: "Beginner" | "Intermediate" | "Advanced";
   track?: "swap" | "mod";
   searchTerms?: string;
@@ -41,7 +43,7 @@ export type ManualGuide = {
     reviewedOn: string; sourceSha256: string;
     requiredParts: string[]; conditionalParts: string[]; stopConditions: string[];
     additionalSources?: { title: string; url: string }[];
-    steps: { number: number; tools: string[]; source: { printed: string; pdf?: number; href: string } }[];
+    steps: { number: number; tools: string[]; noToolsRequired?: boolean; source: { printed: string; pdf?: number; href: string } }[];
   };
   steps: { title: string; body: string; check: string }[];
 };
@@ -998,5 +1000,6 @@ export const manualGuides: ManualGuide[] = [
   },
   ...maintenanceGuides,
   ...serviceProcedures,
+  ...e34EngineHvacGuides,
   ...projectWalkthroughs,
 ];

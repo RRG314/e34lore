@@ -23,6 +23,7 @@ import { ElectricalReference } from "./ElectricalReference";
 import { AdvertisingSlot, PartnershipPolicy, usePublicAdvertising } from "./Commercial";
 import { commercialFeaturesEnabled } from "../site/site-use";
 import { DocumentLink } from "./DocumentLink";
+import {ShareControls} from "./ShareControls";
 import { CommunityNavigation } from './CommunityNavigation';
 import { SitePolicies } from './SitePolicies';
 const PublicBuilds=lazy(()=>import('../build-studio/PublicBuilds').then(m=>({default:m.PublicBuilds})));
@@ -54,6 +55,8 @@ const SponsorAccount=lazy(()=>import('../sponsorship/Account').then(m=>({default
 const SponsorshipManagement=lazy(()=>import('../sponsorship/Management').then(m=>({default:m.SponsorshipManagement})));
 const GarageMaintenance=lazy(()=>import('../maintenance/GarageMaintenance').then(m=>({default:m.GarageMaintenance})));
 const VinRegistry=lazy(()=>import('../vehicle/VinRegistry').then(m=>({default:m.VinRegistry})));
+const VehicleReports=lazy(()=>import('../reports/Reports').then(m=>({default:m.VehicleReports})));
+const SharedVehicleReport=lazy(()=>import('../reports/Reports').then(m=>({default:m.SharedVehicleReport})));
 import { UsageAnalytics } from "./UsageAnalytics";
 import { Home } from "./Home";
 import { PlatformHome, VehicleDirectory, TechnicalLibrary } from "./PlatformPages";
@@ -103,7 +106,7 @@ function Site({
     <PageTravelContext.Provider value={driven.travel}>
       <AppRegistration />
       <DriverBridge key={"progress:" + accountKey} section={section}/>
-      <DrivingAccess key={"drive:" + accountKey} section={section}/>
+      <DrivingAccess key={"drive:" + accountKey} section={section} disabled={section==='reports'||(section==='garage'&&path[1]==='reports')}/>
       <DocumentLink href="#main" className="skip-link">
         Skip to content
       </DocumentLink>
@@ -195,6 +198,8 @@ function Site({
         ) : section === "manage" && path[1]==="driving" ? (<Suspense fallback={<p className="page">Loading driving rewards…</p>}><DriverManagement key={staffSessionKey}/></Suspense>
         ) : section === "manage" && path[1]==="maintenance" ? (<Suspense fallback={<p className="page">Loading maintenance administration…</p>}><MaintenanceManagement key={accountKey}/></Suspense>
         ) : section === "manage" && path[1]==="sponsors" ? (<Suspense fallback={<p className="page">Loading sponsorship management…</p>}><SponsorshipManagement key={staffSessionKey}/></Suspense>
+        ) : section === "garage" && path[1]==="reports" ? (<Suspense fallback={<p className="page" role="status">Loading vehicle reports…</p>}><VehicleReports key={accountKey} initialId={query.id} initialVehicle={query.vehicle} compose={query.compose==='1'}/></Suspense>
+        ) : section === "reports" && path.length===3 && path[1]==="share" && /^[a-f0-9]{64}$/.test(path[2]||'') ? (<Suspense fallback={<p className="page" role="status">Opening the shared report…</p>}><SharedVehicleReport key={path[2]} token={path[2]}/></Suspense>
         ) : section === "garage" && path[1]==="maintenance" ? (<Suspense fallback={<p className="page">Loading maintenance…</p>}><GarageMaintenance key={accountKey} initialVehicle={query.vehicle} initialTab={query.tab} initialTask={query.task} initialAction={query.action}/></Suspense>
         ) : section === "garage" && path[1]==="vins" ? (<Suspense fallback={<p className="page">Loading your VIN registry…</p>}><VinRegistry key={accountKey} initialCar={query.vehicle}/></Suspense>
         ) : section === "garage" && path[1]==="configuration" && previewFeatures.vehicleConfiguration ? (<Suspense fallback={<p className="page">Loading your vehicle configuration…</p>}><VehicleConfiguration key={accountKey + ":" + owned.activeId}/></Suspense>
@@ -304,17 +309,17 @@ function Site({
         <AdvertisingSlot ads={advertisements} placement="public_bottom" path={publicPath}/>
       </main>
       <UsageAnalytics path={publicPath}/>
-      <Analytics path={publicPath} viewMode={String(query.mode || '')} privateView={!!query.configuration_revision||path[1]==="repair"||(section==="sponsors"&&path[1]==="account")}/>
+      <Analytics path={publicPath} viewMode={String(query.mode || '')} privateView={section==='reports'||!!query.configuration_revision||path[1]==="repair"||(section==="sponsors"&&path[1]==="account")}/>
       <footer>
         <div className="footer-main">
           <DocumentLink series="e34" className="footer-brand" href="/">
             <img src="/brand/e34-grille.svg" alt="" width={104} height={30}/><span>E34 LORE</span>
           </DocumentLink>
-          <p>
+          <div><p>
             Independent BMW reference.
             <br />
             Workshop, parts and owner records.
-          </p>
+          </p><ShareControls title={series.toUpperCase()+" · E34 Lore"} description="BMW workshops, parts and owner records." href={seriesHomeHref(series)}/></div>
           <DocumentLink href={series === "e30" ? "/community/new?series=e30" : "/community/new"}>
             Add your experience
             <ArrowUpRight size={18} />

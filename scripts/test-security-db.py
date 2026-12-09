@@ -38,6 +38,8 @@ try:
    text=path.read_text();text=text[text.index('create or replace function'):text.index("select cron.schedule")];(work/'retention.sql').write_text(text);sql(work/'retention.sql')
   else:sql(path)
 
+ sql(repo/'tests/vehicle-reports.sql')
+
  # Optional normalized public catalog imports are exercised only in this disposable cluster.
  extra_plans=json.loads(os.environ.get('E34_TEST_CATALOG_LOAD_PLANS','[]'))
  if extra_plans:
@@ -68,6 +70,7 @@ try:
  sql(repo/'tests/site-activity.sql')
  sql(repo/'tests/catalog-quarantine.sql')
  sql(repo/'tests/analytics-pipeline.sql')
+ sql(repo/'tests/audience-retention.sql')
  sql(repo/'tests/security-policies.sql')
  sql(repo/'tests/specialist-community.sql')
  sql(repo/'tests/moderation-submissions.sql')
@@ -114,7 +117,8 @@ try:
   call(['dropdb','-h',str(sock),'-U','postgres','e34_restored'])
   archive.unlink();shutil.rmtree(source_objects);shutil.rmtree(work/'restored-objects')
   print('Starting disposable local review transport. No hosted backend is used.',flush=True)
-  subprocess.run(['node','scripts/build-studio/review-api.mjs'],cwd=repo,env={**env,'E34_REVIEW_SOCKET':str(sock),'E34_REVIEW_PG':str(pg)},check=True)
+  review_args=['node',*(['--watch','--watch-path=scripts/build-studio/review-api.mjs','--watch-path=supabase/functions/vehicle-reports','--watch-path=supabase/functions/_shared/vehicle-report-pdf.mjs'] if os.environ.get('E34_REVIEW_WATCH')=='1' else []),'scripts/build-studio/review-api.mjs']
+  subprocess.run(review_args,cwd=repo,env={**env,'E34_REVIEW_SOCKET':str(sock),'E34_REVIEW_PG':str(pg)},check=True)
 finally:
  if (work/'db/postmaster.pid').exists():call(['pg_ctl','-D',str(work/'db'),'-m','fast','-w','stop'],stdout=subprocess.DEVNULL)
  shutil.rmtree(work)

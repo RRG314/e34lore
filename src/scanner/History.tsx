@@ -13,6 +13,7 @@ import { garageIdentificationHref, journeyHref, scanCursor } from '../domain/rep
 import { useOwnedCars } from '../vehicle/use-owned-cars';
 import { CatalogProcedureLinks } from '../digital-twin/public/CatalogProcedures';
 import {type Series, seriesForModel } from '../series/registry';
+import {ReportAction} from '../reports/ReportAction';
 type SavedIdentification = StoredScanContext & {
   series?: Series;
   id: string; vehicle_id: string | null; part_id: string | null; node_id: string | null; status: string; notes: string; created_at: string; evidence?:unknown;
@@ -66,6 +67,7 @@ export function ScanHistory({ vehicleId, focusId, refreshKey = 0, onDeleted }: {
           {h.parts?.number_normalized && <strong className="mono">{h.parts.number_normalized}</strong>}
           <p>{h.vehicle_id ? owned.cars.find(c => c.id === h.vehicle_id)?.nickname || 'Your garage car' : 'Not assigned to a car'} · {new Date(h.created_at).toLocaleDateString()} · {h.status === 'owner_confirmed' ? 'Confirmed by you; not independently verified' : 'Candidate to check'}</p>
           {h.notes && <p>{h.notes}</p>}
+          <ReportAction vehicle={h.vehicle_id||undefined} scan={h.id} purpose="service-request" label="Include in a report"/>
           {h.part_id && <><DocumentLink series={series} className="button outline" href={componentHref(savedComponentContext(h.part_id,h),{vehicle:h.vehicle_id||undefined,scan:h.id})}>Catalog and diagram</DocumentLink><CatalogProcedureLinks seriesOverride={series} partId={h.part_id} partNumber={h.parts?.number_normalized} positionId={h.catalog_position_id||undefined} referenceId={h.reference_id||undefined} modelRevision={h.model_revision||undefined} navigation={{ vehicle: h.vehicle_id || undefined, scan: h.id }}/></>}
           {h.node_id && <DocumentLink series={series} href={componentWorkshopHref({...savedComponentContext(h.part_id||'',h),nodeId:h.node_id},{vehicle:h.vehicle_id||undefined,scan:h.id})}>View component reference</DocumentLink>}
           {previewFeatures.scanner&&h.vehicle_id&&<DocumentLink series={series} className="button outline" href={href('/scanner')}>Review this saved scan</DocumentLink>}

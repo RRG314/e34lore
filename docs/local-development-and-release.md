@@ -23,3 +23,13 @@ E36 model and catalog files are losslessly compressed for delivery. Their pinned
 GitHub Actions verifies the demo source. A production release is a separate maintainer action. Record the exact source commit, migration versions and released model revisions.
 
 On macOS, run the Sites packaging helper with `COPYFILE_DISABLE=1` to exclude AppleDouble filesystem metadata. The build streams an uncompressed archive to count file headers and metadata against the 256 MiB hosting limit, with 64 KiB reserved for packaging metadata. Check the final archive's expanded byte size before uploading; the sum of its source files alone is insufficient.
+
+## Contributor checks
+
+`npm run typecheck`, `npm test` and `npm run docs:check` run without a hosted database. The documentation check validates source links and the coverage counts derived from the existing guide/procedure definitions and model pins. `npm run docs:update` refreshes those tables after a deliberate coverage change. The catalog/model byte-integrity suites require the separately supplied release pack and explicitly skip those checks when it is absent.
+
+For policy checks, install PostgreSQL locally and set `E34_POSTGRES_BIN` to its `bin` directory. `npm run test:security:db` and `npm run test:affiliates:db` create disposable Unix-socket-only databases and remove them afterward. They use provider test doubles; they do not configure Auth, Storage or Edge Functions in a full Supabase installation. `tests/affiliate-http.mjs` checks the selected source configuration's dormant or active public boundary without following referrals.
+
+The standalone demo contains original E30/E34 sample models, not the complete released cars. Full E36 geometry needs the separately authorized pack. Set no production environment variables for the demo. Contributors can work on domain logic, public UI, synthetic catalog data, tests and documentation without access to a hosting or database account. The normal fork/PR checks do not receive production secrets.
+
+A production release must publish its matching source, reviewed asset inventory, required migrations and provider functions. Reports require the migration, report function and updated maintenance worker described in [Vehicle reports](vehicle-reports.md); merely deploying its editor does not activate that backend. New immutable model pins and guide revisions need their additive registration migrations while retaining earlier saved revisions.

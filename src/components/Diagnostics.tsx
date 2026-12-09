@@ -1,7 +1,7 @@
 "use client";
 import {specialistFinderHref,specialistServiceForSystem} from "../domain/specialist-directory";
 import { track } from "../analytics/client";
-import { useState } from "react";
+import { useEffect,useState } from "react";
 import { ArrowRight, ArrowLeft, RotateCcw, ClipboardList, ArrowUpRight } from "lucide-react";
 import { DocumentLink } from "./DocumentLink";
 import { diagnosticFlowsFor } from "../domain/diagnostic-flows";
@@ -14,6 +14,8 @@ import { diagnosticDiscussionHref, diagnosticHandoff, diagnosticHandoffKey } fro
 import {useReferenceSelection} from '../vehicle/use-reference-selection';
 import {compactSelection} from '../series/e36-compact-quick-reference';
 import {e36CompactId} from '../series/e36-compact';
+import {diagnosticDraftKey,restoreDiagnosticDraft} from '../domain/diagnostic-draft';
+import {ReportAction} from '../reports/ReportAction';
 function SymptomDiagnosticPage({
   initialSymptom,
   initialReference,
@@ -21,7 +23,7 @@ function SymptomDiagnosticPage({
   initialSymptom?: string;
   initialReference?:string;
 }) {
-  const { vehicle, series } = useApp();
+  const { vehicle, series,user } = useApp();
   const selection=useReferenceSelection(initialReference),compact=series==='e36'&&compactSelection(vehicle.model,selection.selected?.id??initialReference);
   const flows = diagnosticFlowsFor(series,compact?e36CompactId:selection.selected?.id);
   const [symptom, setSymptom] = useState(
@@ -32,6 +34,24 @@ function SymptomDiagnosticPage({
     [history, setHistory] = useState<{ id: string; answer: string }[]>([]),
     [note, setNote] = useState("");
   const [handoffError, setHandoffError] = useState(false);
+  const [draftWarning,setDraftWarning]=useState(false),[guestAvailable,setGuestAvailable]=useState(false);
+  const draftOwner=user&&!user.is_anonymous?user.id:'guest';
+  const draftKey=diagnosticDraftKey(draftOwner,series,selection.selected?.id||initialReference||'',symptom);
+  const [restoredKey,setRestoredKey]=useState('');
+  /* eslint-disable react-hooks/set-state-in-effect -- Restore external browser drafts after the selected vehicle resolves. */
+  useEffect(()=>{
+    const ids=new Set(flows[symptom].map(n=>n.id));let saved=null;
+    try{saved=restoreDiagnosticDraft(JSON.parse(sessionStorage.getItem(draftKey)||'null'),ids);setGuestAvailable(draftOwner!=='guest'&&!!restoreDiagnosticDraft(JSON.parse(sessionStorage.getItem(diagnosticDraftKey('guest',series,selection.selected?.id||initialReference||'',symptom))||'null'),ids));}catch{}
+    setNote(saved?.note||'');setHistory(saved?.history||[]);setRestoredKey(draftKey);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- Restore the external draft only when its owner or vehicle scope changes.
+  },[draftKey]);
+  /* eslint-enable react-hooks/set-state-in-effect */
+  useEffect(()=>{
+    if(restoredKey!==draftKey)return;
+    const persist=()=>{try{sessionStorage.setItem(draftKey,JSON.stringify({at:Date.now(),history,note}));}catch{setDraftWarning(true);}};
+    const timer=setTimeout(persist,250);
+    return()=>{clearTimeout(timer);persist();};
+  },[draftKey,restoredKey,history,note]);
   const flow = flows[symptom],
     current = history.length
       ? flow.find((n) => n.id === history[history.length - 1].id)!
@@ -165,11 +185,12 @@ function SymptomDiagnosticPage({
             />
           </label>
           <div className="form-actions">
+            <ReportAction purpose="diagnostic" notes={note} observations={path.map(item=>({kind:'check',label:item.question,value:item.answer}))} reference={{title:quickSymptoms.find(s=>s.id===symptom)?.title||'Diagnostic observations',href:'https://e34lore.com'+(series==='e34'?'':'/'+series)+'/diagnostics?symptom='+symptom,verification:'suggestion'}} label="Add observations to a report"/>
             <a
               className="button primary"
               href={diagnosticDiscussionHref(series, symptom, quickSymptoms.find(s => s.id === symptom)!.system)}
               onClick={event => {
-                try { sessionStorage.setItem(diagnosticHandoffKey, JSON.stringify(diagnosticHandoff(series, symptom, summary, path))); }
+                try { sessionStorage.setItem(diagnosticHandoffKey, JSON.stringify(diagnosticHandoff(series, symptom, summary, path,draftOwner))); }
                 catch { event.preventDefault(); setHandoffError(true); }
               }}
             >
@@ -192,6 +213,8 @@ function SymptomDiagnosticPage({
             </button>
           </div>
           {handoffError && <Notice tone="warning">Your browser could not keep the draft. Download your notes before opening a discussion.</Notice>}
+          {draftWarning&&<Notice tone="warning">This browser could not keep your notes. Download them before leaving.</Notice>}
+          {guestAvailable&&<button className="button outline" onClick={()=>{try{const value=restoreDiagnosticDraft(JSON.parse(sessionStorage.getItem(diagnosticDraftKey('guest',series,selection.selected?.id||initialReference||'',symptom))||'null'),new Set(flow.map(n=>n.id)));if(value){setNote(value.note);setHistory(value.history);setGuestAvailable(false);}}catch{}}}>Use notes from before signing in</button>}
         </section>
         <aside className="investigation-record">
           <ClipboardList size={23} />
@@ -224,6 +247,6 @@ function SymptomDiagnosticPage({
 }
 
 export function DiagnosticPage(props:{initialSymptom?:string;initialReference?:string}){
-  const {series}=useApp();
-  return <SymptomDiagnosticPage key={series} {...props}/>;
+  const {series,user}=useApp();
+  return <SymptomDiagnosticPage key={series+':'+(user?.id||'guest')} {...props}/>;
 }

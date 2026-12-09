@@ -4,7 +4,7 @@ import { lazy, Suspense,useCallback,useEffect,useState,useRef,type MouseEvent } 
 import {componentWorkshopHref,requestedComponent,type ComponentContext} from '../../servicing/context';
 import {seriesForModel} from '../../series/registry';
 import {useApp}from'../../components/context';
-import {useReferenceSelection}from'../../vehicle/use-reference-selection';
+import {rememberReferenceChoice,useReferenceSelection}from'../../vehicle/use-reference-selection';
 import {referenceRelease} from './load-reference';
 import { VehicleReferenceSelector } from './VehicleReferenceSelector';
 import { BookOpen } from 'lucide-react';
@@ -14,7 +14,7 @@ const Model = lazy(() => import('./ReferenceWorkshop').then(m => ({ default: m.R
 type Props = Parameters<typeof import('./ReferenceWorkshop').ReferenceWorkshop>[0] & { diagrams?: boolean;buildMode?:boolean;buildProject?:string;workshopMode?:string;quickReference?:boolean;buildPreview?:boolean };
 
 export function WorkshopExplorer({ diagrams,buildMode,buildProject,workshopMode,quickReference,buildPreview, ...modelProps }: Props) {
-  const{vehicleReady,series}=useApp();
+  const{vehicleReady,series,vehicle}=useApp();
   const initialMode=diagrams?'diagrams':buildMode?'build':workshopMode==='repair'||modelProps.repairMode||modelProps.repairTask?'repair':workshopMode==='explore'||modelProps.initialPart||modelProps.initialNode?'explore':'repair';
   const [mode,setMode]=useState<string>(initialMode);
   const [component,setComponent]=useState<Partial<ComponentContext>>(()=>({partId:modelProps.initialPart,nodeId:modelProps.initialNode,positionId:modelProps.initialCatalogPosition,assemblyId:modelProps.initialAssembly,catalogContextId:modelProps.initialSourceContext}));
@@ -29,6 +29,7 @@ export function WorkshopExplorer({ diagrams,buildMode,buildProject,workshopMode,
   const pinned=explicit?referenceRelease(modelProps.initialModelRevision,modelProps.initialReference):null;
   const chosen=explicit ? (pinned && seriesForModel(pinned.id)===series ? pinned : null) : resolution.selected;
   const effectiveReference=chosen?.id;
+  useEffect(()=>{if(explicit&&effectiveReference)rememberReferenceChoice(series,effectiveReference,vehicle);},[explicit,effectiveReference,series,vehicle]);
   const reference=chosen;
   const referenceProps={...modelProps,initialReference:effectiveReference||modelProps.initialReference,...(resumeSelection?{initialPart:resumeSelection.partId,initialNode:resumeSelection.nodeId,initialCatalogPosition:resumeSelection.positionId,initialAssembly:resumeSelection.assemblyId,initialSourceContext:resumeSelection.catalogContextId}:{})};
   if(quickReference) return <section className="qr-model" aria-label="Interactive car">

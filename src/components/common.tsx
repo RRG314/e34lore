@@ -62,7 +62,7 @@ export function PageIntro({
       </div>
       {(children||share)&&<div className="page-intro-actions">
         {children}
-        {share&&<ShareControls title={title} />}
+        {share&&<ShareControls title={title} description={description} />}
       </div>}
     </div>
   );

@@ -7,6 +7,7 @@ import releasedService from '../../../data/digital-twin/525i-service-release.jso
 import workshopPanelArchives from '../../../data/digital-twin/workshop-panel-archives.json';
 import automatic525i from '../../../data/digital-twin/525i-automatic-reference.json';
 import localCandidate,{localReferenceArchives} from './local-reference-candidate';
+import localE34Details,{localE34DetailArchives} from './local-e34-detail';
 import localE30,{localE30Archives,localE30Variants} from './local-e30-reference';
 import localE36 from './local-e36-reference';
 import localE36Compact,{compactArchives} from './local-e36-compact';
@@ -17,7 +18,7 @@ import { parseReference } from './model';
 import { demoAssets } from '../../lib/backend';
 import demoPins from '../../demo/model-pins.json';
 export const defaultVehicleReferenceId=automatic525i.id;
-const releasedVehicles=[localCandidate||releasedService,{...current,label:'525i Sedan · Manual',year:1995,model:'525i',body:'Sedan',engine:'M50TU',transmission:'Manual'},...variants].sort((a,b)=>a.model.localeCompare(b.model,undefined,{numeric:true})||(a.body==='Sedan'?0:1)-(b.body==='Sedan'?0:1)||(a.transmission==='Automatic'?0:1)-(b.transmission==='Automatic'?0:1));
+const releasedVehicles=[localCandidate||releasedService,{...current,label:'525i Sedan · Manual',year:1995,model:'525i',body:'Sedan',engine:'M50TU',transmission:'Manual'},...variants].map(r=>localE34Details.find(local=>local.id===r.id)??r).sort((a,b)=>a.model.localeCompare(b.model,undefined,{numeric:true})||(a.body==='Sedan'?0:1)-(b.body==='Sedan'?0:1)||(a.transmission==='Automatic'?0:1)-(b.transmission==='Automatic'?0:1));
 export const vehicleReferences = demoAssets ? [demoPins.e34] : releasedVehicles;
 const e30References = demoAssets ? [demoPins.e30] : localE30 ? [localE30,...localE30Variants] : [];
 const e36References = [...(localE36 ? [localE36] : []),...(localE36Compact ? [localE36Compact] : [])];
@@ -36,6 +37,10 @@ export function referenceRelease(revision?:string|number,reference?:string){
  if(revision===undefined||revision==='')return chosen||(!reference?current:null);
  const key=String(revision);if(!/^[1-9]\d*$/.test(key))return null;
  if(chosen&&String(chosen.revision)===key)return chosen;
+ const detailArchive=localE34DetailArchives.find(r=>(!reference||r.id===reference)&&String(r.revision)===key);
+ if(detailArchive)return detailArchive;
+ const retainedE34=[localCandidate,...variants].find(r=>r&&(!reference||r.id===reference)&&String(r.revision)===key);
+ if(retainedE34)return retainedE34;
  const compactArchive=compactArchives.find(pin=>pin.id===reference&&String(pin.revision)===key);if(compactArchive)return compactArchive;
  const publishedArchive=workshopPanelArchives.find(r=>(import.meta.env.DEV||!('previewOnly' in r&&r.previewOnly))&&(!reference||r.id===reference)&&String(r.revision)===key);
  if(publishedArchive)return publishedArchive;

@@ -120,8 +120,6 @@ function addIntake(collect) {
       cylinder(g,.010,.017,[x+dx,y+dy,z-.013],M.alloy,'z',20);
       cylinder(g,.005,.010,[x+dx,y+dy,z-.025],M.machined,'z',6);
     }
-    tube(g,[[x+.063,y,z-.023],[x+.091,y+.038,z-.020],[x+.082,y+.073,z-.067],
-      [x-.107,y+.091,z-.118],[.900,.775,-.287],[.746,.755,-.294]],.0045,M.rubber,32);
   },bay('system:intake',keep('throttle','intake','installed')));
   collect('m50:intake-boot','Meter-to-throttle intake bellows',g=>{
     const path=[elbowStart,[1.266,.746,-.400],[1.234,.740,-.381],

@@ -1,122 +1,213 @@
 "use client";
-import { useEffect, useState } from "react";
-import { Copy, Share2, Check } from "lucide-react";
+import { useEffect, useId, useRef, useState } from "react";
+import { Copy, Share2, Check, ExternalLink } from "lucide-react";
 import { publicShareUrl } from "../domain/identity";
-
-export function ShareControls({
-  title,
-  href,
-  copyLabel,
-}: {
+import {
+  shareChannels,
+  sharedPublicUrl,
+  sharingDestination,
+  type ShareChannel,
+} from "../domain/sharing";
+import { countPublicActivity } from "../analytics/activity";
+type Props = {
   title: string;
   href?: string;
+  description?: string;
   copyLabel?: string;
-}) {
-  return <Controls key={JSON.stringify([title,href])} title={title} href={href} copyLabel={copyLabel}/>;
+  contentType?:
+    | "page"
+    | "component"
+    | "guide"
+    | "discussion"
+    | "garage"
+    | "build";
+};
+export function ShareControls(props: Props) {
+  return (
+    <Controls key={JSON.stringify([props.title, props.href])} {...props} />
+  );
 }
-function Controls({title,href,copyLabel}:{title:string;href?:string;copyLabel?:string}){
-  const [url, setUrl] = useState<string | null>(null);
-  const [copied, setCopied] = useState(false);
-  const [manual, setManual] = useState(false);
-  const [message, setMessage] = useState("");
-  const [documentHref,setDocumentHref]=useState<string|null>(null);
-  useEffect(()=>{
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- Resolve the browser URL after server rendering.
-    setDocumentHref(location.href);
-  },[]);
-  const link = () => publicShareUrl(href||location.href,import.meta.env.DEV?location.origin:undefined);
+function Controls({
+  title,
+  href,
+  description = "",
+  copyLabel,
+  contentType = "page",
+}: Props) {
+  const [destination, setDestination] = useState<string | null>(null),
+    [open, setOpen] = useState(false),
+    [native, setNative] = useState(false);
+  const [copied, setCopied] = useState(false),
+    [manual, setManual] = useState(false),
+    [message, setMessage] = useState("");
+  const root = useRef<HTMLDivElement>(null),
+    trigger = useRef<HTMLButtonElement>(null),
+    panelId = useId();
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- Browser-only capabilities and document identity after hydration.
+    setDestination(href || location.href);
+    setNative(typeof navigator.share === "function");
+  }, [href]);
   useEffect(() => {
     if (!copied) return;
     const timer = setTimeout(() => setCopied(false), 3000);
     return () => clearTimeout(timer);
   }, [copied]);
+  useEffect(() => {
+    if (!open) return;
+    const outside = (event: PointerEvent) => {
+      if (event.target instanceof Node && !root.current?.contains(event.target))
+        setOpen(false);
+    };
+    document.addEventListener("pointerdown", outside);
+    return () => document.removeEventListener("pointerdown", outside);
+  }, [open]);
+  const link = (channel: ShareChannel) =>
+    sharedPublicUrl(
+      href || location.href,
+      channel,
+    );
   async function copy() {
+    const url = link("copy");
+    if (!url) return;
+    setDestination(url);
     try {
-      await navigator.clipboard.writeText(url!);
+      await navigator.clipboard.writeText(url);
       setCopied(true);
       setMessage("Link copied.");
+      countPublicActivity("share_copy");
     } catch {
       setManual(true);
+      setOpen(true);
       setMessage("Select and copy the link below.");
+      countPublicActivity("share_error");
     }
   }
-  const destination=href||documentHref;
-  if(!destination||!publicShareUrl(destination)) return null;
+  async function deviceShare() {
+    const url = link("native");
+    if (!url) return;
+    countPublicActivity("share_native_start");
+    try {
+      await navigator.share({ title, text: description || undefined, url });
+      setOpen(false);
+      setMessage("Opened on your device.");
+      countPublicActivity("share_native_handoff");
+    } catch (error) {
+      if ((error as Error).name === "AbortError") {
+        setMessage("Sharing cancelled.");
+        countPublicActivity("share_native_cancel");
+      } else {
+        setManual(true);
+        setMessage("Choose an option or copy the link.");
+        countPublicActivity("share_error");
+      }
+    }
+  }
+  if (!destination || !publicShareUrl(destination)) return null;
   return (
-    <div className="share-controls" aria-label="Share public content">
+    <div
+      ref={root}
+      className="share-controls"
+      aria-label="Share public content"
+      data-content-type={contentType}
+      onKeyDown={(event) => {
+        if (event.key === "Escape" && open) {
+          setOpen(false);
+          trigger.current?.focus();
+        }
+      }}
+    >
       <div className="share-actions">
-        {!copyLabel&&<button
-          type="button"
-          className="button outline compact"
-          onClick={async () => {
-            // Resolve at click time so drawing/step navigation is reflected.
-            const current = link();
-            if (!current) return;
-            setUrl(current);
-            if (!navigator.share) {
-              setManual(true);
-              return;
-            }
-            try {
-              await navigator.share({ title, url: current });
-            } catch (e) {
-              if ((e as Error).name !== "AbortError") {
-                setManual(true);
-                setMessage("Use the link below to share.");
-              }
-            }
-          }}
-        >
-          <Share2 size={15} />
-          Share
-        </button>}
-        <button
-          type="button"
-          className="button outline compact"
-          onClick={async () => {
-            const current = link();
-            if (!current) return;
-            try {
-              await navigator.clipboard.writeText(current);
-              setCopied(true);
-              setMessage("Link copied.");
-            } catch {
-              setUrl(current);
-              setManual(true);
-              setMessage("Select and copy the link below.");
-            }
-          }}
-        >
+        {!copyLabel && (
+          <button
+            ref={trigger}
+            type="button"
+            className="button outline compact"
+            aria-expanded={open}
+            aria-controls={panelId}
+            onClick={() => {
+              setDestination(href || location.href);
+              setOpen(!open);
+              if (!open) countPublicActivity("share_open");
+            }}
+          >
+            <Share2 size={15} />
+            Share
+          </button>
+        )}
+        <button type="button" className="button outline compact" onClick={copy}>
           {copied ? <Check size={15} /> : <Copy size={15} />}{" "}
-          {copied ? "Copied" : copyLabel||"Copy link"}
+          {copied ? "Copied" : copyLabel || "Copy link"}
         </button>
       </div>
-      {manual && (
-        <div className="share-link-panel">
-          <label>
-            Public link
-            <input
-              readOnly
-              value={url||""}
-              onFocus={(e) => e.currentTarget.select()}
-            />
-          </label>
-          <a
-            href={
-              "mailto:?" + new URLSearchParams({ subject: title, body: url||"" })
-            }
-          >
-            Share by email
-          </a>
-          <button type="button" className="text-link" onClick={copy}>
-            Copy
-          </button>
+      {open && (
+        <div
+          id={panelId}
+          className="share-link-panel"
+          role="group"
+          aria-label="Sharing options"
+        >
+          <p className="share-panel-title">Share this reference</p>
+          {native && (
+            <button
+              type="button"
+              className="button outline compact"
+              onClick={deviceShare}
+            >
+              <Share2 size={16} />
+              More apps on this device
+            </button>
+          )}
+          <div className="share-platforms">
+            {(
+              [
+                "facebook",
+                "reddit",
+                "x",
+                "whatsapp",
+                "telegram",
+                "email",
+              ] as const
+            ).map((channel) => {
+              const url = link(channel);
+              if (!url) return null;
+              return (
+                <a
+                  key={channel}
+                  href={sharingDestination(channel, url, title, description)!}
+                  target={channel === "email" ? undefined : "_blank"}
+                  rel="noopener noreferrer"
+                  referrerPolicy="no-referrer"
+                  onClick={() => {
+                    countPublicActivity("share_" + channel);
+                    setOpen(false);
+                  }}
+                >
+                  {shareChannels[channel]}
+                  <ExternalLink size={13} aria-hidden="true" />
+                </a>
+              );
+            })}
+          </div>
+          {manual && (
+            <label>
+              Public link
+              <input
+                readOnly
+                value={link("copy") || ""}
+                onFocus={(event) => event.currentTarget.select()}
+              />
+            </label>
+          )}
           <button
             type="button"
             className="text-link"
-            onClick={() => setManual(false)}
+            onClick={() => {
+              setOpen(false);
+              trigger.current?.focus();
+            }}
           >
-            Close
+            Close sharing options
           </button>
         </div>
       )}

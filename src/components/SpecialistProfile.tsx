@@ -6,15 +6,17 @@ import {Phone,MapPin,ArrowUpRight,Flag,ShieldCheck,Plus} from 'lucide-react';
 import {db,useApp} from './context';
 import {PageIntro,Modal} from './common';
 import {DocumentLink} from './DocumentLink';
+import {ShareControls} from './ShareControls';
 import {useKeyedResource} from '../hooks/use-keyed-resource';
 import {geocodeDirectory,loadBusiness} from '../lib/specialist-api';
 import {manufacturerId,safeBusinessUrl,safePhoto,specialistServices,specialistCategories,shopMapLinks,type DirectoryReview,type SearchPoint,type BusinessProfile} from '../domain/specialist-directory';
 import {seriesIds} from '../series/registry';
+import {ReportAction} from '../reports/ReportAction';
 type ContributionKind='business'|'experience'|'response'|'correction'|'claim'|'report';
 const ProfileMap=lazy(()=>import('./SpecialistMap').then(module=>({default:module.SpecialistMap})));
 const date=(value:string)=>new Date(value).toLocaleDateString(undefined,{year:'numeric',month:'long',day:'numeric'});
 export function BusinessProfilePage({slug,embedded=false}:{slug:string;embedded?:boolean}){
- const [form,setForm]=useState<{kind:ContributionKind;review?:DirectoryReview;replyTo?:string}|null>(null),[revision,setRevision]=useState(0),[shareMessage,setShareMessage]=useState(''),[offset,setOffset]=useState(0),[order,setOrder]=useState('recent');
+ const [form,setForm]=useState<{kind:ContributionKind;review?:DirectoryReview;replyTo?:string}|null>(null),[revision,setRevision]=useState(0),[offset,setOffset]=useState(0),[order,setOrder]=useState('recent');
  const result=useKeyedResource(slug+':'+revision+':'+offset+':'+order,signal=>loadBusiness(slug,signal,offset,order),{timeoutMs:25000,failureMessage:'This business profile could not load. Please try again.'});
  const b=result.data;
  if(result.loading)return <p role="status">Loading business information…</p>;
@@ -31,9 +33,9 @@ export function BusinessProfilePage({slug,embedded=false}:{slug:string;embedded?
    {website&&<a className="button primary" href={website} target="_blank" rel="noopener noreferrer">Business website <ArrowUpRight size={15}/></a>}
    {phone&&<a className="button outline" href={'tel:'+phone}><Phone size={15}/>{b.details.phone}</a>}
    {<a className="button outline" href={maps.directions} target="_blank" rel="noopener noreferrer"><MapPin size={15}/>Directions</a>}
-   {embedded?<a className="button outline" href={'/community/specialists/'+b.slug}>Open profile page</a>:<button className="button outline" onClick={()=>{navigator.clipboard.writeText(window.location.origin+'/community/specialists/'+b.slug).then(()=>setShareMessage('Profile link copied.')).catch(()=>setShareMessage('Copy the profile address from your browser.'));}}>Copy profile link</button>}
+   {b.state!=='closed'&&<ReportAction purpose="service-request" label="Prepare a service request" recipient={{name:b.name,email:'',website:website||'',business_id:b.id,phone:b.details.phone,profile_url:'/community/specialists/'+b.slug}}/>}
+   {embedded?<a className="button outline" href={'/community/specialists/'+b.slug}>Open profile page</a>:<ShareControls title={b.name} description={[b.city,b.region,b.country].filter(Boolean).join(', ')} href={'/community/specialists/'+b.slug}/>}
   </div>
-  {shareMessage&&<p role="status">{shareMessage}</p>}
   <ShopLocation business={b}/>
   {b.details.description&&<p>{b.details.description}</p>}
   <section className="directory-capabilities"><h2>Services & experience</h2>

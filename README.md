@@ -24,6 +24,8 @@ Open the doors, hood, trunk, sunroof and other supported panels. Separate the ca
 | --- | --- |
 | ![E30 325i with body panels, glass and assemblies separated](docs/screenshots/e30-workshop.jpg) | ![E36 325i Coupe with the hood and a front door open](docs/screenshots/e36-panels.jpg) |
 
+Selecting a part also lists its service procedures, access operations and other documented uses. Each result retains its written step and manual link.
+
 **Repair** places the car above the job choices and takes the model beyond an exploded view. Supported jobs show what must come off first, then let you remove and refit the parts in sequence. Tools, torque values and manual links accompany the steps where the sources establish them. Jobs include brakes, suspension, driveline, cooling and transmission service; availability depends on the selected reference.
 
 ![525i automatic transmission pan and filter service, with the selected part, repair step and manual link](docs/screenshots/guided-repair.jpg)
@@ -60,7 +62,7 @@ npm run dev -- --host 127.0.0.1
 
 Open [the local site](http://127.0.0.1:5173/). The included demo works without credentials or a live database. Full vehicle assets, catalog imports and third-party documents have separate distribution terms. Account and saving workflows need a local backend; production credentials and member data are not included.
 
-[Local setup and checks](docs/local-development-and-release.md) · [Architecture and documentation](docs/README.md)
+[Local setup and checks](docs/local-development-and-release.md) · [Feature inventory](docs/feature-inventory.md) · [Architecture and documentation](docs/README.md)
 
 ## License and credits
 

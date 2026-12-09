@@ -2,6 +2,7 @@
   "schema": 1,
   "notice": "Existing release boundary only; registration here does not establish copyright clearance. Review rights before intentionally refreshing.",
   "files": {
+    "THIRD-PARTY-NOTICES.txt": "f0dfb683746eb675163c1d38286e7ae473c465f1035b471c1227046abc1876c3",
     "assets/e34-520i-daylight-50558383367-original.jpg": "ba7f90f220f881a5256caf57864d092d38a4d18bbbdc73cb178bca01c8cbcae5",
     "assets/e34-lore-install-qr.svg": "987a71035ad5ef7abc788d3398c91066634919d604a6648bb8b6c0eefe6b9909",
     "assets/engines/m20-e34-525i.jpg": "44e4f28646aa0b1feb3291b55cdc8a435d334ecce6ed62535a69800ed56b1902",
@@ -63,6 +64,8 @@
     "fonts/barlowcondensed-OFL.txt": "186d750eb496a4c17a76385f82be6aea2ac1cf2de074a811d63786cf374ea73f",
     "fonts/dm-sans-400-700.woff2": "468d56b6b25b05b70190b6c233d773f6f1770e8579827ce022a57f03fa8002fb",
     "fonts/dmsans-OFL.txt": "9af36190332437f5ecd09974de43c1f7c77a310a996cdd8ceb25628b458840e1",
+    "fonts/noto-sans-OFL.txt": "0dab92d0544f7b233403f14b84a663bdbfa746982eda629e7f4f9ffe1b036feb",
+    "fonts/noto-sans-regular.ttf": "b85c38ecea8a7cfb39c24e395a4007474fa5a4fc864f6ee33309eb4948d232d5",
     "icons/e34-grille-192.png": "9648c61b4e7d278c3037bb491184a521307033519f2a0e1f1ebca59212bcb165",
     "icons/e34-grille-512.png": "3c3ba856874a12e3ce537e07641fab686ab76e5e5ab8fa28255817db419a9876",
     "icons/e34-grille-maskable-512.png": "3c3ba856874a12e3ce537e07641fab686ab76e5e5ab8fa28255817db419a9876",
@@ -72,12 +75,12 @@
     "models/e34-lore/r9001/c5d7d89a7b9411f492672d2bd5fd6d55997924a2f725c63a19a2eaebc3755c9b.glb": "c5d7d89a7b9411f492672d2bd5fd6d55997924a2f725c63a19a2eaebc3755c9b",
     "models/e34-lore/r9001/manifest.d34ee206878f33418ee3b97cf7f983974f6b7235519755a6a9d1fcc1ff03ff99.json": "d34ee206878f33418ee3b97cf7f983974f6b7235519755a6a9d1fcc1ff03ff99",
     "offline.html": "0c073f4b896b0f8b995ac8f74b5461ffa2c864818c42d44544a7b8eda6c81317",
+    "scanner-runtime/ocr/LICENSE-tesseract-js.txt": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1",
     "scanner-runtime/ocr/core/LICENSE-tesseract-js-core.txt": "c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08",
     "scanner-runtime/ocr/core/tesseract-core-lstm.wasm.js": "eef5f8b2f8e20e150680b20adaec4a60babafee3adbe8a94583c81fee46e8680",
     "scanner-runtime/ocr/core/tesseract-core-relaxedsimd-lstm.wasm.js": "861a536cf9ef8e63cb644d57bab39c388f37f7d6b6f60024b741c5f6b39a59b3",
     "scanner-runtime/ocr/core/tesseract-core-simd-lstm.wasm.js": "c58b46a4c796c0b8afccf77591d5b875b6896b45d402bbce8caa6f5362447b38",
     "scanner-runtime/ocr/lang/eng.traineddata.gz": "45b4cb346724ac1774f1c36f42f182b887bcdb28ebe63e6fff90ac41f3fcff91",
-    "scanner-runtime/ocr/LICENSE-tesseract-js.txt": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1",
     "scanner-runtime/ocr/worker.min.js": "576b7df7e3393e137e51849357c9adb53fe7ac1bb69bfa06cf3d61520f182c6d",
     "scanner-runtime/onnx/LICENSE-onnxruntime.txt": "2f07c72751aed99790b8a4869cf2311df85a860b22ded05fa22803587a48922c",
     "scanner-runtime/onnx/ort-wasm-simd-threaded.mjs": "c57ca56328877353a575e51bbca6f18450027d6c9bf2307a2cb2c41363b4de9f",
@@ -115,7 +118,6 @@
     "scanner/references/vemo-housing-front.jpg": "1d7f31b1d41d26eb320df8e8218831ebd58ca4626c84ac81184645f168989ed4",
     "scanner/references/vemo-housing-rear.jpg": "8715ea3b5699493304eca325a5dc7f937f4e85d7aeb66bb6c901d145be458c94",
     "scanner/references/water-pump-reference.jpg": "861fa3e66d0839d61d8970f02903eee2613297d193d3be0136ce3d466e349344",
-    "sw.js": "17741868de68a8701074552d01c1ce799a11c1230cb39a51321fdfa293d77428",
-    "THIRD-PARTY-NOTICES.txt": "f0dfb683746eb675163c1d38286e7ae473c465f1035b471c1227046abc1876c3"
+    "sw.js": "17741868de68a8701074552d01c1ce799a11c1230cb39a51321fdfa293d77428"
   }
 }

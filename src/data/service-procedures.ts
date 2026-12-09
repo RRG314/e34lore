@@ -2,25 +2,7 @@ import { coveredEngines, workshopDraft } from "./walkthrough-authoring.ts";
 import m50Support from "./m50-service-support.ts";
 
 export const serviceProcedures = [
-  workshopDraft({
-    slug: "m50-spark-plug-replacement", title: "Replace the M50 or M50TU spark plugs", system: "engine",
-    jobSupport: m50Support["m50-spark-plug-replacement"],
-    engines: ["M50", "M50TU"], level: "Intermediate", kind: "replacement", duration: "45–75 min",
-    summary: "Remove the individual coils, inspect the plug wells and replace the plugs with a verified set for the installed cylinder head.",
-    applicability: "U.S. E34 525i with the original M50 or M50TU coil-on-plug system. Use the correct plugs for the actual head and ignition system.",
-    locator: "020-10–020-11, Table f", pages: [32, 33],
-    searchTerms: "spark plug change misfire plugs tune up ignition coil m50 m50tu",
-    tools: ["Light", "Socket set and ratchet", "Straight extension", "Camera or labels", "Vacuum with a small nozzle", "Spark plug socket", "Torque wrench"],
-    cautions: ["Work with the engine cold and the ignition off. Confirm the plug maker’s installation and torque instructions for the exact plug, especially dry versus lubricated threads.", "Stop for pooled oil, damaged threads or cracked coil boots. Keep debris out of open plug holes."],
-    relatedGuides: ["m50-valve-cover-gasket"],
-    actions: [
-      ["Confirm plug fit and reach", "Match the plug part number, seat and gap specification to the installed engine. Check the plug maker’s guidance before adjusting a fine-wire electrode.", "All six plugs match the application and the correct installation specification is on hand."],
-      ["Expose the coils and record their wiring", "Remove the coil cover. Note the connectors, ground straps and brackets. Release the connectors using their catches and lift each coil straight up after removing its hardware. Label the cylinders from the front of the engine.", "No coil boot or harness terminal is torn and grounds are accounted for."],
-      ["Inspect each well before removing the plug", "Look for standing oil, water and grit. Clean the well before opening it. Use a straight plug socket and extension. Keep the removed plugs in cylinder order if diagnosing a misfire.", "The wells are clean and plug condition can be traced to a cylinder."],
-      ["Start threads by hand and seat the plugs", "Lower each plug into the well with the socket and start it by hand. If it binds, back it out and inspect the threads. Use the current plug maker’s torque and thread-condition instructions for the exact replacement. Bentley’s historical 30 Nm figure assumes lightly oiled threads; it must not be transferred to a plated plug that the maker specifies installing dry. NGK instructs that its plated plugs receive no added lubricant or anti-seize.", "The plugs are seated without cross-threading and tightened using the exact plug’s specified installation condition."],
-      ["Reconnect and check idle", "Seat each coil boot, refit coil hardware and grounds, latch the connectors and replace the cover. Start the engine and check for a steady idle. If it misfires, shut down and inspect the affected coil connections and plug fit before running it again.", "All connectors are latched and there is no new misfire."],
-    ],
-  }),
+
   workshopDraft({
     slug: "m50-valve-cover-gasket", title: "Replace the M50 valve-cover gasket", system: "engine",
     jobSupport: m50Support["m50-valve-cover-gasket"],
@@ -96,22 +78,7 @@ export const serviceProcedures = [
       ["Reassemble, refill and check for leaks", "Seat the damper on its locating pin and refit covers, pulleys, distributor, hoses, accessory belts and fan. Use the appropriate fastener sizes and values in the manual. Refill and bleed using the matched M20 cooling procedure. Confirm no tools remain, then check operation, leakage and temperature.", "The car warms normally with no coolant loss or abnormal belt noise."],
     ],
   }),
-  workshopDraft({
-    slug: "e34-cabin-filter-replacement", title: "Replace the HVAC cabin microfilter", system: "electrical",
-    engines: coveredEngines, level: "Intermediate", kind: "replacement", duration: "45–90 min",
-    summary: "Reach the filter from the glovebox side, remove debris and restore the duct and trim without opening the refrigerant system.",
-    applicability: "Source-matching left-hand-drive E34 with the cabin microfilter housing. Bentley’s maintenance section points to 1991 and later cars. Confirm the housing and access arrangement first.",
-    locator: "020-19; 513-4; 640-13, Fig. 30", pages: [41, 360, 425],
-    searchTerms: "cabin air filter pollen microfilter micro filter hvac clogged musty weak vents change",
-    tools: ["Correct microfilter", "Trim tool", "Screwdrivers", "Small vacuum", "Light"],
-    cautions: ["Follow the battery isolation and airbag precautions before working around passenger-side trim. If the access path would disturb an SRS component or connector, stop and use the matching manual procedure."],
-    actions: [
-      ["Confirm the filter housing", "Find the matching filter cover in the source and compare your HVAC housing. Note the shape and flow orientation of the replacement element.", "The installed case has the service cover and the new element matches."],
-      ["Make space at the glovebox and center console", "Remove the glovebox following 513-4 and support any light wiring. Remove the carpeted side trim fasteners and the panel above the glovebox. Keep screws sorted by position.", "The duct is accessible and wiring is neither trapped nor carrying the panel weight."],
-      ["Remove the duct and open the housing", "Remove the two documented ventilation duct screws and take the duct out of the access path. Release the microfilter cover. Slide the element out and note its orientation.", "The old filter is clear of the case and the cover clips are intact."],
-      ["Seat the replacement and verify air delivery", "Vacuum accessible debris without pushing it into the evaporator. Seat the filter in the intended direction. Restore the cover, duct, trim and glovebox, reconnect anything isolated and test the blower and vent selection.", "The filter cover seals, the duct is seated and airflow returns without trim interference."],
-    ],
-  }),
+
   workshopDraft({
     slug: "hood-support-struts", title: "Replace the hood support struts", system: "body",
     engines: coveredEngines, level: "Beginner", kind: "replacement", duration: "20–40 min",

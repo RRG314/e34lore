@@ -31,6 +31,12 @@ export function secureResponse(request: Request, response: Response, encodedBody
   headers.set("Cross-Origin-Opener-Policy", "same-origin-allow-popups");
   const url = new URL(request.url);
   const pathname = url.pathname.replace(/^\/e[0-9]{2}(?=\/|$)/, "") || "/";
+  if (/^\/reports(?:\/|$)/.test(pathname)) {
+    headers.set('Referrer-Policy','no-referrer');
+    headers.set('Cache-Control','private, no-store');
+    headers.set('CDN-Cache-Control','no-store');
+    headers.set('X-Robots-Tag','noindex, nofollow, noarchive');
+  }
   const publicPath = url.pathname.replace(/^\/e(?:30|34|36)(?=\/|$)/, "").replace(/\/$/, "") || "/";
   const series = url.pathname.match(/^\/(e(?:30|34|36))(?=\/|$)/)?.[1] || 'e34';
   const reference = trafficReferences.get(url.searchParams.get('reference') || '');

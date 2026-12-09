@@ -1,5 +1,7 @@
 # Sponsorships
 
+Sponsorship publication and enrollment are currently dormant under the site's noncommercial configuration. The following describes the implemented workflow when explicitly enabled; see [commercial controls](affiliate-architecture.md).
+
 `/sponsors` explains placements and opens a private request process. Businesses use their existing E34 Lore account at `/sponsors/account`. Administrators review applications, agreements and campaigns at `/manage/sponsors`; the existing `/manage/partners` workspace remains the commercial settings and ledger interface.
 
 ## Publication workflow

@@ -91,6 +91,7 @@ export class ReferenceRenderer {
     private panelNodes=new Map<string,ReferenceModel['nodes'][number]>();
     private closedRotations=new Map<string,T.Quaternion>();
     private openingProgress=new Map<string,number>();
+    private coupledOpeningProgress=new Map<string,number>();
     private openingsMoving=false;
     private partsMoving = false;
     private procedureFocus=false;
@@ -730,7 +731,18 @@ export class ReferenceRenderer {
             this.openingProgress.set(panel.id, progress);
             const root = this.panelNodes.get(panel.id);
             const rootTarget = this.partTargets.get(panel.id);
-            const {rotation,transform}=openingPose(panel,progress,root&&rootTarget&&active?rootTarget.y-root.matrix[13]:0);
+            let motion=panel;
+            if(panel.coupled){
+                const previousCoupling=this.coupledOpeningProgress.get(panel.id)??(open.includes(panel.coupled.whenOpen)?1:0);
+                const targetCoupling=active&&open.includes(panel.coupled.whenOpen)?1:
+                    active&&open.includes(panel.id)?0:previousCoupling;
+                const nextCoupling=immediate?targetCoupling:T.MathUtils.damp(previousCoupling,targetCoupling,16,dt);
+                const coupling=Math.abs(nextCoupling-targetCoupling)<.001?targetCoupling:nextCoupling;
+                this.coupledOpeningProgress.set(panel.id,coupling);moving ||= coupling!==targetCoupling;
+                motion={...panel,angle:T.MathUtils.lerp(panel.angle,panel.coupled.angle,coupling),
+                    slide:panel.slide.map((value,i)=>T.MathUtils.lerp(value,panel.coupled!.slide[i],coupling)) as Vec};
+            }
+            const {rotation,transform}=openingPose(motion,progress,root&&rootTarget&&active?rootTarget.y-root.matrix[13]:0);
             transforms.set(panel.id, transform);
             rotations.set(panel.id, rotation);
         }

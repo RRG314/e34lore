@@ -1,3 +1,4 @@
+import {e34HvacSpecs} from './e34-hvac-specs';
 import { frontAxleSpecs } from './front-axle-specs';
 import { e30MaintenanceSpecs } from './e30-maintenance-specs';
 import { e36MaintenanceSpecs } from './e36-maintenance-specs';
@@ -84,6 +85,7 @@ function e30FactoryLocator(id:string,nodes:RegExp,modelNode:string,numbers:reado
 }
 
 export const repairSpecs: readonly RepairSpecs[] = [
+  ...e34HvacSpecs,
   ...e36MaintenanceSpecs,
   ...e36CompactMaintenanceSpecs,
   ...compactOilSpecs,
@@ -330,22 +332,23 @@ export const repairSpecs: readonly RepairSpecs[] = [
     id:'m50-engine-oil-and-filter',series:'e34',title:'M50 oil and filter service',guide:'m50-engine-oil-and-filter',
     scope:e34Scope+' Identify the actual plug and filter cover before choosing the torque.',
     manual:page('020',31,'Bentley · 020-9, oil and filter change'),
-    tools:[originalPlug,'Torque wrench covering 25–33 Nm; match the cap tool to the installed housing.'],
+    tools:[originalPlug,'13 mm six-point socket for the original M8 central filter screw.','Torque wrench covering 22–33 Nm; drain pan at least 7 litres; funnel; gloves; rated supports if needed.'],
     specs:[{item:'M12 sump drain plug',value:'25 Nm',condition:'M12 plug and stock sump only.'},
+      {item:'Filter cover with M8 center screw',value:'22 Nm',condition:'Original central-screw cover; M8 is the thread size, not the socket width.',source:link('BMW TIS 11 42 2AZ',e34M50+'4_tightening_torques/11__engine_(m50)/42__oil_filter_and_lines/1_azd__oil_filter_and_pipes/')},
       {item:'Filter cover with M10 or M12 center bolt',value:'33 Nm',condition:'Tighten the center bolt; check its thread size.'},
       {item:'Screw-on filter cover',value:'25 Nm',condition:'For the cover that threads into the housing. This is a separate design.'}],
     parts:[{name:'Oil filter element set',number:'11421730389'},{name:'Copper drain seal, A12 × 17',number:'07119963151'},
       {name:'Original M12 × 1.5 drain plug',number:'11131273093',condition:'Catalog replacement 11 13 7 535 106; recheck tool size.'}],
     catalog:link('1995 525i sedan · oil filter diagram',sedan+'engine/lubrication_system_oil_filter.html'),
     compare:[link('1995 525i sedan · sump and drain hardware',sedan+'engine/oil_pan_oil_level_indicator.html')],
-    nodes:/^m50:(?:oil-filter-(?:element|housing)|oil-pan|oil-drain-plug)$/,modelNode:'m50:oil-filter-element',
+    nodes:/^m50:(?:oil-filter-(?:element|housing|cover(?:-seal)?|bolt(?:-seal)?)|oil-pan|oil-drain-(?:plug|seal))$/,modelNode:'m50:oil-filter-element',
     numbers:['11137535106','11421741000','11421738639','11421738640','11429063133'],
   },
   {
     id:'m50-spark-plug-replacement',series:'e34',title:'M50 and M50TU spark plugs',guide:'m50-spark-plug-replacement',
     scope:e34Scope+' Select six identical plugs for the fitted engine.',
     manual:page('020',32,'Bentley · 020-10, spark plug access'),
-    tools:['16 mm (5/8 in) deep spark plug socket for the listed Bosch F7LDCR or NGK BKR6EK.','Straight extension and torque wrench.'],
+    tools:['16 mm (5/8 in) deep spark plug socket for the listed Bosch F7LDCR or NGK BKR6EK.','10 mm socket for the original cover and coil nuts; straight extension; vacuum and labels.','Calibrated torque wrench; use the replacement plug maker’s thread condition and specification.'],
     specs:[{item:'Bentley’s original plug specification',value:'30 Nm',condition:'Bentley describes lightly oiled threads. Use the replacement plug maker’s instructions for torque and thread condition. NGK plated plugs go in dry.',source:page('020',33,'Bentley · 020-11, plug specifications')},
       {item:'Dual-electrode plug gap',value:'Non-adjustable',source:plugChart}],
     parts:[{name:'Bosch F7LDCR plug',number:'12129063428',condition:'From 01/1993 in the 1995 sedan catalog.'},{name:'NGK BKR6EK plug',number:'12129064619',condition:'From 01/1993 in the 1995 sedan catalog.'}],
@@ -473,13 +476,6 @@ export const repairSpecs: readonly RepairSpecs[] = [
   e30FactoryLocator('e30-front-door-shell',/^e30body:door-(?:left|right)(?::(?:inner-shell|upper-hinge|lower-hinge))?$/,'e30body:door-left'),
   e30FactoryLocator('e30-front-bumper',/^e30body:front-bumper$/,'e30body:front-bumper'),
   e30FactoryLocator('e30-rear-bumper',/^e30body:rear-bumper$/,'e30body:rear-bumper'),
-  {
-    id:'e34-heater-core',series:'e34',title:'Heater core access',topic:'640-job-auxiliary-pump-and-heater-core',
-    scope:'E34 HVAC differs by heater box. Identify the installed heater and hose arrangement first.',
-    manual:page('640',416,'Bentley · 640-4, heater core access'),
-    compare:[page('640',417,'Bentley · 640-5, heater core removal and installation')],
-    nodes:/^e34hvac:heater-core(?:-pad)?$/,modelNode:'e34hvac:heater-core',numbers:['64118351171'],
-  },
   {
     id:'e34-sunroof-adjustment',series:'e34',title:'Single-panel sunroof adjustment',topic:'540-job-sunroof-height-adjustment',
     scope:'E34 with a single sliding roof panel. Touring dual panels have a different mechanism.',

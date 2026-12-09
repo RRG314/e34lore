@@ -11,6 +11,7 @@ import {e36Guides} from '../series/e36-repairs';
 import {e36CompactMaintenanceGuides} from '../series/e36-compact-maintenance';
 import {assemblyProcedures} from '../digital-twin/public/assembly-service';
 import {assemblyWalkthroughs} from './assembly-walkthroughs';
+import {repairRelationshipQuery} from '../domain/search';
 
 export type RepairTopic = {
   id: string;
@@ -68,14 +69,14 @@ for(const [series,topics]of [['e30',e30Topics],['e34',repairTopics],['e36',e36To
   if(existing){if(job.side!=='right'||!existing.guide)existing.guide=job.guide;if(!existing.reference&&!existing.manual&&!existing.factory)existing.reference=job.manuals[0];continue;}
   const scope=job.scope.replace('system:','');
   const system=/brak/.test(scope)?'brakes':/suspension|steering/.test(scope)?'suspension':/cooling/.test(scope)?'cooling':'drivetrain';
-  topics.push({id:job.topic,title:job.title,systems:[system],engines:[job.modelId==='e36-318ti-compact-manual'?'M42':series==='e30'?'M20':'M50TU'],series,guide:job.guide,reference:job.manuals[0]});
+  topics.push({id:job.topic,title:job.title,systems:[system],engines:[...(job.engines??[job.modelId==='e36-318ti-compact-manual'?'M42':series==='e30'?'M20':'M50TU'])],series,guide:job.guide,reference:job.manuals[0]});
  }
 }
 const topicLibraries = { e34: repairTopics, e30: e30Topics, e36: e36Topics } satisfies Record<Series, RepairTopic[]>;
 export const repairTopicsFor = (series: Series) => topicLibraries[series] ?? [];
 export const guidesForSeries = (series: Series) => guideLibraries[series] ?? [];
 export function guidesForReference(series:Series,referenceId:string){
- const guides=guidesForSeries(series);
+ const guides=guidesForSeries(series).filter(guide=>!guide.referenceIds?.length||guide.referenceIds.includes(referenceId));
  if(series!=='e36')return guides;
  return guides.filter(guide=>guide.slug.startsWith('e36-compact-')===(referenceId==='e36-318ti-compact-manual'));
 }
@@ -91,6 +92,7 @@ export function manualTopicHref(topic: RepairTopic) {
   return topic.manual ? `/manual/${topic.manual.chapter}?pdf=${topic.manual.pdfPage}#${topic.manual.anchor}` : '';
 }
 export function browseRepairTopics({ query = '', system = '', engine = '', planning = false, track = '', series = 'e34' as Series,referenceId='' } = {}) {
+  query=repairRelationshipQuery(query)?.term??query;
   const term = query.trim().toLowerCase();
   const seenGuides=new Set<string>();
   const matches = term && series === 'e34' ? searchRepairReferences(query, engine, system) : null;
@@ -98,6 +100,7 @@ export function browseRepairTopics({ query = '', system = '', engine = '', plann
     if(series==='e36'&&referenceId&&topic.id.startsWith('e36-compact-')!==(referenceId==='e36-318ti-compact-manual'))return false;
     if (series !== 'e34' && term && ![topic.title, ...topic.engines, ...topic.systems].join(' ').toLowerCase().includes(term)) return false;
     const guide = topicGuide(topic);
+    if(referenceId&&guide?.referenceIds?.length&&!guide.referenceIds.includes(referenceId))return false;
     // Keep standalone swap/modification plans out of the repair-job list.
     if (planning !== (!topic.manual && !topic.factory && !!guide && ['planning', 'reference'].includes(guide.kind))) return false;
     if (planning && track && guide?.track !== track) return false;
