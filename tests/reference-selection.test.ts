@@ -40,6 +40,16 @@ describe('vehicle-specific reference navigation',()=>{
   expect(save).not.toHaveBeenCalled();
  });
  it('defaults to the 525i automatic only when no vehicle was selected',()=>{expect(resolveVehicleReference(vehicleReferences,emptyVehicle).selected?.id).toBe('e34-525i-sedan-automatic');expect(resolveVehicleReference(vehicleReferences,{...emptyVehicle,model:'M5',engine:'S38'}).selected).toBeUndefined();});
+ it('resolves a saved full engine code without changing displacement or TU generation',()=>{
+  const vehicle={...emptyVehicle,model:'525i',engine:'M50B25TU',body:'Sedan',transmission:'Automatic',year:'1995'};
+  expect(resolveVehicleReference(vehicleReferences,vehicle).selected?.id).toBe('e34-525i-sedan-automatic');
+  expect(resolveVehicleReference(vehicleReferences,{...vehicle,engine:'M50B20TU'}).selected).toBeUndefined();
+  expect(resolveVehicleReference(vehicleReferences,{...vehicle,engine:'M50B25'}).selected).toBeUndefined();
+  expect(engineMatches('M50B25TU','M50')).toBe(false);
+  expect(engineMatches('M20','M20B25','325i')).toBe(true);
+  expect(engineMatches('M20','M20B27','325i')).toBe(false);
+  expect(engineMatches('M42','M42B18','318ti')).toBe(true);
+ });
  it('orders model, body and transmission consistently',()=>{
   expect(vehicleReferences.map(r=>r.label)).toEqual(['525i Sedan · Automatic','525i Sedan · Manual','530i Sedan · Automatic','530i Sedan · Manual','530i Touring · Automatic','530i Touring · Manual','535i Sedan · Automatic','535i Sedan · Manual','540i Sedan · Automatic','540i Sedan · Manual']);
   expect(resolveVehicleReference(vehicleReferences,{...emptyVehicle,model:'525i',body:'Sedan',transmission:'Automatic'}).selected?.id).toBe('e34-525i-sedan-automatic');

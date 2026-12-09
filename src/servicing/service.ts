@@ -64,7 +64,7 @@ export function serviceApplicability(guide:ManualGuide,vehicle:Vehicle):{status:
  if(guide.referenceIds?.length){
   const references=guide.referenceIds.flatMap(id=>referencesForSeries(seriesForModel(id)).filter(reference=>reference.id===id));
   const candidates=references.filter(r=>(!vehicle.model||vehicle.model===r.model)&&(!vehicle.body||vehicle.body===r.body)
-   &&(!vehicle.transmission||vehicle.transmission.toLowerCase()===r.transmission.toLowerCase())&&(!vehicle.engine||engineMatches(r.engine,vehicle.engine)));
+   &&(!vehicle.transmission||vehicle.transmission.toLowerCase()===r.transmission.toLowerCase())&&(!vehicle.engine||engineMatches(r.engine,vehicle.engine,r.model)));
   if(!candidates.length)return{status:'incompatible',message:'This procedure covers a different model, body, engine or transmission.'};
   if(!vehicle.body)return{status:'unknown',message:'Choose the body style, then confirm the installed assembly against this procedure.'};
  }
