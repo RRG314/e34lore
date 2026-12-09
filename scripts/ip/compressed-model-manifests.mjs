@@ -70,10 +70,13 @@ export function modelAssetPackage(aliases) {
 }
 
 /** HTTP content encoding keeps decoded bytes and immutable URLs unchanged for older readers. */
-export async function transportEncodedAssets(publicDir) {
-  return new Set((await assetFiles(publicDir)).filter(name=>/^(?:models\/.*\.(?:glb|json)|catalog\/workshop\/.*\.json)$/.test(name)).map(name=>'/'+name));
+export function isTransportEncodedAsset(name) {
+  return /^(?:models\/.*\.(?:glb|json)|catalog\/workshop\/.*\.json|scanner-runtime\/ocr\/core\/tesseract-core(?:-simd|-relaxedsimd)?-lstm\.wasm\.js)$/.test(name);
 }
-export const transportHeaders = '\n/models/*.glb\n  Content-Encoding: gzip\n/models/*.json\n  Content-Encoding: gzip\n/catalog/workshop/*.json\n  Content-Encoding: gzip\n';
+export async function transportEncodedAssets(publicDir) {
+  return new Set((await assetFiles(publicDir)).filter(isTransportEncodedAsset).map(name=>'/'+name));
+}
+export const transportHeaders = '\n/models/*.glb\n  Content-Encoding: gzip\n/models/*.json\n  Content-Encoding: gzip\n/catalog/workshop/*.json\n  Content-Encoding: gzip\n/scanner-runtime/ocr/core/*.wasm.js\n  Content-Encoding: gzip\n';
 
 export function compressModelAsset(bytes) {
   return gzipSync(bytes, { level: 9 });

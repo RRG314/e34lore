@@ -10,6 +10,7 @@ import {sha256Hex} from "../../graphics/sha256";
 import { featureActivity } from '../../lib/feature-activity';
 import * as T from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import {applyVehicleMaterials} from '../../graphics/vehicle-materials';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
@@ -146,7 +147,7 @@ export class ReferenceRenderer {
     private installedWheelScales=new Map<string,T.Vector3>();
     private wheelFrames:Map<string,WheelFrame>;
     private tyreRadius:number;
-    constructor(private host: HTMLElement, private model: ReferenceModel, view: ReaderView, private select: (id: string, isolate: boolean) => void, private status: (message: string, failed?: boolean) => void,private appearanceStatus:(message:string)=>void=()=>{},private openPanel?:(id:string)=>void) {
+    constructor(private host: HTMLElement, private model: ReferenceModel, view: ReaderView, private select: (id: string, isolate: boolean) => void, private status: (message: string, failed?: boolean) => void,private appearanceStatus:(message:string)=>void=()=>{},private openPanel?:(id:string,selectedId?:string)=>void) {
         this.view = view;
         this.steeringGroups=(model.steering?.groups??[]).map(group=>({...group,members:[...new Set(group.ids.flatMap(id=>[...members(model,id)]))]}));
         for(const group of this.steeringGroups)for(const id of group.members)this.steeredIds.add(id);
@@ -220,11 +221,12 @@ export class ReferenceRenderer {
             this.cleanup.push(() => light.dispose());
         }
         const generator = new T.PMREMGenerator(this.renderer);
-        const studio = coupeFinish ? coupeStudio(model.revision >= 1177) : null;
+        const coachwork=model.schemaVersion===2&&!!model.studioLighting;
+        const studio = coupeFinish||coachwork ? coupeStudio(coachwork||model.revision >= 1177) : null;
         const room = studio?.scene ?? new RoomEnvironment();
         this.environment = generator.fromScene(room, coupeFinish ? .07 : .04);
         this.scene.environment = this.environment.texture;
-        this.scene.environmentIntensity = coupeFinish ? .90 : this.detailedVisuals ? .65 : .55;
+        this.scene.environmentIntensity = coupeFinish||coachwork ? .90 : this.detailedVisuals ? .65 : .55;
         if (studio) studio.dispose();
         else if (room instanceof RoomEnvironment) room.dispose();
         generator.dispose();
@@ -261,6 +263,7 @@ export class ReferenceRenderer {
                 if (hash !== asset.sha256)
                     throw Error('The model file did not match its published version.');
                 const gltf = await loader.parseAsync(bytes, '');
+                applyVehicleMaterials(gltf.scene);
                 if (this.disposed) {
                     this.disposeRoot(gltf.scene);
                     return;
@@ -475,6 +478,7 @@ export class ReferenceRenderer {
         if (isWiringScope(view.scope)) this.loadWiring();
         const containers=view.internals?enclosingParts(this.model,view.selected):new Set<string>();
         const highlights=new Set(view.highlights);
+        const selectedParts=view.selected?members(this.model,view.selected):new Set<string>();
         const highlightGhost = highlights.size>0 && view.shell==='ghost';
         const inspectServicePart = !!service && !!view.selected;
         const serviceFocus = !!service && highlights.size > 0;
@@ -556,7 +560,7 @@ export class ReferenceRenderer {
             object.traverse(o => { if (!(o instanceof T.Mesh))
                 return; const mats = (Array.isArray(o.material) ? o.material : [o.material]) as T.Material[]; for (const mat of mats) {
                 const source = mat.userData.source as T.Material;
-                const active = view.selected === id || !inspectServicePart && highlights.has(id);
+                const active = selectedParts.has(id) || !inspectServicePart && highlights.has(id);
                 const section = cutaway&&n.gearbox?.section ? this.gearboxSectionPlanes
                     : engineSection&&n.engine==='section' ? this.engineSectionPlanes : null;
                 const ghost = !section && (inspectServicePart || highlightGhost || serviceFocus ? !active : (
@@ -580,14 +584,19 @@ export class ReferenceRenderer {
                 mat.depthWrite = !(ghost || glazing) && source.depthWrite;
                 if (mat instanceof T.MeshStandardMaterial) {
                     mat.emissive.set(active ? '#bd4d28' : '#000000');
-                    mat.emissiveIntensity = active ? highlights.has(id) ? .65 : .25 : 0;
+                    const demoAssembly = (this.model.id==='e92-eddie-335i'||this.model.id==='e20-2002-turbo')&&view.scope!=='vehicle';
+                    mat.emissiveIntensity = active ? highlights.has(id) ? .65 : demoAssembly ? .025 : .25 : 0;
                     mat.envMapIntensity = this.coupeFinish && source.name === 'Clear auto glass' ? 1.1 : .7;
                 }
             }
             const solid = mats.some(mat => !mat.transparent && mat.opacity > .95);
-            const outerSkin = this.coupeFinish && n.paintSurface &&
-                (id.startsWith('e30body:') || id.startsWith('e30trim:lid-'));
-            o.receiveShadow = this.detailedVisuals && (!this.coupeFinish || (solid && !outerSkin));
+            const outerSkin = (this.coupeFinish && n.paintSurface &&
+                (id.startsWith('e30body:') || id.startsWith('e30trim:lid-'))) ||
+                (this.model.schemaVersion===2 && this.model.studioLighting && n.exterior &&
+                (n.paintSurface || mats.some(mat=>(mat.userData.source as T.Material|undefined)?.userData.e34LoreSurface==='carbon-twill')));
+            // Thin coachwork casts contact shadows, but does not receive its own
+            // low-resolution shadow map across glossy, closely spaced surfaces.
+            o.receiveShadow = this.detailedVisuals && solid && !outerSkin;
             o.castShadow = this.detailedVisuals && solid;
         });
         }
@@ -675,10 +684,12 @@ export class ReferenceRenderer {
         if (this.disposed) return;
         const { width, height } = this.host.getBoundingClientRect();
         if (!width || !height) return;
+        const widthChanged=Math.abs(this.renderer.getSize(new T.Vector2()).x-width)>1;
         this.renderer.setSize(width, height, false);
         this.controls.rotateSpeed = T.MathUtils.clamp(height / width, .25, .85);
         const aspect = width / height;
-        const needsFit = this.loaded && this.camera.aspect !== aspect && (this.view.assemblyService || this.destination);
+        const needsFit = this.loaded && this.camera.aspect !== aspect &&
+            (this.view.assemblyService || this.destination || (widthChanged && !this.view.cabin));
         this.camera.aspect = aspect;
         if(this.cabinFov)this.camera.fov=cabinFieldOfView(this.cabinFov,aspect);
         this.camera.updateProjectionMatrix();
@@ -729,8 +740,9 @@ export class ReferenceRenderer {
             ?? hits.find(selectable);
         if(!hit) return;
         const id = hit.object.userData.partId;
-        if (this.openPanel && canOpenPanels(this.view) && this.openingMembers.has(id) && !isolate) {
-            this.openPanel(id);
+        const panelId=this.memberPanels.get(id)?.[0];
+        if (this.openPanel && canOpenPanels(this.view) && panelId && !isolate) {
+            this.openPanel(panelId,id);
         } else {
             this.select(id, isolate);
         }

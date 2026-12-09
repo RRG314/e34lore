@@ -2,7 +2,7 @@
 import { ModelCredits } from "../components/ModelCredits";
 import { featureActivity } from "../lib/feature-activity";
 import { drivingInstructions } from "./instructions";
-import { drivingAccessRequest,drivingStorageKey, type DrivingPanelTab } from "./access";
+import { drivingAccessRequest,drivingStorageKey,readDemoChoice,writeDemoChoice, type DrivingPanelTab } from "./access";
 import { randomId } from "../lib/id";
 import {
   useCallback,
@@ -20,6 +20,7 @@ import { db } from "../lib/supabase";
 import {
   referencesForSeries,
   loadReference,
+  loadPinnedReference,
 } from "../digital-twin/public/load-reference";
 import {
   useReferenceSelection,
@@ -41,8 +42,10 @@ import {
 import { DocumentLink } from "../components/DocumentLink";
 import { DrivingRenderer, type DrivingStatus } from "./renderer";
 import { NativeVehicle } from "./native-vehicle";
+import {heroShowcases,heroShowcase} from '../hero/showcases';
+import {demoDrivingProfiles} from './demo-profiles';
 import { DrivingInput } from "./input";
-import { TouchControls } from "./TouchControls";
+import { TouchControls,BoostButton } from "./TouchControls";
 import { usePageTravel } from "./PageTravel";
 import type { DriveDirection } from "./page-travel";
 import { countPublicActivity } from "../analytics/activity";
@@ -110,17 +113,20 @@ const emptyStatus: DrivingStatus = {
   airborne: false,
   lastJump: 0,
   lastTrick:0,
+  boostCharge:1,
 };
 export default function DrivingLayer({
   section,
   close,
   initialSettings = true,
   initialTab = "drive",
+  initialDemo,
 }: {
   section: string;
   close: () => void;
   initialSettings?: boolean;
   initialTab?: DrivingPanelTab;
+  initialDemo?:string;
 }) {
   const app = useApp(),
     owned = useOwnedCars(),
@@ -154,6 +160,9 @@ export default function DrivingLayer({
       ? defaultPreferences()
       : { ...readPreferences(user), enabled: true },
   );
+  const [demoId,setDemoId]=useState<string|undefined>(()=>initialDemo||readDemoChoice(user));
+  const demo=heroShowcase(demoId);
+  useEffect(()=>writeDemoChoice(user,demoId),[user,demoId]);
   const hadLocal = useRef(
     typeof window !== "undefined" &&
       (() => {
@@ -212,19 +221,19 @@ export default function DrivingLayer({
     section,
   );
   const retained =
-    prefs.follow === "garage"
+    !demo && prefs.follow === "garage"
       ? owned.cars.find((c) => c.id === prefs.garageId)
       : undefined;
   const chassis = retained ? seriesForModel(retained.model_id) : app.series;
   const rows = referencesForSeries(chassis);
-  const chosen =
+  const chosen = demo || (
     prefs.follow === "garage"
       ? retained
         ? resolveVehicleReference(rows, retained.configuration).selected
         : undefined
       : prefs.follow === "section"
         ? rows.find((r) => r.id === seriesDefinitions[chassis].reference)
-        : selection.selected;
+        : selection.selected);
   const project = projects.find(
     (p) =>
       p.id === prefs.buildId &&
@@ -432,7 +441,8 @@ export default function DrivingLayer({
     // eslint-disable-next-line react-hooks/purity -- Measure asynchronous loading inside the renderer lifecycle, outside render.
     const startedAt = performance.now();
     (async () => {
-      const model = await loadReference(controller.signal, undefined, modelId);
+      const featured=heroShowcase(modelId);
+      const model = featured?await loadPinnedReference(controller.signal,featured):await loadReference(controller.signal, undefined, modelId);
       controller.signal.throwIfAborted();
       vehicle = new NativeVehicle(model);
       await vehicle.load(controller.signal);
@@ -549,6 +559,7 @@ export default function DrivingLayer({
       const request = drivingAccessRequest(event);
       park();
       if (request.tab) setPanelTab(request.tab);
+      if(request.demo)setDemoId(request.demo);
       setSettings(request.settings);
     };
     window.addEventListener("e34-driving-settings", show);
@@ -762,7 +773,7 @@ export default function DrivingLayer({
       parking: car.parking,
       best: 0,
       token:
-        user && driverSnapshot().enabled
+        user && !demo && driverSnapshot().enabled
           ? driverRequest("begin", { rule: "drive", reference: modelId })
               .then((r) => r.token as string)
               .catch(() => null)
@@ -1061,6 +1072,7 @@ export default function DrivingLayer({
           >
             {active ? <Pause size={18} /> : <Play size={18} />}
           </button>
+          {active&&prefs.input!=='touch'&&prefs.input!=='tilt'&&<BoostButton inputRef={input} charge={status.boostCharge}/>}
           <button
             className="driving-track-access"
             aria-label="Build track"
@@ -1095,7 +1107,7 @@ export default function DrivingLayer({
         </div>
         {active && (
           <div data-guide="drive-keyboard" className="driving-readout" aria-live="off">
-            {prefs.input === 'keys' && <span aria-label={drivingInstructions(prefs)}><kbd>{prefs.controls === 'wasd' ? 'W A S D' : '↑ ← ↓ →'}</kbd><kbd>Space</kbd> Handbrake</span>}
+            {prefs.input === 'keys' && <span aria-label={drivingInstructions(prefs)}><kbd>{prefs.controls === 'wasd' ? 'W A S D' : '↑ ← ↓ →'}</kbd><kbd>Space</kbd> Handbrake <kbd>B</kbd> Boost</span>}
             {status.drift > 0 && <strong>Drift {status.drift}</strong>}
             {status.airborne ? <strong>Airborne</strong> : status.lastJump > 0 ? <strong>Jump {status.lastJump.toFixed(1)} m{status.lastTrick>0?` · ${status.lastTrick} ${status.lastTrick===1?'flip':'flips'}`:''}</strong> : null}
           </div>
@@ -1134,7 +1146,7 @@ export default function DrivingLayer({
             )}
             <>
               <p className="driving-identity">
-                {chosen
+                {demo?demo.title:chosen
                   ? `${chassis.toUpperCase()} · ${chosen.year} ${chosen.label}`
                   : "Choose an available 3D reference in Workshop."}
               </p>
@@ -1143,10 +1155,10 @@ export default function DrivingLayer({
                   {native.model.nodes.find((n) => n.id === selectedPart)?.name}{" "}
                   <DocumentLink
                     href={
-                      workshop + "&node=" + encodeURIComponent(selectedPart)
+                      demo?demo.href:workshop + "&node=" + encodeURIComponent(selectedPart)
                     }
                   >
-                    Part details ↗
+                    {demo?'Featured vehicle':'Part details'} ↗
                   </DocumentLink>
                 </p>
               )}
@@ -1196,7 +1208,7 @@ export default function DrivingLayer({
                 >
                   Move to clear space
                 </button>
-                <DocumentLink href={workshop}>Full Workshop ↗</DocumentLink>
+                <DocumentLink href={demo?demo.href:workshop}>{demo?'Explore featured vehicle':'Full Workshop'} ↗</DocumentLink>
               </div>
               <div className="driving-tabpanel" role="tabpanel" id="driving-tabpanel-drive" aria-labelledby="driving-tab-drive" hidden={panelTab !== "drive"}>
               <div className="driving-row">
@@ -1396,9 +1408,11 @@ export default function DrivingLayer({
               <label>
                 Car follows
                 <select
-                  value={prefs.follow}
+                  value={demo?'demo':prefs.follow}
                   onChange={(e) => {
                     park();
+                    if(e.target.value==='demo'){setDemoId(heroShowcases[0].id);return;}
+                    setDemoId(undefined);
                     update({
                       follow: e.target.value as DrivingPreferences["follow"],
                     });
@@ -1406,12 +1420,13 @@ export default function DrivingLayer({
                 >
                   <option value="technical">Current Workshop selection</option>
                   <option value="section">Current chassis default</option>
+                  <option value="demo">Featured demo car</option>
                   <option value="garage" disabled={!user}>
                     A car in My Garage
                   </option>
                 </select>
               </label>
-              {prefs.follow === "garage" ? (
+              {demo?<><label>Featured demo<select aria-label="Featured driving car" value={demo.id} onChange={event=>{park();setDemoId(event.target.value);}}>{heroShowcases.map(car=><option key={car.id} value={car.id}>{car.title}</option>)}</select></label><p className="small">{demoDrivingProfiles[demo.id]?.note}</p></>:prefs.follow === "garage" ? (
                 <label>
                   My Garage
                   <select
@@ -1549,14 +1564,14 @@ export default function DrivingLayer({
                   )}
                 </details>
               )}
-              <DriverPanel
+              {!demo&&<DriverPanel
                 reference={modelId}
                 play={!blocked && native ? () => void drive() : undefined}
                 apply={(tune, paint, finish, wheel) => {
                   countPublicActivity("driving_tune");
                   void applySetup(tune, paint, finish, wheel);
                 }}
-              />
+              />}
               <details>
                 <summary>Model credits</summary>
                 {propCredits.map((p) => (
@@ -1722,7 +1737,7 @@ export default function DrivingLayer({
           );
         })}
       {active && (prefs.input === "touch" || prefs.input === "tilt") && (
-        <TouchControls inputRef={input} tilt={prefs.input === "tilt"} />
+        <TouchControls inputRef={input} tilt={prefs.input === "tilt"} boostCharge={status.boostCharge}/>
       )}
     </>
   );

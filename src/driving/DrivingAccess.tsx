@@ -8,6 +8,7 @@ import { drivingAccessRequest,drivingStorageKey, type DrivingPanelTab } from "./
 import { useHydrated } from "../hooks/use-hydrated";
 import { usePageTravel } from "./PageTravel";
 import "./driving.css";
+import {featuredDemo} from '../hero/featured-cars';
 const DrivingLayer = lazy(() => import("./DrivingLayer"));
 export function DrivingAccess({ section, disabled=false }: { section: string; disabled?: boolean }) {
   const hydrated = useHydrated();
@@ -17,6 +18,7 @@ export function DrivingAccess({ section, disabled=false }: { section: string; di
   const [open, setOpen] = useState(false),
     [initialSettings, setInitialSettings] = useState(true),
     [initialTab, setInitialTab] = useState<DrivingPanelTab>("drive");
+  const [initialDemo,setInitialDemo]=useState<string>();
   useEffect(() => {
     setDrivingPresent?.(open&&!disabled);
     return () => setDrivingPresent?.(false);
@@ -43,13 +45,14 @@ export function DrivingAccess({ section, disabled=false }: { section: string; di
       const request = drivingAccessRequest(event);
       setInitialSettings(request.settings);
       if (request.tab) setInitialTab(request.tab);
+      if(request.demo)setInitialDemo(request.demo);
       setOpen(true);
     };
     const entry = new URLSearchParams(location.search).get("driving");
     if (entry === "1" || entry === "track") {
       show(
         new CustomEvent("e34-driving-settings", {
-          detail: { tab: entry === "track" ? "track" : "drive" },
+          detail: { tab: entry === "track" ? "track" : "drive",vehicle:location.pathname.startsWith('/community/cars/demo/')?featuredDemo(location.pathname.split('/')[4])?.model.id:undefined },
         }),
       );
     }
@@ -69,6 +72,7 @@ export function DrivingAccess({ section, disabled=false }: { section: string; di
         key={account}
         initialSettings={initialSettings}
         initialTab={initialTab}
+        initialDemo={initialDemo}
         section={section}
         close={() => setOpen(false)}
       />
@@ -81,6 +85,7 @@ export function DrivingAccess({ section, disabled=false }: { section: string; di
         title="Drive a miniature BMW"
         onClick={() => {
           countPublicActivity("driving_open");
+          setInitialDemo(undefined);
           setInitialSettings(true);
           setInitialTab("drive");
           setOpen(true);
@@ -95,6 +100,7 @@ export function DrivingAccess({ section, disabled=false }: { section: string; di
         title="Add ramps, cones and barriers"
         onClick={() => {
           countPublicActivity("driving_open");
+          setInitialDemo(undefined);
           setInitialSettings(true);
           setInitialTab("track");
           setOpen(true);

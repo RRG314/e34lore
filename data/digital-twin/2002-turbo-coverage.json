@@ -3,10 +3,10 @@
   "release": {
     "id": "e20-2002-turbo",
     "revision": 1,
-    "manifestUrl": "/models/e20-lore/r1/manifest.c6f30bc00ee108e0175a96831cb1371272ed87b674ec30a83724e8bf4fc2c630.json",
-    "sha256": "c6f30bc00ee108e0175a96831cb1371272ed87b674ec30a83724e8bf4fc2c630",
-    "renderableCount": 501,
-    "assetBytes": 8051560,
+    "manifestUrl": "/models/e20-lore/r1/manifest.fddf5f91d2b598ccb74a822e9eaafe2e89e2e6191c1dd0cfea6cc0c9726416c6.json",
+    "sha256": "fddf5f91d2b598ccb74a822e9eaafe2e89e2e6191c1dd0cfea6cc0c9726416c6",
+    "renderableCount": 560,
+    "assetBytes": 7194780,
     "label": "2002 Turbo · Motorsport",
     "year": 1974,
     "model": "2002 Turbo",
@@ -19,10 +19,31 @@
     "bufferSha256": "2c4dba2dc66b2041395c698827e41070b83159ff23e8ecdba20f84f00b4a05da",
     "licenseSha256": "263162a59cbaeb17d09afafde714e2e80a25044c21f8c7025c6a27d8bebef438"
   },
-  "componentCount": 501,
+  "editableSources": [
+    "tools/build-2002-turbo.mjs",
+    "tools/digital-twin/hero_castings.py",
+    "tools/digital-twin/hero_coachwork.py",
+    "tools/digital-twin/hero_interiors.py",
+    "tools/geometry/hero-bay-details.mjs",
+    "tools/geometry/surface-normals.mjs",
+    "tools/prepare-hero-detail-sources.mjs",
+    "data/digital-twin/source-geometry/hero-details/e20-details.glb",
+    "data/digital-twin/source-geometry/hero-details/e20-details.json"
+  ],
+  "runtimeSurfaceTextures": {
+    "resolution": 64,
+    "patterns": [
+      "cast metal",
+      "vinyl",
+      "rubber",
+      "cloth"
+    ],
+    "externalTextureBytes": 0
+  },
+  "componentCount": 560,
   "assemblyCount": 53,
-  "triangles": 568197,
-  "meshCount": 834,
+  "triangles": 702941,
+  "meshCount": 885,
   "textureBytes": 0,
   "textureCount": 0,
   "installedBounds": {
@@ -41,7 +62,7 @@
     {
       "id": "system:body",
       "name": "Body, opening panels and trim",
-      "components": 126
+      "components": 128
     },
     {
       "id": "system:glazing",
@@ -91,7 +112,7 @@
     {
       "id": "system:steering",
       "name": "Steering box and linkage",
-      "components": 6
+      "components": 8
     },
     {
       "id": "system:wheels",
@@ -106,7 +127,7 @@
     {
       "id": "system:cooling",
       "name": "Cooling system",
-      "components": 12
+      "components": 23
     },
     {
       "id": "system:lubrication",
@@ -126,7 +147,7 @@
     {
       "id": "system:interior",
       "name": "Interior",
-      "components": 70
+      "components": 111
     },
     {
       "id": "system:hvac",
@@ -136,7 +157,7 @@
     {
       "id": "system:electrical",
       "name": "Electrical",
-      "components": 32
+      "components": 38
     },
     {
       "id": "system:luggage",
@@ -146,8 +167,8 @@
   ],
   "geometryBasisCounts": {
     "published-dimensions": 19,
-    "photo-matched": 101,
-    "illustrative": 381
+    "photo-matched": 131,
+    "illustrative": 410
   },
   "components": [
     {
@@ -581,6 +602,16 @@
       ]
     },
     {
+      "id": "e20:livery:front-wing-left",
+      "name": "Motorsport flank stripes",
+      "parentId": "e20:body",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
       "id": "e20:livery:door-left",
       "name": "Motorsport flank stripes",
       "parentId": "e20:body:door-left",
@@ -613,7 +644,7 @@
     {
       "id": "e20:livery:turbo-stripes-left",
       "name": "Swept Motorsport stripes behind front wheel",
-      "parentId": "e20:body:door-left",
+      "parentId": "e20:body",
       "basis": "illustrative",
       "sourceIds": [
         "bmw-m-turbo",
@@ -1001,6 +1032,16 @@
       ]
     },
     {
+      "id": "e20:livery:front-wing-right",
+      "name": "Motorsport flank stripes",
+      "parentId": "e20:body",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
       "id": "e20:livery:door-right",
       "name": "Motorsport flank stripes",
       "parentId": "e20:body:door-right",
@@ -1033,7 +1074,7 @@
     {
       "id": "e20:livery:turbo-stripes-right",
       "name": "Swept Motorsport stripes behind front wheel",
-      "parentId": "e20:body:door-right",
+      "parentId": "e20:body",
       "basis": "illustrative",
       "sourceIds": [
         "bmw-m-turbo",
@@ -4448,6 +4489,16 @@
       ]
     },
     {
+      "id": "e20:dashboard:auxiliary-dials",
+      "name": "Clock and boost-gauge instruments",
+      "parentId": "e20:dashboard:auxiliary-gauges",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
       "id": "e20:dashboard:glovebox",
       "name": "Passenger glove-box door, latch and hinges",
       "parentId": "e20:dashboard",
@@ -4868,6 +4919,16 @@
       ]
     },
     {
+      "id": "e20:interior:steering-wheel:badge",
+      "name": "Steering-wheel centre badge",
+      "parentId": "e20:interior:steering-wheel",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo",
+        "bmw-brochure"
+      ]
+    },
+    {
       "id": "e20:interior:steering-column",
       "name": "Steering column, shrouds and column stalk",
       "parentId": "e20:interior",
@@ -5145,6 +5206,501 @@
       "sourceIds": [
         "bmw-m-turbo",
         "bmw-brochure"
+      ]
+    },
+    {
+      "id": "e20:seat:left:cushion:insert",
+      "name": "Cushion centre upholstery",
+      "parentId": "e20:seat:left:cushion",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "e20:seat:left:cushion:thigh-support",
+      "name": "Front thigh-support cushion",
+      "parentId": "e20:seat:left:cushion",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "e20:seat:left:backrest:insert",
+      "name": "Backrest centre upholstery",
+      "parentId": "e20:seat:left:backrest",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "e20:seat:left:cushion:bolster--1",
+      "name": "Cushion outer bolster",
+      "parentId": "e20:seat:left:cushion",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "e20:seat:left:backrest:bolster--1",
+      "name": "Backrest outer bolster",
+      "parentId": "e20:seat:left:backrest",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "e20:seat:left:cushion:bolster-1",
+      "name": "Cushion inner bolster",
+      "parentId": "e20:seat:left:cushion",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "e20:seat:left:backrest:bolster-1",
+      "name": "Backrest inner bolster",
+      "parentId": "e20:seat:left:backrest",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "e20:seat:left:headrest:posts",
+      "name": "Head-restraint guide posts and collars",
+      "parentId": "e20:seat:left:headrest",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "e20:seat:left:mounting-bolt-1",
+      "name": "Seat mounting bolt 1",
+      "parentId": "e20:seat:left",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "e20:seat:left:mounting-bolt-2",
+      "name": "Seat mounting bolt 2",
+      "parentId": "e20:seat:left",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "e20:seat:left:mounting-bolt-3",
+      "name": "Seat mounting bolt 3",
+      "parentId": "e20:seat:left",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "e20:seat:left:mounting-bolt-4",
+      "name": "Seat mounting bolt 4",
+      "parentId": "e20:seat:left",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "e20:seat:right:cushion:insert",
+      "name": "Cushion centre upholstery",
+      "parentId": "e20:seat:right:cushion",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "e20:seat:right:cushion:thigh-support",
+      "name": "Front thigh-support cushion",
+      "parentId": "e20:seat:right:cushion",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "e20:seat:right:backrest:insert",
+      "name": "Backrest centre upholstery",
+      "parentId": "e20:seat:right:backrest",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "e20:seat:right:cushion:bolster--1",
+      "name": "Cushion inner bolster",
+      "parentId": "e20:seat:right:cushion",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "e20:seat:right:backrest:bolster--1",
+      "name": "Backrest inner bolster",
+      "parentId": "e20:seat:right:backrest",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "e20:seat:right:cushion:bolster-1",
+      "name": "Cushion outer bolster",
+      "parentId": "e20:seat:right:cushion",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "e20:seat:right:backrest:bolster-1",
+      "name": "Backrest outer bolster",
+      "parentId": "e20:seat:right:backrest",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "e20:seat:right:headrest:posts",
+      "name": "Head-restraint guide posts and collars",
+      "parentId": "e20:seat:right:headrest",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "e20:seat:right:mounting-bolt-1",
+      "name": "Seat mounting bolt 1",
+      "parentId": "e20:seat:right",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "e20:seat:right:mounting-bolt-2",
+      "name": "Seat mounting bolt 2",
+      "parentId": "e20:seat:right",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "e20:seat:right:mounting-bolt-3",
+      "name": "Seat mounting bolt 3",
+      "parentId": "e20:seat:right",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "e20:seat:right:mounting-bolt-4",
+      "name": "Seat mounting bolt 4",
+      "parentId": "e20:seat:right",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "e20:interior:rear-cushion:insert--1",
+      "name": "Rear cushion upholstery left",
+      "parentId": "e20:interior:rear-cushion",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "e20:interior:rear-cushion:insert-1",
+      "name": "Rear cushion upholstery right",
+      "parentId": "e20:interior:rear-cushion",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "e20:interior:rear-backrest:insert--1",
+      "name": "Rear backrest upholstery left",
+      "parentId": "e20:interior:rear-backrest",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "e20:interior:rear-backrest:insert-1",
+      "name": "Rear backrest upholstery right",
+      "parentId": "e20:interior:rear-backrest",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "e20:dashboard:passenger-tray",
+      "name": "Recessed passenger fascia tray",
+      "parentId": "e20:dashboard",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "e20:footwell:kick--1",
+      "name": "Kick panel · left",
+      "parentId": "e20:interior",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "e20:footwell:mat--1",
+      "name": "Fitted floor mat · left",
+      "parentId": "e20:interior",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "e20:footwell:toe-board--1",
+      "name": "Front toe-board insulation left",
+      "parentId": "e20:interior",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "e20:footwell:kick-1",
+      "name": "Kick panel · right",
+      "parentId": "e20:interior",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "e20:footwell:mat-1",
+      "name": "Fitted floor mat · right",
+      "parentId": "e20:interior",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "e20:footwell:toe-board-1",
+      "name": "Front toe-board insulation right",
+      "parentId": "e20:interior",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "e20:console:bulkhead-return",
+      "name": "Centre-stack lower skirt and bulkhead return",
+      "parentId": "e20:console",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "e20:footwell:centre-closeout",
+      "name": "Centre bulkhead insulation behind the console",
+      "parentId": "e20:interior",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "e20:interior:steering-wheel:centre-ring",
+      "name": "Steering-wheel centre badge surround",
+      "parentId": "e20:interior:steering-wheel",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "e20:dashboard:glovebox:hardware",
+      "name": "Glove-box hinges, stops and latch",
+      "parentId": "e20:dashboard:glovebox",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "e20:cooling:hose-0:coupling-0",
+      "name": "Coolant hose clamp · 1 / 1",
+      "parentId": "e20:cooling:hose-0",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "e20:cooling:hose-0:coupling-1",
+      "name": "Coolant hose clamp · 1 / 2",
+      "parentId": "e20:cooling:hose-0",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "e20:cooling:hose-1:coupling-0",
+      "name": "Coolant hose clamp · 2 / 1",
+      "parentId": "e20:cooling:hose-1",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "e20:cooling:hose-1:coupling-1",
+      "name": "Coolant hose clamp · 2 / 2",
+      "parentId": "e20:cooling:hose-1",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "e20:cooling:hose-2:coupling-0",
+      "name": "Coolant hose clamp · 3 / 1",
+      "parentId": "e20:cooling:hose-2",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "e20:cooling:hose-2:coupling-1",
+      "name": "Coolant hose clamp · 3 / 2",
+      "parentId": "e20:cooling:hose-2",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "e20:cooling:hose-3:coupling-0",
+      "name": "Coolant hose clamp · 4 / 1",
+      "parentId": "e20:cooling:hose-3",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "e20:cooling:hose-3:coupling-1",
+      "name": "Coolant hose clamp · 4 / 2",
+      "parentId": "e20:cooling:hose-3",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "e20:cooling:hose-4:coupling-0",
+      "name": "Coolant hose clamp · 5 / 1",
+      "parentId": "e20:cooling:hose-4",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "e20:cooling:hose-4:coupling-1",
+      "name": "Coolant hose clamp · 5 / 2",
+      "parentId": "e20:cooling:hose-4",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "e20:electrical:battery:cell-caps",
+      "name": "Six battery cell caps and vent detail",
+      "parentId": "e20:electrical:battery",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "e20:electrical:battery:terminal--1",
+      "name": "Positive battery clamp and terminal boot",
+      "parentId": "e20:electrical:battery",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "e20:electrical:battery:terminal-1",
+      "name": "Negative battery clamp and terminal boot",
+      "parentId": "e20:electrical:battery",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "e20:electrical:washer:cap",
+      "name": "Washer filler cap with thumb grip",
+      "parentId": "e20:electrical:washer",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "e20:electrical:washer:pump",
+      "name": "Washer pump motor, grommet and spade terminals",
+      "parentId": "e20:electrical:washer",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo"
+      ]
+    },
+    {
+      "id": "e20:cooling:radiator:cap",
+      "name": "Radiator pressure cap and locking ears",
+      "parentId": "e20:cooling:radiator",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-m-turbo"
       ]
     }
   ],

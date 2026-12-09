@@ -106,12 +106,12 @@ export function ReferenceWorkshop({embedded=false,referenceControls,buildAppeara
         });
         if(reveal){setFitAction(action=>({seq:action.seq+1,id}));requestAnimationFrame(()=>frame.current?.querySelector('.reference-stage')?.scrollIntoView({block:'nearest'}));}
     },[publishContext]);
-    const selectOpeningPanel = useCallback((model: ReferenceModel, panelId: string) => {
-        track('component_select', 'node:' + panelId);
-        publishContext(nodeComponentContext(model,model.nodes.find(node=>node.id===panelId)!));
+    const selectOpeningPanel = useCallback((model: ReferenceModel, panelId: string, selectedId=panelId) => {
+        track('component_select', 'node:' + selectedId);
+        publishContext(nodeComponentContext(model,model.nodes.find(node=>node.id===selectedId)!));
         setDetails(true);setPanelExpanded(false);setCatalogChoice(null);
         setQuery('');
-        setView(view => toggleOpening(model, { ...view, selected: panelId }, panelId));
+        setView(view => toggleOpening(model, { ...view, selected: selectedId }, panelId));
     }, [publishContext]);
     // eslint-disable-next-line react-hooks/set-state-in-effect -- Reset the external model load status when its pinned URL changes.
     useEffect(() => { let active = true, ready = false; const abort = new AbortController(); setStatus('Loading the vehicle model…'); setFailed(false); const loadStarted=performance.now();let loadReported=false; Promise.all([referenceAvailable?loadReference(abort.signal,release.revision,release.id):Promise.reject(Error('That saved reference is unavailable.')), import('./renderer')]).then(([data, module]) => { if (!active || !host.current)
@@ -136,7 +136,7 @@ export function ReferenceWorkshop({embedded=false,referenceControls,buildAppeara
         setFailed(error);
         if(error)track(loadReported?'render_error':'model_error','/workshop',{code:loadReported?'webgl':'model'});
         else if(!text&&!loadReported){loadReported=true;if(restoreCamera)requestAnimationFrame(()=>renderer.current?.restoreCamera(restoreCamera));if(embedded&&initial.selected&&isCenterSupportServicePart(initialPart||''))setCameraAction(a=>({seq:a.seq+1,preset:'underbody'}));track('model_loaded','/workshop',{value:Math.min(300000,performance.now()-loadStarted)});}
-    } },setAppearanceStatus,embedded||repairMode?undefined:id=>selectOpeningPanel(m,id));renderer.current.setBuildAppearance(appearanceRef.current||null);renderer.current.setProcedureFocus(!!repairMode&&procedureFocus.current); }).catch(() => { if (active && !abort.signal.aborted) {
+    } },setAppearanceStatus,embedded||repairMode?undefined:(id,partId)=>selectOpeningPanel(m,id,partId));renderer.current.setBuildAppearance(appearanceRef.current||null);renderer.current.setProcedureFocus(!!repairMode&&procedureFocus.current); }).catch(() => { if (active && !abort.signal.aborted) {
         track('model_error','/workshop',{code:'model'});setFailed(true);
         setStatus(referenceAvailable?'The car model could not load. Check your connection and reload it.':'That saved reference is not available. Open the current workshop to continue.');
     } }); return () => { if(ready&&resumeKey&&modelRef.current)writeWorkshopInspection(resumeKey,modelRef.current,{view:previous.current,camera:renderer.current?.cameraPose()||null,component:selectionRef.current,exploration:explorationRef.current||undefined}); active = false; abort.abort(); renderer.current?.dispose(); renderer.current = null; }; }, [resumeKey,retry,referenceAvailable,pick,selectOpeningPanel,publishContext,repairMode,embedded,wiringEnabled,release.id,release.revision]);

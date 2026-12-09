@@ -1,0 +1,329 @@
+{
+  "id": "e92-eddie-335i",
+  "title": "E92 335i — Eddie’s customer build",
+  "referenceOnly": true,
+  "publication": {
+    "status": "private-review",
+    "customerPhotoRedistribution": "not-authorized",
+    "officialBuildOrBusinessEndorsement": "not-asserted",
+    "publicPresentationRequiresPermission": true
+  },
+  "sources": [
+    {
+      "id": "fim-build",
+      "title": "Custom E92 335i — Forced Induction Motorsport",
+      "url": "https://www.fimotorsport.com/customer-builds/eddies-e92-335i",
+      "use": "Shop configuration statement and eight photographs. Photographs stay outside the public asset package."
+    },
+    {
+      "id": "doc-hot-parts",
+      "title": "DOC Race N54 top-mount hot-parts kit",
+      "url": "https://docrace.com/products/bmw-335i-n54-top-mount-turbo-hot-parts-kit",
+      "use": "Current one-piece manifold, T4 divided family, dual 40 mm wastegates and downpipe. Exact customer revision is not established."
+    },
+    {
+      "id": "doc-history",
+      "title": "DOC Race N54 single-turbo kit introduction",
+      "url": "https://docrace.com/blogs/news/87886468-bmw-335i-single-turbo-kit-is-now-available",
+      "use": "Historical product photographs; earlier manifold construction differs from the current kit."
+    },
+    {
+      "id": "precision-6466",
+      "title": "Precision GEN2 PT6466 manufacturer reference",
+      "url": "https://www.precisionturbo.com/p377782-gen2-pt6466",
+      "use": "6466 housing family reference. Generation, cover, bearing and A/R specification of the customer’s unit remain unknown."
+    },
+    {
+      "id": "xclutch-n54",
+      "title": "XClutch N54 135i and 335i clutch families",
+      "url": "https://www.xclutchusa.com/collections/bmw-135i-and-335i-clutch-upgrades",
+      "use": "Twin-plate family and six/eight-bolt distinctions. No exact customer SKU, lining or rating is claimed."
+    },
+    {
+      "id": "bmw-n54",
+      "title": "BMW technical training: ST501 Engine Technology",
+      "url": "https://bmwtechinfo.bmwgroup.com/tech_training_manual/ST501%20Engine%20Technology.pdf",
+      "use": "Factory N54 architecture, direct injection, double VANOS and electric coolant pump. No factory twin turbos are installed alongside the conversion."
+    },
+    {
+      "id": "bmw-e92-dimensions",
+      "title": "BMW technical data: 325i, 330i and 335i Coupé, September 2007",
+      "url": "https://www.treffseiten.de/bmw/info/daten/daten_325i_330i_335i_coupe_07_09.pdf",
+      "use": "Archived BMW specification sheet: 4580 × 1782 × 1375 mm, 2760 mm wheelbase; stock reference dimensions do not certify the modified car’s ride height or wheel offset."
+    },
+    {
+      "id": "brembo-e92",
+      "title": "Brembo application catalog: E92 335i",
+      "url": "https://www.bremboparts.com/europe/it/catalogue/bmw-3-coupe-e92-335-i/000019567-1",
+      "use": "Representative factory-size 348 × 30 mm front and 336 × 22 mm rear ventilated brakes; customer brake modifications are unknown."
+    },
+    {
+      "id": "mikepan-e92",
+      "title": "BMW 3 Series Coupe — Mike Pan",
+      "url": "https://blendswap.com/blend/2832",
+      "use": "Attributed subdivision body geometry. Tires, original textures, interior and mechanical stand-ins are excluded."
+    }
+  ],
+  "photoInventory": [
+    {
+      "detail": "Paint",
+      "status": "photographically-observed",
+      "observation": "Gloss metallic warm gray. Exact BMW paint code and any repaint or wrap history are unknown.",
+      "photos": [
+        "IMG_4270.jpg",
+        "IMG_4280.jpg",
+        "IMG_4271.jpg"
+      ]
+    },
+    {
+      "detail": "Front bumper",
+      "status": "explicitly-documented",
+      "observation": "Shop identifies M Sport front bumper; large center mesh opening and open side ducts are visible.",
+      "photos": [
+        "IMG_4270.jpg",
+        "IMG_4271.jpg"
+      ]
+    },
+    {
+      "detail": "Rear bumper",
+      "status": "explicitly-documented",
+      "observation": "Shop identifies M Sport rear bumper; photographed carbon-pattern diffuser has vertical fins and quad outlets.",
+      "photos": [
+        "IMG_4280.jpg"
+      ]
+    },
+    {
+      "detail": "Front splitter",
+      "status": "photographically-observed",
+      "observation": "Gloss carbon-pattern projecting lip with two round openings and raised corner returns; exact manufacturer unknown.",
+      "photos": [
+        "IMG_4270.jpg",
+        "IMG_4271.jpg"
+      ]
+    },
+    {
+      "detail": "Kidney grilles",
+      "status": "photographically-observed",
+      "observation": "Gloss black surrounds and closely paired vertical slats.",
+      "photos": [
+        "IMG_4270.jpg",
+        "IMG_4271.jpg"
+      ]
+    },
+    {
+      "detail": "Headlights",
+      "status": "photographically-observed",
+      "observation": "Dark housings, twin projectors and angular white light guides. Appearance is modified; lights alone do not date the shell.",
+      "photos": [
+        "IMG_4270.jpg",
+        "IMG_4271.jpg"
+      ]
+    },
+    {
+      "detail": "Taillights",
+      "status": "photographically-observed",
+      "observation": "Red LCI-style LED bars in outer and trunk-mounted sections. Factory versus retrofit status is unknown.",
+      "photos": [
+        "IMG_4280.jpg"
+      ]
+    },
+    {
+      "detail": "Wheels",
+      "status": "photographically-observed",
+      "observation": "Polished deep-dish multi-spoke/mesh appearance, exposed perimeter fasteners and warm-colored center caps. Brand, spoke count, diameter, width and offset are not confirmed.",
+      "photos": [
+        "IMG_4280.jpg",
+        "IMG_4271.jpg"
+      ]
+    },
+    {
+      "detail": "Tires and ride height",
+      "status": "photographically-observed",
+      "observation": "Low-profile tires, close wheel-arch clearance and near-flush fit. No readable tire size or suspension brand is established.",
+      "photos": [
+        "IMG_4280.jpg",
+        "IMG_4271.jpg"
+      ]
+    },
+    {
+      "detail": "Trunk",
+      "status": "explicitly-documented",
+      "observation": "CSL-style carbon trunk. Photographs show a gray face with exposed carbon at the raised rear lip and number-plate recess.",
+      "photos": [
+        "IMG_4280.jpg"
+      ]
+    },
+    {
+      "detail": "Exterior carbon",
+      "status": "photographically-observed",
+      "observation": "Splitter, mirror caps, side-skirt extensions, rear corner extensions and diffuser show woven pattern. Hood appears painted; roof construction is uncertain.",
+      "photos": [
+        "IMG_4271.jpg",
+        "IMG_4280.jpg"
+      ]
+    },
+    {
+      "detail": "Interior",
+      "status": "photographically-observed",
+      "observation": "Red leather sports seats and door trim; black dash and headliner; carbon-pattern dash/console trim; suede three-spoke wheel with red top marker; tall polished manual lever, alloy pedal covers and carbon-pattern handbrake grip. The dashboard has no raised navigation screen; no iDrive controller is visible on the photographed console.",
+      "photos": [
+        "IMG_4282.jpg"
+      ]
+    },
+    {
+      "detail": "N54 architecture",
+      "status": "supported-inference",
+      "observation": "DOC Race N54 kit, six-cylinder direct-injection arrangement and photographed six steel fuel pipes support an N54 reconstruction. Engine serial, internal modifications and displacement have not been independently confirmed.",
+      "photos": [
+        "IMG_4274.jpg",
+        "IMG_4273.jpg",
+        "IMG_4284.jpg"
+      ]
+    },
+    {
+      "detail": "Turbo conversion",
+      "status": "explicitly-documented",
+      "observation": "DOC Race top-mount kit, Precision 6466 and twin wastegates. Single polished compressor is high on the vehicle’s right side; woven DOC Race heat blanket covers the hot side.",
+      "photos": [
+        "IMG_4274.jpg",
+        "IMG_4273.jpg",
+        "IMG_4285.jpg"
+      ]
+    },
+    {
+      "detail": "Intake manifold",
+      "status": "photographically-observed",
+      "observation": "DOCRACE lettering is clearly visible on the black plenum and six runners. Exact product revision and optional supplementary injection specification remain unknown.",
+      "photos": [
+        "IMG_4274.jpg",
+        "IMG_4273.jpg",
+        "IMG_4284.jpg"
+      ]
+    },
+    {
+      "detail": "Visible plumbing",
+      "status": "photographically-observed",
+      "observation": "Carbon-pattern compressor inlet, polished throttle/charge connections, metal clamps, braided lines and hard direct-injection pipes. Concealed routing is representative.",
+      "photos": [
+        "IMG_4274.jpg",
+        "IMG_4273.jpg",
+        "IMG_4285.jpg",
+        "IMG_4284.jpg"
+      ]
+    },
+    {
+      "detail": "Brace and covers",
+      "status": "photographically-observed",
+      "observation": "Black transverse/cowl brace members, carbon-pattern radiator-area trim, wrinkle-black valve cover, polished oil-filter cap marked PARADIGM and a separate dark canister near the intake. Product revisions are unknown.",
+      "photos": [
+        "IMG_4274.jpg",
+        "IMG_4273.jpg",
+        "IMG_4284.jpg"
+      ]
+    },
+    {
+      "detail": "Clutch",
+      "status": "explicitly-documented",
+      "observation": "Shop identifies an XClutch twin-disc clutch. Two friction discs and intermediate plate are represented without selecting an unverified part number, material or torque rating.",
+      "photos": [
+        "IMG_4282.jpg"
+      ]
+    },
+    {
+      "detail": "Transmission",
+      "status": "supported-inference",
+      "observation": "Visible clutch pedal and tall manual lever confirm a manual arrangement. A representative N54 six-speed manual is used; the exact customer gearbox, ratios and conversion history are unknown.",
+      "photos": [
+        "IMG_4282.jpg"
+      ]
+    },
+    {
+      "detail": "Production revision",
+      "status": "supported-inference",
+      "observation": "Closest body reference is the N54-era E92 335i, using pre-LCI-style shell proportions and customer-observed lighting. Actual production year and any facelift conversions are unknown.",
+      "photos": [
+        "IMG_4270.jpg",
+        "IMG_4271.jpg",
+        "IMG_4280.jpg"
+      ]
+    },
+    {
+      "detail": "Engine internals, brakes and suspension",
+      "status": "unknown",
+      "observation": "Factory N54 architecture and factory-type chassis assemblies are reference geometry where the shop and photographs do not establish changes. No forged internals, coilover brand, brake upgrade or power figure is assigned.",
+      "photos": []
+    }
+  ],
+  "dimensionsMm": {
+    "factoryLength": 4580,
+    "factoryWidth": 1782,
+    "factoryHeight": 1375,
+    "wheelbase": 2760,
+    "stockFrontTrack": 1500,
+    "stockRearTrack": 1507,
+    "n54Bore": 84,
+    "n54Stroke": 89.6,
+    "cylinderPitch": 91,
+    "frontDiscDiameter": 348,
+    "frontDiscThickness": 30,
+    "rearDiscDiameter": 336,
+    "rearDiscThickness": 22
+  },
+  "uncertainties": [
+    "Customer production year, paint code, exact wheel dimensions and offsets.",
+    "Turbo generation, compressor cover, bearing cartridge, A/R, manifold revision and wastegate model.",
+    "XClutch SKU, crank bolt pattern, friction material and torque rating.",
+    "Actual gearbox specification, differential, suspension and brake modifications.",
+    "Unseen fastener positions, clearance tolerances and complete harness circuit routing."
+  ],
+  "assetReview": [
+    {
+      "id": "2cbf99f6020a431cafd840facd451dca",
+      "title": "BMW 335i E92",
+      "creator": "fvrenbld",
+      "declaredLicense": "CC BY 4.0",
+      "url": "https://sketchfab.com/3d-models/bmw-335i-e92-2cbf99f6020a431cafd840facd451dca",
+      "decision": "Not used",
+      "observations": "Downloadable BY license displayed. No origin statement or NoAI tag observed. Comments acknowledge missing textures. License alone does not establish original authorship.",
+      "outcome": "The official archive required sign-in and provenance was not established. The attributed Mike Pan body was selected instead; no Sketchfab mesh is included."
+    },
+    {
+      "id": "d2b715563f1e474099b8eef1f262c8a6",
+      "title": "BMW 3 Series Coupe (E92) 2006–2013",
+      "creator": "Merc_TV",
+      "declaredLicense": "CC BY 4.0",
+      "url": "https://sketchfab.com/3d-models/bmw-3-series-coupe-e92-2006-2013-d2b715563f1e474099b8eef1f262c8a6",
+      "decision": "Not selected",
+      "observations": "Visible M3-type power-dome hood and large rear wing differ from the customer’s 335i. Provenance unconfirmed; another item in the creator’s portfolio explicitly identifies an FS19 import. That does not establish the origin of this particular model."
+    },
+    {
+      "title": "BMW 3 Series Coupe",
+      "creator": "Mike Pan (mikepan / mpan3)",
+      "url": "https://blendswap.com/blend/2832",
+      "archive": "https://gpu-heatmap.multimodal-interaction.org/AttentionVisualizer/bmw.zip",
+      "decision": "Body source",
+      "license": "CC BY-SA 3.0 original; adaptation CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "attribution": "BMW 3 Series Coupe by Mike Pan (mikepan / mpan3), adapted by E34 Lore.",
+      "evidence": "Original Blender file credits Mike Pan and mikepan.com. Creator listing declares CC BY-SA; the university archive identifies CC BY-SA 3.0. Editable subdivision surfaces, mirror modifiers and original named objects inspected. No game extraction indicators found in this archive.",
+      "restrictions": "Attribution, changes and ShareAlike. No AI-specific restriction displayed on the creator listing. The cgcars.com tire texture and all other source textures are excluded.",
+      "changes": "Body fitted to the factory wheelbase; opening panels separated; modified trim and material surfaces; original mechanical systems, interior and customer-specific assemblies.",
+      "sourceSha256": "415ec99ac276fdb2ed2d80e2d1437b1cd0d0d3256846f3cdd52999c093e3fcf7",
+      "archiveSha256": "d040e45787b119451adea053ff9f8ef9fb81e8f6569f78f2fdd38ec69cd11d81"
+    }
+  ],
+  "geometryAuthoring": {
+    "castings": "FreeCAD native lofts, cores, bores, pockets, drilled flanges and revolved sections; 16 final single-solid components validated during export.",
+    "surfaces": "Blender fitted coachwork and multi-section upholstery; individual named component roots and installed datums retained.",
+    "scripts": [
+      "tools/digital-twin/hero_castings.py",
+      "tools/prepare-hero-detail-sources.mjs",
+      "tools/digital-twin/hero_coachwork.py"
+    ],
+    "browserSources": [
+      "data/digital-twin/source-geometry/hero-details/e92-details.glb",
+      "data/digital-twin/source-geometry/hero-details/e92-details.json"
+    ],
+    "limitations": "Bore sizes and selected functional datums constrain reconstructed surfaces. No claim of manufacturer CAD, complete dimensional inspection or customer-specific concealed internals."
+  }
+}

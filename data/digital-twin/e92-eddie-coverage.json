@@ -1,0 +1,6542 @@
+{
+  "id": "e92-eddie-335i",
+  "release": {
+    "id": "e92-eddie-335i",
+    "revision": 1,
+    "manifestUrl": "/models/e92-lore/r1/manifest.f6c6a8473570d7968b7931b3a9f61d2efa1e8712bd23d08794ad260f77aef602.json",
+    "sha256": "f6c6a8473570d7968b7931b3a9f61d2efa1e8712bd23d08794ad260f77aef602",
+    "renderableCount": 643,
+    "assetBytes": 8583452,
+    "label": "Custom E92 335i",
+    "model": "335i",
+    "body": "Coupe",
+    "engine": "N54 · DOC Race / Precision 6466",
+    "transmission": "Manual · exact gearbox unconfirmed"
+  },
+  "editableSources": [
+    "tools/build-e92-featured.mjs",
+    "tools/digital-twin/hero_castings.py",
+    "tools/digital-twin/hero_coachwork.py",
+    "tools/digital-twin/hero_interiors.py",
+    "tools/geometry/hero-bay-details.mjs",
+    "data/digital-twin/source-geometry/hero-details/e92-details.glb",
+    "data/digital-twin/source-geometry/hero-details/e92-details.json",
+    "tools/extract-e92-body.py",
+    "data/digital-twin/source-geometry/e92-coupe/exterior.glb",
+    "tools/geometry/e92-build-common.mjs",
+    "tools/geometry/e92-n54-engine.mjs",
+    "tools/geometry/e92-turbo-drivetrain.mjs",
+    "tools/geometry/e92-chassis.mjs",
+    "tools/geometry/e92-systems.mjs",
+    "tools/geometry/e92-interior.mjs",
+    "tools/geometry/e92-source-body.mjs",
+    "tools/geometry/e92-modified-trim.mjs"
+  ],
+  "triangles": 939543,
+  "vertices": 670783,
+  "assembledMeshCount": 1039,
+  "materialCount": 40,
+  "materials": [
+    "Polished compressor and wheel lips",
+    "Black coated metal",
+    "Roundel blue",
+    "Roundel white",
+    "Zinc plated fasteners",
+    "Rubber",
+    "Copper conductors",
+    "Carbon fibre twill",
+    "Convex projector optics",
+    "White LED light guides",
+    "Red LED light guides",
+    "E92_Body_Paint",
+    "Black suede",
+    "Automotive glass",
+    "Graphite cabin moulding",
+    "Clear polycarbonate lamp lens",
+    "Gloss black kidney blades",
+    "Red LED lamp lenses",
+    "Harness cloth wrap",
+    "Machined aluminium",
+    "Iron and steel castings",
+    "N54 cast aluminium",
+    "Brake friction surface",
+    "coated-steel",
+    "formed-steel",
+    "machined-metal",
+    "cast-aluminium",
+    "rubber-seals",
+    "Warm wheel centre finish",
+    "Fluid reservoir polymer",
+    "Anthracite carpet",
+    "Composite seals",
+    "Red leather upholstery",
+    "Badge black enamel",
+    "Badge blue enamel",
+    "Badge white enamel",
+    "Red-brown upholstery stitching",
+    "Unlit display glass",
+    "Turbine cast iron",
+    "Woven turbine blanket"
+  ],
+  "runtimeSurfaceTextures": {
+    "patterns": [
+      "carbon-twill",
+      "heat-blanket"
+    ],
+    "source": "Original procedural patterns; no customer photographs are textures."
+  },
+  "bounds": {
+    "min": [
+      -2.469000369310379,
+      -0.002082988852635026,
+      -1.0262883007526398
+    ],
+    "max": [
+      2.191372111439705,
+      1.3760195225477219,
+      1.0259114503860474
+    ]
+  },
+  "assemblies": [
+    {
+      "id": "vehicle",
+      "name": "Custom BMW E92 335i",
+      "parent": null
+    },
+    {
+      "id": "e92:body",
+      "name": "E92 coupe body and opening panels",
+      "parent": "vehicle"
+    },
+    {
+      "id": "e92:hood",
+      "name": "Hood and inner frame",
+      "parent": "e92:body"
+    },
+    {
+      "id": "e92:trunk",
+      "name": "CSL-style carbon trunk",
+      "parent": "e92:body"
+    },
+    {
+      "id": "e92:door:left",
+      "name": "Left frameless door",
+      "parent": "e92:body"
+    },
+    {
+      "id": "e92:door:right",
+      "name": "Right frameless door",
+      "parent": "e92:body"
+    },
+    {
+      "id": "e92:bumper:front",
+      "name": "M Sport front bumper and splitter",
+      "parent": "e92:body"
+    },
+    {
+      "id": "e92:bumper:rear",
+      "name": "M Sport rear bumper and diffuser",
+      "parent": "e92:body"
+    },
+    {
+      "id": "n54:engine",
+      "name": "N54 inline-six engine",
+      "parent": "vehicle"
+    },
+    {
+      "id": "n54:bottom-end",
+      "name": "Short block and rotating assembly",
+      "parent": "n54:engine"
+    },
+    {
+      "id": "n54:head",
+      "name": "Cylinder head and 24-valve train",
+      "parent": "n54:engine"
+    },
+    {
+      "id": "n54:timing",
+      "name": "Chain drive and double VANOS",
+      "parent": "n54:engine"
+    },
+    {
+      "id": "n54:oil",
+      "name": "Lubrication and crankcase ventilation",
+      "parent": "n54:engine"
+    },
+    {
+      "id": "n54:injection",
+      "name": "Direct injection and ignition",
+      "parent": "n54:engine"
+    },
+    {
+      "id": "n54:piston-stack-1",
+      "name": "Piston and connecting rod 1",
+      "parent": "n54:bottom-end"
+    },
+    {
+      "id": "n54:piston-stack-2",
+      "name": "Piston and connecting rod 2",
+      "parent": "n54:bottom-end"
+    },
+    {
+      "id": "n54:piston-stack-3",
+      "name": "Piston and connecting rod 3",
+      "parent": "n54:bottom-end"
+    },
+    {
+      "id": "n54:piston-stack-4",
+      "name": "Piston and connecting rod 4",
+      "parent": "n54:bottom-end"
+    },
+    {
+      "id": "n54:piston-stack-5",
+      "name": "Piston and connecting rod 5",
+      "parent": "n54:bottom-end"
+    },
+    {
+      "id": "n54:piston-stack-6",
+      "name": "Piston and connecting rod 6",
+      "parent": "n54:bottom-end"
+    },
+    {
+      "id": "n54:valves--1-0-0",
+      "name": "Intake valve 1",
+      "parent": "n54:head"
+    },
+    {
+      "id": "n54:valves--1-0-1",
+      "name": "Intake valve 2",
+      "parent": "n54:head"
+    },
+    {
+      "id": "n54:valves--1-1-0",
+      "name": "Intake valve 3",
+      "parent": "n54:head"
+    },
+    {
+      "id": "n54:valves--1-1-1",
+      "name": "Intake valve 4",
+      "parent": "n54:head"
+    },
+    {
+      "id": "n54:valves--1-2-0",
+      "name": "Intake valve 5",
+      "parent": "n54:head"
+    },
+    {
+      "id": "n54:valves--1-2-1",
+      "name": "Intake valve 6",
+      "parent": "n54:head"
+    },
+    {
+      "id": "n54:valves--1-3-0",
+      "name": "Intake valve 7",
+      "parent": "n54:head"
+    },
+    {
+      "id": "n54:valves--1-3-1",
+      "name": "Intake valve 8",
+      "parent": "n54:head"
+    },
+    {
+      "id": "n54:valves--1-4-0",
+      "name": "Intake valve 9",
+      "parent": "n54:head"
+    },
+    {
+      "id": "n54:valves--1-4-1",
+      "name": "Intake valve 10",
+      "parent": "n54:head"
+    },
+    {
+      "id": "n54:valves--1-5-0",
+      "name": "Intake valve 11",
+      "parent": "n54:head"
+    },
+    {
+      "id": "n54:valves--1-5-1",
+      "name": "Intake valve 12",
+      "parent": "n54:head"
+    },
+    {
+      "id": "n54:valves-1-0-0",
+      "name": "Exhaust valve 1",
+      "parent": "n54:head"
+    },
+    {
+      "id": "n54:valves-1-0-1",
+      "name": "Exhaust valve 2",
+      "parent": "n54:head"
+    },
+    {
+      "id": "n54:valves-1-1-0",
+      "name": "Exhaust valve 3",
+      "parent": "n54:head"
+    },
+    {
+      "id": "n54:valves-1-1-1",
+      "name": "Exhaust valve 4",
+      "parent": "n54:head"
+    },
+    {
+      "id": "n54:valves-1-2-0",
+      "name": "Exhaust valve 5",
+      "parent": "n54:head"
+    },
+    {
+      "id": "n54:valves-1-2-1",
+      "name": "Exhaust valve 6",
+      "parent": "n54:head"
+    },
+    {
+      "id": "n54:valves-1-3-0",
+      "name": "Exhaust valve 7",
+      "parent": "n54:head"
+    },
+    {
+      "id": "n54:valves-1-3-1",
+      "name": "Exhaust valve 8",
+      "parent": "n54:head"
+    },
+    {
+      "id": "n54:valves-1-4-0",
+      "name": "Exhaust valve 9",
+      "parent": "n54:head"
+    },
+    {
+      "id": "n54:valves-1-4-1",
+      "name": "Exhaust valve 10",
+      "parent": "n54:head"
+    },
+    {
+      "id": "n54:valves-1-5-0",
+      "name": "Exhaust valve 11",
+      "parent": "n54:head"
+    },
+    {
+      "id": "n54:valves-1-5-1",
+      "name": "Exhaust valve 12",
+      "parent": "n54:head"
+    },
+    {
+      "id": "doc:single-turbo",
+      "name": "DOC Race single-turbo conversion",
+      "parent": "n54:engine"
+    },
+    {
+      "id": "precision:6466",
+      "name": "Precision 6466 turbocharger",
+      "parent": "doc:single-turbo"
+    },
+    {
+      "id": "doc:wastegate-1",
+      "name": "External wastegate 1",
+      "parent": "doc:single-turbo"
+    },
+    {
+      "id": "doc:wastegate-2",
+      "name": "External wastegate 2",
+      "parent": "doc:single-turbo"
+    },
+    {
+      "id": "doc:intake",
+      "name": "DOC Race intake manifold and charge-air plumbing",
+      "parent": "n54:engine"
+    },
+    {
+      "id": "e92:transmission",
+      "name": "Representative N54 six-speed manual",
+      "parent": "vehicle"
+    },
+    {
+      "id": "xclutch:twin-disc",
+      "name": "XClutch twin-disc assembly",
+      "parent": "e92:transmission"
+    },
+    {
+      "id": "e92:driveline",
+      "name": "Propshaft, differential and half shafts",
+      "parent": "vehicle"
+    },
+    {
+      "id": "e92:differential",
+      "name": "Representative final drive",
+      "parent": "e92:driveline"
+    },
+    {
+      "id": "e92:chassis",
+      "name": "E92 chassis and running gear",
+      "parent": "vehicle"
+    },
+    {
+      "id": "e92:front-axle",
+      "name": "Double-pivot strut front axle",
+      "parent": "e92:chassis"
+    },
+    {
+      "id": "e92:rear-axle",
+      "name": "Five-link independent rear axle",
+      "parent": "e92:chassis"
+    },
+    {
+      "id": "e92:steering",
+      "name": "Rack-and-pinion steering",
+      "parent": "e92:front-axle"
+    },
+    {
+      "id": "e92:front-left",
+      "name": "Left front corner",
+      "parent": "e92:front-axle"
+    },
+    {
+      "id": "e92:rear-left",
+      "name": "Left rear corner",
+      "parent": "e92:rear-axle"
+    },
+    {
+      "id": "e92:brake:front-left",
+      "name": "Front brake and hub · left",
+      "parent": "e92:front-left"
+    },
+    {
+      "id": "e92:brake:rear-left",
+      "name": "Rear brake and hub · left",
+      "parent": "e92:rear-left"
+    },
+    {
+      "id": "e92:front-right",
+      "name": "Right front corner",
+      "parent": "e92:front-axle"
+    },
+    {
+      "id": "e92:rear-right",
+      "name": "Right rear corner",
+      "parent": "e92:rear-axle"
+    },
+    {
+      "id": "e92:brake:front-right",
+      "name": "Front brake and hub · right",
+      "parent": "e92:front-right"
+    },
+    {
+      "id": "e92:brake:rear-right",
+      "name": "Rear brake and hub · right",
+      "parent": "e92:rear-right"
+    },
+    {
+      "id": "e92:wheels",
+      "name": "Photographed mesh wheels and low-profile tires",
+      "parent": "vehicle"
+    },
+    {
+      "id": "e92:wheel:front-left",
+      "name": "Front wheel · left",
+      "parent": "e92:wheels"
+    },
+    {
+      "id": "e92:wheel:front-right",
+      "name": "Front wheel · right",
+      "parent": "e92:wheels"
+    },
+    {
+      "id": "e92:wheel:rear-left",
+      "name": "Rear wheel · left",
+      "parent": "e92:wheels"
+    },
+    {
+      "id": "e92:wheel:rear-right",
+      "name": "Rear wheel · right",
+      "parent": "e92:wheels"
+    },
+    {
+      "id": "e92:structure",
+      "name": "Floor, bulkheads and mounting structure",
+      "parent": "vehicle"
+    },
+    {
+      "id": "e92:cooling",
+      "name": "Radiator, electric pump and charge-air cooler",
+      "parent": "vehicle"
+    },
+    {
+      "id": "n54:accessories",
+      "name": "Accessory drive, starter and oil cooler",
+      "parent": "n54:engine"
+    },
+    {
+      "id": "e92:fuel",
+      "name": "Fuel tank and low-pressure delivery",
+      "parent": "vehicle"
+    },
+    {
+      "id": "e92:exhaust",
+      "name": "Single-turbo exhaust with quad outlets",
+      "parent": "vehicle"
+    },
+    {
+      "id": "e92:electrical",
+      "name": "Battery, distribution and representative harnesses",
+      "parent": "vehicle"
+    },
+    {
+      "id": "e92:interior",
+      "name": "Red leather cabin and controls",
+      "parent": "vehicle"
+    },
+    {
+      "id": "e92:dashboard",
+      "name": "Dashboard, instruments and lower trim",
+      "parent": "e92:interior"
+    },
+    {
+      "id": "e92:hvac",
+      "name": "Heating, air conditioning and ducts",
+      "parent": "e92:interior"
+    },
+    {
+      "id": "e92:console",
+      "name": "Carbon console and tall manual shifter",
+      "parent": "e92:interior"
+    },
+    {
+      "id": "e92:column",
+      "name": "Steering wheel, column and pedal box",
+      "parent": "e92:interior"
+    },
+    {
+      "id": "e92:seat:left",
+      "name": "Driver red leather sport seat",
+      "parent": "e92:interior"
+    },
+    {
+      "id": "e92:seat:right",
+      "name": "Passenger red leather sport seat",
+      "parent": "e92:interior"
+    },
+    {
+      "id": "e92:rear-seat",
+      "name": "Red rear bench and head restraints",
+      "parent": "e92:interior"
+    }
+  ],
+  "systems": [
+    {
+      "id": "system:body",
+      "name": "Body, opening panels and carbon trim",
+      "components": 84
+    },
+    {
+      "id": "system:glazing",
+      "name": "Glass and seals",
+      "components": 8
+    },
+    {
+      "id": "system:structure",
+      "name": "Body structure",
+      "components": 17
+    },
+    {
+      "id": "system:engine",
+      "name": "N54 engine",
+      "components": 258
+    },
+    {
+      "id": "system:turbo",
+      "name": "DOC Race single-turbo conversion",
+      "components": 34
+    },
+    {
+      "id": "system:clutch",
+      "name": "XClutch twin-disc clutch",
+      "components": 7
+    },
+    {
+      "id": "system:transmission",
+      "name": "Manual transmission",
+      "components": 28
+    },
+    {
+      "id": "system:driveline",
+      "name": "Propshaft and final drive",
+      "components": 7
+    },
+    {
+      "id": "system:suspension",
+      "name": "Suspension",
+      "components": 82
+    },
+    {
+      "id": "system:front-suspension",
+      "name": "Front axle",
+      "components": 19
+    },
+    {
+      "id": "system:rear-suspension",
+      "name": "Rear axle",
+      "components": 27
+    },
+    {
+      "id": "system:steering",
+      "name": "Steering",
+      "components": 10
+    },
+    {
+      "id": "system:wheels",
+      "name": "Wheels and tires",
+      "components": 8
+    },
+    {
+      "id": "system:brakes",
+      "name": "Brakes and parking brake",
+      "components": 42
+    },
+    {
+      "id": "system:cooling",
+      "name": "Cooling and charge-air systems",
+      "components": 20
+    },
+    {
+      "id": "system:lubrication",
+      "name": "Lubrication",
+      "components": 2
+    },
+    {
+      "id": "system:fuel",
+      "name": "Fuel and direct injection",
+      "components": 4
+    },
+    {
+      "id": "system:exhaust",
+      "name": "Single-turbo exhaust",
+      "components": 6
+    },
+    {
+      "id": "system:interior",
+      "name": "Red leather interior",
+      "components": 136
+    },
+    {
+      "id": "system:hvac",
+      "name": "Heating and ventilation",
+      "components": 18
+    },
+    {
+      "id": "system:electrical",
+      "name": "Electrical and harnesses",
+      "components": 44
+    },
+    {
+      "id": "system:luggage",
+      "name": "Trunk and luggage trim",
+      "components": 1
+    }
+  ],
+  "components": [
+    {
+      "id": "e92:hood:roundel",
+      "name": "Hood roundel",
+      "parentId": "e92:hood",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:trunk:roundel",
+      "name": "Trunk roundel",
+      "parentId": "e92:trunk",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:hood:skin",
+      "name": "E92 hood outer skin",
+      "parentId": "e92:hood",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "mikepan-e92",
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:hood:inner",
+      "name": "Hood inner skin and insulation",
+      "parentId": "e92:hood",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "mikepan-e92",
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:hood:reinforcement",
+      "name": "Hood reinforcement ribs, hinges and latch hardware",
+      "parentId": "e92:hood",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:roof",
+      "name": "Curved coupe roof",
+      "parentId": "e92:body",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "mikepan-e92",
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:sunroof",
+      "name": "Dark roof glazing and perimeter frame",
+      "parentId": "e92:body",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "mikepan-e92",
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:body:shell",
+      "name": "Body aperture frame and rear structure",
+      "parentId": "e92:body",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "mikepan-e92",
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:bumper:rear:skin",
+      "name": "Rear bumper skin and side returns",
+      "parentId": "e92:bumper:rear",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "mikepan-e92",
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:door:left:skin",
+      "name": "Door outer skin · left",
+      "parentId": "e92:door:left",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "mikepan-e92",
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:fender:left",
+      "name": "Front fender · left",
+      "parentId": "e92:body",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "mikepan-e92",
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:quarter:left",
+      "name": "Rear quarter and sail panel · left",
+      "parentId": "e92:body",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "mikepan-e92",
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:skirt:left",
+      "name": "Side skirt · left",
+      "parentId": "e92:body",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "mikepan-e92",
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:door:left:handle",
+      "name": "Exterior pull handle · left",
+      "parentId": "e92:door:left",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "mikepan-e92",
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:door:left:mirror",
+      "name": "Carbon-pattern mirror housing · left",
+      "parentId": "e92:door:left",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "mikepan-e92",
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:door:left:mirror-glass",
+      "name": "Reflective mirror glass · left",
+      "parentId": "e92:door:left",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "mikepan-e92",
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:door:left:glass",
+      "name": "Frameless door glass · left",
+      "parentId": "e92:door:left",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "mikepan-e92",
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:rear-quarter-window:left",
+      "name": "Rear quarter window · left",
+      "parentId": "e92:body",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "mikepan-e92",
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:pillar-trim--1",
+      "name": "Interior aperture and pillar trim · left",
+      "parentId": "e92:body",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "mikepan-e92",
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:c-pillar-trim--1",
+      "name": "Interior C-pillar trim · left",
+      "parentId": "e92:body",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "mikepan-e92",
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:window-trim:left",
+      "name": "Fixed window surround and rear quarter trim · left",
+      "parentId": "e92:body",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "mikepan-e92",
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:door:left:belt-trim",
+      "name": "Door window belt trim · left",
+      "parentId": "e92:door:left",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "mikepan-e92",
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:side-repeater:left",
+      "name": "Front fender side repeater · left",
+      "parentId": "e92:body",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "mikepan-e92",
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:door-aperture:left",
+      "name": "Door seals and sill trim · left",
+      "parentId": "e92:body",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:door:right:skin",
+      "name": "Door outer skin · right",
+      "parentId": "e92:door:right",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "mikepan-e92",
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:fender:right",
+      "name": "Front fender · right",
+      "parentId": "e92:body",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "mikepan-e92",
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:quarter:right",
+      "name": "Rear quarter and sail panel · right",
+      "parentId": "e92:body",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "mikepan-e92",
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:skirt:right",
+      "name": "Side skirt · right",
+      "parentId": "e92:body",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "mikepan-e92",
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:door:right:handle",
+      "name": "Exterior pull handle · right",
+      "parentId": "e92:door:right",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "mikepan-e92",
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:door:right:mirror",
+      "name": "Carbon-pattern mirror housing · right",
+      "parentId": "e92:door:right",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "mikepan-e92",
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:door:right:mirror-glass",
+      "name": "Reflective mirror glass · right",
+      "parentId": "e92:door:right",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "mikepan-e92",
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:door:right:glass",
+      "name": "Frameless door glass · right",
+      "parentId": "e92:door:right",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "mikepan-e92",
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:rear-quarter-window:right",
+      "name": "Rear quarter window · right",
+      "parentId": "e92:body",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "mikepan-e92",
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:pillar-trim-1",
+      "name": "Interior aperture and pillar trim · right",
+      "parentId": "e92:body",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "mikepan-e92",
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:c-pillar-trim-1",
+      "name": "Interior C-pillar trim · right",
+      "parentId": "e92:body",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "mikepan-e92",
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:window-trim:right",
+      "name": "Fixed window surround and rear quarter trim · right",
+      "parentId": "e92:body",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "mikepan-e92",
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:door:right:belt-trim",
+      "name": "Door window belt trim · right",
+      "parentId": "e92:door:right",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "mikepan-e92",
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:side-repeater:right",
+      "name": "Front fender side repeater · right",
+      "parentId": "e92:body",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "mikepan-e92",
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:door-aperture:right",
+      "name": "Door seals and sill trim · right",
+      "parentId": "e92:body",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:windscreen",
+      "name": "Bonded windscreen",
+      "parentId": "e92:body",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "mikepan-e92",
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:rear-window",
+      "name": "Heated rear window",
+      "parentId": "e92:body",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "mikepan-e92",
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:wiper-arm--1",
+      "name": "Wiper arm and spindle · left",
+      "parentId": "e92:body",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:wiper-blade--1",
+      "name": "Parked wiper blade · left",
+      "parentId": "e92:body",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:wiper-arm-1",
+      "name": "Wiper arm and spindle · right",
+      "parentId": "e92:body",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:wiper-blade-1",
+      "name": "Parked wiper blade · right",
+      "parentId": "e92:body",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:rear-window:heater",
+      "name": "Rear-window heating elements and edge conductors",
+      "parentId": "e92:body",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:trunk:lid",
+      "name": "CSL-style trunk outer panel",
+      "parentId": "e92:trunk",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "mikepan-e92",
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:trunk:inner",
+      "name": "Trunk inner skin and insulation",
+      "parentId": "e92:trunk",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "mikepan-e92",
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:trunk:reinforcement",
+      "name": "Trunk reinforcement channels, hinge brackets and latch",
+      "parentId": "e92:trunk",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:bumper:front:skin",
+      "name": "M Sport front bumper moulding",
+      "parentId": "e92:bumper:front",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "mikepan-e92",
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:kidney:-1",
+      "name": "Black kidney surround · left",
+      "parentId": "e92:bumper:front",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "mikepan-e92",
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:kidney-slats:-1",
+      "name": "Black kidney slats · left",
+      "parentId": "e92:bumper:front",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "mikepan-e92",
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:headlight:-1:Light",
+      "name": "Headlamp Light · left",
+      "parentId": "e92:bumper:front",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "mikepan-e92",
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:headlight:-1:LightInterior",
+      "name": "Headlamp projector  · left",
+      "parentId": "e92:bumper:front",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "mikepan-e92",
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:tail-lamp:outer-1",
+      "name": "Outer tail lamp · left",
+      "parentId": "e92:body",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "mikepan-e92",
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:tail-lamp:inner-1",
+      "name": "Inner trunk tail lamp · left",
+      "parentId": "e92:trunk",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "mikepan-e92",
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:tail-lamp:housing--1-outer",
+      "name": "Rear lamp housing · left quarter",
+      "parentId": "e92:body",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "mikepan-e92",
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:tail-lamp:housing--1-inner",
+      "name": "Rear lamp housing · left trunk",
+      "parentId": "e92:trunk",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "mikepan-e92",
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:kidney:1",
+      "name": "Black kidney surround · right",
+      "parentId": "e92:bumper:front",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "mikepan-e92",
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:kidney-slats:1",
+      "name": "Black kidney slats · right",
+      "parentId": "e92:bumper:front",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "mikepan-e92",
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:headlight:1:Light",
+      "name": "Headlamp Light · right",
+      "parentId": "e92:bumper:front",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "mikepan-e92",
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:headlight:1:LightInterior",
+      "name": "Headlamp projector  · right",
+      "parentId": "e92:bumper:front",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "mikepan-e92",
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:tail-lamp:outer1",
+      "name": "Outer tail lamp · right",
+      "parentId": "e92:body",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "mikepan-e92",
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:tail-lamp:inner1",
+      "name": "Inner trunk tail lamp · right",
+      "parentId": "e92:trunk",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "mikepan-e92",
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:tail-lamp:housing-1-outer",
+      "name": "Rear lamp housing · right quarter",
+      "parentId": "e92:body",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "mikepan-e92",
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:tail-lamp:housing-1-inner",
+      "name": "Rear lamp housing · right trunk",
+      "parentId": "e92:trunk",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "mikepan-e92",
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:bumper:front:splitter",
+      "name": "Carbon front splitter with paired circular apertures",
+      "parentId": "e92:bumper:front",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:trunk:carbon-recess",
+      "name": "Carbon plate recess with blank mounting points",
+      "parentId": "e92:trunk",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:luggage-trim",
+      "name": "Carpeted trunk floor, wheelhouse closeouts and side trim",
+      "parentId": "e92:body",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-e92-dimensions"
+      ]
+    },
+    {
+      "id": "e92:undertray",
+      "name": "Engine undertray and underfloor covers",
+      "parentId": "e92:body",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:bumper:front:lower-grilles",
+      "name": "Central honeycomb grille and open side ducts",
+      "parentId": "e92:bumper:front",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:bumper:rear:diffuser",
+      "name": "Curved carbon diffuser, quad outlet apertures and fins",
+      "parentId": "e92:bumper:rear",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:headlight:projectors--1",
+      "name": "Twin projector bowls and lenses · left",
+      "parentId": "e92:bumper:front",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:headlight:corona--1",
+      "name": "Angular white headlamp guides · left",
+      "parentId": "e92:bumper:front",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:tail-lamp:guides--1-outer",
+      "name": "Red LED light guides · left quarter",
+      "parentId": "e92:body",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:tail-lamp:guides--1-inner",
+      "name": "Red LED light guides · left trunk",
+      "parentId": "e92:trunk",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:headlight:projectors-1",
+      "name": "Twin projector bowls and lenses · right",
+      "parentId": "e92:bumper:front",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:headlight:corona-1",
+      "name": "Angular white headlamp guides · right",
+      "parentId": "e92:bumper:front",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:tail-lamp:guides-1-outer",
+      "name": "Red LED light guides · right quarter",
+      "parentId": "e92:body",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:tail-lamp:guides-1-inner",
+      "name": "Red LED light guides · right trunk",
+      "parentId": "e92:trunk",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:trunk:carbon-lip",
+      "name": "Raised carbon CSL-style trunk lip",
+      "parentId": "e92:trunk",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "n54:block",
+      "name": "N54 aluminium crankcase and iron cylinder liners",
+      "parentId": "n54:bottom-end",
+      "basis": "published-dimensions",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:cylinder-liner-1",
+      "name": "Iron cylinder liner 1",
+      "parentId": "n54:bottom-end",
+      "basis": "published-dimensions",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:cylinder-liner-2",
+      "name": "Iron cylinder liner 2",
+      "parentId": "n54:bottom-end",
+      "basis": "published-dimensions",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:cylinder-liner-3",
+      "name": "Iron cylinder liner 3",
+      "parentId": "n54:bottom-end",
+      "basis": "published-dimensions",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:cylinder-liner-4",
+      "name": "Iron cylinder liner 4",
+      "parentId": "n54:bottom-end",
+      "basis": "published-dimensions",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:cylinder-liner-5",
+      "name": "Iron cylinder liner 5",
+      "parentId": "n54:bottom-end",
+      "basis": "published-dimensions",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:cylinder-liner-6",
+      "name": "Iron cylinder liner 6",
+      "parentId": "n54:bottom-end",
+      "basis": "published-dimensions",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:gallery-cap-1",
+      "name": "Crankcase gallery plug 1",
+      "parentId": "n54:bottom-end",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:gallery-cap-2",
+      "name": "Crankcase gallery plug 2",
+      "parentId": "n54:bottom-end",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:gallery-cap-3",
+      "name": "Crankcase gallery plug 3",
+      "parentId": "n54:bottom-end",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:gallery-cap-4",
+      "name": "Crankcase gallery plug 4",
+      "parentId": "n54:bottom-end",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:crankshaft",
+      "name": "Seven-main-bearing crankshaft, 89.6 mm stroke",
+      "parentId": "n54:bottom-end",
+      "basis": "published-dimensions",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:main-bearing-0",
+      "name": "Main bearing shell pair 1",
+      "parentId": "n54:bottom-end",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:main-cap-0",
+      "name": "Main bearing cap 1",
+      "parentId": "n54:bottom-end",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:main-hardware-0",
+      "name": "Main cap 1 bolts",
+      "parentId": "n54:bottom-end",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:main-bearing-1",
+      "name": "Main bearing shell pair 2",
+      "parentId": "n54:bottom-end",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:main-cap-1",
+      "name": "Main bearing cap 2",
+      "parentId": "n54:bottom-end",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:main-hardware-1",
+      "name": "Main cap 2 bolts",
+      "parentId": "n54:bottom-end",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:main-bearing-2",
+      "name": "Main bearing shell pair 3",
+      "parentId": "n54:bottom-end",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:main-cap-2",
+      "name": "Main bearing cap 3",
+      "parentId": "n54:bottom-end",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:main-hardware-2",
+      "name": "Main cap 3 bolts",
+      "parentId": "n54:bottom-end",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:main-bearing-3",
+      "name": "Main bearing shell pair 4",
+      "parentId": "n54:bottom-end",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:main-cap-3",
+      "name": "Main bearing cap 4",
+      "parentId": "n54:bottom-end",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:main-hardware-3",
+      "name": "Main cap 4 bolts",
+      "parentId": "n54:bottom-end",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:main-bearing-4",
+      "name": "Main bearing shell pair 5",
+      "parentId": "n54:bottom-end",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:main-cap-4",
+      "name": "Main bearing cap 5",
+      "parentId": "n54:bottom-end",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:main-hardware-4",
+      "name": "Main cap 5 bolts",
+      "parentId": "n54:bottom-end",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:main-bearing-5",
+      "name": "Main bearing shell pair 6",
+      "parentId": "n54:bottom-end",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:main-cap-5",
+      "name": "Main bearing cap 6",
+      "parentId": "n54:bottom-end",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:main-hardware-5",
+      "name": "Main cap 6 bolts",
+      "parentId": "n54:bottom-end",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:main-bearing-6",
+      "name": "Main bearing shell pair 7",
+      "parentId": "n54:bottom-end",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:main-cap-6",
+      "name": "Main bearing cap 7",
+      "parentId": "n54:bottom-end",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:main-hardware-6",
+      "name": "Main cap 7 bolts",
+      "parentId": "n54:bottom-end",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:piston-0",
+      "name": "Piston 1 with direct-injection crown recess",
+      "parentId": "n54:piston-stack-1",
+      "basis": "published-dimensions",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:piston-ring-0-0",
+      "name": "Piston 1 ring 1",
+      "parentId": "n54:piston-stack-1",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:piston-ring-0-1",
+      "name": "Piston 1 ring 2",
+      "parentId": "n54:piston-stack-1",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:piston-ring-0-2",
+      "name": "Piston 1 ring 3",
+      "parentId": "n54:piston-stack-1",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:wrist-pin-0",
+      "name": "Piston 1 pin and retaining clips",
+      "parentId": "n54:piston-stack-1",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:rod-0",
+      "name": "Connecting rod 1",
+      "parentId": "n54:piston-stack-1",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:rod-cap-0",
+      "name": "Connecting rod 1 cap and bolts",
+      "parentId": "n54:piston-stack-1",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:piston-1",
+      "name": "Piston 2 with direct-injection crown recess",
+      "parentId": "n54:piston-stack-2",
+      "basis": "published-dimensions",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:piston-ring-1-0",
+      "name": "Piston 2 ring 1",
+      "parentId": "n54:piston-stack-2",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:piston-ring-1-1",
+      "name": "Piston 2 ring 2",
+      "parentId": "n54:piston-stack-2",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:piston-ring-1-2",
+      "name": "Piston 2 ring 3",
+      "parentId": "n54:piston-stack-2",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:wrist-pin-1",
+      "name": "Piston 2 pin and retaining clips",
+      "parentId": "n54:piston-stack-2",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:rod-1",
+      "name": "Connecting rod 2",
+      "parentId": "n54:piston-stack-2",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:rod-cap-1",
+      "name": "Connecting rod 2 cap and bolts",
+      "parentId": "n54:piston-stack-2",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:piston-2",
+      "name": "Piston 3 with direct-injection crown recess",
+      "parentId": "n54:piston-stack-3",
+      "basis": "published-dimensions",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:piston-ring-2-0",
+      "name": "Piston 3 ring 1",
+      "parentId": "n54:piston-stack-3",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:piston-ring-2-1",
+      "name": "Piston 3 ring 2",
+      "parentId": "n54:piston-stack-3",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:piston-ring-2-2",
+      "name": "Piston 3 ring 3",
+      "parentId": "n54:piston-stack-3",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:wrist-pin-2",
+      "name": "Piston 3 pin and retaining clips",
+      "parentId": "n54:piston-stack-3",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:rod-2",
+      "name": "Connecting rod 3",
+      "parentId": "n54:piston-stack-3",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:rod-cap-2",
+      "name": "Connecting rod 3 cap and bolts",
+      "parentId": "n54:piston-stack-3",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:piston-3",
+      "name": "Piston 4 with direct-injection crown recess",
+      "parentId": "n54:piston-stack-4",
+      "basis": "published-dimensions",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:piston-ring-3-0",
+      "name": "Piston 4 ring 1",
+      "parentId": "n54:piston-stack-4",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:piston-ring-3-1",
+      "name": "Piston 4 ring 2",
+      "parentId": "n54:piston-stack-4",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:piston-ring-3-2",
+      "name": "Piston 4 ring 3",
+      "parentId": "n54:piston-stack-4",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:wrist-pin-3",
+      "name": "Piston 4 pin and retaining clips",
+      "parentId": "n54:piston-stack-4",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:rod-3",
+      "name": "Connecting rod 4",
+      "parentId": "n54:piston-stack-4",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:rod-cap-3",
+      "name": "Connecting rod 4 cap and bolts",
+      "parentId": "n54:piston-stack-4",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:piston-4",
+      "name": "Piston 5 with direct-injection crown recess",
+      "parentId": "n54:piston-stack-5",
+      "basis": "published-dimensions",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:piston-ring-4-0",
+      "name": "Piston 5 ring 1",
+      "parentId": "n54:piston-stack-5",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:piston-ring-4-1",
+      "name": "Piston 5 ring 2",
+      "parentId": "n54:piston-stack-5",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:piston-ring-4-2",
+      "name": "Piston 5 ring 3",
+      "parentId": "n54:piston-stack-5",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:wrist-pin-4",
+      "name": "Piston 5 pin and retaining clips",
+      "parentId": "n54:piston-stack-5",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:rod-4",
+      "name": "Connecting rod 5",
+      "parentId": "n54:piston-stack-5",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:rod-cap-4",
+      "name": "Connecting rod 5 cap and bolts",
+      "parentId": "n54:piston-stack-5",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:piston-5",
+      "name": "Piston 6 with direct-injection crown recess",
+      "parentId": "n54:piston-stack-6",
+      "basis": "published-dimensions",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:piston-ring-5-0",
+      "name": "Piston 6 ring 1",
+      "parentId": "n54:piston-stack-6",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:piston-ring-5-1",
+      "name": "Piston 6 ring 2",
+      "parentId": "n54:piston-stack-6",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:piston-ring-5-2",
+      "name": "Piston 6 ring 3",
+      "parentId": "n54:piston-stack-6",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:wrist-pin-5",
+      "name": "Piston 6 pin and retaining clips",
+      "parentId": "n54:piston-stack-6",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:rod-5",
+      "name": "Connecting rod 6",
+      "parentId": "n54:piston-stack-6",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:rod-cap-5",
+      "name": "Connecting rod 6 cap and bolts",
+      "parentId": "n54:piston-stack-6",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:bedplate",
+      "name": "Crankcase lower girdle and perimeter flange",
+      "parentId": "n54:bottom-end",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:sump",
+      "name": "Cast oil pan with rear sump and drain boss",
+      "parentId": "n54:oil",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:sump-gasket",
+      "name": "Oil pan perimeter gasket",
+      "parentId": "n54:oil",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:sump-fasteners",
+      "name": "Oil pan fasteners",
+      "parentId": "n54:oil",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:oil-pump",
+      "name": "Chain-driven oil pump, pickup and screened strainer",
+      "parentId": "n54:oil",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:head-gasket",
+      "name": "Six-cylinder multi-layer head gasket",
+      "parentId": "n54:head",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:cylinder-head",
+      "name": "N54 crossflow cylinder head and camshaft supports",
+      "parentId": "n54:head",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:camshaft--1",
+      "name": "Intake camshaft",
+      "parentId": "n54:head",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:cam-cap--1-0",
+      "name": "Intake camshaft bearing cap 1",
+      "parentId": "n54:head",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:cam-cap--1-1",
+      "name": "Intake camshaft bearing cap 2",
+      "parentId": "n54:head",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:cam-cap--1-2",
+      "name": "Intake camshaft bearing cap 3",
+      "parentId": "n54:head",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:cam-cap--1-3",
+      "name": "Intake camshaft bearing cap 4",
+      "parentId": "n54:head",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:cam-cap--1-4",
+      "name": "Intake camshaft bearing cap 5",
+      "parentId": "n54:head",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:cam-cap--1-5",
+      "name": "Intake camshaft bearing cap 6",
+      "parentId": "n54:head",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:cam-cap--1-6",
+      "name": "Intake camshaft bearing cap 7",
+      "parentId": "n54:head",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:valve--1-0-0",
+      "name": "Intake valve 1",
+      "parentId": "n54:valves--1-0-0",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:spring--1-0-0",
+      "name": "Valve spring and retainer",
+      "parentId": "n54:valves--1-0-0",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:follower--1-0-0",
+      "name": "Roller finger follower and hydraulic lash adjuster",
+      "parentId": "n54:valves--1-0-0",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:valve--1-0-1",
+      "name": "Intake valve 2",
+      "parentId": "n54:valves--1-0-1",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:spring--1-0-1",
+      "name": "Valve spring and retainer",
+      "parentId": "n54:valves--1-0-1",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:follower--1-0-1",
+      "name": "Roller finger follower and hydraulic lash adjuster",
+      "parentId": "n54:valves--1-0-1",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:valve--1-1-0",
+      "name": "Intake valve 3",
+      "parentId": "n54:valves--1-1-0",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:spring--1-1-0",
+      "name": "Valve spring and retainer",
+      "parentId": "n54:valves--1-1-0",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:follower--1-1-0",
+      "name": "Roller finger follower and hydraulic lash adjuster",
+      "parentId": "n54:valves--1-1-0",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:valve--1-1-1",
+      "name": "Intake valve 4",
+      "parentId": "n54:valves--1-1-1",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:spring--1-1-1",
+      "name": "Valve spring and retainer",
+      "parentId": "n54:valves--1-1-1",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:follower--1-1-1",
+      "name": "Roller finger follower and hydraulic lash adjuster",
+      "parentId": "n54:valves--1-1-1",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:valve--1-2-0",
+      "name": "Intake valve 5",
+      "parentId": "n54:valves--1-2-0",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:spring--1-2-0",
+      "name": "Valve spring and retainer",
+      "parentId": "n54:valves--1-2-0",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:follower--1-2-0",
+      "name": "Roller finger follower and hydraulic lash adjuster",
+      "parentId": "n54:valves--1-2-0",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:valve--1-2-1",
+      "name": "Intake valve 6",
+      "parentId": "n54:valves--1-2-1",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:spring--1-2-1",
+      "name": "Valve spring and retainer",
+      "parentId": "n54:valves--1-2-1",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:follower--1-2-1",
+      "name": "Roller finger follower and hydraulic lash adjuster",
+      "parentId": "n54:valves--1-2-1",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:valve--1-3-0",
+      "name": "Intake valve 7",
+      "parentId": "n54:valves--1-3-0",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:spring--1-3-0",
+      "name": "Valve spring and retainer",
+      "parentId": "n54:valves--1-3-0",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:follower--1-3-0",
+      "name": "Roller finger follower and hydraulic lash adjuster",
+      "parentId": "n54:valves--1-3-0",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:valve--1-3-1",
+      "name": "Intake valve 8",
+      "parentId": "n54:valves--1-3-1",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:spring--1-3-1",
+      "name": "Valve spring and retainer",
+      "parentId": "n54:valves--1-3-1",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:follower--1-3-1",
+      "name": "Roller finger follower and hydraulic lash adjuster",
+      "parentId": "n54:valves--1-3-1",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:valve--1-4-0",
+      "name": "Intake valve 9",
+      "parentId": "n54:valves--1-4-0",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:spring--1-4-0",
+      "name": "Valve spring and retainer",
+      "parentId": "n54:valves--1-4-0",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:follower--1-4-0",
+      "name": "Roller finger follower and hydraulic lash adjuster",
+      "parentId": "n54:valves--1-4-0",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:valve--1-4-1",
+      "name": "Intake valve 10",
+      "parentId": "n54:valves--1-4-1",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:spring--1-4-1",
+      "name": "Valve spring and retainer",
+      "parentId": "n54:valves--1-4-1",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:follower--1-4-1",
+      "name": "Roller finger follower and hydraulic lash adjuster",
+      "parentId": "n54:valves--1-4-1",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:valve--1-5-0",
+      "name": "Intake valve 11",
+      "parentId": "n54:valves--1-5-0",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:spring--1-5-0",
+      "name": "Valve spring and retainer",
+      "parentId": "n54:valves--1-5-0",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:follower--1-5-0",
+      "name": "Roller finger follower and hydraulic lash adjuster",
+      "parentId": "n54:valves--1-5-0",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:valve--1-5-1",
+      "name": "Intake valve 12",
+      "parentId": "n54:valves--1-5-1",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:spring--1-5-1",
+      "name": "Valve spring and retainer",
+      "parentId": "n54:valves--1-5-1",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:follower--1-5-1",
+      "name": "Roller finger follower and hydraulic lash adjuster",
+      "parentId": "n54:valves--1-5-1",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:vanos--1",
+      "name": "Intake VANOS phaser and cam sprocket",
+      "parentId": "n54:timing",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:vanos-solenoid--1",
+      "name": "Intake VANOS oil-control solenoid",
+      "parentId": "n54:timing",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:camshaft-1",
+      "name": "Exhaust camshaft",
+      "parentId": "n54:head",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:cam-cap-1-0",
+      "name": "Exhaust camshaft bearing cap 1",
+      "parentId": "n54:head",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:cam-cap-1-1",
+      "name": "Exhaust camshaft bearing cap 2",
+      "parentId": "n54:head",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:cam-cap-1-2",
+      "name": "Exhaust camshaft bearing cap 3",
+      "parentId": "n54:head",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:cam-cap-1-3",
+      "name": "Exhaust camshaft bearing cap 4",
+      "parentId": "n54:head",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:cam-cap-1-4",
+      "name": "Exhaust camshaft bearing cap 5",
+      "parentId": "n54:head",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:cam-cap-1-5",
+      "name": "Exhaust camshaft bearing cap 6",
+      "parentId": "n54:head",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:cam-cap-1-6",
+      "name": "Exhaust camshaft bearing cap 7",
+      "parentId": "n54:head",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:valve-1-0-0",
+      "name": "Exhaust valve 1",
+      "parentId": "n54:valves-1-0-0",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:spring-1-0-0",
+      "name": "Valve spring and retainer",
+      "parentId": "n54:valves-1-0-0",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:follower-1-0-0",
+      "name": "Roller finger follower and hydraulic lash adjuster",
+      "parentId": "n54:valves-1-0-0",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:valve-1-0-1",
+      "name": "Exhaust valve 2",
+      "parentId": "n54:valves-1-0-1",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:spring-1-0-1",
+      "name": "Valve spring and retainer",
+      "parentId": "n54:valves-1-0-1",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:follower-1-0-1",
+      "name": "Roller finger follower and hydraulic lash adjuster",
+      "parentId": "n54:valves-1-0-1",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:valve-1-1-0",
+      "name": "Exhaust valve 3",
+      "parentId": "n54:valves-1-1-0",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:spring-1-1-0",
+      "name": "Valve spring and retainer",
+      "parentId": "n54:valves-1-1-0",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:follower-1-1-0",
+      "name": "Roller finger follower and hydraulic lash adjuster",
+      "parentId": "n54:valves-1-1-0",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:valve-1-1-1",
+      "name": "Exhaust valve 4",
+      "parentId": "n54:valves-1-1-1",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:spring-1-1-1",
+      "name": "Valve spring and retainer",
+      "parentId": "n54:valves-1-1-1",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:follower-1-1-1",
+      "name": "Roller finger follower and hydraulic lash adjuster",
+      "parentId": "n54:valves-1-1-1",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:valve-1-2-0",
+      "name": "Exhaust valve 5",
+      "parentId": "n54:valves-1-2-0",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:spring-1-2-0",
+      "name": "Valve spring and retainer",
+      "parentId": "n54:valves-1-2-0",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:follower-1-2-0",
+      "name": "Roller finger follower and hydraulic lash adjuster",
+      "parentId": "n54:valves-1-2-0",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:valve-1-2-1",
+      "name": "Exhaust valve 6",
+      "parentId": "n54:valves-1-2-1",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:spring-1-2-1",
+      "name": "Valve spring and retainer",
+      "parentId": "n54:valves-1-2-1",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:follower-1-2-1",
+      "name": "Roller finger follower and hydraulic lash adjuster",
+      "parentId": "n54:valves-1-2-1",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:valve-1-3-0",
+      "name": "Exhaust valve 7",
+      "parentId": "n54:valves-1-3-0",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:spring-1-3-0",
+      "name": "Valve spring and retainer",
+      "parentId": "n54:valves-1-3-0",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:follower-1-3-0",
+      "name": "Roller finger follower and hydraulic lash adjuster",
+      "parentId": "n54:valves-1-3-0",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:valve-1-3-1",
+      "name": "Exhaust valve 8",
+      "parentId": "n54:valves-1-3-1",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:spring-1-3-1",
+      "name": "Valve spring and retainer",
+      "parentId": "n54:valves-1-3-1",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:follower-1-3-1",
+      "name": "Roller finger follower and hydraulic lash adjuster",
+      "parentId": "n54:valves-1-3-1",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:valve-1-4-0",
+      "name": "Exhaust valve 9",
+      "parentId": "n54:valves-1-4-0",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:spring-1-4-0",
+      "name": "Valve spring and retainer",
+      "parentId": "n54:valves-1-4-0",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:follower-1-4-0",
+      "name": "Roller finger follower and hydraulic lash adjuster",
+      "parentId": "n54:valves-1-4-0",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:valve-1-4-1",
+      "name": "Exhaust valve 10",
+      "parentId": "n54:valves-1-4-1",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:spring-1-4-1",
+      "name": "Valve spring and retainer",
+      "parentId": "n54:valves-1-4-1",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:follower-1-4-1",
+      "name": "Roller finger follower and hydraulic lash adjuster",
+      "parentId": "n54:valves-1-4-1",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:valve-1-5-0",
+      "name": "Exhaust valve 11",
+      "parentId": "n54:valves-1-5-0",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:spring-1-5-0",
+      "name": "Valve spring and retainer",
+      "parentId": "n54:valves-1-5-0",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:follower-1-5-0",
+      "name": "Roller finger follower and hydraulic lash adjuster",
+      "parentId": "n54:valves-1-5-0",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:valve-1-5-1",
+      "name": "Exhaust valve 12",
+      "parentId": "n54:valves-1-5-1",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:spring-1-5-1",
+      "name": "Valve spring and retainer",
+      "parentId": "n54:valves-1-5-1",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:follower-1-5-1",
+      "name": "Roller finger follower and hydraulic lash adjuster",
+      "parentId": "n54:valves-1-5-1",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:vanos-1",
+      "name": "Exhaust VANOS phaser and cam sprocket",
+      "parentId": "n54:timing",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:vanos-solenoid-1",
+      "name": "Exhaust VANOS oil-control solenoid",
+      "parentId": "n54:timing",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:timing-chain",
+      "name": "Crank-to-cam timing chain",
+      "parentId": "n54:timing",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:timing-guides",
+      "name": "Timing guide rails and hydraulic tensioner",
+      "parentId": "n54:timing",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:timing-cover",
+      "name": "Front timing cover with crank seal",
+      "parentId": "n54:timing",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:valve-cover",
+      "name": "Black ribbed valve cover",
+      "parentId": "n54:head",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build",
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:oil-filler",
+      "name": "Polished oil filler cap and sealing ring",
+      "parentId": "n54:head",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "n54:cover-gasket",
+      "name": "Valve-cover perimeter and spark-well seals",
+      "parentId": "n54:head",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:injector-0",
+      "name": "Piezo direct injector 1",
+      "parentId": "n54:injection",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:injector-line-0",
+      "name": "High-pressure steel injector line 1",
+      "parentId": "n54:injection",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build",
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:spark-plug-0",
+      "name": "Spark plug 1",
+      "parentId": "n54:injection",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:ignition-coil-0",
+      "name": "Ignition coil 1",
+      "parentId": "n54:injection",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:injector-1",
+      "name": "Piezo direct injector 2",
+      "parentId": "n54:injection",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:injector-line-1",
+      "name": "High-pressure steel injector line 2",
+      "parentId": "n54:injection",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build",
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:spark-plug-1",
+      "name": "Spark plug 2",
+      "parentId": "n54:injection",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:ignition-coil-1",
+      "name": "Ignition coil 2",
+      "parentId": "n54:injection",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:injector-2",
+      "name": "Piezo direct injector 3",
+      "parentId": "n54:injection",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:injector-line-2",
+      "name": "High-pressure steel injector line 3",
+      "parentId": "n54:injection",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build",
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:spark-plug-2",
+      "name": "Spark plug 3",
+      "parentId": "n54:injection",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:ignition-coil-2",
+      "name": "Ignition coil 3",
+      "parentId": "n54:injection",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:injector-3",
+      "name": "Piezo direct injector 4",
+      "parentId": "n54:injection",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:injector-line-3",
+      "name": "High-pressure steel injector line 4",
+      "parentId": "n54:injection",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build",
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:spark-plug-3",
+      "name": "Spark plug 4",
+      "parentId": "n54:injection",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:ignition-coil-3",
+      "name": "Ignition coil 4",
+      "parentId": "n54:injection",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:injector-4",
+      "name": "Piezo direct injector 5",
+      "parentId": "n54:injection",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:injector-line-4",
+      "name": "High-pressure steel injector line 5",
+      "parentId": "n54:injection",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build",
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:spark-plug-4",
+      "name": "Spark plug 5",
+      "parentId": "n54:injection",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:ignition-coil-4",
+      "name": "Ignition coil 5",
+      "parentId": "n54:injection",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:injector-5",
+      "name": "Piezo direct injector 6",
+      "parentId": "n54:injection",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:injector-line-5",
+      "name": "High-pressure steel injector line 6",
+      "parentId": "n54:injection",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build",
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:spark-plug-5",
+      "name": "Spark plug 6",
+      "parentId": "n54:injection",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:ignition-coil-5",
+      "name": "Ignition coil 6",
+      "parentId": "n54:injection",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:fuel-rail",
+      "name": "High-pressure fuel rail and pressure sensor",
+      "parentId": "n54:injection",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:high-pressure-pump",
+      "name": "Mechanically driven high-pressure fuel pump",
+      "parentId": "n54:injection",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:crank-damper",
+      "name": "Crankshaft vibration damper and belt pulley",
+      "parentId": "n54:timing",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:oil-filter-housing",
+      "name": "Oil filter housing, heat exchanger and polished cap",
+      "parentId": "n54:oil",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build",
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:crank-sensor",
+      "name": "Crankshaft position sensor",
+      "parentId": "n54:engine",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:oil-level",
+      "name": "Oil-level sensor",
+      "parentId": "n54:engine",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:knock-sensors",
+      "name": "Block knock sensors",
+      "parentId": "n54:engine",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:engine-mount--1",
+      "name": "Left engine support arm and hydraulic mount",
+      "parentId": "n54:engine",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:engine-mount-1",
+      "name": "Right engine support arm and hydraulic mount",
+      "parentId": "n54:engine",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "e92:engine-loom",
+      "name": "Engine wiring loom and ignition branches",
+      "parentId": "n54:engine",
+      "basis": "illustrative",
+      "sourceIds": [
+        "fim-build",
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "doc:manifold",
+      "name": "DOC Race divided exhaust manifold",
+      "parentId": "doc:single-turbo",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build",
+        "doc-hot-parts",
+        "doc-history"
+      ]
+    },
+    {
+      "id": "precision:compressor-cover",
+      "name": "Polished Precision 6466 compressor cover",
+      "parentId": "precision:6466",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build",
+        "doc-hot-parts",
+        "doc-history"
+      ]
+    },
+    {
+      "id": "precision:compressor-wheel",
+      "name": "Precision-family compressor wheel",
+      "parentId": "precision:6466",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "precision-6466"
+      ]
+    },
+    {
+      "id": "precision:turbine-housing",
+      "name": "Divided turbine housing",
+      "parentId": "precision:6466",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "doc-hot-parts",
+        "precision-6466"
+      ]
+    },
+    {
+      "id": "precision:turbine-wheel",
+      "name": "Turbine wheel",
+      "parentId": "precision:6466",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "precision-6466"
+      ]
+    },
+    {
+      "id": "precision:shaft",
+      "name": "Turbocharger shaft",
+      "parentId": "precision:6466",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "precision-6466"
+      ]
+    },
+    {
+      "id": "precision:bearing-housing",
+      "name": "Centre bearing housing and thrust collar",
+      "parentId": "precision:6466",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "precision-6466"
+      ]
+    },
+    {
+      "id": "precision:heat-blanket",
+      "name": "Woven turbine heat blanket",
+      "parentId": "precision:6466",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build",
+        "doc-hot-parts",
+        "doc-history"
+      ]
+    },
+    {
+      "id": "precision:oil-feed",
+      "name": "Turbocharger braided oil supply and fittings",
+      "parentId": "doc:single-turbo",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build",
+        "doc-hot-parts",
+        "doc-history"
+      ]
+    },
+    {
+      "id": "precision:oil-drain",
+      "name": "Turbocharger gravity oil return to sump",
+      "parentId": "doc:single-turbo",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build",
+        "doc-hot-parts",
+        "doc-history"
+      ]
+    },
+    {
+      "id": "doc:wastegate-1:body",
+      "name": "Wastegate 1 valve body and flanges",
+      "parentId": "doc:wastegate-1",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "doc-hot-parts"
+      ]
+    },
+    {
+      "id": "doc:wastegate-1:poppet",
+      "name": "Wastegate 1 valve and stem",
+      "parentId": "doc:wastegate-1",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "doc-hot-parts"
+      ]
+    },
+    {
+      "id": "doc:wastegate-1:actuator",
+      "name": "Wastegate 1 diaphragm actuator",
+      "parentId": "doc:wastegate-1",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "doc-hot-parts"
+      ]
+    },
+    {
+      "id": "doc:wastegate-1:dump",
+      "name": "Wastegate 1 outlet pipe",
+      "parentId": "doc:wastegate-1",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "doc-hot-parts"
+      ]
+    },
+    {
+      "id": "doc:wastegate-1:pressure-line",
+      "name": "Wastegate 1 pressure hose",
+      "parentId": "doc:wastegate-1",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build",
+        "doc-hot-parts",
+        "doc-history"
+      ]
+    },
+    {
+      "id": "doc:wastegate-2:body",
+      "name": "Wastegate 2 valve body and flanges",
+      "parentId": "doc:wastegate-2",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "doc-hot-parts"
+      ]
+    },
+    {
+      "id": "doc:wastegate-2:poppet",
+      "name": "Wastegate 2 valve and stem",
+      "parentId": "doc:wastegate-2",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "doc-hot-parts"
+      ]
+    },
+    {
+      "id": "doc:wastegate-2:actuator",
+      "name": "Wastegate 2 diaphragm actuator",
+      "parentId": "doc:wastegate-2",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "doc-hot-parts"
+      ]
+    },
+    {
+      "id": "doc:wastegate-2:dump",
+      "name": "Wastegate 2 outlet pipe",
+      "parentId": "doc:wastegate-2",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "doc-hot-parts"
+      ]
+    },
+    {
+      "id": "doc:wastegate-2:pressure-line",
+      "name": "Wastegate 2 pressure hose",
+      "parentId": "doc:wastegate-2",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build",
+        "doc-hot-parts",
+        "doc-history"
+      ]
+    },
+    {
+      "id": "doc:downpipe",
+      "name": "Single-turbo downpipe and V-band clamps",
+      "parentId": "doc:single-turbo",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build",
+        "doc-hot-parts",
+        "doc-history"
+      ]
+    },
+    {
+      "id": "doc:carbon-inlet",
+      "name": "Carbon-pattern compressor inlet",
+      "parentId": "doc:single-turbo",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build",
+        "doc-hot-parts",
+        "doc-history"
+      ]
+    },
+    {
+      "id": "doc:intake-plenum",
+      "name": "DOC Race black intake plenum",
+      "parentId": "doc:intake",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build",
+        "doc-hot-parts",
+        "doc-history"
+      ]
+    },
+    {
+      "id": "doc:intake-runner-0",
+      "name": "Intake runner 1",
+      "parentId": "doc:intake",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build",
+        "doc-hot-parts",
+        "doc-history"
+      ]
+    },
+    {
+      "id": "doc:intake-runner-1",
+      "name": "Intake runner 2",
+      "parentId": "doc:intake",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build",
+        "doc-hot-parts",
+        "doc-history"
+      ]
+    },
+    {
+      "id": "doc:intake-runner-2",
+      "name": "Intake runner 3",
+      "parentId": "doc:intake",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build",
+        "doc-hot-parts",
+        "doc-history"
+      ]
+    },
+    {
+      "id": "doc:intake-runner-3",
+      "name": "Intake runner 4",
+      "parentId": "doc:intake",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build",
+        "doc-hot-parts",
+        "doc-history"
+      ]
+    },
+    {
+      "id": "doc:intake-runner-4",
+      "name": "Intake runner 5",
+      "parentId": "doc:intake",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build",
+        "doc-hot-parts",
+        "doc-history"
+      ]
+    },
+    {
+      "id": "doc:intake-runner-5",
+      "name": "Intake runner 6",
+      "parentId": "doc:intake",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build",
+        "doc-hot-parts",
+        "doc-history"
+      ]
+    },
+    {
+      "id": "doc:throttle",
+      "name": "Throttle body and polished manifold coupler",
+      "parentId": "doc:intake",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build",
+        "doc-hot-parts",
+        "doc-history"
+      ]
+    },
+    {
+      "id": "doc:compressor-outlet",
+      "name": "Compressor discharge to intercooler",
+      "parentId": "doc:intake",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build",
+        "doc-hot-parts",
+        "doc-history"
+      ]
+    },
+    {
+      "id": "doc:throttle-charge",
+      "name": "Intercooler outlet and polished throttle charge pipe",
+      "parentId": "doc:intake",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build",
+        "doc-hot-parts",
+        "doc-history"
+      ]
+    },
+    {
+      "id": "doc:heat-shield",
+      "name": "Formed engine-bay heat shield",
+      "parentId": "doc:single-turbo",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build",
+        "doc-hot-parts",
+        "doc-history"
+      ]
+    },
+    {
+      "id": "xclutch:flywheel",
+      "name": "Representative twin-disc flywheel and starter ring",
+      "parentId": "xclutch:twin-disc",
+      "basis": "illustrative",
+      "sourceIds": [
+        "fim-build",
+        "xclutch-n54"
+      ]
+    },
+    {
+      "id": "xclutch:disc-1",
+      "name": "Clutch friction disc 1",
+      "parentId": "xclutch:twin-disc",
+      "basis": "illustrative",
+      "sourceIds": [
+        "fim-build",
+        "xclutch-n54"
+      ]
+    },
+    {
+      "id": "xclutch:disc-2",
+      "name": "Clutch friction disc 2",
+      "parentId": "xclutch:twin-disc",
+      "basis": "illustrative",
+      "sourceIds": [
+        "fim-build",
+        "xclutch-n54"
+      ]
+    },
+    {
+      "id": "xclutch:intermediate",
+      "name": "Twin-disc intermediate plate",
+      "parentId": "xclutch:twin-disc",
+      "basis": "illustrative",
+      "sourceIds": [
+        "fim-build",
+        "xclutch-n54"
+      ]
+    },
+    {
+      "id": "xclutch:pressure-plate",
+      "name": "Twin-disc pressure plate",
+      "parentId": "xclutch:twin-disc",
+      "basis": "illustrative",
+      "sourceIds": [
+        "fim-build",
+        "xclutch-n54"
+      ]
+    },
+    {
+      "id": "xclutch:cover",
+      "name": "XClutch cover and diaphragm fingers",
+      "parentId": "xclutch:twin-disc",
+      "basis": "illustrative",
+      "sourceIds": [
+        "fim-build",
+        "xclutch-n54"
+      ]
+    },
+    {
+      "id": "xclutch:release",
+      "name": "Release bearing, fork and slave-cylinder pushrod",
+      "parentId": "xclutch:twin-disc",
+      "basis": "illustrative",
+      "sourceIds": [
+        "fim-build",
+        "xclutch-n54"
+      ]
+    },
+    {
+      "id": "e92:gearbox:bell",
+      "name": "Manual gearbox bellhousing and cast ribs",
+      "parentId": "e92:transmission",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "e92:gearbox:case-0",
+      "name": "Gearbox main case",
+      "parentId": "e92:transmission",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "e92:gearbox:case-1",
+      "name": "Gearbox rear case and output seal",
+      "parentId": "e92:transmission",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "e92:gearbox:input",
+      "name": "Gearbox input and main shafts",
+      "parentId": "e92:transmission",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "e92:gearbox:countershaft",
+      "name": "Gearbox countershaft and support bearings",
+      "parentId": "e92:transmission",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "e92:gearbox:gear-0",
+      "name": "Forward gear pair 1",
+      "parentId": "e92:transmission",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "e92:gearbox:synchro-0",
+      "name": "Synchronizer hub and selector fork 1",
+      "parentId": "e92:transmission",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "e92:gearbox:gear-1",
+      "name": "Forward gear pair 2",
+      "parentId": "e92:transmission",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "e92:gearbox:gear-2",
+      "name": "Forward gear pair 3",
+      "parentId": "e92:transmission",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "e92:gearbox:synchro-2",
+      "name": "Synchronizer hub and selector fork 2",
+      "parentId": "e92:transmission",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "e92:gearbox:gear-3",
+      "name": "Forward gear pair 4",
+      "parentId": "e92:transmission",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "e92:gearbox:gear-4",
+      "name": "Forward gear pair 5",
+      "parentId": "e92:transmission",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "e92:gearbox:synchro-4",
+      "name": "Synchronizer hub and selector fork 3",
+      "parentId": "e92:transmission",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "e92:gearbox:gear-5",
+      "name": "Forward gear pair 6",
+      "parentId": "e92:transmission",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "e92:gearbox:selector",
+      "name": "Shift rails, selector carrier and rod",
+      "parentId": "e92:transmission",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "e92:gearbox:mount",
+      "name": "Transmission support crossmember, mounts and bolts",
+      "parentId": "e92:transmission",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "e92:propshaft:front",
+      "name": "Front propshaft and flexible coupling",
+      "parentId": "e92:driveline",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-e92-dimensions"
+      ]
+    },
+    {
+      "id": "e92:propshaft:rear",
+      "name": "Rear propshaft with sliding joint",
+      "parentId": "e92:driveline",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-e92-dimensions"
+      ]
+    },
+    {
+      "id": "e92:propshaft:support",
+      "name": "Centre support bearing and chassis bracket",
+      "parentId": "e92:driveline",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-e92-dimensions"
+      ]
+    },
+    {
+      "id": "e92:differential:housing",
+      "name": "Final-drive housing and rear cover",
+      "parentId": "e92:differential",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-e92-dimensions"
+      ]
+    },
+    {
+      "id": "e92:differential:gears",
+      "name": "Final-drive pinion, crown wheel and differential gears",
+      "parentId": "e92:differential",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-e92-dimensions"
+      ]
+    },
+    {
+      "id": "e92:axle:-1",
+      "name": "Left half shaft, CV joints and boots",
+      "parentId": "e92:driveline",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-e92-dimensions"
+      ]
+    },
+    {
+      "id": "e92:axle:1",
+      "name": "Right half shaft, CV joints and boots",
+      "parentId": "e92:driveline",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-e92-dimensions"
+      ]
+    },
+    {
+      "id": "e92:front-axle:carrier",
+      "name": "Front axle carrier and body mounts",
+      "parentId": "e92:front-axle",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-e92-dimensions"
+      ]
+    },
+    {
+      "id": "e92:rear-axle:carrier",
+      "name": "Rear axle carrier and body mounts",
+      "parentId": "e92:rear-axle",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-e92-dimensions"
+      ]
+    },
+    {
+      "id": "e92:steering:rack",
+      "name": "Steering rack housing, boots and hydraulic connections",
+      "parentId": "e92:steering",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-e92-dimensions"
+      ]
+    },
+    {
+      "id": "e92:front-left:arm-0",
+      "name": "Front lower wishbone",
+      "parentId": "e92:front-left",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-e92-dimensions"
+      ]
+    },
+    {
+      "id": "e92:front-left:arm-0:bush",
+      "name": "Wishbone inner bushing",
+      "parentId": "e92:front-left",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-e92-dimensions"
+      ]
+    },
+    {
+      "id": "e92:front-left:arm-1",
+      "name": "Front tension strut",
+      "parentId": "e92:front-left",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-e92-dimensions"
+      ]
+    },
+    {
+      "id": "e92:front-left:arm-1:bush",
+      "name": "Tension-strut hydraulic bushing",
+      "parentId": "e92:front-left",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-e92-dimensions"
+      ]
+    },
+    {
+      "id": "e92:front-left:knuckle",
+      "name": "Front steering knuckle and strut clamp",
+      "parentId": "e92:front-left",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-e92-dimensions"
+      ]
+    },
+    {
+      "id": "e92:front-left:damper",
+      "name": "Front strut housing and piston rod",
+      "parentId": "e92:front-left",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-e92-dimensions"
+      ]
+    },
+    {
+      "id": "e92:front-left:spring",
+      "name": "Front coil spring",
+      "parentId": "e92:front-left",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-e92-dimensions"
+      ]
+    },
+    {
+      "id": "e92:front-left:top-mount",
+      "name": "Front strut top mount, bearing and studs",
+      "parentId": "e92:front-left",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-e92-dimensions"
+      ]
+    },
+    {
+      "id": "e92:front-left:tie-rod",
+      "name": "Inner and outer steering tie rod",
+      "parentId": "e92:steering",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-e92-dimensions"
+      ]
+    },
+    {
+      "id": "e92:rear-left:link-0",
+      "name": "Lower camber link",
+      "parentId": "e92:rear-left",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-e92-dimensions"
+      ]
+    },
+    {
+      "id": "e92:rear-left:link-0:bushings",
+      "name": "Lower camber link bushings and through-bolts",
+      "parentId": "e92:rear-left",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-e92-dimensions"
+      ]
+    },
+    {
+      "id": "e92:rear-left:link-1",
+      "name": "Rear guide link",
+      "parentId": "e92:rear-left",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-e92-dimensions"
+      ]
+    },
+    {
+      "id": "e92:rear-left:link-1:bushings",
+      "name": "Rear guide link bushings and through-bolts",
+      "parentId": "e92:rear-left",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-e92-dimensions"
+      ]
+    },
+    {
+      "id": "e92:rear-left:link-2",
+      "name": "Upper front link",
+      "parentId": "e92:rear-left",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-e92-dimensions"
+      ]
+    },
+    {
+      "id": "e92:rear-left:link-2:bushings",
+      "name": "Upper front link bushings and through-bolts",
+      "parentId": "e92:rear-left",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-e92-dimensions"
+      ]
+    },
+    {
+      "id": "e92:rear-left:link-3",
+      "name": "Upper rear link",
+      "parentId": "e92:rear-left",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-e92-dimensions"
+      ]
+    },
+    {
+      "id": "e92:rear-left:link-3:bushings",
+      "name": "Upper rear link bushings and through-bolts",
+      "parentId": "e92:rear-left",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-e92-dimensions"
+      ]
+    },
+    {
+      "id": "e92:rear-left:link-4",
+      "name": "Toe-control link",
+      "parentId": "e92:rear-left",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-e92-dimensions"
+      ]
+    },
+    {
+      "id": "e92:rear-left:link-4:bushings",
+      "name": "Toe-control link bushings and through-bolts",
+      "parentId": "e92:rear-left",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-e92-dimensions"
+      ]
+    },
+    {
+      "id": "e92:rear-left:carrier",
+      "name": "Rear wheel carrier and link mounting ears",
+      "parentId": "e92:rear-left",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-e92-dimensions"
+      ]
+    },
+    {
+      "id": "e92:rear-left:spring",
+      "name": "Rear separate coil spring and rubber pads",
+      "parentId": "e92:rear-left",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-e92-dimensions"
+      ]
+    },
+    {
+      "id": "e92:rear-left:damper",
+      "name": "Rear shock absorber, boot and top mount",
+      "parentId": "e92:rear-left",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-e92-dimensions"
+      ]
+    },
+    {
+      "id": "e92:brake:front-left:disc",
+      "name": "348 × 30 mm ventilated brake disc",
+      "parentId": "e92:brake:front-left",
+      "basis": "published-dimensions",
+      "sourceIds": [
+        "brembo-e92"
+      ]
+    },
+    {
+      "id": "e92:brake:front-left:hub",
+      "name": "Five-bolt wheel hub and bearing",
+      "parentId": "e92:brake:front-left",
+      "basis": "illustrative",
+      "sourceIds": [
+        "brembo-e92"
+      ]
+    },
+    {
+      "id": "e92:brake:front-left:shield",
+      "name": "Brake splash shield",
+      "parentId": "e92:brake:front-left",
+      "basis": "illustrative",
+      "sourceIds": [
+        "brembo-e92"
+      ]
+    },
+    {
+      "id": "e92:brake:front-left:caliper",
+      "name": "Representative floating caliper and sliding pins",
+      "parentId": "e92:brake:front-left",
+      "basis": "illustrative",
+      "sourceIds": [
+        "brembo-e92"
+      ]
+    },
+    {
+      "id": "e92:brake:front-left:pad--1",
+      "name": "Inner brake pad and backing plate",
+      "parentId": "e92:brake:front-left",
+      "basis": "illustrative",
+      "sourceIds": [
+        "brembo-e92"
+      ]
+    },
+    {
+      "id": "e92:brake:front-left:pad-1",
+      "name": "Outer brake pad and backing plate",
+      "parentId": "e92:brake:front-left",
+      "basis": "illustrative",
+      "sourceIds": [
+        "brembo-e92"
+      ]
+    },
+    {
+      "id": "e92:brake:front-left:hose",
+      "name": "Flexible brake hose and retaining bracket",
+      "parentId": "e92:brake:front-left",
+      "basis": "illustrative",
+      "sourceIds": [
+        "brembo-e92"
+      ]
+    },
+    {
+      "id": "e92:brake:rear-left:disc",
+      "name": "336 × 22 mm ventilated brake disc",
+      "parentId": "e92:brake:rear-left",
+      "basis": "published-dimensions",
+      "sourceIds": [
+        "brembo-e92"
+      ]
+    },
+    {
+      "id": "e92:brake:rear-left:hub",
+      "name": "Five-bolt wheel hub and bearing",
+      "parentId": "e92:brake:rear-left",
+      "basis": "illustrative",
+      "sourceIds": [
+        "brembo-e92"
+      ]
+    },
+    {
+      "id": "e92:brake:rear-left:shield",
+      "name": "Brake splash shield",
+      "parentId": "e92:brake:rear-left",
+      "basis": "illustrative",
+      "sourceIds": [
+        "brembo-e92"
+      ]
+    },
+    {
+      "id": "e92:brake:rear-left:caliper",
+      "name": "Representative floating caliper and sliding pins",
+      "parentId": "e92:brake:rear-left",
+      "basis": "illustrative",
+      "sourceIds": [
+        "brembo-e92"
+      ]
+    },
+    {
+      "id": "e92:brake:rear-left:pad--1",
+      "name": "Inner brake pad and backing plate",
+      "parentId": "e92:brake:rear-left",
+      "basis": "illustrative",
+      "sourceIds": [
+        "brembo-e92"
+      ]
+    },
+    {
+      "id": "e92:brake:rear-left:pad-1",
+      "name": "Outer brake pad and backing plate",
+      "parentId": "e92:brake:rear-left",
+      "basis": "illustrative",
+      "sourceIds": [
+        "brembo-e92"
+      ]
+    },
+    {
+      "id": "e92:brake:rear-left:hose",
+      "name": "Flexible brake hose and retaining bracket",
+      "parentId": "e92:brake:rear-left",
+      "basis": "illustrative",
+      "sourceIds": [
+        "brembo-e92"
+      ]
+    },
+    {
+      "id": "e92:brake:rear-left:parking-shoe--1",
+      "name": "Parking-brake shoe front",
+      "parentId": "e92:brake:rear-left",
+      "basis": "illustrative",
+      "sourceIds": [
+        "brembo-e92"
+      ]
+    },
+    {
+      "id": "e92:brake:rear-left:parking-shoe-1",
+      "name": "Parking-brake shoe rear",
+      "parentId": "e92:brake:rear-left",
+      "basis": "illustrative",
+      "sourceIds": [
+        "brembo-e92"
+      ]
+    },
+    {
+      "id": "e92:brake:rear-left:parking-hardware",
+      "name": "Parking-brake return springs, adjuster and shoe pins",
+      "parentId": "e92:brake:rear-left",
+      "basis": "illustrative",
+      "sourceIds": [
+        "brembo-e92"
+      ]
+    },
+    {
+      "id": "e92:front-right:arm-0",
+      "name": "Front lower wishbone",
+      "parentId": "e92:front-right",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-e92-dimensions"
+      ]
+    },
+    {
+      "id": "e92:front-right:arm-0:bush",
+      "name": "Wishbone inner bushing",
+      "parentId": "e92:front-right",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-e92-dimensions"
+      ]
+    },
+    {
+      "id": "e92:front-right:arm-1",
+      "name": "Front tension strut",
+      "parentId": "e92:front-right",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-e92-dimensions"
+      ]
+    },
+    {
+      "id": "e92:front-right:arm-1:bush",
+      "name": "Tension-strut hydraulic bushing",
+      "parentId": "e92:front-right",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-e92-dimensions"
+      ]
+    },
+    {
+      "id": "e92:front-right:knuckle",
+      "name": "Front steering knuckle and strut clamp",
+      "parentId": "e92:front-right",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-e92-dimensions"
+      ]
+    },
+    {
+      "id": "e92:front-right:damper",
+      "name": "Front strut housing and piston rod",
+      "parentId": "e92:front-right",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-e92-dimensions"
+      ]
+    },
+    {
+      "id": "e92:front-right:spring",
+      "name": "Front coil spring",
+      "parentId": "e92:front-right",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-e92-dimensions"
+      ]
+    },
+    {
+      "id": "e92:front-right:top-mount",
+      "name": "Front strut top mount, bearing and studs",
+      "parentId": "e92:front-right",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-e92-dimensions"
+      ]
+    },
+    {
+      "id": "e92:front-right:tie-rod",
+      "name": "Inner and outer steering tie rod",
+      "parentId": "e92:steering",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-e92-dimensions"
+      ]
+    },
+    {
+      "id": "e92:rear-right:link-0",
+      "name": "Lower camber link",
+      "parentId": "e92:rear-right",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-e92-dimensions"
+      ]
+    },
+    {
+      "id": "e92:rear-right:link-0:bushings",
+      "name": "Lower camber link bushings and through-bolts",
+      "parentId": "e92:rear-right",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-e92-dimensions"
+      ]
+    },
+    {
+      "id": "e92:rear-right:link-1",
+      "name": "Rear guide link",
+      "parentId": "e92:rear-right",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-e92-dimensions"
+      ]
+    },
+    {
+      "id": "e92:rear-right:link-1:bushings",
+      "name": "Rear guide link bushings and through-bolts",
+      "parentId": "e92:rear-right",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-e92-dimensions"
+      ]
+    },
+    {
+      "id": "e92:rear-right:link-2",
+      "name": "Upper front link",
+      "parentId": "e92:rear-right",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-e92-dimensions"
+      ]
+    },
+    {
+      "id": "e92:rear-right:link-2:bushings",
+      "name": "Upper front link bushings and through-bolts",
+      "parentId": "e92:rear-right",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-e92-dimensions"
+      ]
+    },
+    {
+      "id": "e92:rear-right:link-3",
+      "name": "Upper rear link",
+      "parentId": "e92:rear-right",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-e92-dimensions"
+      ]
+    },
+    {
+      "id": "e92:rear-right:link-3:bushings",
+      "name": "Upper rear link bushings and through-bolts",
+      "parentId": "e92:rear-right",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-e92-dimensions"
+      ]
+    },
+    {
+      "id": "e92:rear-right:link-4",
+      "name": "Toe-control link",
+      "parentId": "e92:rear-right",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-e92-dimensions"
+      ]
+    },
+    {
+      "id": "e92:rear-right:link-4:bushings",
+      "name": "Toe-control link bushings and through-bolts",
+      "parentId": "e92:rear-right",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-e92-dimensions"
+      ]
+    },
+    {
+      "id": "e92:rear-right:carrier",
+      "name": "Rear wheel carrier and link mounting ears",
+      "parentId": "e92:rear-right",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-e92-dimensions"
+      ]
+    },
+    {
+      "id": "e92:rear-right:spring",
+      "name": "Rear separate coil spring and rubber pads",
+      "parentId": "e92:rear-right",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-e92-dimensions"
+      ]
+    },
+    {
+      "id": "e92:rear-right:damper",
+      "name": "Rear shock absorber, boot and top mount",
+      "parentId": "e92:rear-right",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-e92-dimensions"
+      ]
+    },
+    {
+      "id": "e92:brake:front-right:disc",
+      "name": "348 × 30 mm ventilated brake disc",
+      "parentId": "e92:brake:front-right",
+      "basis": "published-dimensions",
+      "sourceIds": [
+        "brembo-e92"
+      ]
+    },
+    {
+      "id": "e92:brake:front-right:hub",
+      "name": "Five-bolt wheel hub and bearing",
+      "parentId": "e92:brake:front-right",
+      "basis": "illustrative",
+      "sourceIds": [
+        "brembo-e92"
+      ]
+    },
+    {
+      "id": "e92:brake:front-right:shield",
+      "name": "Brake splash shield",
+      "parentId": "e92:brake:front-right",
+      "basis": "illustrative",
+      "sourceIds": [
+        "brembo-e92"
+      ]
+    },
+    {
+      "id": "e92:brake:front-right:caliper",
+      "name": "Representative floating caliper and sliding pins",
+      "parentId": "e92:brake:front-right",
+      "basis": "illustrative",
+      "sourceIds": [
+        "brembo-e92"
+      ]
+    },
+    {
+      "id": "e92:brake:front-right:pad--1",
+      "name": "Inner brake pad and backing plate",
+      "parentId": "e92:brake:front-right",
+      "basis": "illustrative",
+      "sourceIds": [
+        "brembo-e92"
+      ]
+    },
+    {
+      "id": "e92:brake:front-right:pad-1",
+      "name": "Outer brake pad and backing plate",
+      "parentId": "e92:brake:front-right",
+      "basis": "illustrative",
+      "sourceIds": [
+        "brembo-e92"
+      ]
+    },
+    {
+      "id": "e92:brake:front-right:hose",
+      "name": "Flexible brake hose and retaining bracket",
+      "parentId": "e92:brake:front-right",
+      "basis": "illustrative",
+      "sourceIds": [
+        "brembo-e92"
+      ]
+    },
+    {
+      "id": "e92:brake:rear-right:disc",
+      "name": "336 × 22 mm ventilated brake disc",
+      "parentId": "e92:brake:rear-right",
+      "basis": "published-dimensions",
+      "sourceIds": [
+        "brembo-e92"
+      ]
+    },
+    {
+      "id": "e92:brake:rear-right:hub",
+      "name": "Five-bolt wheel hub and bearing",
+      "parentId": "e92:brake:rear-right",
+      "basis": "illustrative",
+      "sourceIds": [
+        "brembo-e92"
+      ]
+    },
+    {
+      "id": "e92:brake:rear-right:shield",
+      "name": "Brake splash shield",
+      "parentId": "e92:brake:rear-right",
+      "basis": "illustrative",
+      "sourceIds": [
+        "brembo-e92"
+      ]
+    },
+    {
+      "id": "e92:brake:rear-right:caliper",
+      "name": "Representative floating caliper and sliding pins",
+      "parentId": "e92:brake:rear-right",
+      "basis": "illustrative",
+      "sourceIds": [
+        "brembo-e92"
+      ]
+    },
+    {
+      "id": "e92:brake:rear-right:pad--1",
+      "name": "Inner brake pad and backing plate",
+      "parentId": "e92:brake:rear-right",
+      "basis": "illustrative",
+      "sourceIds": [
+        "brembo-e92"
+      ]
+    },
+    {
+      "id": "e92:brake:rear-right:pad-1",
+      "name": "Outer brake pad and backing plate",
+      "parentId": "e92:brake:rear-right",
+      "basis": "illustrative",
+      "sourceIds": [
+        "brembo-e92"
+      ]
+    },
+    {
+      "id": "e92:brake:rear-right:hose",
+      "name": "Flexible brake hose and retaining bracket",
+      "parentId": "e92:brake:rear-right",
+      "basis": "illustrative",
+      "sourceIds": [
+        "brembo-e92"
+      ]
+    },
+    {
+      "id": "e92:brake:rear-right:parking-shoe--1",
+      "name": "Parking-brake shoe front",
+      "parentId": "e92:brake:rear-right",
+      "basis": "illustrative",
+      "sourceIds": [
+        "brembo-e92"
+      ]
+    },
+    {
+      "id": "e92:brake:rear-right:parking-shoe-1",
+      "name": "Parking-brake shoe rear",
+      "parentId": "e92:brake:rear-right",
+      "basis": "illustrative",
+      "sourceIds": [
+        "brembo-e92"
+      ]
+    },
+    {
+      "id": "e92:brake:rear-right:parking-hardware",
+      "name": "Parking-brake return springs, adjuster and shoe pins",
+      "parentId": "e92:brake:rear-right",
+      "basis": "illustrative",
+      "sourceIds": [
+        "brembo-e92"
+      ]
+    },
+    {
+      "id": "e92:antiroll:front",
+      "name": "Front anti-roll bar, bushes and end links",
+      "parentId": "e92:front-axle",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-e92-dimensions"
+      ]
+    },
+    {
+      "id": "e92:antiroll:rear",
+      "name": "Rear anti-roll bar, bushes and end links",
+      "parentId": "e92:rear-axle",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-e92-dimensions"
+      ]
+    },
+    {
+      "id": "e92:wheel:front-left:tire",
+      "name": "Low-profile road tire · front left",
+      "parentId": "e92:wheel:front-left",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:wheel:front-left:rim",
+      "name": "Polished deep-lip mesh wheel · left",
+      "parentId": "e92:wheel:front-left",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:wheel:front-right:tire",
+      "name": "Low-profile road tire · front right",
+      "parentId": "e92:wheel:front-right",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:wheel:front-right:rim",
+      "name": "Polished deep-lip mesh wheel · right",
+      "parentId": "e92:wheel:front-right",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:wheel:rear-left:tire",
+      "name": "Low-profile road tire · rear left",
+      "parentId": "e92:wheel:rear-left",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:wheel:rear-left:rim",
+      "name": "Polished deep-lip mesh wheel · left",
+      "parentId": "e92:wheel:rear-left",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:wheel:rear-right:tire",
+      "name": "Low-profile road tire · rear right",
+      "parentId": "e92:wheel:rear-right",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:wheel:rear-right:rim",
+      "name": "Polished deep-lip mesh wheel · right",
+      "parentId": "e92:wheel:rear-right",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:floor--1",
+      "name": "Left pressed floor pan",
+      "parentId": "e92:structure",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-e92-dimensions"
+      ]
+    },
+    {
+      "id": "e92:rail--1",
+      "name": "Left longitudinal rail and sill reinforcement",
+      "parentId": "e92:structure",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-e92-dimensions"
+      ]
+    },
+    {
+      "id": "e92:front-tower--1",
+      "name": "Left front strut tower",
+      "parentId": "e92:structure",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-e92-dimensions"
+      ]
+    },
+    {
+      "id": "e92:inner-wing--1",
+      "name": "Left engine-bay inner apron",
+      "parentId": "e92:structure",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-e92-dimensions"
+      ]
+    },
+    {
+      "id": "e92:rear-wheelhouse--1",
+      "name": "Left rear inner wheelhouse",
+      "parentId": "e92:structure",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-e92-dimensions"
+      ]
+    },
+    {
+      "id": "e92:floor-1",
+      "name": "Right pressed floor pan",
+      "parentId": "e92:structure",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-e92-dimensions"
+      ]
+    },
+    {
+      "id": "e92:rail-1",
+      "name": "Right longitudinal rail and sill reinforcement",
+      "parentId": "e92:structure",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-e92-dimensions"
+      ]
+    },
+    {
+      "id": "e92:front-tower-1",
+      "name": "Right front strut tower",
+      "parentId": "e92:structure",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-e92-dimensions"
+      ]
+    },
+    {
+      "id": "e92:inner-wing-1",
+      "name": "Right engine-bay inner apron",
+      "parentId": "e92:structure",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-e92-dimensions"
+      ]
+    },
+    {
+      "id": "e92:rear-wheelhouse-1",
+      "name": "Right rear inner wheelhouse",
+      "parentId": "e92:structure",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-e92-dimensions"
+      ]
+    },
+    {
+      "id": "e92:transmission-tunnel",
+      "name": "Transmission and propshaft tunnel",
+      "parentId": "e92:structure",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-e92-dimensions"
+      ]
+    },
+    {
+      "id": "e92:bulkhead",
+      "name": "Engine bulkhead and dashboard carrier wall",
+      "parentId": "e92:structure",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-e92-dimensions"
+      ]
+    },
+    {
+      "id": "e92:rear-bulkhead",
+      "name": "Rear seat bulkhead and parcel shelf structure",
+      "parentId": "e92:structure",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-e92-dimensions"
+      ]
+    },
+    {
+      "id": "e92:radiator-carrier",
+      "name": "Front radiator carrier and crossmember",
+      "parentId": "e92:structure",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-e92-dimensions"
+      ]
+    },
+    {
+      "id": "e92:radiator",
+      "name": "Engine radiator",
+      "parentId": "e92:cooling",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "e92:condenser",
+      "name": "Air-conditioning condenser",
+      "parentId": "e92:cooling",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "e92:intercooler",
+      "name": "Front-mounted charge-air intercooler",
+      "parentId": "e92:cooling",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "e92:cooling-fan",
+      "name": "Electric cooling fan, shroud and motor",
+      "parentId": "e92:cooling",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:electric-water-pump",
+      "name": "N54 electric coolant pump and electrical connector",
+      "parentId": "e92:cooling",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:thermostat",
+      "name": "Thermostat housing and hose junctions",
+      "parentId": "e92:cooling",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "e92:coolant-hose-0",
+      "name": "Coolant hose and quick couplings 1",
+      "parentId": "e92:cooling",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "e92:coolant-hose-1",
+      "name": "Coolant hose and quick couplings 2",
+      "parentId": "e92:cooling",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "e92:coolant-hose-2",
+      "name": "Coolant hose and quick couplings 3",
+      "parentId": "e92:cooling",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "e92:coolant-hose-3",
+      "name": "Coolant hose and quick couplings 4",
+      "parentId": "e92:cooling",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "e92:expansion-tank",
+      "name": "Coolant expansion tank, cap and level sensor",
+      "parentId": "e92:cooling",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:alternator",
+      "name": "Alternator",
+      "parentId": "n54:accessories",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:starter",
+      "name": "Starter motor and solenoid",
+      "parentId": "n54:accessories",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:ac-compressor",
+      "name": "Air-conditioning compressor",
+      "parentId": "n54:accessories",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "n54:serpentine-belt",
+      "name": "Accessory belt, idler and tensioner",
+      "parentId": "n54:accessories",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "e92:oil-cooler",
+      "name": "Representative auxiliary oil cooler and braided lines",
+      "parentId": "n54:accessories",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "e92:bay-brace--1",
+      "name": "Black cowl-to-strut brace · left",
+      "parentId": "e92:structure",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:bay-brace-1",
+      "name": "Black cowl-to-strut brace · right",
+      "parentId": "e92:structure",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:bay-front-brace",
+      "name": "Black transverse front engine-bay brace",
+      "parentId": "e92:structure",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:bay-carbon-trim",
+      "name": "Carbon-pattern radiator and bay trim",
+      "parentId": "e92:structure",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:cowl",
+      "name": "Cowl air collector, filter housings and seals",
+      "parentId": "e92:structure",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-e92-dimensions"
+      ]
+    },
+    {
+      "id": "e92:fuel:tank",
+      "name": "Saddle fuel tank and retaining straps",
+      "parentId": "e92:fuel",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-e92-dimensions"
+      ]
+    },
+    {
+      "id": "e92:fuel:sender--1",
+      "name": "Fuel level sender",
+      "parentId": "e92:fuel",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "e92:fuel:sender-1",
+      "name": "Fuel delivery module",
+      "parentId": "e92:fuel",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "e92:fuel:lines",
+      "name": "Fuel supply, brake hard lines and retaining clips",
+      "parentId": "e92:fuel",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "e92:exhaust:centre",
+      "name": "Underfloor exhaust pipe and flex section",
+      "parentId": "e92:exhaust",
+      "basis": "illustrative",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:exhaust:silencer--1",
+      "name": "Left rear silencer and twin outlets",
+      "parentId": "e92:exhaust",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:exhaust:mounts--1",
+      "name": "Rear silencer rubber mounts and hangers",
+      "parentId": "e92:exhaust",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-e92-dimensions"
+      ]
+    },
+    {
+      "id": "e92:exhaust:silencer-1",
+      "name": "Right rear silencer and twin outlets",
+      "parentId": "e92:exhaust",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:exhaust:mounts-1",
+      "name": "Rear silencer rubber mounts and hangers",
+      "parentId": "e92:exhaust",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-e92-dimensions"
+      ]
+    },
+    {
+      "id": "e92:battery",
+      "name": "Trunk-mounted battery, terminal clamps and retaining bar",
+      "parentId": "e92:electrical",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-e92-dimensions"
+      ]
+    },
+    {
+      "id": "e92:positive-terminal",
+      "name": "Red engine-bay jump terminal and power distribution",
+      "parentId": "e92:electrical",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:body-loom--1",
+      "name": "Left body harness and lighting branches",
+      "parentId": "e92:electrical",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-e92-dimensions"
+      ]
+    },
+    {
+      "id": "e92:body-loom-1",
+      "name": "Right body harness and lighting branches",
+      "parentId": "e92:electrical",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-e92-dimensions"
+      ]
+    },
+    {
+      "id": "e92:brake-master",
+      "name": "Brake booster, master cylinder, reservoir and hydraulic unit",
+      "parentId": "e92:electrical",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-e92-dimensions"
+      ]
+    },
+    {
+      "id": "e92:carpet",
+      "name": "Formed carpet, footwells and tunnel cover",
+      "parentId": "e92:interior",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:dashboard:pad",
+      "name": "Curved dashboard upper pad and passenger fascia",
+      "parentId": "e92:dashboard",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:dashboard:return",
+      "name": "Dashboard return beneath the windscreen",
+      "parentId": "e92:dashboard",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:dashboard:carbon",
+      "name": "Carbon-pattern dashboard trim and control fascia",
+      "parentId": "e92:dashboard",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:dashboard:cluster-hood",
+      "name": "Twin-dial instrument binnacle",
+      "parentId": "e92:dashboard",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:dashboard:instruments",
+      "name": "Speedometer, tachometer and driver display",
+      "parentId": "e92:dashboard",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:dashboard:glovebox",
+      "name": "Glove-box lid, handle and hinge barrels",
+      "parentId": "e92:dashboard",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:dashboard:glovebox-bin",
+      "name": "Glove-box inner bin and damper",
+      "parentId": "e92:dashboard",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:dashboard:knee-trim",
+      "name": "Lower knee trim and steering-column closeout",
+      "parentId": "e92:dashboard",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:hvac:case-front",
+      "name": "HVAC front case",
+      "parentId": "e92:hvac",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-e92-dimensions"
+      ]
+    },
+    {
+      "id": "e92:hvac:case-rear",
+      "name": "HVAC rear case",
+      "parentId": "e92:hvac",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-e92-dimensions"
+      ]
+    },
+    {
+      "id": "e92:hvac:heater-core",
+      "name": "Heater core",
+      "parentId": "e92:hvac",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-e92-dimensions"
+      ]
+    },
+    {
+      "id": "e92:hvac:evaporator",
+      "name": "Evaporator matrix",
+      "parentId": "e92:hvac",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-e92-dimensions"
+      ]
+    },
+    {
+      "id": "e92:hvac:blower",
+      "name": "Centrifugal blower motor and squirrel cage",
+      "parentId": "e92:hvac",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-e92-dimensions"
+      ]
+    },
+    {
+      "id": "e92:hvac:ducts--1",
+      "name": "Left demister and footwell ducts",
+      "parentId": "e92:hvac",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-e92-dimensions"
+      ]
+    },
+    {
+      "id": "e92:dashboard:vent--1",
+      "name": "Left dashboard vent and demister",
+      "parentId": "e92:dashboard",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:hvac:ducts-1",
+      "name": "Right demister and footwell ducts",
+      "parentId": "e92:hvac",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-e92-dimensions"
+      ]
+    },
+    {
+      "id": "e92:dashboard:vent-1",
+      "name": "Right dashboard vent and demister",
+      "parentId": "e92:dashboard",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:hvac:fascia",
+      "name": "Central vents, radio and dual-zone climate panel",
+      "parentId": "e92:hvac",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:hvac:seals-clips",
+      "name": "HVAC case seals, spring clips and screws",
+      "parentId": "e92:hvac",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-e92-dimensions"
+      ]
+    },
+    {
+      "id": "e92:console:base",
+      "name": "Tapered centre-console cheeks and front transition",
+      "parentId": "e92:console",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:console:shift-boot",
+      "name": "Stitched leather manual shift gaiter",
+      "parentId": "e92:console",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:console:shifter",
+      "name": "Tall polished manual shift lever",
+      "parentId": "e92:console",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:console:handbrake",
+      "name": "Carbon-pattern handbrake grip and stitched gaiter",
+      "parentId": "e92:console",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:console:armrest",
+      "name": "Red leather armrest and rear console outlets",
+      "parentId": "e92:console",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:console:fasteners",
+      "name": "Console mounting screws and trim clips",
+      "parentId": "e92:console",
+      "basis": "illustrative",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:column:shaft",
+      "name": "Steering column and lower universal joints",
+      "parentId": "e92:column",
+      "basis": "illustrative",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:column:shrouds",
+      "name": "Upper and lower steering-column trim",
+      "parentId": "e92:column",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:steering-wheel",
+      "name": "Suede three-spoke steering wheel with red top marker",
+      "parentId": "e92:column",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:steering-wheel:badge",
+      "name": "Steering-wheel centre badge",
+      "parentId": "e92:steering-wheel",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:pedals",
+      "name": "Pedal carrier and mounting cross-shaft",
+      "parentId": "e92:column",
+      "basis": "illustrative",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:pedals:clutch",
+      "name": "Clutch pedal",
+      "parentId": "e92:pedals",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:pedals:brake",
+      "name": "Brake pedal",
+      "parentId": "e92:pedals",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:pedals:accelerator",
+      "name": "Floor-mounted accelerator",
+      "parentId": "e92:pedals",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:seat:left:rails",
+      "name": "Seat runners, crossframe and mounting bolts",
+      "parentId": "e92:seat:left",
+      "basis": "illustrative",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:seat:left:base",
+      "name": "Seat cushion, adjustable thigh support and side bolsters",
+      "parentId": "e92:seat:left",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:seat:left:back",
+      "name": "Sculpted seat backrest and shoulder bolsters",
+      "parentId": "e92:seat:left",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:seat:left:headrest",
+      "name": "Contoured head restraint and chrome posts",
+      "parentId": "e92:seat:left",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:seat:left:back-shell",
+      "name": "Seat rear shell and map pocket",
+      "parentId": "e92:seat:left",
+      "basis": "illustrative",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:seat:left:controls",
+      "name": "Seat adjustment panel, motors and hinge covers",
+      "parentId": "e92:seat:left",
+      "basis": "illustrative",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:door:left:card",
+      "name": "Contoured red leather door card",
+      "parentId": "e92:door:left",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:door:left:pull",
+      "name": "Red armrest, door pull and window switches",
+      "parentId": "e92:door:left",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:door:left:inner-handle",
+      "name": "Interior chrome handle and carbon trim strip",
+      "parentId": "e92:door:left",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:door:left:speaker",
+      "name": "Door woofer, tweeter and grille",
+      "parentId": "e92:door:left",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:door:left:clips",
+      "name": "Door-card clips, perimeter seal and fixing screws",
+      "parentId": "e92:door:left",
+      "basis": "illustrative",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:rear-trim--1",
+      "name": "Rear side trim, belt guide and speaker · left",
+      "parentId": "e92:interior",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:front-belt--1",
+      "name": "Front seat belt, upper guide and lower anchor · left",
+      "parentId": "e92:interior",
+      "basis": "illustrative",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:seat:right:rails",
+      "name": "Seat runners, crossframe and mounting bolts",
+      "parentId": "e92:seat:right",
+      "basis": "illustrative",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:seat:right:base",
+      "name": "Seat cushion, adjustable thigh support and side bolsters",
+      "parentId": "e92:seat:right",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:seat:right:back",
+      "name": "Sculpted seat backrest and shoulder bolsters",
+      "parentId": "e92:seat:right",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:seat:right:headrest",
+      "name": "Contoured head restraint and chrome posts",
+      "parentId": "e92:seat:right",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:seat:right:back-shell",
+      "name": "Seat rear shell and map pocket",
+      "parentId": "e92:seat:right",
+      "basis": "illustrative",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:seat:right:controls",
+      "name": "Seat adjustment panel, motors and hinge covers",
+      "parentId": "e92:seat:right",
+      "basis": "illustrative",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:door:right:card",
+      "name": "Contoured red leather door card",
+      "parentId": "e92:door:right",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:door:right:pull",
+      "name": "Red armrest, door pull and window switches",
+      "parentId": "e92:door:right",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:door:right:inner-handle",
+      "name": "Interior chrome handle and carbon trim strip",
+      "parentId": "e92:door:right",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:door:right:speaker",
+      "name": "Door woofer, tweeter and grille",
+      "parentId": "e92:door:right",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:door:right:clips",
+      "name": "Door-card clips, perimeter seal and fixing screws",
+      "parentId": "e92:door:right",
+      "basis": "illustrative",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:rear-trim-1",
+      "name": "Rear side trim, belt guide and speaker · right",
+      "parentId": "e92:interior",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:front-belt-1",
+      "name": "Front seat belt, upper guide and lower anchor · right",
+      "parentId": "e92:interior",
+      "basis": "illustrative",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:rear-seat:base",
+      "name": "Contoured rear bench cushion",
+      "parentId": "e92:rear-seat",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:rear-seat:back",
+      "name": "Split rear backrests and centre bolster",
+      "parentId": "e92:rear-seat",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:rear-seat:headrest--1",
+      "name": "Rear head restraint left",
+      "parentId": "e92:rear-seat",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:rear-seat:headrest-1",
+      "name": "Rear head restraint right",
+      "parentId": "e92:rear-seat",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:parcel-shelf",
+      "name": "Rear parcel shelf, loudspeakers and brake lamp",
+      "parentId": "e92:interior",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:headliner",
+      "name": "Moulded dark headliner",
+      "parentId": "e92:interior",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:roof-fittings--1",
+      "name": "Sun visor, grab handle and roof fasteners · left",
+      "parentId": "e92:interior",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:roof-fittings-1",
+      "name": "Sun visor, grab handle and roof fasteners · right",
+      "parentId": "e92:interior",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:rearview",
+      "name": "Interior mirror and overhead console",
+      "parentId": "e92:interior",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:dashboard:display-hood",
+      "name": "Raised centre-display hood",
+      "parentId": "e92:dashboard",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:dashboard:display",
+      "name": "Centre display, glass and bezel",
+      "parentId": "e92:dashboard",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:dashboard:centre-vent-left",
+      "name": "Centre air-vent louvres",
+      "parentId": "e92:hvac",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:dashboard:centre-vent-right",
+      "name": "Centre air-vent louvres",
+      "parentId": "e92:hvac",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:radio",
+      "name": "Radio and preset controls",
+      "parentId": "e92:hvac",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:climate-controls",
+      "name": "Dual-zone climate controls",
+      "parentId": "e92:hvac",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:console:insert",
+      "name": "Carbon console insert and shifter opening",
+      "parentId": "e92:console",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:console:shift-surround",
+      "name": "Stitched shifter surround",
+      "parentId": "e92:console",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:seat:left:base:insert",
+      "name": "Cushion centre upholstery",
+      "parentId": "e92:seat:left:base",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:seat:left:base:thigh-support",
+      "name": "Front thigh-support cushion",
+      "parentId": "e92:seat:left:base",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:seat:left:back:insert",
+      "name": "Backrest centre upholstery",
+      "parentId": "e92:seat:left:back",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:seat:left:base:bolster--1",
+      "name": "Cushion outer bolster",
+      "parentId": "e92:seat:left:base",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:seat:left:back:bolster--1",
+      "name": "Backrest outer bolster",
+      "parentId": "e92:seat:left:back",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:seat:left:base:bolster-1",
+      "name": "Cushion inner bolster",
+      "parentId": "e92:seat:left:base",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:seat:left:back:bolster-1",
+      "name": "Backrest inner bolster",
+      "parentId": "e92:seat:left:back",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:seat:left:map-pocket",
+      "name": "Rear seat map pocket",
+      "parentId": "e92:seat:left",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:seat:left:headrest:posts",
+      "name": "Head-restraint guide posts and collars",
+      "parentId": "e92:seat:left:headrest",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:seat:left:mounting-bolt-1",
+      "name": "Seat mounting bolt 1",
+      "parentId": "e92:seat:left",
+      "basis": "illustrative",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:seat:left:mounting-bolt-2",
+      "name": "Seat mounting bolt 2",
+      "parentId": "e92:seat:left",
+      "basis": "illustrative",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:seat:left:mounting-bolt-3",
+      "name": "Seat mounting bolt 3",
+      "parentId": "e92:seat:left",
+      "basis": "illustrative",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:seat:left:mounting-bolt-4",
+      "name": "Seat mounting bolt 4",
+      "parentId": "e92:seat:left",
+      "basis": "illustrative",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:seat:right:base:insert",
+      "name": "Cushion centre upholstery",
+      "parentId": "e92:seat:right:base",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:seat:right:base:thigh-support",
+      "name": "Front thigh-support cushion",
+      "parentId": "e92:seat:right:base",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:seat:right:back:insert",
+      "name": "Backrest centre upholstery",
+      "parentId": "e92:seat:right:back",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:seat:right:base:bolster--1",
+      "name": "Cushion inner bolster",
+      "parentId": "e92:seat:right:base",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:seat:right:back:bolster--1",
+      "name": "Backrest inner bolster",
+      "parentId": "e92:seat:right:back",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:seat:right:base:bolster-1",
+      "name": "Cushion outer bolster",
+      "parentId": "e92:seat:right:base",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:seat:right:back:bolster-1",
+      "name": "Backrest outer bolster",
+      "parentId": "e92:seat:right:back",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:seat:right:map-pocket",
+      "name": "Rear seat map pocket",
+      "parentId": "e92:seat:right",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:seat:right:headrest:posts",
+      "name": "Head-restraint guide posts and collars",
+      "parentId": "e92:seat:right:headrest",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:seat:right:mounting-bolt-1",
+      "name": "Seat mounting bolt 1",
+      "parentId": "e92:seat:right",
+      "basis": "illustrative",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:seat:right:mounting-bolt-2",
+      "name": "Seat mounting bolt 2",
+      "parentId": "e92:seat:right",
+      "basis": "illustrative",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:seat:right:mounting-bolt-3",
+      "name": "Seat mounting bolt 3",
+      "parentId": "e92:seat:right",
+      "basis": "illustrative",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:seat:right:mounting-bolt-4",
+      "name": "Seat mounting bolt 4",
+      "parentId": "e92:seat:right",
+      "basis": "illustrative",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:door:left:inner-shell",
+      "name": "Inner door pressing and edge returns",
+      "parentId": "e92:door:left",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:door:left:insert",
+      "name": "Red leather door insert",
+      "parentId": "e92:door:left",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:door:left:pocket",
+      "name": "Lower door pocket and rounded lip",
+      "parentId": "e92:door:left",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:door:right:inner-shell",
+      "name": "Inner door pressing and edge returns",
+      "parentId": "e92:door:right",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:door:right:insert",
+      "name": "Red leather door insert",
+      "parentId": "e92:door:right",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:door:right:pocket",
+      "name": "Lower door pocket and rounded lip",
+      "parentId": "e92:door:right",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:sill:left",
+      "name": "Sill and scuff trim · left",
+      "parentId": "e92:interior",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:dashboard:endcap-left",
+      "name": "Dashboard end cover and footwell return · left",
+      "parentId": "e92:dashboard",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:sill:right",
+      "name": "Sill and scuff trim · right",
+      "parentId": "e92:interior",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:dashboard:endcap-right",
+      "name": "Dashboard end cover and footwell return · right",
+      "parentId": "e92:dashboard",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:rear-seat:base:insert--1",
+      "name": "Rear cushion upholstery left",
+      "parentId": "e92:rear-seat:base",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:rear-seat:base:insert-1",
+      "name": "Rear cushion upholstery right",
+      "parentId": "e92:rear-seat:base",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:rear-seat:back:insert--1",
+      "name": "Rear backrest upholstery left",
+      "parentId": "e92:rear-seat:back",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:rear-seat:back:insert-1",
+      "name": "Rear backrest upholstery right",
+      "parentId": "e92:rear-seat:back",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:footwell:kick--1",
+      "name": "Kick panel · left",
+      "parentId": "e92:interior",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:footwell:mat--1",
+      "name": "Fitted floor mat · left",
+      "parentId": "e92:interior",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:footwell:toe-board--1",
+      "name": "Front toe-board insulation left",
+      "parentId": "e92:interior",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:footwell:kick-1",
+      "name": "Kick panel · right",
+      "parentId": "e92:interior",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:footwell:mat-1",
+      "name": "Fitted floor mat · right",
+      "parentId": "e92:interior",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:footwell:toe-board-1",
+      "name": "Front toe-board insulation right",
+      "parentId": "e92:interior",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:footwell:centre-closeout",
+      "name": "Centre bulkhead insulation behind the console",
+      "parentId": "e92:interior",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:steering-wheel:switches--1",
+      "name": "Steering-wheel switch pack left",
+      "parentId": "e92:steering-wheel",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:steering-wheel:switches-1",
+      "name": "Steering-wheel switch pack right",
+      "parentId": "e92:steering-wheel",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:steering-wheel:marker",
+      "name": "Red steering-wheel centre marker",
+      "parentId": "e92:steering-wheel",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:steering-wheel:centre-ring",
+      "name": "Steering-wheel centre badge surround",
+      "parentId": "e92:steering-wheel",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:roof:sunshade",
+      "name": "Sliding sunroof interior shade",
+      "parentId": "e92:interior",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:roof:tracks",
+      "name": "Sunroof tracks, seal and mounting tabs",
+      "parentId": "e92:interior",
+      "basis": "illustrative",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:dashboard:glovebox:hardware",
+      "name": "Glove-box hinges, stops and latch",
+      "parentId": "e92:dashboard:glovebox",
+      "basis": "illustrative",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:coolant-hose-0:coupling-0",
+      "name": "Coolant quick connector · 1 / 1",
+      "parentId": "e92:coolant-hose-0",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "e92:coolant-hose-0:coupling-1",
+      "name": "Coolant quick connector · 1 / 2",
+      "parentId": "e92:coolant-hose-0",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "e92:coolant-hose-1:coupling-0",
+      "name": "Coolant quick connector · 2 / 1",
+      "parentId": "e92:coolant-hose-1",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "e92:coolant-hose-1:coupling-1",
+      "name": "Coolant quick connector · 2 / 2",
+      "parentId": "e92:coolant-hose-1",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "e92:coolant-hose-2:coupling-0",
+      "name": "Coolant quick connector · 3 / 1",
+      "parentId": "e92:coolant-hose-2",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "e92:coolant-hose-2:coupling-1",
+      "name": "Coolant quick connector · 3 / 2",
+      "parentId": "e92:coolant-hose-2",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "e92:coolant-hose-3:coupling-0",
+      "name": "Coolant quick connector · 4 / 1",
+      "parentId": "e92:coolant-hose-3",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "e92:coolant-hose-3:coupling-1",
+      "name": "Coolant quick connector · 4 / 2",
+      "parentId": "e92:coolant-hose-3",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "e92:expansion-tank:cap",
+      "name": "Expansion-tank pressure cap and grip ribs",
+      "parentId": "e92:expansion-tank",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "e92:cowl:weatherstrip",
+      "name": "Rear engine-bay weatherstrip",
+      "parentId": "e92:cowl",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "e92:cowl:filter-grille--1",
+      "name": "Cowl fresh-air grille · left",
+      "parentId": "e92:cowl",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "e92:cowl:filter-grille-1",
+      "name": "Cowl fresh-air grille · right",
+      "parentId": "e92:cowl",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    },
+    {
+      "id": "doc:breather-can",
+      "name": "Observed baffled breather can and filter",
+      "parentId": "doc:single-turbo",
+      "basis": "photo-matched",
+      "sourceIds": [
+        "fim-build"
+      ]
+    },
+    {
+      "id": "e92:brake-master:cap",
+      "name": "Brake-fluid reservoir cap and sensor connector",
+      "parentId": "e92:brake-master",
+      "basis": "illustrative",
+      "sourceIds": [
+        "bmw-n54"
+      ]
+    }
+  ],
+  "limitations": [
+    "Customer production year, paint code, exact wheel dimensions and offsets.",
+    "Turbo generation, compressor cover, bearing cartridge, A/R, manifold revision and wastegate model.",
+    "XClutch SKU, crank bolt pattern, friction material and torque rating.",
+    "Actual gearbox specification, differential, suspension and brake modifications.",
+    "Unseen fastener positions, clearance tolerances and complete harness circuit routing."
+  ]
+}

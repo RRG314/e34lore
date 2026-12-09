@@ -97,5 +97,19 @@
     "businessVariant": "No Forced Induction Motorsport vehicle configuration is asserted. No verified photographs or modification record are attached.",
     "gearbox": "Reinforced Getrag 242/3 four-speed, based on the BMW handbook supplement. Optional Getrag 235/5 not represented."
   },
-  "geometryBasis": "Published envelope and selected functional dimensions constrain the reconstruction. Panel curvature, castings, internal clearances, fastener placements, hose bends and harness routing are illustrative or photo-matched, not manufacturer CAD, manufacturing tolerances or certified service instructions."
+  "geometryBasis": "Published envelope and selected functional dimensions constrain the reconstruction. Panel curvature, castings, internal clearances, fastener placements, hose bends and harness routing are illustrative or photo-matched, not manufacturer CAD, manufacturing tolerances or certified service instructions.",
+  "geometryAuthoring": {
+    "castings": "FreeCAD native lofts, cores, bores, pockets, drilled flanges and revolved sections; 16 final single-solid components validated during export.",
+    "surfaces": "Blender fitted coachwork and multi-section upholstery; individual named component roots and installed datums retained.",
+    "scripts": [
+      "tools/digital-twin/hero_castings.py",
+      "tools/prepare-hero-detail-sources.mjs",
+      "tools/digital-twin/hero_coachwork.py"
+    ],
+    "browserSources": [
+      "data/digital-twin/source-geometry/hero-details/e20-details.glb",
+      "data/digital-twin/source-geometry/hero-details/e20-details.json"
+    ],
+    "limitations": "Bore sizes and selected functional datums constrain reconstructed surfaces. No claim of manufacturer CAD, complete dimensional inspection or customer-specific concealed internals."
+  }
 }

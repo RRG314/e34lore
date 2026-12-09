@@ -82,6 +82,7 @@ export class DrivingInput {
       if (patch.throttle !== undefined) value.throttle = patch.throttle;
       value.brake = Math.max(value.brake, patch.brake || 0);
       value.handbrake ||= !!patch.handbrake;
+      if(patch.boost)value.boost=true;
     }
     this.touch = value;
   }
@@ -169,7 +170,7 @@ export class DrivingInput {
     if (
       (arrow && this.sessionControls !== "wasd") ||
       (wasd && this.sessionControls !== "arrows") ||
-      e.code === "Space"
+      e.code === "Space" || e.code === 'KeyB'
     ) {
       e.preventDefault();
       this.keys.add(e.code);
@@ -271,6 +272,7 @@ export class DrivingInput {
       : 0;
     let brake = this.touch.brake,
       handbrake = this.keys.has("Space") || this.touch.handbrake;
+    let boost=this.keys.has('KeyB')||!!this.touch.boost;
     if (forward && backward) {
       throttle = 1;
       brake = 1;
@@ -298,6 +300,7 @@ export class DrivingInput {
         throttle = (pad.buttons[7]?.value || 0) - (pad.buttons[6]?.value || 0);
         handbrake = !!pad.buttons[0]?.pressed;
         brake = pad.buttons[1]?.value || 0;
+        boost=!!pad.buttons[2]?.pressed;
       } else {
         this.blur();
         return neutral();
@@ -315,6 +318,7 @@ export class DrivingInput {
       steer: clamp(steer, -1, 1),
       brake,
       handbrake,
+      ...(boost?{boost:true}:{}),
     };
   }
   status() {

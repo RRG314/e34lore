@@ -1,0 +1,1552 @@
+{
+  "units": "m",
+  "sha256": "8662e60e795451cf5da4932c7852575afcef5d605bcef7d027a2006cc97565d5",
+  "parts": {
+    "n54:block": {
+      "node": "n54_block",
+      "frame": "n54-engine"
+    },
+    "n54:cylinder-head": {
+      "node": "n54_cylinder_head",
+      "frame": "n54-engine"
+    },
+    "n54:valve-cover": {
+      "node": "n54_valve_cover",
+      "frame": "n54-engine"
+    },
+    "n54:sump": {
+      "node": "n54_sump",
+      "frame": "n54-engine"
+    },
+    "e92:gearbox:bell": {
+      "node": "e92_gearbox_bell",
+      "frame": "vehicle"
+    },
+    "e92:gearbox:case-0": {
+      "node": "e92_gearbox_case_0",
+      "frame": "vehicle"
+    },
+    "e92:gearbox:case-1": {
+      "node": "e92_gearbox_case_1",
+      "frame": "vehicle"
+    },
+    "e92:bumper:front:skin": {
+      "node": "e92_bumper_front_skin",
+      "frame": "vehicle"
+    },
+    "e92:kidney-slats:-1": {
+      "node": "e92_kidney_slats__1",
+      "frame": "vehicle"
+    },
+    "e92:kidney-slats:1": {
+      "node": "e92_kidney_slats_1",
+      "frame": "vehicle"
+    },
+    "e92:bumper:rear:diffuser": {
+      "node": "e92_bumper_rear_diffuser",
+      "frame": "vehicle"
+    },
+    "e92:trunk:carbon-lip": {
+      "node": "e92_trunk_carbon_lip",
+      "frame": "vehicle"
+    },
+    "e92:dashboard:pad": {
+      "node": "e92_dashboard_pad",
+      "frame": "vehicle"
+    },
+    "e92:dashboard:return": {
+      "node": "e92_dashboard_return",
+      "frame": "vehicle"
+    },
+    "e92:dashboard:cluster-hood": {
+      "node": "e92_dashboard_cluster_hood",
+      "frame": "vehicle"
+    },
+    "e92:dashboard:display-hood": {
+      "node": "e92_dashboard_display_hood",
+      "frame": "vehicle",
+      "definition": {
+        "name": "Raised centre-display hood",
+        "parent": "e92:dashboard",
+        "systems": [
+          "system:interior"
+        ],
+        "sources": [
+          "fim-build"
+        ],
+        "basis": "photo-matched",
+        "cabinVisible": true,
+        "behindTrim": false,
+        "shift": [
+          0,
+          1.45,
+          0.12
+        ]
+      }
+    },
+    "e92:dashboard:display": {
+      "node": "e92_dashboard_display",
+      "frame": "vehicle",
+      "definition": {
+        "name": "Centre display, glass and bezel",
+        "parent": "e92:dashboard",
+        "systems": [
+          "system:interior",
+          "system:electrical"
+        ],
+        "sources": [
+          "fim-build"
+        ],
+        "basis": "photo-matched",
+        "cabinVisible": true,
+        "behindTrim": false,
+        "shift": [
+          -0.22,
+          1.6,
+          0
+        ]
+      }
+    },
+    "e92:dashboard:carbon": {
+      "node": "e92_dashboard_carbon",
+      "frame": "vehicle"
+    },
+    "e92:dashboard:glovebox": {
+      "node": "e92_dashboard_glovebox",
+      "frame": "vehicle"
+    },
+    "e92:hvac:fascia": {
+      "node": "e92_hvac_fascia",
+      "frame": "vehicle"
+    },
+    "e92:dashboard:centre-vent-left": {
+      "node": "e92_dashboard_centre_vent_left",
+      "frame": "vehicle",
+      "definition": {
+        "name": "Centre air-vent louvres",
+        "parent": "e92:hvac",
+        "systems": [
+          "system:interior",
+          "system:hvac"
+        ],
+        "sources": [
+          "fim-build"
+        ],
+        "basis": "photo-matched",
+        "cabinVisible": true,
+        "behindTrim": false,
+        "shift": [
+          -0.18,
+          1.1,
+          -0.089
+        ]
+      }
+    },
+    "e92:dashboard:centre-vent-right": {
+      "node": "e92_dashboard_centre_vent_right",
+      "frame": "vehicle",
+      "definition": {
+        "name": "Centre air-vent louvres",
+        "parent": "e92:hvac",
+        "systems": [
+          "system:interior",
+          "system:hvac"
+        ],
+        "sources": [
+          "fim-build"
+        ],
+        "basis": "photo-matched",
+        "cabinVisible": true,
+        "behindTrim": false,
+        "shift": [
+          -0.18,
+          1.1,
+          0.089
+        ]
+      }
+    },
+    "e92:radio": {
+      "node": "e92_radio",
+      "frame": "vehicle",
+      "definition": {
+        "name": "Radio and preset controls",
+        "parent": "e92:hvac",
+        "systems": [
+          "system:interior",
+          "system:electrical",
+          "system:hvac"
+        ],
+        "sources": [
+          "fim-build"
+        ],
+        "basis": "photo-matched",
+        "cabinVisible": true,
+        "behindTrim": false,
+        "shift": [
+          -0.25,
+          1.0,
+          0
+        ]
+      }
+    },
+    "e92:climate-controls": {
+      "node": "e92_climate_controls",
+      "frame": "vehicle",
+      "definition": {
+        "name": "Dual-zone climate controls",
+        "parent": "e92:hvac",
+        "systems": [
+          "system:interior",
+          "system:electrical",
+          "system:hvac"
+        ],
+        "sources": [
+          "fim-build"
+        ],
+        "basis": "photo-matched",
+        "cabinVisible": true,
+        "behindTrim": false,
+        "shift": [
+          -0.25,
+          1.0,
+          0
+        ]
+      }
+    },
+    "e92:console:base": {
+      "node": "e92_console_base",
+      "frame": "vehicle"
+    },
+    "e92:console:insert": {
+      "node": "e92_console_insert",
+      "frame": "vehicle",
+      "definition": {
+        "name": "Carbon console insert and shifter opening",
+        "parent": "e92:console",
+        "systems": [
+          "system:interior"
+        ],
+        "sources": [
+          "fim-build"
+        ],
+        "basis": "photo-matched",
+        "cabinVisible": true,
+        "behindTrim": false,
+        "shift": [
+          0,
+          0.95,
+          0.22
+        ]
+      }
+    },
+    "e92:console:shift-surround": {
+      "node": "e92_console_shift_surround",
+      "frame": "vehicle",
+      "definition": {
+        "name": "Stitched shifter surround",
+        "parent": "e92:console",
+        "systems": [
+          "system:interior"
+        ],
+        "sources": [
+          "fim-build"
+        ],
+        "basis": "photo-matched",
+        "cabinVisible": true,
+        "behindTrim": false,
+        "shift": [
+          0,
+          1.06,
+          0
+        ]
+      }
+    },
+    "e92:seat:left:base": {
+      "node": "e92_seat_left_base",
+      "frame": "vehicle"
+    },
+    "e92:seat:left:back": {
+      "node": "e92_seat_left_back",
+      "frame": "vehicle"
+    },
+    "e92:seat:left:headrest": {
+      "node": "e92_seat_left_headrest",
+      "frame": "vehicle"
+    },
+    "e92:seat:left:base:insert": {
+      "node": "e92_seat_left_base_insert",
+      "frame": "vehicle",
+      "definition": {
+        "name": "Cushion centre upholstery",
+        "parent": "e92:seat:left:base",
+        "systems": [
+          "system:interior"
+        ],
+        "sources": [
+          "fim-build"
+        ],
+        "basis": "photo-matched",
+        "cabinVisible": true,
+        "behindTrim": false,
+        "shift": [
+          0,
+          1.08,
+          0
+        ]
+      }
+    },
+    "e92:seat:left:base:thigh-support": {
+      "node": "e92_seat_left_base_thigh_support",
+      "frame": "vehicle",
+      "definition": {
+        "name": "Front thigh-support cushion",
+        "parent": "e92:seat:left:base",
+        "systems": [
+          "system:interior"
+        ],
+        "sources": [
+          "fim-build"
+        ],
+        "basis": "photo-matched",
+        "cabinVisible": true,
+        "behindTrim": false,
+        "shift": [
+          0.12,
+          1.15,
+          0
+        ]
+      }
+    },
+    "e92:seat:left:back:insert": {
+      "node": "e92_seat_left_back_insert",
+      "frame": "vehicle",
+      "definition": {
+        "name": "Backrest centre upholstery",
+        "parent": "e92:seat:left:back",
+        "systems": [
+          "system:interior"
+        ],
+        "sources": [
+          "fim-build"
+        ],
+        "basis": "photo-matched",
+        "cabinVisible": true,
+        "behindTrim": false,
+        "shift": [
+          -0.14,
+          1.45,
+          0
+        ]
+      }
+    },
+    "e92:seat:left:base:bolster--1": {
+      "node": "e92_seat_left_base_bolster__1",
+      "frame": "vehicle",
+      "definition": {
+        "name": "Cushion outer bolster",
+        "parent": "e92:seat:left:base",
+        "systems": [
+          "system:interior"
+        ],
+        "sources": [
+          "fim-build"
+        ],
+        "basis": "photo-matched",
+        "cabinVisible": true,
+        "behindTrim": false,
+        "shift": [
+          0,
+          1.13,
+          -0.23
+        ]
+      }
+    },
+    "e92:seat:left:back:bolster--1": {
+      "node": "e92_seat_left_back_bolster__1",
+      "frame": "vehicle",
+      "definition": {
+        "name": "Backrest outer bolster",
+        "parent": "e92:seat:left:back",
+        "systems": [
+          "system:interior"
+        ],
+        "sources": [
+          "fim-build"
+        ],
+        "basis": "photo-matched",
+        "cabinVisible": true,
+        "behindTrim": false,
+        "shift": [
+          -0.22,
+          1.47,
+          -0.22
+        ]
+      }
+    },
+    "e92:seat:left:base:bolster-1": {
+      "node": "e92_seat_left_base_bolster_1",
+      "frame": "vehicle",
+      "definition": {
+        "name": "Cushion inner bolster",
+        "parent": "e92:seat:left:base",
+        "systems": [
+          "system:interior"
+        ],
+        "sources": [
+          "fim-build"
+        ],
+        "basis": "photo-matched",
+        "cabinVisible": true,
+        "behindTrim": false,
+        "shift": [
+          0,
+          1.13,
+          0.23
+        ]
+      }
+    },
+    "e92:seat:left:back:bolster-1": {
+      "node": "e92_seat_left_back_bolster_1",
+      "frame": "vehicle",
+      "definition": {
+        "name": "Backrest inner bolster",
+        "parent": "e92:seat:left:back",
+        "systems": [
+          "system:interior"
+        ],
+        "sources": [
+          "fim-build"
+        ],
+        "basis": "photo-matched",
+        "cabinVisible": true,
+        "behindTrim": false,
+        "shift": [
+          -0.22,
+          1.47,
+          0.22
+        ]
+      }
+    },
+    "e92:seat:left:back-shell": {
+      "node": "e92_seat_left_back_shell",
+      "frame": "vehicle"
+    },
+    "e92:seat:left:map-pocket": {
+      "node": "e92_seat_left_map_pocket",
+      "frame": "vehicle",
+      "definition": {
+        "name": "Rear seat map pocket",
+        "parent": "e92:seat:left",
+        "systems": [
+          "system:interior"
+        ],
+        "sources": [
+          "fim-build"
+        ],
+        "basis": "photo-matched",
+        "cabinVisible": true,
+        "behindTrim": false,
+        "shift": [
+          -0.45,
+          1.2,
+          0
+        ]
+      }
+    },
+    "e92:seat:left:headrest:posts": {
+      "node": "e92_seat_left_headrest_posts",
+      "frame": "vehicle",
+      "definition": {
+        "name": "Head-restraint guide posts and collars",
+        "parent": "e92:seat:left:headrest",
+        "systems": [
+          "system:interior"
+        ],
+        "sources": [
+          "fim-build"
+        ],
+        "basis": "photo-matched",
+        "cabinVisible": true,
+        "behindTrim": false,
+        "shift": [
+          -0.15,
+          1.78,
+          0
+        ]
+      }
+    },
+    "e92:seat:left:mounting-bolt-1": {
+      "node": "e92_seat_left_mounting_bolt_1",
+      "frame": "vehicle",
+      "definition": {
+        "name": "Seat mounting bolt 1",
+        "parent": "e92:seat:left",
+        "systems": [
+          "system:interior"
+        ],
+        "sources": [
+          "fim-build"
+        ],
+        "basis": "illustrative",
+        "cabinVisible": false,
+        "behindTrim": true,
+        "shift": [
+          0,
+          0.42,
+          -0.28
+        ]
+      }
+    },
+    "e92:seat:left:mounting-bolt-2": {
+      "node": "e92_seat_left_mounting_bolt_2",
+      "frame": "vehicle",
+      "definition": {
+        "name": "Seat mounting bolt 2",
+        "parent": "e92:seat:left",
+        "systems": [
+          "system:interior"
+        ],
+        "sources": [
+          "fim-build"
+        ],
+        "basis": "illustrative",
+        "cabinVisible": false,
+        "behindTrim": true,
+        "shift": [
+          0,
+          0.42,
+          -0.28
+        ]
+      }
+    },
+    "e92:seat:left:mounting-bolt-3": {
+      "node": "e92_seat_left_mounting_bolt_3",
+      "frame": "vehicle",
+      "definition": {
+        "name": "Seat mounting bolt 3",
+        "parent": "e92:seat:left",
+        "systems": [
+          "system:interior"
+        ],
+        "sources": [
+          "fim-build"
+        ],
+        "basis": "illustrative",
+        "cabinVisible": false,
+        "behindTrim": true,
+        "shift": [
+          0,
+          0.42,
+          -0.28
+        ]
+      }
+    },
+    "e92:seat:left:mounting-bolt-4": {
+      "node": "e92_seat_left_mounting_bolt_4",
+      "frame": "vehicle",
+      "definition": {
+        "name": "Seat mounting bolt 4",
+        "parent": "e92:seat:left",
+        "systems": [
+          "system:interior"
+        ],
+        "sources": [
+          "fim-build"
+        ],
+        "basis": "illustrative",
+        "cabinVisible": false,
+        "behindTrim": true,
+        "shift": [
+          0,
+          0.42,
+          -0.28
+        ]
+      }
+    },
+    "e92:seat:right:base": {
+      "node": "e92_seat_right_base",
+      "frame": "vehicle"
+    },
+    "e92:seat:right:back": {
+      "node": "e92_seat_right_back",
+      "frame": "vehicle"
+    },
+    "e92:seat:right:headrest": {
+      "node": "e92_seat_right_headrest",
+      "frame": "vehicle"
+    },
+    "e92:seat:right:base:insert": {
+      "node": "e92_seat_right_base_insert",
+      "frame": "vehicle",
+      "definition": {
+        "name": "Cushion centre upholstery",
+        "parent": "e92:seat:right:base",
+        "systems": [
+          "system:interior"
+        ],
+        "sources": [
+          "fim-build"
+        ],
+        "basis": "photo-matched",
+        "cabinVisible": true,
+        "behindTrim": false,
+        "shift": [
+          0,
+          1.08,
+          0
+        ]
+      }
+    },
+    "e92:seat:right:base:thigh-support": {
+      "node": "e92_seat_right_base_thigh_support",
+      "frame": "vehicle",
+      "definition": {
+        "name": "Front thigh-support cushion",
+        "parent": "e92:seat:right:base",
+        "systems": [
+          "system:interior"
+        ],
+        "sources": [
+          "fim-build"
+        ],
+        "basis": "photo-matched",
+        "cabinVisible": true,
+        "behindTrim": false,
+        "shift": [
+          0.12,
+          1.15,
+          0
+        ]
+      }
+    },
+    "e92:seat:right:back:insert": {
+      "node": "e92_seat_right_back_insert",
+      "frame": "vehicle",
+      "definition": {
+        "name": "Backrest centre upholstery",
+        "parent": "e92:seat:right:back",
+        "systems": [
+          "system:interior"
+        ],
+        "sources": [
+          "fim-build"
+        ],
+        "basis": "photo-matched",
+        "cabinVisible": true,
+        "behindTrim": false,
+        "shift": [
+          -0.14,
+          1.45,
+          0
+        ]
+      }
+    },
+    "e92:seat:right:base:bolster--1": {
+      "node": "e92_seat_right_base_bolster__1",
+      "frame": "vehicle",
+      "definition": {
+        "name": "Cushion inner bolster",
+        "parent": "e92:seat:right:base",
+        "systems": [
+          "system:interior"
+        ],
+        "sources": [
+          "fim-build"
+        ],
+        "basis": "photo-matched",
+        "cabinVisible": true,
+        "behindTrim": false,
+        "shift": [
+          0,
+          1.13,
+          -0.23
+        ]
+      }
+    },
+    "e92:seat:right:back:bolster--1": {
+      "node": "e92_seat_right_back_bolster__1",
+      "frame": "vehicle",
+      "definition": {
+        "name": "Backrest inner bolster",
+        "parent": "e92:seat:right:back",
+        "systems": [
+          "system:interior"
+        ],
+        "sources": [
+          "fim-build"
+        ],
+        "basis": "photo-matched",
+        "cabinVisible": true,
+        "behindTrim": false,
+        "shift": [
+          -0.22,
+          1.47,
+          -0.22
+        ]
+      }
+    },
+    "e92:seat:right:base:bolster-1": {
+      "node": "e92_seat_right_base_bolster_1",
+      "frame": "vehicle",
+      "definition": {
+        "name": "Cushion outer bolster",
+        "parent": "e92:seat:right:base",
+        "systems": [
+          "system:interior"
+        ],
+        "sources": [
+          "fim-build"
+        ],
+        "basis": "photo-matched",
+        "cabinVisible": true,
+        "behindTrim": false,
+        "shift": [
+          0,
+          1.13,
+          0.23
+        ]
+      }
+    },
+    "e92:seat:right:back:bolster-1": {
+      "node": "e92_seat_right_back_bolster_1",
+      "frame": "vehicle",
+      "definition": {
+        "name": "Backrest outer bolster",
+        "parent": "e92:seat:right:back",
+        "systems": [
+          "system:interior"
+        ],
+        "sources": [
+          "fim-build"
+        ],
+        "basis": "photo-matched",
+        "cabinVisible": true,
+        "behindTrim": false,
+        "shift": [
+          -0.22,
+          1.47,
+          0.22
+        ]
+      }
+    },
+    "e92:seat:right:back-shell": {
+      "node": "e92_seat_right_back_shell",
+      "frame": "vehicle"
+    },
+    "e92:seat:right:map-pocket": {
+      "node": "e92_seat_right_map_pocket",
+      "frame": "vehicle",
+      "definition": {
+        "name": "Rear seat map pocket",
+        "parent": "e92:seat:right",
+        "systems": [
+          "system:interior"
+        ],
+        "sources": [
+          "fim-build"
+        ],
+        "basis": "photo-matched",
+        "cabinVisible": true,
+        "behindTrim": false,
+        "shift": [
+          -0.45,
+          1.2,
+          0
+        ]
+      }
+    },
+    "e92:seat:right:headrest:posts": {
+      "node": "e92_seat_right_headrest_posts",
+      "frame": "vehicle",
+      "definition": {
+        "name": "Head-restraint guide posts and collars",
+        "parent": "e92:seat:right:headrest",
+        "systems": [
+          "system:interior"
+        ],
+        "sources": [
+          "fim-build"
+        ],
+        "basis": "photo-matched",
+        "cabinVisible": true,
+        "behindTrim": false,
+        "shift": [
+          -0.15,
+          1.78,
+          0
+        ]
+      }
+    },
+    "e92:seat:right:mounting-bolt-1": {
+      "node": "e92_seat_right_mounting_bolt_1",
+      "frame": "vehicle",
+      "definition": {
+        "name": "Seat mounting bolt 1",
+        "parent": "e92:seat:right",
+        "systems": [
+          "system:interior"
+        ],
+        "sources": [
+          "fim-build"
+        ],
+        "basis": "illustrative",
+        "cabinVisible": false,
+        "behindTrim": true,
+        "shift": [
+          0,
+          0.42,
+          0.28
+        ]
+      }
+    },
+    "e92:seat:right:mounting-bolt-2": {
+      "node": "e92_seat_right_mounting_bolt_2",
+      "frame": "vehicle",
+      "definition": {
+        "name": "Seat mounting bolt 2",
+        "parent": "e92:seat:right",
+        "systems": [
+          "system:interior"
+        ],
+        "sources": [
+          "fim-build"
+        ],
+        "basis": "illustrative",
+        "cabinVisible": false,
+        "behindTrim": true,
+        "shift": [
+          0,
+          0.42,
+          0.28
+        ]
+      }
+    },
+    "e92:seat:right:mounting-bolt-3": {
+      "node": "e92_seat_right_mounting_bolt_3",
+      "frame": "vehicle",
+      "definition": {
+        "name": "Seat mounting bolt 3",
+        "parent": "e92:seat:right",
+        "systems": [
+          "system:interior"
+        ],
+        "sources": [
+          "fim-build"
+        ],
+        "basis": "illustrative",
+        "cabinVisible": false,
+        "behindTrim": true,
+        "shift": [
+          0,
+          0.42,
+          0.28
+        ]
+      }
+    },
+    "e92:seat:right:mounting-bolt-4": {
+      "node": "e92_seat_right_mounting_bolt_4",
+      "frame": "vehicle",
+      "definition": {
+        "name": "Seat mounting bolt 4",
+        "parent": "e92:seat:right",
+        "systems": [
+          "system:interior"
+        ],
+        "sources": [
+          "fim-build"
+        ],
+        "basis": "illustrative",
+        "cabinVisible": false,
+        "behindTrim": true,
+        "shift": [
+          0,
+          0.42,
+          0.28
+        ]
+      }
+    },
+    "e92:door:left:card": {
+      "node": "e92_door_left_card",
+      "frame": "vehicle"
+    },
+    "e92:door:left:inner-shell": {
+      "node": "e92_door_left_inner_shell",
+      "frame": "vehicle",
+      "definition": {
+        "name": "Inner door pressing and edge returns",
+        "parent": "e92:door:left",
+        "systems": [
+          "system:body",
+          "system:interior"
+        ],
+        "sources": [
+          "fim-build"
+        ],
+        "basis": "photo-matched",
+        "cabinVisible": true,
+        "behindTrim": false,
+        "shift": [
+          0,
+          0.16,
+          -0.7
+        ]
+      }
+    },
+    "e92:door:left:insert": {
+      "node": "e92_door_left_insert",
+      "frame": "vehicle",
+      "definition": {
+        "name": "Red leather door insert",
+        "parent": "e92:door:left",
+        "systems": [
+          "system:interior",
+          "system:body"
+        ],
+        "sources": [
+          "fim-build"
+        ],
+        "basis": "photo-matched",
+        "cabinVisible": true,
+        "behindTrim": false,
+        "shift": [
+          0,
+          0.16,
+          0.54
+        ]
+      }
+    },
+    "e92:door:left:pull": {
+      "node": "e92_door_left_pull",
+      "frame": "vehicle"
+    },
+    "e92:door:left:pocket": {
+      "node": "e92_door_left_pocket",
+      "frame": "vehicle",
+      "definition": {
+        "name": "Lower door pocket and rounded lip",
+        "parent": "e92:door:left",
+        "systems": [
+          "system:interior"
+        ],
+        "sources": [
+          "fim-build"
+        ],
+        "basis": "photo-matched",
+        "cabinVisible": true,
+        "behindTrim": false,
+        "shift": [
+          0,
+          0.1,
+          0.61
+        ]
+      }
+    },
+    "e92:door:left:inner-handle": {
+      "node": "e92_door_left_inner_handle",
+      "frame": "vehicle"
+    },
+    "e92:door:right:card": {
+      "node": "e92_door_right_card",
+      "frame": "vehicle"
+    },
+    "e92:door:right:inner-shell": {
+      "node": "e92_door_right_inner_shell",
+      "frame": "vehicle",
+      "definition": {
+        "name": "Inner door pressing and edge returns",
+        "parent": "e92:door:right",
+        "systems": [
+          "system:body",
+          "system:interior"
+        ],
+        "sources": [
+          "fim-build"
+        ],
+        "basis": "photo-matched",
+        "cabinVisible": true,
+        "behindTrim": false,
+        "shift": [
+          0,
+          0.16,
+          0.7
+        ]
+      }
+    },
+    "e92:door:right:insert": {
+      "node": "e92_door_right_insert",
+      "frame": "vehicle",
+      "definition": {
+        "name": "Red leather door insert",
+        "parent": "e92:door:right",
+        "systems": [
+          "system:interior",
+          "system:body"
+        ],
+        "sources": [
+          "fim-build"
+        ],
+        "basis": "photo-matched",
+        "cabinVisible": true,
+        "behindTrim": false,
+        "shift": [
+          0,
+          0.16,
+          -0.54
+        ]
+      }
+    },
+    "e92:door:right:pull": {
+      "node": "e92_door_right_pull",
+      "frame": "vehicle"
+    },
+    "e92:door:right:pocket": {
+      "node": "e92_door_right_pocket",
+      "frame": "vehicle",
+      "definition": {
+        "name": "Lower door pocket and rounded lip",
+        "parent": "e92:door:right",
+        "systems": [
+          "system:interior"
+        ],
+        "sources": [
+          "fim-build"
+        ],
+        "basis": "photo-matched",
+        "cabinVisible": true,
+        "behindTrim": false,
+        "shift": [
+          0,
+          0.1,
+          -0.61
+        ]
+      }
+    },
+    "e92:door:right:inner-handle": {
+      "node": "e92_door_right_inner_handle",
+      "frame": "vehicle"
+    },
+    "e92:sill:left": {
+      "node": "e92_sill_left",
+      "frame": "vehicle",
+      "definition": {
+        "name": "Sill and scuff trim \u00b7 left",
+        "parent": "e92:interior",
+        "systems": [
+          "system:interior"
+        ],
+        "sources": [
+          "fim-build"
+        ],
+        "basis": "photo-matched",
+        "cabinVisible": true,
+        "behindTrim": false,
+        "shift": [
+          0,
+          0.4,
+          -0.3
+        ]
+      }
+    },
+    "e92:dashboard:endcap-left": {
+      "node": "e92_dashboard_endcap_left",
+      "frame": "vehicle",
+      "definition": {
+        "name": "Dashboard end cover and footwell return \u00b7 left",
+        "parent": "e92:dashboard",
+        "systems": [
+          "system:interior"
+        ],
+        "sources": [
+          "fim-build"
+        ],
+        "basis": "photo-matched",
+        "cabinVisible": true,
+        "behindTrim": false,
+        "shift": [
+          0,
+          0.9,
+          -0.4
+        ]
+      }
+    },
+    "e92:rear-trim--1": {
+      "node": "e92_rear_trim__1",
+      "frame": "vehicle"
+    },
+    "e92:sill:right": {
+      "node": "e92_sill_right",
+      "frame": "vehicle",
+      "definition": {
+        "name": "Sill and scuff trim \u00b7 right",
+        "parent": "e92:interior",
+        "systems": [
+          "system:interior"
+        ],
+        "sources": [
+          "fim-build"
+        ],
+        "basis": "photo-matched",
+        "cabinVisible": true,
+        "behindTrim": false,
+        "shift": [
+          0,
+          0.4,
+          0.3
+        ]
+      }
+    },
+    "e92:dashboard:endcap-right": {
+      "node": "e92_dashboard_endcap_right",
+      "frame": "vehicle",
+      "definition": {
+        "name": "Dashboard end cover and footwell return \u00b7 right",
+        "parent": "e92:dashboard",
+        "systems": [
+          "system:interior"
+        ],
+        "sources": [
+          "fim-build"
+        ],
+        "basis": "photo-matched",
+        "cabinVisible": true,
+        "behindTrim": false,
+        "shift": [
+          0,
+          0.9,
+          0.4
+        ]
+      }
+    },
+    "e92:rear-trim-1": {
+      "node": "e92_rear_trim_1",
+      "frame": "vehicle"
+    },
+    "e92:rear-seat:base": {
+      "node": "e92_rear_seat_base",
+      "frame": "vehicle"
+    },
+    "e92:rear-seat:back": {
+      "node": "e92_rear_seat_back",
+      "frame": "vehicle"
+    },
+    "e92:rear-seat:base:insert--1": {
+      "node": "e92_rear_seat_base_insert__1",
+      "frame": "vehicle",
+      "definition": {
+        "name": "Rear cushion upholstery left",
+        "parent": "e92:rear-seat:base",
+        "systems": [
+          "system:interior"
+        ],
+        "sources": [
+          "fim-build"
+        ],
+        "basis": "photo-matched",
+        "cabinVisible": true,
+        "behindTrim": false,
+        "shift": [
+          -0.15,
+          1.1,
+          -0.26
+        ]
+      }
+    },
+    "e92:rear-seat:base:insert-1": {
+      "node": "e92_rear_seat_base_insert_1",
+      "frame": "vehicle",
+      "definition": {
+        "name": "Rear cushion upholstery right",
+        "parent": "e92:rear-seat:base",
+        "systems": [
+          "system:interior"
+        ],
+        "sources": [
+          "fim-build"
+        ],
+        "basis": "photo-matched",
+        "cabinVisible": true,
+        "behindTrim": false,
+        "shift": [
+          -0.15,
+          1.1,
+          0.26
+        ]
+      }
+    },
+    "e92:rear-seat:back:insert--1": {
+      "node": "e92_rear_seat_back_insert__1",
+      "frame": "vehicle",
+      "definition": {
+        "name": "Rear backrest upholstery left",
+        "parent": "e92:rear-seat:back",
+        "systems": [
+          "system:interior"
+        ],
+        "sources": [
+          "fim-build"
+        ],
+        "basis": "photo-matched",
+        "cabinVisible": true,
+        "behindTrim": false,
+        "shift": [
+          -0.32,
+          1.4,
+          -0.26
+        ]
+      }
+    },
+    "e92:rear-seat:back:insert-1": {
+      "node": "e92_rear_seat_back_insert_1",
+      "frame": "vehicle",
+      "definition": {
+        "name": "Rear backrest upholstery right",
+        "parent": "e92:rear-seat:back",
+        "systems": [
+          "system:interior"
+        ],
+        "sources": [
+          "fim-build"
+        ],
+        "basis": "photo-matched",
+        "cabinVisible": true,
+        "behindTrim": false,
+        "shift": [
+          -0.32,
+          1.4,
+          0.26
+        ]
+      }
+    },
+    "e92:carpet": {
+      "node": "e92_carpet",
+      "frame": "vehicle"
+    },
+    "e92:footwell:kick--1": {
+      "node": "e92_footwell_kick__1",
+      "frame": "vehicle",
+      "definition": {
+        "name": "Kick panel \u00b7 left",
+        "parent": "e92:interior",
+        "systems": [
+          "system:interior"
+        ],
+        "sources": [
+          "fim-build"
+        ],
+        "basis": "photo-matched",
+        "cabinVisible": true,
+        "behindTrim": false,
+        "shift": [
+          0.05,
+          0.55,
+          -0.35
+        ]
+      }
+    },
+    "e92:footwell:mat--1": {
+      "node": "e92_footwell_mat__1",
+      "frame": "vehicle",
+      "definition": {
+        "name": "Fitted floor mat \u00b7 left",
+        "parent": "e92:interior",
+        "systems": [
+          "system:interior"
+        ],
+        "sources": [
+          "fim-build"
+        ],
+        "basis": "photo-matched",
+        "cabinVisible": true,
+        "behindTrim": false,
+        "shift": [
+          0.05,
+          0.55,
+          -0.35
+        ]
+      }
+    },
+    "e92:footwell:toe-board--1": {
+      "node": "e92_footwell_toe_board__1",
+      "frame": "vehicle",
+      "definition": {
+        "name": "Front toe-board insulation left",
+        "parent": "e92:interior",
+        "systems": [
+          "system:interior"
+        ],
+        "sources": [
+          "fim-build"
+        ],
+        "basis": "photo-matched",
+        "cabinVisible": true,
+        "behindTrim": false,
+        "shift": [
+          0.1,
+          0.65,
+          -0.3
+        ]
+      }
+    },
+    "e92:footwell:kick-1": {
+      "node": "e92_footwell_kick_1",
+      "frame": "vehicle",
+      "definition": {
+        "name": "Kick panel \u00b7 right",
+        "parent": "e92:interior",
+        "systems": [
+          "system:interior"
+        ],
+        "sources": [
+          "fim-build"
+        ],
+        "basis": "photo-matched",
+        "cabinVisible": true,
+        "behindTrim": false,
+        "shift": [
+          0.05,
+          0.55,
+          0.35
+        ]
+      }
+    },
+    "e92:footwell:mat-1": {
+      "node": "e92_footwell_mat_1",
+      "frame": "vehicle",
+      "definition": {
+        "name": "Fitted floor mat \u00b7 right",
+        "parent": "e92:interior",
+        "systems": [
+          "system:interior"
+        ],
+        "sources": [
+          "fim-build"
+        ],
+        "basis": "photo-matched",
+        "cabinVisible": true,
+        "behindTrim": false,
+        "shift": [
+          0.05,
+          0.55,
+          0.35
+        ]
+      }
+    },
+    "e92:footwell:toe-board-1": {
+      "node": "e92_footwell_toe_board_1",
+      "frame": "vehicle",
+      "definition": {
+        "name": "Front toe-board insulation right",
+        "parent": "e92:interior",
+        "systems": [
+          "system:interior"
+        ],
+        "sources": [
+          "fim-build"
+        ],
+        "basis": "photo-matched",
+        "cabinVisible": true,
+        "behindTrim": false,
+        "shift": [
+          0.1,
+          0.65,
+          0.3
+        ]
+      }
+    },
+    "e92:footwell:centre-closeout": {
+      "node": "e92_footwell_centre_closeout",
+      "frame": "vehicle",
+      "definition": {
+        "name": "Centre bulkhead insulation behind the console",
+        "parent": "e92:interior",
+        "systems": [
+          "system:interior"
+        ],
+        "sources": [
+          "fim-build"
+        ],
+        "basis": "photo-matched",
+        "cabinVisible": true,
+        "behindTrim": false,
+        "shift": [
+          0.1,
+          0.7,
+          0
+        ]
+      }
+    },
+    "e92:steering-wheel": {
+      "node": "e92_steering_wheel",
+      "frame": "vehicle"
+    },
+    "e92:steering-wheel:switches--1": {
+      "node": "e92_steering_wheel_switches__1",
+      "frame": "vehicle",
+      "definition": {
+        "name": "Steering-wheel switch pack left",
+        "parent": "e92:steering-wheel",
+        "systems": [
+          "system:interior",
+          "system:electrical",
+          "system:steering"
+        ],
+        "sources": [
+          "fim-build"
+        ],
+        "basis": "photo-matched",
+        "cabinVisible": true,
+        "behindTrim": false,
+        "shift": [
+          -0.26,
+          1.25,
+          -0.2
+        ]
+      }
+    },
+    "e92:steering-wheel:switches-1": {
+      "node": "e92_steering_wheel_switches_1",
+      "frame": "vehicle",
+      "definition": {
+        "name": "Steering-wheel switch pack right",
+        "parent": "e92:steering-wheel",
+        "systems": [
+          "system:interior",
+          "system:electrical",
+          "system:steering"
+        ],
+        "sources": [
+          "fim-build"
+        ],
+        "basis": "photo-matched",
+        "cabinVisible": true,
+        "behindTrim": false,
+        "shift": [
+          -0.26,
+          1.25,
+          0.2
+        ]
+      }
+    },
+    "e92:steering-wheel:marker": {
+      "node": "e92_steering_wheel_marker",
+      "frame": "vehicle",
+      "definition": {
+        "name": "Red steering-wheel centre marker",
+        "parent": "e92:steering-wheel",
+        "systems": [
+          "system:interior",
+          "system:steering"
+        ],
+        "sources": [
+          "fim-build"
+        ],
+        "basis": "photo-matched",
+        "cabinVisible": true,
+        "behindTrim": false,
+        "shift": [
+          -0.24,
+          1.35,
+          0
+        ]
+      }
+    },
+    "e92:steering-wheel:centre-ring": {
+      "node": "e92_steering_wheel_centre_ring",
+      "frame": "vehicle",
+      "definition": {
+        "name": "Steering-wheel centre badge surround",
+        "parent": "e92:steering-wheel",
+        "systems": [
+          "system:interior",
+          "system:steering"
+        ],
+        "sources": [
+          "fim-build"
+        ],
+        "basis": "photo-matched",
+        "cabinVisible": true,
+        "behindTrim": false,
+        "shift": [
+          -0.28,
+          1.2,
+          0
+        ]
+      }
+    },
+    "e92:headliner": {
+      "node": "e92_headliner",
+      "frame": "vehicle"
+    },
+    "e92:roof:sunshade": {
+      "node": "e92_roof_sunshade",
+      "frame": "vehicle",
+      "definition": {
+        "name": "Sliding sunroof interior shade",
+        "parent": "e92:interior",
+        "systems": [
+          "system:interior"
+        ],
+        "sources": [
+          "fim-build"
+        ],
+        "basis": "photo-matched",
+        "cabinVisible": true,
+        "behindTrim": false,
+        "shift": [
+          0,
+          1.8,
+          0
+        ]
+      }
+    },
+    "e92:roof:tracks": {
+      "node": "e92_roof_tracks",
+      "frame": "vehicle",
+      "definition": {
+        "name": "Sunroof tracks, seal and mounting tabs",
+        "parent": "e92:interior",
+        "systems": [
+          "system:interior"
+        ],
+        "sources": [
+          "fim-build"
+        ],
+        "basis": "illustrative",
+        "cabinVisible": false,
+        "behindTrim": true,
+        "shift": [
+          0,
+          1.7,
+          0
+        ]
+      }
+    },
+    "e92:dashboard:glovebox:hardware": {
+      "node": "e92_dashboard_glovebox_hardware",
+      "frame": "vehicle",
+      "definition": {
+        "name": "Glove-box hinges, stops and latch",
+        "parent": "e92:dashboard:glovebox",
+        "systems": [
+          "system:interior"
+        ],
+        "sources": [
+          "fim-build"
+        ],
+        "basis": "illustrative",
+        "cabinVisible": false,
+        "behindTrim": true,
+        "shift": [
+          -0.15,
+          0.65,
+          0.45
+        ]
+      }
+    }
+  },
+  "authoring": [
+    "FreeCAD native lofts, bores, pockets and revolved sections",
+    "Blender coachwork and upholstery surfaces"
+  ],
+  "basis": "Published functional dimensions and photo-matched reconstruction; not manufacturer CAD."
+}

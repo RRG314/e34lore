@@ -24,16 +24,18 @@ import {
 import { localWheelPackages } from "../build-studio/local-wheel-packages";
 import wheelPackages from "../../data/build-studio/wheel-packages.json";
 import type { CarState, VehicleDynamics } from "./physics";
+import {demoDrivingProfiles} from './demo-profiles';
+import {applyVehicleMaterials} from '../graphics/vehicle-materials';
 
 const wheelPattern =
-  /^(wheel:(front|rear)-(left|right)|e30assembly:(front|rear)-(left|right):wheel)$/;
+  /^(wheel:(front|rear)-(left|right)|e92:wheel:(front|rear)-(left|right)|e30assembly:(front|rear)-(left|right):wheel)$/;
 export function nativeCapabilities(model: ReferenceModel) {
   const wheels = model.nodes.filter((n) => wheelPattern.test(n.id));
-  const centers = wheels.map((n) => ({
-    id: n.id,
-    center: installedBounds(n).getCenter(new T.Vector3()),
-    bounds: installedBounds(n),
-  }));
+  const centers = wheels.map(n=>{
+    const bounds=n.bounds?installedBounds(n):new T.Box3(),ids=members(model,n.id);
+    if(!n.bounds)for(const child of model.nodes)if(ids.has(child.id)&&child.bounds)bounds.union(installedBounds(child));
+    return{id:n.id,center:bounds.getCenter(new T.Vector3()),bounds};
+  });
   const box = new T.Box3();
   model.nodes
     .filter((n) => isExteriorNode(n) && n.assetId)
@@ -51,6 +53,7 @@ export function nativeCapabilities(model: ReferenceModel) {
       "This reference needs four separate road wheels before it can be driven.",
     );
   const series = model.id.split("-")[0];
+  const profile=demoDrivingProfiles[model.id];
   // Relative arcade profiles; dimensions come from the pinned native geometry.
   const dynamics: VehicleDynamics = {
     wheelbase,
@@ -60,8 +63,9 @@ export function nativeCapabilities(model: ReferenceModel) {
       0.27,
       Math.min(0.38, centers[0].bounds.getSize(new T.Vector3()).y / 2),
     ),
-    mass: series === "e30" ? 1220 : series === "e36" ? 1400 : 1520,
-    force: series === "e30" ? 7400 : 8100,
+    mass:profile?.mass??(series === "e30" ? 1220 : series === "e36" ? 1400 : 1520),
+    force:profile?.force??(series === "e30" ? 7400 : 8100),
+    ...(profile?{powertrain:profile.powertrain}:{}),
   };
   return { wheels: centers, panels: model.openingPanels || [], dynamics, box };
 }
@@ -144,6 +148,7 @@ export class NativeVehicle {
     const loader = new GLTFLoader();
     loader.setMeshoptDecoder(MeshoptDecoder);
     const gltf = await loader.parseAsync(buffer, "");
+    applyVehicleMaterials(gltf.scene);
     gltf.scene.updateMatrixWorld(true);
     this.roots.push(gltf.scene);
     this.bytes += bytes;

@@ -12,8 +12,21 @@ import {checkedE36Reference,e36ReleasePlugin} from '../scripts/vite/e36-release-
 import {groupAssetAliases,expandAssetAliases} from '../lib/immutable-asset-aliases';
 import {immutableAssetAliases} from '../scripts/ip/immutable-asset-aliases.mjs';
 import {applicationAssetOverrides} from '../scripts/site-content.mjs';
+import {isTransportEncodedAsset,transportHeaders} from '../scripts/ip/compressed-model-manifests.mjs';
 
 describe('asset release boundaries',()=>{
+  it('compresses OCR core delivery losslessly without double-encoding language or inference binaries',async()=>{
+    const root=await fs.mkdtemp(path.join(os.tmpdir(),'e34-ocr-delivery-'));
+    try{
+      const names=['tesseract-core-lstm.wasm.js','tesseract-core-simd-lstm.wasm.js','tesseract-core-relaxedsimd-lstm.wasm.js'].map(name=>'scanner-runtime/ocr/core/'+name);
+      const original=Buffer.from('var TesseractCore='+JSON.stringify('embedded wasm '.repeat(1000))+';');
+      for(const name of names){expect(isTransportEncodedAsset(name)).toBe(true);await fs.mkdir(path.dirname(path.join(root,'source',name)),{recursive:true});await fs.writeFile(path.join(root,'source',name),original);}
+      await copyPublicAssetPackage(path.join(root,'source'),path.join(root,'client'),{compressed:new Set(names.map(name=>'/'+name))});
+      for(const name of names){const packed=await fs.readFile(path.join(root,'client',name));expect(packed.length).toBeLessThan(original.length/2);expect(gunzipSync(packed)).toEqual(original);expect(await fs.readFile(path.join(root,'source',name))).toEqual(original);}
+      for(const name of ['scanner-runtime/ocr/lang/eng.traineddata.gz','scanner-runtime/onnx/ort-wasm-simd-threaded.wasm.bin','scanner-runtime/ocr/worker.min.js'])expect(isTransportEncodedAsset(name)).toBe(false);
+      expect(transportHeaders).toContain('/scanner-runtime/ocr/core/*.wasm.js\n  Content-Encoding: gzip');
+    }finally{await fs.rm(root,{recursive:true,force:true});}
+  });
   it('keeps exact immutable URLs while grouping repeated revision directories',()=>{
     const aliases={'/models/car/r2/a.glb':'/models/car/r1/a.glb','/models/car/r2/b.glb':'/models/car/r1/b.glb','/catalog/r3/c.json':'/catalog/r1/c.json'};
     expect(expandAssetAliases(groupAssetAliases(aliases))).toEqual(aliases);

@@ -110,7 +110,7 @@ export function turboRearLamp(g,side,rearPoint){
   const n=Math.max(5,Math.round(width/.009));
   for(let k=0;k<n;k++){
    const zz=z+(k/(n-1)-.5)*(width-.008),points=Array.from({length:10},(_,i)=>rearPoint(y-height*.45+i*height*.90/9,zz,.028));
-   tube(g,points,.00045,material,12);
+   g.add(new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(points.map(p=>new T.Vector3(...p))),3,.00045,6,false),material));
   }
  }
  for(const z of [s*.321,s*.681]){

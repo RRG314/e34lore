@@ -252,7 +252,7 @@ function Site({
           <ShopComingSoon exchange={section === "marketplace"} />
         ) : section === "community" ? (
           path[1] === 'specialists' ? (<Suspense fallback={<p className="page">Loading specialists…</p>}>{path[2]==='submissions'?<MyDirectorySubmissions key={accountKey}/>:<SpecialistDirectory slug={path[2]} requestedSeries={query.series} service={query.service} engine={query.engine} initialPlace={query.place}/>}</Suspense>) : path[1] === "cars" ? (
-            <FeaturedCars />
+            <FeaturedCars demo={path[2]==='demo'?path[3]:undefined}/>
           ) : path[1] === "garages" ? (
             <GaragesPage />
           ) : path[1] === "topics" ? (

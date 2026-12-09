@@ -14,6 +14,11 @@ import {turboPowertrain,turboDrivetrain} from './geometry/2002-turbo-powertrain.
 import {turboChassis,turboAncillaries} from './geometry/2002-turbo-chassis.mjs';
 import {turboInterior} from './geometry/2002-turbo-interior.mjs';
 import {M} from './geometry/2002-turbo-common.mjs';
+import {engineFrame} from './geometry/2002-turbo-datums.mjs';
+import {authoredHeroDetails} from './geometry/authored-hero-details.mjs';
+import {smoothSurfaceNormals} from './geometry/surface-normals.mjs';
+import {heroBayDetails} from './geometry/hero-bay-details.mjs';
+const details=await authoredHeroDetails('e20',{...M,polished:M.chrome},{'m10-engine':engineFrame});
 
 const sourceRoot=path.resolve(process.argv[2]??'work/2002-turbo/source');
 const output=path.resolve(process.argv[3]??'public/models/e20-lore/r1');
@@ -43,6 +48,7 @@ scene.traverse(mesh=>{
  if(!mesh.isMesh)return;
  const g=mesh.geometry.clone();g.applyMatrix4(fit.clone().multiply(mesh.matrixWorld));
  for(const attr of Object.keys(g.attributes))if(!['position','normal'].includes(attr))g.deleteAttribute(attr);
+ if(mesh.name==='rear_hood__CP_Body_Orange_0')smoothSurfaceNormals(g,52);
  sourceMeshes.set(mesh.name,g);
 });
 const nodes=[],partGroups={body:new T.Group(),mechanical:new T.Group()},geometryCache=new Map();
@@ -81,12 +87,12 @@ for(const [id,name,description]of [
 
 function add(id,name,draw,options={}){
  assert(!nodeById.has(id),'Duplicate component '+id);
- const g=new T.Group();g.name=id.replaceAll(/[^a-zA-Z0-9_-]/g,'_');draw(g);g.updateMatrixWorld(true);
+ const g=new T.Group();g.name=id.replaceAll(/[^a-zA-Z0-9_-]/g,'_');if(!details.draw(id,g))draw(g);g.updateMatrixWorld(true);
  assert(g.children.length,'Empty geometry '+id);
  const source=options.sourceGeometry===true,assetId=source?'body:2002ti':'authored:2002-turbo';
  compactPart(g);
  if(source)g.traverse(o=>{
-  if(!o.isMesh||o.geometry.index.count<2500)return;
+  if(!o.isMesh||o.geometry.index.count<2500||o.material===M.paint)return;
   const geo=o.geometry,indices=Uint32Array.from(geo.index.array),target=Math.max(1200,Math.floor(indices.length*.22/3)*3);
   const [simplified]=MeshoptSimplifier.simplify(indices,geo.attributes.position.array,3,target,.0006,['LockBorder','ErrorAbsolute']);
   geo.setIndex(Array.from(simplified));
@@ -184,13 +190,15 @@ function rearPoint(y,z,offset=0){
  p[0]-=offset;return p;
 }
 function pillarPoint(side,y,inset=0){const a=bodyPoint(-.43,.88,side,0),b=topPoint(-.43,side*.515,-.008),t=(y-a[1])/(b[1]-a[1]);return[-.43,y,a[2]+(b[2]-a[2])*t-side*inset];}
-const api={add,assembly,sourcePart,sourceIslands,bodyPoint,topPoint,rearPoint,fasciaPoint,pillarPoint,windscreenBase};
-const panels=turboExterior(api);turboRoadWheels(api);turboPowertrain(api);turboDrivetrain(api);turboChassis(api);turboAncillaries(api);turboInterior({...api,panels});
+const api={add,assembly,detailPart:details.draw,sourcePart,sourceIslands,bodyPoint,topPoint,rearPoint,fasciaPoint,pillarPoint,windscreenBase};
+const panels=turboExterior(api);turboRoadWheels(api);turboPowertrain(api);turboDrivetrain(api);turboChassis(api);turboAncillaries(api);turboInterior({...api,panels});details.register(api);heroBayDetails(api,'e20',M);
+details.assertUsed();
 // Opening-panel hinge frames are in the same installed coordinates as all trim.
 const openingPanels=[
  {id:panels.hood,label:'Hood',pivot:[1.82,.79,0],axis:[0,0,1],angle:-68,slide:[0,0,0]},
  {id:panels.doorLeft,label:'Left door',pivot:[.68,.56,-.748],axis:[0,1,0],angle:-67,slide:[0,0,0]},
  {id:panels.doorRight,label:'Right door',pivot:[.68,.56,.748],axis:[0,1,0],angle:67,slide:[0,0,0]},
+ {id:'e20:dashboard:glovebox',label:'Glove box',pivot:[.54,.662,.32],axis:[0,0,1],angle:68,slide:[0,0,0],camera:{position:[-.10,1.02,.33],target:[.59,.72,.32]}},
  {id:panels.trunk,label:'Trunk',pivot:[-1.47,.89,0],axis:[0,0,1],angle:-63,slide:[0,0,0]},
 ];
 const credits=[
@@ -203,7 +211,7 @@ let triangles=0,meshes=0;
 for(const [key,root]of Object.entries(partGroups)){
  root.traverse(o=>{if(o.isMesh){triangles+=o.geometry.index.count/3;meshes++;}});
  const raw=Buffer.from(await new GLTFExporter().parseAsync(root,{binary:true,onlyVisible:false}));
- const bytes=await compressGeometryGlb(raw),digest=sha(bytes),file=digest+'.glb';
+ const bytes=await compressGeometryGlb(raw,{normalBits:12}),digest=sha(bytes),file=digest+'.glb';
  await fs.writeFile(path.join(output,file),bytes);
  assets.push({id:key==='body'?'body:2002ti':'authored:2002-turbo',url:'/models/e20-lore/r1/'+file,bytes:bytes.length,sha256:digest});files.push(file);
 }
@@ -219,6 +227,8 @@ const release={id:manifest.id,revision:manifest.revision,manifestUrl:'/models/e2
 await fs.writeFile('data/digital-twin/2002-turbo-reference.json',JSON.stringify(release,null,2)+'\n');
 const worldBounds=new T.Box3();for(const n of nodes.filter(n=>n.assetId))worldBounds.union(new T.Box3(new T.Vector3(...n.bounds.min),new T.Vector3(...n.bounds.max)).applyMatrix4(new T.Matrix4().fromArray(n.matrix)));
 const coverage={vehicle:sourceRecord.vehicle,release,sourceArchive:{gltfSha256:sha(sourceBytes),bufferSha256:sha(bin),licenseSha256:sha(license)},
+ editableSources:['tools/build-2002-turbo.mjs','tools/digital-twin/hero_castings.py','tools/digital-twin/hero_coachwork.py','tools/digital-twin/hero_interiors.py','tools/geometry/hero-bay-details.mjs','tools/geometry/surface-normals.mjs','tools/prepare-hero-detail-sources.mjs','data/digital-twin/source-geometry/hero-details/e20-details.glb','data/digital-twin/source-geometry/hero-details/e20-details.json'],
+ runtimeSurfaceTextures:{resolution:64,patterns:['cast metal','vinyl','rubber','cloth'],externalTextureBytes:0},
  componentCount:release.renderableCount,assemblyCount:nodes.filter(n=>!n.assetId&&!n.id.startsWith('system:')).length,triangles,meshCount:meshes,textureBytes:0,textureCount:0,
  installedBounds:{min:worldBounds.min.toArray(),max:worldBounds.max.toArray()},
  systems:nodes.filter(n=>n.kind==='system').map(n=>({id:n.id,name:n.name,components:nodes.filter(p=>p.assetId&&p.systemIds.includes(n.id)).length})),

@@ -16,6 +16,7 @@ import { createCourse } from "../src/driving/course";
 import { jumpRamp, rampLocal } from "../src/driving/ramps";
 import { rampProp } from "../src/driving/ramp-prop";
 import { randomId } from "../src/lib/id";
+import {demoDrivingProfiles} from '../src/driving/demo-profiles';
 import {
   drivingPreferences,
   defaultPreferences,
@@ -42,6 +43,25 @@ function run(
   for (let i = 0; i < seconds * fps; i++) s.advance(1 / fps, controls);
 }
 describe("miniature driving", () => {
+  it('gives the featured cars distinct mass, gearing and turbo response',()=>{
+    const results=[];
+    for(const id of ['e20-2002-turbo','e92-eddie-335i']){
+      const profile=demoDrivingProfiles[id]!,s=new DrivingSimulation({...vehicle,...profile});s.resize(500,500);
+      run(s,.05,{...neutral(),throttle:1});expect(s.car.turbo,id).toBeLessThan(.1);
+      run(s,5.95,{...neutral(),throttle:1});expect(s.car.turbo,id).toBeGreaterThan(.1);expect(s.car.gear).toBeGreaterThanOrEqual(1);
+      results.push(Math.hypot(s.car.vx,s.car.vy));const pressure=s.car.turbo;run(s,.5);expect(s.car.turbo).toBeLessThan(pressure);
+      expect(Object.values(s.car).filter(value=>typeof value==='number').every(Number.isFinite)).toBe(true);
+    }
+    expect(results[1]).toBeGreaterThan(results[0]);
+  });
+  it('limits boost, requires release to recharge, and cannot boost in reverse',()=>{
+    const boosted=scene(),normal=scene();
+    run(boosted,2,{...neutral(),throttle:1,boost:true});run(normal,2,{...neutral(),throttle:1});
+    expect(boosted.car.boostActive).toBe(true);expect(boosted.car.boostCharge).toBeLessThan(.35);expect(Math.hypot(boosted.car.vx,boosted.car.vy)).toBeGreaterThan(Math.hypot(normal.car.vx,normal.car.vy));
+    run(boosted,5,{...neutral(),throttle:1,boost:true});expect(boosted.car.boostActive).toBe(false);expect(boosted.car.boostCharge).toBe(0);
+    run(boosted,9);expect(boosted.car.boostCharge).toBeCloseTo(1,3);
+    run(boosted,.2,{...neutral(),throttle:-1,boost:true});expect(boosted.car.boostActive).toBe(false);
+  });
   it("creates distinct, saveable piece IDs on HTTP without randomUUID", () => {
     const source = globalThis.crypto;
     vi.stubGlobal("crypto", { getRandomValues: source.getRandomValues.bind(source) });
@@ -698,6 +718,16 @@ describe("driving input sessions", () => {
     } finally {
       f.done();
     }
+  });
+  it('combines Boost with steering and pedals and releases each input independently',()=>{
+    const f=fixture();
+    try{
+      f.input.active=true;f.key('KeyW');f.key('KeyB');expect(f.input.read(2)).toMatchObject({throttle:1,boost:true});
+      f.key('KeyB','keyup');expect(f.input.read(2).boost).toBeUndefined();
+      f.input.holdTouch(1,{steer:-1});f.input.holdTouch(2,{boost:true});expect(f.input.read(2).boost).toBe(true);
+      f.input.releaseTouch(2);expect(f.input.read(2).boost).toBeUndefined();expect(f.input.touch.steer).toBe(-1);
+      f.input.park();expect(f.input.read(2)).toEqual(neutral());
+    }finally{f.done();}
   });
   it("uses the most recent held steering key and handles mixed arrow/WASD release order", () => {
     const f = fixture();

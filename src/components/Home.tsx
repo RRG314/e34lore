@@ -1,5 +1,6 @@
 "use client";
 import {SpecialistQuickSearch} from './SpecialistQuickSearch';
+import {FeaturedDemoCards} from './FeaturedDemoCars';
 import { DocumentLink } from "./DocumentLink";
 import { useState } from "react";
 import { useKeyedResource } from '../hooks/use-keyed-resource';
@@ -100,6 +101,7 @@ export function Home() {
         </DocumentLink>
       </section>
       <SpecialistQuickSearch/>
+      <FeaturedDemoCards/>
       <section className="entry-lanes" aria-label={"Explore " + brand.name}>
         {[
           {

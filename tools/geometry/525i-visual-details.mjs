@@ -308,4 +308,4 @@ export function build525iVisualDetails(model){
  return {root,entries};
 }
 
-export {M as visualMaterials, baked, bolts, box, cylinder, lathe, mesh, ring, surface, tube};
+export {M as visualMaterials, baked, bolts, box, cylinder, lathe, mesh, ring, surface, tube,brakeCaliper,brakeShield,coolingFan};

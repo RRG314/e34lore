@@ -13,7 +13,21 @@ export type RoadmapItem = {
   items: string[];
   href: string;
   link: string;
+  progress?: { date: string; note: string };
 };
+
+export const roadmapUpdates = [
+  {
+    date: "2026-12-09",
+    title: "Featured cars, closer inspection and more driving choices",
+    changes: [
+      { title: "Two new featured demos", description: "Explore the BMW 2002 Turbo and custom BMW E92 335i. Open their panels, select individual parts, separate mechanical assemblies and put them back together.", href: "/community/cars", link: "Explore the featured cars" },
+      { title: "More detail inside and out", description: "Updated seats, door trim, consoles, steering wheels and engine bays on both featured cars, with revised body surfaces, wheels and panel fit.", href: "/community/cars/demo/2002-turbo", link: "Inspect the 2002 Turbo" },
+      { title: "A clearer homepage", description: "Each homepage starts with its own reference car. Featured demos follow in the hero reel and have their own cards and full inspection pages.", href: "/", link: "Visit the homepage" },
+      { title: "Featured cars you can drive", description: "Both demos are available in miniature driving, with different handling and a Boost control for keyboard, touch and gamepad.", href: "/help", link: "Driving controls and guided tasks" },
+    ],
+  },
+] as const;
 
 export const roadmap: readonly RoadmapItem[] = [
   {
@@ -29,6 +43,7 @@ export const roadmap: readonly RoadmapItem[] = [
     ],
     href: "/help",
     link: "Help and guided tasks",
+    progress: { date: "2026-12-09", note: "Featured cars now have clear demo labels and direct inspection links. Each homepage still opens with its own chassis reference." },
   },
   {
     id: "repair-workshop",
@@ -45,6 +60,7 @@ export const roadmap: readonly RoadmapItem[] = [
     ],
     href: "/workshop?mode=repair",
     link: "Explore the current repairs",
+    progress: { date: "2026-12-09", note: "The new featured demos use the shared part selection, isolation, opening and assembly controls. Detailed fit checks and source-backed repair coverage continue across the reference cars." },
   },
   {
     id: "scanner-accuracy",
@@ -73,6 +89,7 @@ export const roadmap: readonly RoadmapItem[] = [
     ],
     href: "/account?driving=1",
     link: "Driving settings and progress",
+    progress: { date: "2026-12-09", note: "Added the two featured cars with separate driving characteristics and Boost controls. Control consistency, phone testing and performance remain part of the current work." },
   },
   {
     id: "ownership-maintenance",

@@ -72,6 +72,15 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 describe("consent-aware client collection", () => {
+  it('counts featured demos as cars rather than discussions without transmitting private addresses',()=>{
+    for(const slug of ['custom-e92-335i','2002-turbo']){
+      const path='/community/cars/demo/'+slug;
+      expect(publicResource(path)).toBe('/community/cars');
+      expect(activityPage(path+'?vehicle=private','https://e34lore.com')).toEqual({resource:'/community/cars',series:'e34',mode:'browse'});
+    }
+    expect(publicResource('/community/cars/demo/private-record')).toBeNull();
+    expect(publicResource('https://example.com/community/cars/demo/2002-turbo')).toBeNull();
+  });
   it('counts navigation between public threads without transmitting thread addresses',()=>{
     net.mockClear();
     for(const id of ['12345678-1234-1234-1234-123456789abc','12345678-1234-1234-1234-123456789abd']){

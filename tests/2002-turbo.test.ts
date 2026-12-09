@@ -4,6 +4,7 @@ import {beforeAll,describe,expect,it} from 'vitest';
 import * as T from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'meshoptimizer';
+import {nativeCapabilities} from '../src/driving/native-vehicle';
 import release from '../data/digital-twin/2002-turbo-reference.json';
 import coverage from '../data/digital-twin/2002-turbo-coverage.json';
 import sources from '../data/digital-twin/2002-turbo-sources.json';
@@ -43,9 +44,10 @@ beforeAll(async()=>{
 
 describe('2002 Turbo hero reference',()=>{
  it('loads the complete bounded, hash-pinned geometry with a source for every component',()=>{
+  const driving=nativeCapabilities(model);expect(driving.wheels).toHaveLength(4);expect(driving.dynamics.wheelbase).toBeCloseTo(2.5,3);expect(driving.dynamics.mass).toBe(1080);expect(driving.dynamics.powertrain?.ratios).toHaveLength(4);
   expect(objects.size).toBe(release.renderableCount);expect(objects.size).toBeGreaterThan(450);
   expect(model.assets).toHaveLength(2);expect(release.assetBytes).toBeLessThan(8*1024*1024);
-  expect(coverage.triangles).toBeLessThan(600_000);expect(coverage.textureBytes).toBe(0);
+  expect(coverage.triangles).toBeLessThan(800_000);expect(coverage.textureBytes).toBe(0);
   for(const part of model.nodes.filter(part=>part.assetId)){
    expect(part.evidence?.sourceIds.length,part.id).toBeGreaterThan(0);
    const actual=new T.Box3().setFromObject(objects.get(part.id)!,true),expected=installedBounds(part);
@@ -91,7 +93,7 @@ describe('2002 Turbo hero reference',()=>{
  });
  it('carries door glass, mirror, cards and stripes with each actual hinge and restores closed poses',()=>{
   const index=new Map(model.nodes.map(part=>[part.id,part]));
-  expect(model.openingPanels?.map(panel=>panel.label)).toEqual(['Hood','Left door','Right door','Trunk']);
+  expect(model.openingPanels?.map(panel=>panel.label)).toEqual(['Hood','Left door','Right door','Glove box','Trunk']);
   for(const side of ['left','right']){
    const id='e20:body:door-'+side,panel=model.openingPanels!.find(panel=>panel.id===id)!;
    const pose=openingPose(panel,1).transform;
@@ -178,6 +180,15 @@ describe('2002 Turbo hero reference',()=>{
    }
   }
  });
+ it('fits the cam-cover rail and keeps all four wheel rims inside the tire sidewalls',()=>{
+  const inverse=new T.Matrix4().makeRotationX(Math.PI/6).setPosition(1.17,.40,0).invert();
+  const bounds=(id:string)=>{const result=new T.Box3();objects.get(id)!.traverse(o=>{if(!(o instanceof T.Mesh))return;const p=o.geometry.attributes.position;for(let i=0;i<p.count;i++)result.expandByPoint(new T.Vector3().fromBufferAttribute(p,i).applyMatrix4(o.matrixWorld).applyMatrix4(inverse));});return result;};
+  expect(Math.abs(bounds('m10:valve-cover').min.y-bounds('m10:cylinder-head').max.y)).toBeLessThan(.003);
+  for(const axle of ['front','rear'])for(const side of ['left','right']){
+   const rim=installedBounds(node(`wheel:${axle}-${side}:rim`)),tire=installedBounds(node(`wheel:${axle}-${side}:tire`));
+   expect(rim.min.z).toBeGreaterThan(tire.min.z);expect(rim.max.z).toBeLessThan(tire.max.z);
+  }
+ });
  it('uses the existing rigid pivot transform for wheel, brake and steering-wheel articulation',()=>{
   expect(model.steering?.groups).toHaveLength(3);
   for(const group of model.steering!.groups){
@@ -190,5 +201,21 @@ describe('2002 Turbo hero reference',()=>{
   expect(()=>parseReference({...model,sources:[...model.sources!,model.sources![0]]})).toThrow('Invalid geometry source');
   expect(()=>parseReference({...model,sources:[{id:'unsafe',title:'Unsafe source',url:'javascript:alert(1)'}]})).toThrow('Geometry sources must use public HTTPS URLs');
   expect(()=>parseReference({...model,steering:{maxAngle:28,groups:[{ids:['missing'],pivot:[0,0,0],axis:[0,1,0],ratio:1}]}})).toThrow('Invalid steering component');
+ }); it('fits the front seat covers to their own cushion and backrest datums',()=>{
+  for(const side of ['left','right']){
+   const seat='e20:seat:'+side,base=installedBounds(node(seat+':cushion')),back=installedBounds(node(seat+':backrest'));
+   expect(back.min.y-base.max.y,seat+' cushion/back gap').toBeLessThan(.012);
+   expect(back.min.x,seat+' fore/aft overlap').toBeLessThan(base.max.x);
+   expect(back.max.x,seat+' fore/aft overlap').toBeGreaterThan(base.min.x);
+   const head=installedBounds(node(seat+':headrest')),posts=installedBounds(node(seat+':headrest:posts'));
+   expect(posts.min.y,seat+' post attachment').toBeLessThan(back.max.y);
+   expect(posts.max.y,seat+' headrest attachment').toBeGreaterThan(head.min.y);
+   expect(node(seat+':backrest:insert').parentId).toBe(seat+':backrest');
+  }
  });
+ it('keeps the period rear backrest ahead of the parcel shelf and the exhaust tucked under the rear valance',()=>{
+  expect(installedBounds(node('e20:interior:rear-backrest')).min.x).toBeGreaterThan(-1.13);
+  let lowest=Infinity;objects.get('e20:exhaust:rear')!.traverse(o=>{if(o instanceof T.Mesh){const a=o.geometry.attributes.position;for(let i=0;i<a.count;i++){const p=new T.Vector3().fromBufferAttribute(a,i).applyMatrix4(o.matrixWorld);if(p.x< -1.60)lowest=Math.min(lowest,p.y);}}});expect(lowest).toBeGreaterThan(.225);
+ });
+
 });

@@ -15,6 +15,7 @@ import { socialImageFor } from "../../src/lib/site-metadata";
 import { commercialFeaturesEnabled } from "../../src/site/site-use";
 import {publicShareUrl} from "../../src/domain/identity";
 import {publicContentMetadata} from "../../src/lib/public-content-metadata";
+import {featuredDemo} from '../../src/hero/featured-cars';
 const titles: Record<string, string> = {
   help: "Help & guided tasks",
   terms: 'Terms of use', privacy: 'Privacy & your information', copyright: 'Copyright & permissions',
@@ -74,7 +75,8 @@ export async function generateMetadata({
   const partLink = bmwNumber ? (series===defaultSeries?"":"/"+series)+"/parts/catalog?part=" + encodeURIComponent(partId) : undefined;
   const reference = path[0] === "quick-reference" ? referenceSections.find((item) => item.id === path[1]) : undefined;
   const publicContent=await publicContentMetadata(path);
-  const socialImage=socialImageFor(series);
+  const demo=path[0]==='community'&&path[1]==='cars'&&path[2]==='demo'?featuredDemo(path[3]):undefined;
+  const socialImage=demo?{url:demo.cover,width:940,height:588,alt:demo.title+' interactive model'}:socialImageFor(series);
   const queryString=new URLSearchParams(Object.entries(query).flatMap(([key,value])=>typeof value==='string'?[[key,value]]:[]));
   const canonical=publicShareUrl(canonicalPath+(queryString.size?'?'+queryString:''))||partLink||canonicalPath;
   const title = publicContent ? publicContent.title+" · E34 Lore" : bmwNumber
@@ -83,7 +85,8 @@ export async function generateMetadata({
         (path[0] === "repairs" ? repairTopic(path[1],series)?.title : undefined) ||
         article?.title ||
         editorial?.title ||
-        (path[0] === "community" && path[1] === "cars" ? "Cars and projects" : undefined) ||
+        (demo ? demo.title+' · Demo' : undefined) ||
+        (path[0] === "community" && path[1] === "cars" ? "Featured cars" : undefined) ||
         (path[0] === "community" && path[1] === "garages" ? "Member garages" : undefined) ||
         (path[0] === 'community' && path[1] === 'specialists' ? 'BMW specialists & owner recommendations' : undefined) ||
         (path[0] === "workshop" && query.tab === "diagrams" ? series.toUpperCase()+" catalog diagrams" : undefined) ||
@@ -102,7 +105,7 @@ export async function generateMetadata({
   const policyDescriptions:Record<string,string>={terms:'E34 Lore terms of use, contribution permissions, reference limitations and community responsibilities.',privacy:'How E34 Lore uses account and garage information, publication choices, optional measurements and deletion controls.',copyright:'Copyright, third-party credits, contribution rights and permission or removal requests for E34 Lore.'};
   const description = publicContent ? publicContent.description : bmwNumber
     ? "BMW "+series.toUpperCase()+" catalog record for part " + formatPartNumber(bmwNumber) + ". Check source positions and application notes."
-    : guide?.summary || article?.summary || editorial?.summary || reference?.detail || policyDescriptions[path[0]] || (!commercialFeaturesEnabled && ['partnerships','sponsors'].includes(path[0]) ? 'An independent, noncommercial BMW reference and community. Free vehicle references, owner records and credited sources.' : undefined) || (path[0]==="sponsors"?"Business sponsorships, relevant BMW part and repair placements, campaign reporting and private applications.":undefined) ||
+    : demo?.intro || guide?.summary || article?.summary || editorial?.summary || reference?.detail || policyDescriptions[path[0]] || (!commercialFeaturesEnabled && ['partnerships','sponsors'].includes(path[0]) ? 'An independent, noncommercial BMW reference and community. Free vehicle references, owner records and credited sources.' : undefined) || (path[0]==="sponsors"?"Business sponsorships, relevant BMW part and repair placements, campaign reporting and private applications.":undefined) ||
       (path[0]==='community'&&path[1]==='specialists'?'Find sourced BMW workshop listings, owner recommendations and ways to suggest a specialist or listing correction.':undefined) ||
       (path[0]==="roadmap"?"The direction of E34 Lore: connected BMW references, owner knowledge, component identification and interactive repair tools.":path[0]==="support"?"Contact E34 Lore privately about your account, reference information or a website problem.":undefined) ||
       (["vehicles","library","roadmap"].includes(path[0]) ? "BMW E30, E34 and E36 workshops, service references, catalog coverage and development." : "BMW "+series.toUpperCase()+" repair references, OEM catalogs and owner projects.");
@@ -191,6 +194,7 @@ export default async function Route({
   if(path[0]==='specialists'&&(path.length>2||(path[1]&&!/^[a-z0-9][a-z0-9-]{1,119}$/.test(path[1]))))notFound();
   if(path[0]==='specialists'){const params=new URLSearchParams(Object.entries(query).flatMap(([k,v])=>v===undefined?[]:[[k,v]]));redirect('/community/specialists'+(path[1]?'/'+encodeURIComponent(path[1]):'')+(params.size?'?'+params:''));}
   if(path[0]==='community'&&path[1]==='garages'&&path.length!==2)notFound();
+  if(path[0]==='community'&&path[1]==='cars'&&path[2]==='demo'&&(path.length!==4||!featuredDemo(path[3])))notFound();
   if(path[0]==='electrical'&&path.length!==1)notFound();
   if (path[0] === "partnerships" && path.length !== 1) notFound();
   if (path[0] === "sponsors" && (path.length>2 || (path[1] && path[1]!=="account"))) notFound();

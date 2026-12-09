@@ -191,7 +191,7 @@ export function turboAncillaries({add,assembly}){
   [[.735,.69,-.07],[.91,.63,-.10],ports.heaterReturn],
  ];
  for(const [i,points]of hoses.entries())add('e20:cooling:hose-'+i,'Coolant hose '+(i+1),g=>{
-  tube(g,points,i>2?.010:.016,M.rubber,26);for(const p of [points[0],points.at(-1)])ring(g,(i>2?.010:.016)+.002,i>2?.010:.016,.008,p,M.steel,'y',24);
+  tube(g,points,i>2?.010:.016,M.rubber,26);
  },{parent:cooling,systems:['system:cooling'],shift:[.4,.3,i%2?-.4:.4]});
  add('e20:cooling:oil-cooler','Front-mounted engine oil cooler and pipes',g=>{
   box(g,[.045,.095,.34],[1.84,.275,.04],M.dark,.008);for(let i=0;i<10;i++)box(g,[.048,.003,.33],[1.84,.235+i*.009,.04],M.steel,.0004);
@@ -220,10 +220,10 @@ export function turboAncillaries({add,assembly}){
   tube(g,[[.40,.18,.22],[-.35,.17,.20],[-.97,.20,.20]],.026,M.steel,32);loft(g,[[[-.28,.18,.20],.073,.048],[[-.54,.18,.20],.078,.05],[[-.78,.18,.20],.073,.048]],M.steel,{sides:24,roundness:.85});
  },{parent:exhaust,systems:['system:exhaust'],shift:[0,-.9,.25]});
  add('e20:exhaust:rear','Rear silencer and tailpipe',g=>{
-  tube(g,[[-.97,.20,.20],[-1.25,.24,.15],[-1.57,.22,.05],[-1.83,.20,-.20]],.026,M.steel,32);loft(g,[[[-1.64,.22,-.06],.12,.064],[[-1.92,.22,-.06],.13,.064],[[-2.02,.22,-.06],.12,.064]],M.steel,{sides:24,roundness:.8});tube(g,[[-2.02,.22,-.15],[-2.17,.22,-.22]],.027,M.steel,16);ring(g,.028,.024,.040,[-2.17,.22,-.22],M.chrome,'x',28);
+  tube(g,[[-.97,.20,.20],[-1.25,.24,.15],[-1.57,.27,.05],[-1.80,.28,-.06]],.026,M.steel,32);loft(g,[[[-1.64,.280,-.06],.11,.048],[[-1.88,.280,-.06],.12,.051],[[-1.98,.280,-.06],.11,.048]],M.steel,{sides:24,roundness:.8});tube(g,[[-1.98,.28,-.15],[-2.13,.28,-.22]],.027,M.steel,16);ring(g,.028,.024,.040,[-2.13,.28,-.22],M.chrome,'x',28);
  },{parent:exhaust,systems:['system:exhaust'],shift:[-.4,-1.05,-.2]});
  add('e20:exhaust:mounts','Exhaust clamps and rubber hangers',g=>{
-  for(const [x,y,z]of [[.45,.18,.22],[-.82,.20,.20],[-1.97,.22,-.06]]){
+  for(const [x,y,z]of [[.45,.18,.22],[-.82,.20,.20],[-1.94,.28,-.06]]){
    ring(g,.033,.027,.009,[x,y,z],M.steel,'x',24);ring(g,.025,.012,.013,[x,y+.045,z],M.rubber,'z',24);
    pin(g,[x,y+.025,z],[x,y+.045,z],.004,M.steel,12);if(x< -1.5)pin(g,[x,y+.065,z],[x,.478,z],.004,M.steel,14);
   }

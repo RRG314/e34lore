@@ -37,7 +37,7 @@ export function publicShareUrl(input: string, previewOrigin?: string): string | 
   if (["/roadmap","/roadmap/","/support","/support/"].includes(route)) return new URL(path,origin).href;
   if(['/electrical','/electrical/','/app','/app/'].includes(route)) return new URL(path,origin).href;
   if (
-    !/^\/(?:$|repairs(?:\/[^/]+)?\/?$|guides(?:\/[^/]+)?\/?$|reference(?:\/[^/]+)?\/?$|encyclopedia\/?$|workshop\/?$|manual(?:\/[^/]+)?\/?$|quick-reference(?:\/(?:fluids|fuses|locations))?\/?$|parts(?:\/[^/]+)?\/?$|models(?:\/[^/]+)?\/?$|articles(?:\/[^/]+)?\/?$|resources\/?$|partnerships\/?$|builds(?:\/[0-9a-f-]{36})?\/?$|garages(?:\/[^/]+){0,2}\/?$|community(?:\/(?:cars|garages|specialists(?:\/(?!submissions(?:\/|$))[a-z0-9-]{1,120})?|topics(?:\/[^/]+)?|policies|[0-9a-f-]{36}))?\/?$)/.test(
+    !/^\/(?:$|repairs(?:\/[^/]+)?\/?$|guides(?:\/[^/]+)?\/?$|reference(?:\/[^/]+)?\/?$|encyclopedia\/?$|workshop\/?$|manual(?:\/[^/]+)?\/?$|quick-reference(?:\/(?:fluids|fuses|locations))?\/?$|parts(?:\/[^/]+)?\/?$|models(?:\/[^/]+)?\/?$|articles(?:\/[^/]+)?\/?$|resources\/?$|partnerships\/?$|builds(?:\/[0-9a-f-]{36})?\/?$|garages(?:\/[^/]+){0,2}\/?$|community(?:\/(?:cars(?:\/demo\/(?:custom-e92-335i|2002-turbo))?|garages|specialists(?:\/(?!submissions(?:\/|$))[a-z0-9-]{1,120})?|topics(?:\/[^/]+)?|policies|[0-9a-f-]{36}))?\/?$)/.test(
       route,
     )
   )

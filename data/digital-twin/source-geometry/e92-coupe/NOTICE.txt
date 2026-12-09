@@ -1,0 +1,14 @@
+BMW 3 Series Coupe by Mike Pan (mikepan / mpan3).
+Creator listing: https://blendswap.com/blend/2832
+Attributed archive: https://gpu-heatmap.multimodal-interaction.org/AttentionVisualizer/bmw.zip
+Original archive attribution: CC BY-SA 3.0, https://creativecommons.org/licenses/by-sa/3.0/
+Current creator listing: CC BY-SA.
+Adaptation: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/
+
+E34 Lore changes: evaluated body subdivision surfaces; fitted factory wheelbase;
+coordinate conversion; removed wheels, interior stand-ins, image textures,
+studio geometry and animation. The application builder separates opening panels
+and reconstructs the customer-specific trim and mechanical assemblies.
+
+The original cgcars.com tire texture is excluded. No source texture is included.
+Manufacturer marks identify the reference and do not imply approval.

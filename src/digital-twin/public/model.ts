@@ -189,7 +189,10 @@ export function parseReference(value: unknown) { const m = referenceSchema.parse
     const panelIds = new Set(m.openingPanels?.map(panel=>panel.id));
     if(panelIds.size!==(m.openingPanels?.length??0)) throw Error('Duplicate opening panel');
     for(const panel of m.openingPanels??[]){
-        if(!m.nodes.some(node=>node.id===panel.id&&(node.assetId||(panel.follows&&node.kind==='assembly')))
+        const root=m.nodes.find(node=>node.id===panel.id);
+        const descendants=root?.kind==='assembly'?members(m,root.id):null;
+        const hasGeometry=!!root?.assetId||!!descendants&&m.nodes.some(part=>part.assetId&&descendants.has(part.id));
+        if(!root||!hasGeometry
             || (panel.angle!==0&&!panel.axis.some(value=>value!==0))
             || (panel.requires&&(!panelIds.has(panel.requires)||m.openingPanels?.find(entry=>entry.id===panel.requires)?.requires)))
             throw Error('Invalid opening panel');

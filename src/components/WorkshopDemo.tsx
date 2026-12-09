@@ -27,8 +27,9 @@ export function WorkshopDemo({ onInteraction, series: requestedSeries, reference
     const [model, setModel] = useState<ReferenceModel | null>(null);
     const lastFraming=useRef('');
     const [resetVersion,setResetVersion]=useState(0);
-    const loadingLabel=showcase?'Loading the BMW 2002 Turbo…':'Loading the 3D '+seriesCode+'…';
+    const loadingLabel=showcase?'Loading the '+showcase.title+'…':'Loading the 3D '+seriesCode+'…';
     const [view, setView] = useState(defaultView), [status, setStatus] = useState(loadingLabel), [failed, setFailed] = useState(false), [retry, setRetry] = useState(0);
+    const currentView=useRef(view);
     useEffect(() => {
         let active = true;
         const abort = new AbortController();
@@ -41,7 +42,7 @@ export function WorkshopDemo({ onInteraction, series: requestedSeries, reference
             .then(([loadedModel, module]) => {
                 if (!active || !host.current) return;
                 setModel(loadedModel);
-                renderer.current = new module.ReferenceRenderer(host.current, loadedModel, defaultView(),
+                renderer.current = new module.ReferenceRenderer(host.current, loadedModel, currentView.current,
                     (id,isolate) => {
                         select(id);
                         setView(view => ({ ...view, selected: id,...(showcase&&isolate?{isolated:id,internals:true}:{}) }));
@@ -52,9 +53,9 @@ export function WorkshopDemo({ onInteraction, series: requestedSeries, reference
                         setFailed(error);
                     },
                     undefined,
-                    id => {
-                        select(id);
-                        setView(view => toggleOpening(loadedModel, { ...view, selected: id }, id));
+                    (id,selectedId=id) => {
+                        select(selectedId);
+                        setView(view => toggleOpening(loadedModel, { ...view, selected: selectedId }, id));
                     },
                 );
             }).catch(() => {
@@ -71,8 +72,9 @@ export function WorkshopDemo({ onInteraction, series: requestedSeries, reference
         };
     }, [retry, onInteraction, referenceId,showcase]);
     useEffect(() => {
+        currentView.current=view;
         renderer.current?.update(view);
-        const framing=JSON.stringify([view.scope,view.isolated,view.explosion,view.assemblyExplosions]);
+        const framing=JSON.stringify([view.scope,view.isolated,view.assemblyExplosions]);
         if(showcase&&framing!==lastFraming.current)renderer.current?.fit();
         lastFraming.current=framing;
     }, [view,showcase]);
@@ -103,8 +105,11 @@ export function WorkshopDemo({ onInteraction, series: requestedSeries, reference
       {...(fullscreen.fallback?{role:'dialog','aria-modal':true,'aria-label':showcase?.title??'Interactive vehicle'}:{})} onPointerDown={onInteraction} onWheel={onInteraction} onKeyDown={onInteraction}>
         <div className="hero-demo-stage">
             <div className="hero-demo-canvas" ref={host}/>
-            <div className="hero-demo-label"><span className="eyebrow">{showcase?showcase.title.toUpperCase():'EXPLORE THE '+seriesCode}</span></div>
-            {showcase&&<button className="showcase-expand" aria-label={fullscreen.expanded?'Close expanded vehicle':'Expand 2002 Turbo viewer'} onClick={()=>void fullscreen.toggle(shell.current)}>{fullscreen.expanded?<Minimize2 size={18}/>:<Maximize2 size={18}/>}</button>}
+            <div className="hero-demo-label">
+                {showcase&&<DocumentLink className="hero-featured-label" href={showcase.detailHref}>Featured car · Demo <ArrowUpRight size={14} aria-hidden="true"/></DocumentLink>}
+                <span className="eyebrow">{showcase?showcase.title.toUpperCase():'EXPLORE THE '+seriesCode}</span>
+            </div>
+            {showcase&&<button className="showcase-expand" aria-label={fullscreen.expanded?'Close expanded vehicle':'Expand '+showcase.controlLabel+' viewer'} onClick={()=>void fullscreen.toggle(shell.current)}>{fullscreen.expanded?<Minimize2 size={18}/>:<Maximize2 size={18}/>}</button>}
             {status && <div className="hero-demo-loading" role="status"><span>{status}</span>{failed && <button className="button outline" onClick={() => {
                 setStatus(loadingLabel);
                 setFailed(false);
@@ -143,6 +148,6 @@ export function WorkshopDemo({ onInteraction, series: requestedSeries, reference
             </select>}
             <button aria-label="Reassemble demo car" title="Reassemble" onClick={reassemble}><RotateCcw size={16}/></button>
         </div>
-        {showcase&&model&&<ShowcaseControls key={resetVersion} model={model} view={view} setView={setView} renderer={renderer} ready={!status}/>}
+        {showcase&&model&&<ShowcaseControls key={resetVersion} showcase={showcase} model={model} view={view} setView={setView} renderer={renderer} ready={!status}/>}
     </div>;
 }

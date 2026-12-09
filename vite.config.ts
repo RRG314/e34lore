@@ -6,6 +6,7 @@ import {e36ReleasePlugin,e36ReleaseEnabled} from "./scripts/vite/e36-release-plu
 import {local525iFit} from "./scripts/vite/525i-fit-preview-plugin.mjs";
 import {localE34Detail} from "./scripts/vite/e34-detail-preview-plugin.mjs";
 import{buildReview}from"./scripts/vite/build-review-plugin.mjs";
+import {featuredDemoMedia} from './scripts/vite/featured-demo-media-plugin.mjs';
 import { defineConfig, loadEnv, type Plugin } from "vite";
 import { existsSync, readFileSync, realpathSync } from "node:fs";
 import { resolve } from "node:path";
@@ -158,7 +159,7 @@ export default defineConfig(async ({ command, mode }) => {
         },
       ],
     },
-    plugins: [localManagementOnly, buildReview(command), content.release && local525iFit(command), content.release && localE34Detail(command), content.release && e30ReleasePlugin(command, content.publicDir), e36ReleasePlugin(command,content), e36CompactPreviewPlugin(command,content),
+    plugins: [localManagementOnly, featuredDemoMedia(command), buildReview(command), content.release && local525iFit(command), content.release && localE34Detail(command), content.release && e30ReleasePlugin(command, content.publicDir), e36ReleasePlugin(command,content), e36CompactPreviewPlugin(command,content),
       scannerRuntimeDev(content.publicDir, content.release),
       vinext(),
       sites({ mockAuth: !managedLinux && browserBackend.mode !== "demo" }),
@@ -168,7 +169,7 @@ export default defineConfig(async ({ command, mode }) => {
         inspectorPort: false,
         config: {
           ...localBindingConfig,
-          assets: {binding:'ASSETS',run_worker_first:['/models/*','/catalog/workshop/*']},
+          assets: {binding:'ASSETS',run_worker_first:['/models/*','/catalog/workshop/*','/scanner-runtime/*']},
           ...(command === "serve" && browserBackend.mode !== "demo"
             ? {
                 services: [

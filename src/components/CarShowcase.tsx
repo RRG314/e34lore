@@ -7,7 +7,11 @@ import { db, useApp } from "./context";
 import { Empty, Notice, PageIntro, Tag } from "./common";
 import type {Showcase} from "./Garages";
 import { CarCover } from "./CarPhotos";
-export function FeaturedCars({ compact = false }: { compact?: boolean }) {
+import {FeaturedDemoCar,FeaturedDemoCards} from './FeaturedDemoCars';
+export function FeaturedCars({compact=false,demo}:{compact?:boolean;demo?:string}){
+ return demo?<FeaturedDemoCar key={demo} slug={demo}/>:<MemberCars compact={compact}/>;
+}
+function MemberCars({ compact = false }: { compact?: boolean }) {
   const { user } = useApp();
   const [storedCars, setCars] = useState<Showcase[]>([]),
     [q, setQ] = useState(""),
@@ -111,12 +115,13 @@ export function FeaturedCars({ compact = false }: { compact?: boolean }) {
         <div className="section-row">
           <div>
             <span className="eyebrow">MEMBER CARS</span>
-            <h2>Featured E34s</h2>
+            <h2>Featured cars</h2>
           </div>
           <DocumentLink className="text-link" href="/community/cars">
             All cars & projects <ArrowUpRight size={16} />
           </DocumentLink>
         </div>
+        <FeaturedDemoCards/>
         {cards}
       </section>
     );
@@ -127,13 +132,15 @@ export function FeaturedCars({ compact = false }: { compact?: boolean }) {
       </DocumentLink>
       <PageIntro
         eyebrow="E34 LORE / MEMBER CARS"
-        title="Cars and projects."
-        description="Daily drivers, restorations and the E34s people still remember. Photos and project updates come from members’ shared garages."
+        title="Featured cars."
+        description="Explore a complete build, browse the photos and look beneath the bodywork."
       >
         <DocumentLink href="/garage" className="button primary">
-          Share your E34 <ArrowUpRight size={16} />
+          Share your car <ArrowUpRight size={16} />
         </DocumentLink>
       </PageIntro>
+      <FeaturedDemoCards/>
+      <h2>Members’ cars and projects</h2>
       <div className="showcase-tools">
         <div className="input-icon">
           <Search size={16} />

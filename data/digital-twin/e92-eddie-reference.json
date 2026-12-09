@@ -1,0 +1,13 @@
+{
+  "id": "e92-eddie-335i",
+  "revision": 1,
+  "manifestUrl": "/models/e92-lore/r1/manifest.f6c6a8473570d7968b7931b3a9f61d2efa1e8712bd23d08794ad260f77aef602.json",
+  "sha256": "f6c6a8473570d7968b7931b3a9f61d2efa1e8712bd23d08794ad260f77aef602",
+  "renderableCount": 643,
+  "assetBytes": 8583452,
+  "label": "Custom E92 335i",
+  "model": "335i",
+  "body": "Coupe",
+  "engine": "N54 · DOC Race / Precision 6466",
+  "transmission": "Manual · exact gearbox unconfirmed"
+}

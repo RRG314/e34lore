@@ -64,7 +64,7 @@ export function turboExterior({add,assembly,sourcePart,sourceIslands,bodyPoint,t
   turboDoorFittings({add,bodyPoint},door,side);
   for(const [axle,x]of [['front',1.25],['rear',-1.25]])turboArch({add,bodyPoint},body,side,axle,x);
   // The stripes follow the painted flank rather than spanning door openings.
-  const strips=[{key:'door',parent:door,start:-.418,end:.683},{key:'rear',parent:body,start:-.85,end:-.444},{key:'rear-tail',parent:body,start:-2.10,end:-1.66}];
+  const strips=[{key:'front-wing',parent:body,start:.696,end:.85},{key:'door',parent:door,start:-.418,end:.683},{key:'rear',parent:body,start:-.85,end:-.444},{key:'rear-tail',parent:body,start:-2.10,end:-1.66}];
   for(const item of strips)add(`e20:livery:${item.key}-${side}`,'Motorsport flank stripes',g=>{
    for(const [i,mat]of [M.blue,M.navy,M.stripeRed].entries())outward(patch(g,mat,(u,v)=>{
     const x=item.start+(item.end-item.start)*u;
@@ -74,9 +74,9 @@ export function turboExterior({add,assembly,sourcePart,sourceIslands,bodyPoint,t
   },{parent:item.parent,systems:['system:body'],shift:[0,.14,s*.6]});
   add(`e20:livery:turbo-stripes-${side}`,'Swept Motorsport stripes behind front wheel',g=>{
    for(const [i,mat]of [M.blue,M.navy,M.stripeRed].entries())outward(patch(g,mat,(u,v)=>{
-    const x=.53+.06*(1-u)**2+(2-i)*.022+v*.019,y=.38+.22*(1-u);return bodyPoint(x,y,s,.004);
+    const x=.728+.12*(1-u)**2+(2-i)*.020+v*.016,y=.384+.20*(1-u);return bodyPoint(x,y,s,.004);
    },32,3),[0,0,s]);
-  },{parent:door,systems:['system:body'],shift:[.05,.1,s*.55]});
+  },{parent:body,systems:['system:body'],shift:[.05,.1,s*.55]});
   for(const [i,y]of [.50,.75].entries())add(`${door}:hinge-${i}`,'Door hinge and hinge pin',g=>{
    box(g,[.043,.05,.02],[.686,y,s*.72],M.paint,.005);cylinder(g,.009,.065,[.687,y,s*.736],M.steel,'y',16);
    hardware(g,[.69,y,s*.72],'z',.005,.015);
@@ -114,7 +114,7 @@ export function turboExterior({add,assembly,sourcePart,sourceIslands,bodyPoint,t
     for(let j=0;j<=30;j++){
      const p=fasciaPoint(y,s*(low+(high-low)*j/30),.002);
      if(p)points.push(p);
-     if((!p||j===30)&&points.length){if(points.length>2)tube(g,points,.0022,M.dark,points.length+4);points=[];}
+     if((!p||j===30)&&points.length){if(points.length>2)g.add(new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(points.map(p=>new T.Vector3(...p))),16,.0022,6,false),M.dark));points=[];}
     }
    }
   }
@@ -143,7 +143,7 @@ export function turboExterior({add,assembly,sourcePart,sourceIslands,bodyPoint,t
  return {body,hood,trunk,doorLeft:'e20:body:door-left',doorRight:'e20:body:door-right'};
 }
 
-export function turboRoadWheels({add,assembly}){
+export function turboRoadWheels({add,assembly,detailPart}){
  const radius=.2946;
  for(const [axle,x,track]of [['front',1.25,1.375],['rear',-1.25,1.362]])for(const s of [-1,1]){
   const side=s<0?'left':'right',id=`wheel:${axle}-${side}`,z=s*track/2;
@@ -157,12 +157,9 @@ export function turboRoadWheels({add,assembly}){
    }
   },{parent:id,systems:['system:wheels'],shift:[0,0,s*1.4],basis:'published-dimensions',sources:['bmw-brochure']});
   add(`${id}:rim`,'Styled 5.5 J x 13 steel wheel',g=>{
-   const frame=new T.Group();frame.position.set(x,radius,z+s*.035);frame.scale.z=s;
-   lathe(frame,[[.145,-.092],[.161,-.092],[.168,-.077],[.162,-.066],[.154,-.065],[.149,.058],[.163,.062],[.168,.078],[.166,.086],[.15,.086]],M.chrome,'z',64);
-   const face=new T.Shape();face.absarc(0,0,.146,0,Math.PI*2,false);
-   const centre=new T.Path();centre.absarc(0,0,.036,0,Math.PI*2,true);face.holes.push(centre);
-   for(let i=0;i<8;i++){const a=i*Math.PI/4,hole=new T.Path();hole.absellipse(Math.cos(a)*.103,Math.sin(a)*.103,.022,.013,0,Math.PI*2,true,a);face.holes.push(hole);}
-   const geo=new T.ExtrudeGeometry(face,{depth:.003,bevelEnabled:true,bevelSize:.0015,bevelThickness:.0015,bevelSegments:2});geo.translate(0,0,.055);frame.add(new T.Mesh(geo,M.steel));
+   const frame=new T.Group();frame.position.set(x,radius,z);frame.scale.z=s;
+   lathe(frame,[[.145,-.080],[.161,-.080],[.168,-.075],[.165,-.070],[.154,-.06985],[.147,.061],[.161,.06985],[.168,.077],[.168,.080],[.15,.080]],M.chrome,'z',64);
+   if(!detailPart('e20:wheel-centre',frame))throw Error('Missing pressed-steel wheel centre.');
    cylinder(frame,.06,.033,[0,0,.066],M.dark,'z',32,.043);roundel(frame,[0,0,.086],'z',.022);g.add(frame);
   },{parent:id,systems:['system:wheels'],shift:[0,0,s*1.02],basis:'published-dimensions',sources:['bmw-brochure']});
   add(`${id}:nuts`,'Four wheel nuts and valve stem',g=>{

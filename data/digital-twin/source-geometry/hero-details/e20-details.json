@@ -1,0 +1,978 @@
+{
+  "units": "m",
+  "sha256": "29b4a589762f838308157eb318592e015b1cd44487e277216eb737486544b140",
+  "parts": {
+    "m10:block": {
+      "node": "m10_block",
+      "frame": "m10-engine"
+    },
+    "m10:cylinder-head": {
+      "node": "m10_cylinder_head",
+      "frame": "m10-engine"
+    },
+    "m10:valve-cover": {
+      "node": "m10_valve_cover",
+      "frame": "m10-engine"
+    },
+    "m10:oil-pan": {
+      "node": "m10_oil_pan",
+      "frame": "m10-engine"
+    },
+    "getrag-242:bellhousing": {
+      "node": "getrag_242_bellhousing",
+      "frame": "vehicle"
+    },
+    "getrag-242:case--1": {
+      "node": "getrag_242_case__1",
+      "frame": "vehicle"
+    },
+    "getrag-242:case-1": {
+      "node": "getrag_242_case_1",
+      "frame": "vehicle"
+    },
+    "getrag-242:tail": {
+      "node": "getrag_242_tail",
+      "frame": "vehicle"
+    },
+    "e20:wheel-centre": {
+      "node": "e20_wheel_centre",
+      "frame": "wheel"
+    },
+    "e20:seat:left:cushion": {
+      "node": "e20_seat_left_cushion",
+      "frame": "vehicle"
+    },
+    "e20:seat:left:backrest": {
+      "node": "e20_seat_left_backrest",
+      "frame": "vehicle"
+    },
+    "e20:seat:left:headrest": {
+      "node": "e20_seat_left_headrest",
+      "frame": "vehicle"
+    },
+    "e20:seat:left:cushion:insert": {
+      "node": "e20_seat_left_cushion_insert",
+      "frame": "vehicle",
+      "definition": {
+        "name": "Cushion centre upholstery",
+        "parent": "e20:seat:left:cushion",
+        "systems": [
+          "system:interior"
+        ],
+        "sources": [
+          "bmw-m-turbo"
+        ],
+        "basis": "photo-matched",
+        "cabinVisible": true,
+        "behindTrim": false,
+        "shift": [
+          0,
+          1.08,
+          0
+        ]
+      }
+    },
+    "e20:seat:left:cushion:thigh-support": {
+      "node": "e20_seat_left_cushion_thigh_support",
+      "frame": "vehicle",
+      "definition": {
+        "name": "Front thigh-support cushion",
+        "parent": "e20:seat:left:cushion",
+        "systems": [
+          "system:interior"
+        ],
+        "sources": [
+          "bmw-m-turbo"
+        ],
+        "basis": "photo-matched",
+        "cabinVisible": true,
+        "behindTrim": false,
+        "shift": [
+          0.12,
+          1.15,
+          0
+        ]
+      }
+    },
+    "e20:seat:left:backrest:insert": {
+      "node": "e20_seat_left_backrest_insert",
+      "frame": "vehicle",
+      "definition": {
+        "name": "Backrest centre upholstery",
+        "parent": "e20:seat:left:backrest",
+        "systems": [
+          "system:interior"
+        ],
+        "sources": [
+          "bmw-m-turbo"
+        ],
+        "basis": "photo-matched",
+        "cabinVisible": true,
+        "behindTrim": false,
+        "shift": [
+          -0.14,
+          1.45,
+          0
+        ]
+      }
+    },
+    "e20:seat:left:cushion:bolster--1": {
+      "node": "e20_seat_left_cushion_bolster__1",
+      "frame": "vehicle",
+      "definition": {
+        "name": "Cushion outer bolster",
+        "parent": "e20:seat:left:cushion",
+        "systems": [
+          "system:interior"
+        ],
+        "sources": [
+          "bmw-m-turbo"
+        ],
+        "basis": "photo-matched",
+        "cabinVisible": true,
+        "behindTrim": false,
+        "shift": [
+          0,
+          1.13,
+          -0.23
+        ]
+      }
+    },
+    "e20:seat:left:backrest:bolster--1": {
+      "node": "e20_seat_left_backrest_bolster__1",
+      "frame": "vehicle",
+      "definition": {
+        "name": "Backrest outer bolster",
+        "parent": "e20:seat:left:backrest",
+        "systems": [
+          "system:interior"
+        ],
+        "sources": [
+          "bmw-m-turbo"
+        ],
+        "basis": "photo-matched",
+        "cabinVisible": true,
+        "behindTrim": false,
+        "shift": [
+          -0.22,
+          1.47,
+          -0.22
+        ]
+      }
+    },
+    "e20:seat:left:cushion:bolster-1": {
+      "node": "e20_seat_left_cushion_bolster_1",
+      "frame": "vehicle",
+      "definition": {
+        "name": "Cushion inner bolster",
+        "parent": "e20:seat:left:cushion",
+        "systems": [
+          "system:interior"
+        ],
+        "sources": [
+          "bmw-m-turbo"
+        ],
+        "basis": "photo-matched",
+        "cabinVisible": true,
+        "behindTrim": false,
+        "shift": [
+          0,
+          1.13,
+          0.23
+        ]
+      }
+    },
+    "e20:seat:left:backrest:bolster-1": {
+      "node": "e20_seat_left_backrest_bolster_1",
+      "frame": "vehicle",
+      "definition": {
+        "name": "Backrest inner bolster",
+        "parent": "e20:seat:left:backrest",
+        "systems": [
+          "system:interior"
+        ],
+        "sources": [
+          "bmw-m-turbo"
+        ],
+        "basis": "photo-matched",
+        "cabinVisible": true,
+        "behindTrim": false,
+        "shift": [
+          -0.22,
+          1.47,
+          0.22
+        ]
+      }
+    },
+    "e20:seat:left:headrest:posts": {
+      "node": "e20_seat_left_headrest_posts",
+      "frame": "vehicle",
+      "definition": {
+        "name": "Head-restraint guide posts and collars",
+        "parent": "e20:seat:left:headrest",
+        "systems": [
+          "system:interior"
+        ],
+        "sources": [
+          "bmw-m-turbo"
+        ],
+        "basis": "photo-matched",
+        "cabinVisible": true,
+        "behindTrim": false,
+        "shift": [
+          -0.15,
+          1.78,
+          0
+        ]
+      }
+    },
+    "e20:seat:left:mounting-bolt-1": {
+      "node": "e20_seat_left_mounting_bolt_1",
+      "frame": "vehicle",
+      "definition": {
+        "name": "Seat mounting bolt 1",
+        "parent": "e20:seat:left",
+        "systems": [
+          "system:interior"
+        ],
+        "sources": [
+          "bmw-m-turbo"
+        ],
+        "basis": "illustrative",
+        "cabinVisible": false,
+        "behindTrim": true,
+        "shift": [
+          0,
+          0.42,
+          -0.28
+        ]
+      }
+    },
+    "e20:seat:left:mounting-bolt-2": {
+      "node": "e20_seat_left_mounting_bolt_2",
+      "frame": "vehicle",
+      "definition": {
+        "name": "Seat mounting bolt 2",
+        "parent": "e20:seat:left",
+        "systems": [
+          "system:interior"
+        ],
+        "sources": [
+          "bmw-m-turbo"
+        ],
+        "basis": "illustrative",
+        "cabinVisible": false,
+        "behindTrim": true,
+        "shift": [
+          0,
+          0.42,
+          -0.28
+        ]
+      }
+    },
+    "e20:seat:left:mounting-bolt-3": {
+      "node": "e20_seat_left_mounting_bolt_3",
+      "frame": "vehicle",
+      "definition": {
+        "name": "Seat mounting bolt 3",
+        "parent": "e20:seat:left",
+        "systems": [
+          "system:interior"
+        ],
+        "sources": [
+          "bmw-m-turbo"
+        ],
+        "basis": "illustrative",
+        "cabinVisible": false,
+        "behindTrim": true,
+        "shift": [
+          0,
+          0.42,
+          -0.28
+        ]
+      }
+    },
+    "e20:seat:left:mounting-bolt-4": {
+      "node": "e20_seat_left_mounting_bolt_4",
+      "frame": "vehicle",
+      "definition": {
+        "name": "Seat mounting bolt 4",
+        "parent": "e20:seat:left",
+        "systems": [
+          "system:interior"
+        ],
+        "sources": [
+          "bmw-m-turbo"
+        ],
+        "basis": "illustrative",
+        "cabinVisible": false,
+        "behindTrim": true,
+        "shift": [
+          0,
+          0.42,
+          -0.28
+        ]
+      }
+    },
+    "e20:seat:right:cushion": {
+      "node": "e20_seat_right_cushion",
+      "frame": "vehicle"
+    },
+    "e20:seat:right:backrest": {
+      "node": "e20_seat_right_backrest",
+      "frame": "vehicle"
+    },
+    "e20:seat:right:headrest": {
+      "node": "e20_seat_right_headrest",
+      "frame": "vehicle"
+    },
+    "e20:seat:right:cushion:insert": {
+      "node": "e20_seat_right_cushion_insert",
+      "frame": "vehicle",
+      "definition": {
+        "name": "Cushion centre upholstery",
+        "parent": "e20:seat:right:cushion",
+        "systems": [
+          "system:interior"
+        ],
+        "sources": [
+          "bmw-m-turbo"
+        ],
+        "basis": "photo-matched",
+        "cabinVisible": true,
+        "behindTrim": false,
+        "shift": [
+          0,
+          1.08,
+          0
+        ]
+      }
+    },
+    "e20:seat:right:cushion:thigh-support": {
+      "node": "e20_seat_right_cushion_thigh_support",
+      "frame": "vehicle",
+      "definition": {
+        "name": "Front thigh-support cushion",
+        "parent": "e20:seat:right:cushion",
+        "systems": [
+          "system:interior"
+        ],
+        "sources": [
+          "bmw-m-turbo"
+        ],
+        "basis": "photo-matched",
+        "cabinVisible": true,
+        "behindTrim": false,
+        "shift": [
+          0.12,
+          1.15,
+          0
+        ]
+      }
+    },
+    "e20:seat:right:backrest:insert": {
+      "node": "e20_seat_right_backrest_insert",
+      "frame": "vehicle",
+      "definition": {
+        "name": "Backrest centre upholstery",
+        "parent": "e20:seat:right:backrest",
+        "systems": [
+          "system:interior"
+        ],
+        "sources": [
+          "bmw-m-turbo"
+        ],
+        "basis": "photo-matched",
+        "cabinVisible": true,
+        "behindTrim": false,
+        "shift": [
+          -0.14,
+          1.45,
+          0
+        ]
+      }
+    },
+    "e20:seat:right:cushion:bolster--1": {
+      "node": "e20_seat_right_cushion_bolster__1",
+      "frame": "vehicle",
+      "definition": {
+        "name": "Cushion inner bolster",
+        "parent": "e20:seat:right:cushion",
+        "systems": [
+          "system:interior"
+        ],
+        "sources": [
+          "bmw-m-turbo"
+        ],
+        "basis": "photo-matched",
+        "cabinVisible": true,
+        "behindTrim": false,
+        "shift": [
+          0,
+          1.13,
+          -0.23
+        ]
+      }
+    },
+    "e20:seat:right:backrest:bolster--1": {
+      "node": "e20_seat_right_backrest_bolster__1",
+      "frame": "vehicle",
+      "definition": {
+        "name": "Backrest inner bolster",
+        "parent": "e20:seat:right:backrest",
+        "systems": [
+          "system:interior"
+        ],
+        "sources": [
+          "bmw-m-turbo"
+        ],
+        "basis": "photo-matched",
+        "cabinVisible": true,
+        "behindTrim": false,
+        "shift": [
+          -0.22,
+          1.47,
+          -0.22
+        ]
+      }
+    },
+    "e20:seat:right:cushion:bolster-1": {
+      "node": "e20_seat_right_cushion_bolster_1",
+      "frame": "vehicle",
+      "definition": {
+        "name": "Cushion outer bolster",
+        "parent": "e20:seat:right:cushion",
+        "systems": [
+          "system:interior"
+        ],
+        "sources": [
+          "bmw-m-turbo"
+        ],
+        "basis": "photo-matched",
+        "cabinVisible": true,
+        "behindTrim": false,
+        "shift": [
+          0,
+          1.13,
+          0.23
+        ]
+      }
+    },
+    "e20:seat:right:backrest:bolster-1": {
+      "node": "e20_seat_right_backrest_bolster_1",
+      "frame": "vehicle",
+      "definition": {
+        "name": "Backrest outer bolster",
+        "parent": "e20:seat:right:backrest",
+        "systems": [
+          "system:interior"
+        ],
+        "sources": [
+          "bmw-m-turbo"
+        ],
+        "basis": "photo-matched",
+        "cabinVisible": true,
+        "behindTrim": false,
+        "shift": [
+          -0.22,
+          1.47,
+          0.22
+        ]
+      }
+    },
+    "e20:seat:right:headrest:posts": {
+      "node": "e20_seat_right_headrest_posts",
+      "frame": "vehicle",
+      "definition": {
+        "name": "Head-restraint guide posts and collars",
+        "parent": "e20:seat:right:headrest",
+        "systems": [
+          "system:interior"
+        ],
+        "sources": [
+          "bmw-m-turbo"
+        ],
+        "basis": "photo-matched",
+        "cabinVisible": true,
+        "behindTrim": false,
+        "shift": [
+          -0.15,
+          1.78,
+          0
+        ]
+      }
+    },
+    "e20:seat:right:mounting-bolt-1": {
+      "node": "e20_seat_right_mounting_bolt_1",
+      "frame": "vehicle",
+      "definition": {
+        "name": "Seat mounting bolt 1",
+        "parent": "e20:seat:right",
+        "systems": [
+          "system:interior"
+        ],
+        "sources": [
+          "bmw-m-turbo"
+        ],
+        "basis": "illustrative",
+        "cabinVisible": false,
+        "behindTrim": true,
+        "shift": [
+          0,
+          0.42,
+          0.28
+        ]
+      }
+    },
+    "e20:seat:right:mounting-bolt-2": {
+      "node": "e20_seat_right_mounting_bolt_2",
+      "frame": "vehicle",
+      "definition": {
+        "name": "Seat mounting bolt 2",
+        "parent": "e20:seat:right",
+        "systems": [
+          "system:interior"
+        ],
+        "sources": [
+          "bmw-m-turbo"
+        ],
+        "basis": "illustrative",
+        "cabinVisible": false,
+        "behindTrim": true,
+        "shift": [
+          0,
+          0.42,
+          0.28
+        ]
+      }
+    },
+    "e20:seat:right:mounting-bolt-3": {
+      "node": "e20_seat_right_mounting_bolt_3",
+      "frame": "vehicle",
+      "definition": {
+        "name": "Seat mounting bolt 3",
+        "parent": "e20:seat:right",
+        "systems": [
+          "system:interior"
+        ],
+        "sources": [
+          "bmw-m-turbo"
+        ],
+        "basis": "illustrative",
+        "cabinVisible": false,
+        "behindTrim": true,
+        "shift": [
+          0,
+          0.42,
+          0.28
+        ]
+      }
+    },
+    "e20:seat:right:mounting-bolt-4": {
+      "node": "e20_seat_right_mounting_bolt_4",
+      "frame": "vehicle",
+      "definition": {
+        "name": "Seat mounting bolt 4",
+        "parent": "e20:seat:right",
+        "systems": [
+          "system:interior"
+        ],
+        "sources": [
+          "bmw-m-turbo"
+        ],
+        "basis": "illustrative",
+        "cabinVisible": false,
+        "behindTrim": true,
+        "shift": [
+          0,
+          0.42,
+          0.28
+        ]
+      }
+    },
+    "e20:body:door-left:card": {
+      "node": "e20_body_door_left_card",
+      "frame": "vehicle"
+    },
+    "e20:body:door-left:armrest": {
+      "node": "e20_body_door_left_armrest",
+      "frame": "vehicle"
+    },
+    "e20:body:door-right:card": {
+      "node": "e20_body_door_right_card",
+      "frame": "vehicle"
+    },
+    "e20:body:door-right:armrest": {
+      "node": "e20_body_door_right_armrest",
+      "frame": "vehicle"
+    },
+    "e20:interior:rear-cushion": {
+      "node": "e20_interior_rear_cushion",
+      "frame": "vehicle"
+    },
+    "e20:interior:rear-backrest": {
+      "node": "e20_interior_rear_backrest",
+      "frame": "vehicle"
+    },
+    "e20:interior:rear-cushion:insert--1": {
+      "node": "e20_interior_rear_cushion_insert__1",
+      "frame": "vehicle",
+      "definition": {
+        "name": "Rear cushion upholstery left",
+        "parent": "e20:interior:rear-cushion",
+        "systems": [
+          "system:interior"
+        ],
+        "sources": [
+          "bmw-m-turbo"
+        ],
+        "basis": "photo-matched",
+        "cabinVisible": true,
+        "behindTrim": false,
+        "shift": [
+          -0.15,
+          1.1,
+          -0.26
+        ]
+      }
+    },
+    "e20:interior:rear-cushion:insert-1": {
+      "node": "e20_interior_rear_cushion_insert_1",
+      "frame": "vehicle",
+      "definition": {
+        "name": "Rear cushion upholstery right",
+        "parent": "e20:interior:rear-cushion",
+        "systems": [
+          "system:interior"
+        ],
+        "sources": [
+          "bmw-m-turbo"
+        ],
+        "basis": "photo-matched",
+        "cabinVisible": true,
+        "behindTrim": false,
+        "shift": [
+          -0.15,
+          1.1,
+          0.26
+        ]
+      }
+    },
+    "e20:interior:rear-backrest:insert--1": {
+      "node": "e20_interior_rear_backrest_insert__1",
+      "frame": "vehicle",
+      "definition": {
+        "name": "Rear backrest upholstery left",
+        "parent": "e20:interior:rear-backrest",
+        "systems": [
+          "system:interior"
+        ],
+        "sources": [
+          "bmw-m-turbo"
+        ],
+        "basis": "photo-matched",
+        "cabinVisible": true,
+        "behindTrim": false,
+        "shift": [
+          -0.32,
+          1.4,
+          -0.26
+        ]
+      }
+    },
+    "e20:interior:rear-backrest:insert-1": {
+      "node": "e20_interior_rear_backrest_insert_1",
+      "frame": "vehicle",
+      "definition": {
+        "name": "Rear backrest upholstery right",
+        "parent": "e20:interior:rear-backrest",
+        "systems": [
+          "system:interior"
+        ],
+        "sources": [
+          "bmw-m-turbo"
+        ],
+        "basis": "photo-matched",
+        "cabinVisible": true,
+        "behindTrim": false,
+        "shift": [
+          -0.32,
+          1.4,
+          0.26
+        ]
+      }
+    },
+    "e20:dashboard:pad": {
+      "node": "e20_dashboard_pad",
+      "frame": "vehicle"
+    },
+    "e20:dashboard:passenger-tray": {
+      "node": "e20_dashboard_passenger_tray",
+      "frame": "vehicle",
+      "definition": {
+        "name": "Recessed passenger fascia tray",
+        "parent": "e20:dashboard",
+        "systems": [
+          "system:interior"
+        ],
+        "sources": [
+          "bmw-m-turbo"
+        ],
+        "basis": "photo-matched",
+        "cabinVisible": true,
+        "behindTrim": false,
+        "shift": [
+          -0.1,
+          1.05,
+          0.4
+        ]
+      }
+    },
+    "e20:dashboard:cluster-hood": {
+      "node": "e20_dashboard_cluster_hood",
+      "frame": "vehicle"
+    },
+    "e20:dashboard:auxiliary-gauges": {
+      "node": "e20_dashboard_auxiliary_gauges",
+      "frame": "vehicle"
+    },
+    "e20:interior:carpet": {
+      "node": "e20_interior_carpet",
+      "frame": "vehicle"
+    },
+    "e20:footwell:kick--1": {
+      "node": "e20_footwell_kick__1",
+      "frame": "vehicle",
+      "definition": {
+        "name": "Kick panel \u00b7 left",
+        "parent": "e20:interior",
+        "systems": [
+          "system:interior"
+        ],
+        "sources": [
+          "bmw-m-turbo"
+        ],
+        "basis": "photo-matched",
+        "cabinVisible": true,
+        "behindTrim": false,
+        "shift": [
+          0.05,
+          0.55,
+          -0.35
+        ]
+      }
+    },
+    "e20:footwell:mat--1": {
+      "node": "e20_footwell_mat__1",
+      "frame": "vehicle",
+      "definition": {
+        "name": "Fitted floor mat \u00b7 left",
+        "parent": "e20:interior",
+        "systems": [
+          "system:interior"
+        ],
+        "sources": [
+          "bmw-m-turbo"
+        ],
+        "basis": "photo-matched",
+        "cabinVisible": true,
+        "behindTrim": false,
+        "shift": [
+          0.05,
+          0.55,
+          -0.35
+        ]
+      }
+    },
+    "e20:footwell:toe-board--1": {
+      "node": "e20_footwell_toe_board__1",
+      "frame": "vehicle",
+      "definition": {
+        "name": "Front toe-board insulation left",
+        "parent": "e20:interior",
+        "systems": [
+          "system:interior"
+        ],
+        "sources": [
+          "bmw-m-turbo"
+        ],
+        "basis": "photo-matched",
+        "cabinVisible": true,
+        "behindTrim": false,
+        "shift": [
+          0.1,
+          0.65,
+          -0.3
+        ]
+      }
+    },
+    "e20:footwell:kick-1": {
+      "node": "e20_footwell_kick_1",
+      "frame": "vehicle",
+      "definition": {
+        "name": "Kick panel \u00b7 right",
+        "parent": "e20:interior",
+        "systems": [
+          "system:interior"
+        ],
+        "sources": [
+          "bmw-m-turbo"
+        ],
+        "basis": "photo-matched",
+        "cabinVisible": true,
+        "behindTrim": false,
+        "shift": [
+          0.05,
+          0.55,
+          0.35
+        ]
+      }
+    },
+    "e20:footwell:mat-1": {
+      "node": "e20_footwell_mat_1",
+      "frame": "vehicle",
+      "definition": {
+        "name": "Fitted floor mat \u00b7 right",
+        "parent": "e20:interior",
+        "systems": [
+          "system:interior"
+        ],
+        "sources": [
+          "bmw-m-turbo"
+        ],
+        "basis": "photo-matched",
+        "cabinVisible": true,
+        "behindTrim": false,
+        "shift": [
+          0.05,
+          0.55,
+          0.35
+        ]
+      }
+    },
+    "e20:footwell:toe-board-1": {
+      "node": "e20_footwell_toe_board_1",
+      "frame": "vehicle",
+      "definition": {
+        "name": "Front toe-board insulation right",
+        "parent": "e20:interior",
+        "systems": [
+          "system:interior"
+        ],
+        "sources": [
+          "bmw-m-turbo"
+        ],
+        "basis": "photo-matched",
+        "cabinVisible": true,
+        "behindTrim": false,
+        "shift": [
+          0.1,
+          0.65,
+          0.3
+        ]
+      }
+    },
+    "e20:console:sides": {
+      "node": "e20_console_sides",
+      "frame": "vehicle"
+    },
+    "e20:console:bulkhead-return": {
+      "node": "e20_console_bulkhead_return",
+      "frame": "vehicle",
+      "definition": {
+        "name": "Centre-stack lower skirt and bulkhead return",
+        "parent": "e20:console",
+        "systems": [
+          "system:interior"
+        ],
+        "sources": [
+          "bmw-m-turbo"
+        ],
+        "basis": "photo-matched",
+        "cabinVisible": true,
+        "behindTrim": false,
+        "shift": [
+          0.08,
+          0.8,
+          0
+        ]
+      }
+    },
+    "e20:footwell:centre-closeout": {
+      "node": "e20_footwell_centre_closeout",
+      "frame": "vehicle",
+      "definition": {
+        "name": "Centre bulkhead insulation behind the console",
+        "parent": "e20:interior",
+        "systems": [
+          "system:interior"
+        ],
+        "sources": [
+          "bmw-m-turbo"
+        ],
+        "basis": "photo-matched",
+        "cabinVisible": true,
+        "behindTrim": false,
+        "shift": [
+          0.1,
+          0.7,
+          0
+        ]
+      }
+    },
+    "e20:interior:steering-wheel": {
+      "node": "e20_interior_steering_wheel",
+      "frame": "vehicle"
+    },
+    "e20:interior:steering-wheel:centre-ring": {
+      "node": "e20_interior_steering_wheel_centre_ring",
+      "frame": "vehicle",
+      "definition": {
+        "name": "Steering-wheel centre badge surround",
+        "parent": "e20:interior:steering-wheel",
+        "systems": [
+          "system:interior",
+          "system:steering"
+        ],
+        "sources": [
+          "bmw-m-turbo"
+        ],
+        "basis": "photo-matched",
+        "cabinVisible": true,
+        "behindTrim": false,
+        "shift": [
+          -0.28,
+          1.2,
+          0
+        ]
+      }
+    },
+    "e20:dashboard:glovebox:hardware": {
+      "node": "e20_dashboard_glovebox_hardware",
+      "frame": "vehicle",
+      "definition": {
+        "name": "Glove-box hinges, stops and latch",
+        "parent": "e20:dashboard:glovebox",
+        "systems": [
+          "system:interior"
+        ],
+        "sources": [
+          "bmw-m-turbo"
+        ],
+        "basis": "illustrative",
+        "cabinVisible": false,
+        "behindTrim": true,
+        "shift": [
+          -0.15,
+          0.65,
+          0.45
+        ]
+      }
+    }
+  },
+  "authoring": [
+    "FreeCAD native lofts, bores, pockets and revolved sections",
+    "Blender coachwork and upholstery surfaces"
+  ],
+  "basis": "Published functional dimensions and photo-matched reconstruction; not manufacturer CAD."
+}

@@ -36,6 +36,7 @@ export function activityPage(href: string, origin: string): ActivityPage | null 
     else if (local === '/parts') resource = series === 'e34' ? '/parts/catalog' : '/' + series + '/parts/catalog';
     else if (pages.has(path)) resource = path;
     else if (series === 'e34' && pages.has(local)) resource = local;
+    else if (/^\/community\/cars(?:\/|$)/.test(local)) resource = '/community/cars';
     else if (/^\/community\/(specialists|threads|garages|policies)(?:\/|$)/.test(local)) resource = '/community/' + local.split('/')[2];
     else if (Object.hasOwn(activitySections, local)) resource = local;
     else if (local.startsWith('/community')) resource = '/community/threads';

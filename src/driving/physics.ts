@@ -6,6 +6,7 @@ export type Controls = {
   brake: number;
   steer: number;
   handbrake: boolean;
+  boost?: boolean;
 };
 export type ObstacleKind =
   | "cone"
@@ -35,6 +36,7 @@ export type VehicleDynamics = {
   mass: number;
   force: number;
   radius: number;
+  powertrain?: {powerKW:number;torqueNm:number;ratios:readonly number[];finalDrive:number;redline:number;spoolStart:number;spoolFull:number;spoolSeconds:number;offBoost:number;speedLimit:number};
 };
 export type CarState = {
   x: number;
@@ -73,6 +75,11 @@ export type CarState = {
   impacts: number;
   parking: number;
   parkingHold: number;
+  boostCharge:number;
+  boostActive:boolean;
+  turbo:number;
+  rpm:number;
+  gear:number;
 };
 export type Contact = { x: number; y: number; speed: number; region: number };
 export const neutral = (): Controls => ({
@@ -131,6 +138,7 @@ export function newCar(x = 0, y = 0): CarState {
     impacts: 0,
     parking: 0,
     parkingHold: 0,
+    boostCharge:1,boostActive:false,turbo:0,rpm:900,gear:1,
   };
 }
 export class DrivingSimulation {
@@ -152,6 +160,7 @@ export class DrivingSimulation {
   assist = true;
   damageEnabled = true;
   private accumulator = 0;
+  private boostLocked=false;
   private parkedGates = new Set<string>();
   private takeoff: { x: number; y: number } | null = null;
   private airDistance = 0;
@@ -179,6 +188,7 @@ export class DrivingSimulation {
   park() {
     this.car.vx = this.car.vy = this.car.yawRate = this.car.wheelspin = 0;
     this.car.roll = this.car.pitch = this.car.braking = 0;
+    this.car.boostActive=false;this.car.turbo=0;
     this.accumulator = 0;
   }
   repair() {
@@ -467,6 +477,23 @@ export class DrivingSimulation {
     const speed = Math.hypot(u, lateral),
       throttle = clamp(raw.throttle, -1, 1),
       brake = clamp(raw.brake, 0, 1);
+    if(!raw.boost&&c.boostCharge>.35)this.boostLocked=false;
+    c.boostActive=!!raw.boost&&throttle>.1&&c.grounded&&!this.boostLocked&&c.boostCharge>0;
+    if(c.boostActive){c.boostCharge=Math.max(0,c.boostCharge-dt/3);if(c.boostCharge===0)this.boostLocked=true;}
+    else if(!raw.boost)c.boostCharge=Math.min(1,c.boostCharge+dt/9);
+    let wheelForce=v.force;
+    if(v.powertrain){
+      const p=v.powertrain,roadRpm=(gear:number)=>Math.abs(u)/v.radius*p.ratios[gear-1]*p.finalDrive*60/(2*Math.PI);
+      c.gear=clamp(c.gear,1,p.ratios.length);
+      if(roadRpm(c.gear)>p.redline*.94&&c.gear<p.ratios.length)c.gear++;
+      else if(c.gear>1&&roadRpm(c.gear)<2200&&roadRpm(c.gear-1)<p.redline*.9)c.gear--;
+      c.rpm=clamp(Math.max(900,roadRpm(c.gear),Math.abs(throttle)*(2100+c.wheelspin*120)),900,p.redline);
+      const spool=clamp((c.rpm-p.spoolStart)/(p.spoolFull-p.spoolStart),0,1)*Math.max(0,throttle);
+      c.turbo+=(spool-c.turbo)*(1-Math.exp(-dt/(spool>c.turbo?p.spoolSeconds:.14)));
+      const torque=p.torqueNm*(p.offBoost+(1-p.offBoost)*c.turbo);
+      wheelForce=Math.min(v.force,torque*p.ratios[c.gear-1]*p.finalDrive*.88/v.radius,p.powerKW*1000*.88/Math.max(4,Math.abs(u)));
+    }
+    const speedLimit=(v.powertrain?.speedLimit??13)*(c.boostActive?1.28:1);
     const parkingSteer = 0.15 * Math.max(0, 1 - speed / 7);
     const maxSteer =
         ((0.65 + parkingSteer) * this.tuning.steering) / (1 + speed * 0.025),
@@ -487,8 +514,8 @@ export class DrivingSimulation {
     const drive =
       (throttle *
         reverseLimit *
-        (throttle > 0 ? clamp((13 - u) / 2, 0, 1) : 1) *
-        v.force *
+        (throttle > 0 ? clamp((speedLimit - u) / 2, 0, 1) : 1) *
+        wheelForce * (c.boostActive?1.38:1) *
         this.tuning.power *
         (1 - Math.min(0.2, c.damage.reduce((a, b) => a + b) * 0.04))) /
       (1 + Math.max(0, u - 13) * 0.075);
@@ -499,7 +526,7 @@ export class DrivingSimulation {
       (1 - this.tuning.differential * Math.max(0, throttle) * 0.16) *
       (raw.handbrake ? (throttle > 0.3 ? 0.48 : 0.24) : 1) *
       (brake > 0.1 && throttle > 0.3 ? 0.55 : 1);
-    const rearLimit = Math.max(0, rearLoad * rearGrip),
+    const rearLimit = Math.max(0, rearLoad * rearGrip*(c.boostActive?1.12:1)),
       longForce = clamp(drive, -rearLimit, rearLimit) * contact;
     const lateralLimit = Math.sqrt(
       Math.max(

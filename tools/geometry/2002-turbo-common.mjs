@@ -13,11 +13,13 @@ export function outward(mesh,direction){
 }
 const material=(name,color,metalness=.1,roughness=.5,extra={})=>new T.MeshPhysicalMaterial({name,color,metalness,roughness,...extra});
 export const M={
- paint:material('E20_Body_Paint','#eeeee6',.12,.21,{clearcoat:1,clearcoatRoughness:.08}),
+ paint:material('E20_Body_Paint','#e3e5df',.05,.26,{clearcoat:1,clearcoatRoughness:.08}),
  iron:material('M10 cast iron','#343a3c',.68,.63), alloy:material('Cast aluminium','#a3a7a7',.72,.48),
  machined:material('Machined aluminium','#c5c9c9',.88,.27), steel:material('Zinc plated steel','#8b9698',.78,.38),
  chrome:material('Polished brightwork','#d8e0e1',1,.14), dark:material('Black enamel','#24292b',.45,.36),
+ wheelSteel:material('Pressed steel wheel finish','#555d62',.74,.32,{clearcoat:.35}),
  rubber:material('Rubber','#151819',0,.87), trim:material('Black vinyl','#181a1b',0,.69), cloth:material('Seat cloth','#222323',0,.91),
+ stitch:material('Dark upholstery stitching','#4c4c47',0,.85),
  carpet:material('Anthracite carpet','#262725',0,.98), glass:material('Clear automotive glass','#aec3c3',0,.07,{transparent:true,opacity:.32,depthWrite:false,side:T.DoubleSide}),
  amber:material('Amber lens','#da6009',.05,.18,{clearcoat:1}), red:material('Red lens','#9b111a',.05,.19,{clearcoat:1}),
  lens:material('Headlamp lens','#d4e0df',.12,.15,{clearcoat:1,transparent:true,opacity:.7}),
@@ -28,6 +30,8 @@ export const M={
  stripeRed:material('Motorsport red','#c12c29',.04,.28,{clearcoat:.8}), fascia:material('Turbo red instrument panel','#a72224',.08,.46),
  reservoir:material('Reservoir polymer','#c5c3a8',0,.46), wire:material('Harness wrapping','#252723',0,.8),
 };
+for(const key of ['alloy','iron','dark','trim','rubber'])M[key].userData.e34LoreFinish=key;
+M.cloth.userData.e34LoreFinish='cloth';
 export function hardware(g,at,axis='y',radius=.005,length=.014){
  cylinder(g,radius*.59,length,at,M.steel,axis,12);
  const head=[...at];head[{x:0,y:1,z:2}[axis]]+=length*.5;

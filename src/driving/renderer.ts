@@ -50,6 +50,7 @@ export type DrivingStatus = {
   airborne: boolean;
   lastJump: number;
   lastTrick: number;
+  boostCharge:number;
 };
 export class DrivingRenderer {
   readonly simulation;
@@ -1569,6 +1570,7 @@ export class DrivingRenderer {
         airborne: !c.grounded,
         lastJump: c.lastJump,
         lastTrick:c.lastTrick,
+        boostCharge:c.boostCharge,
       });
     }
     if (
@@ -1648,6 +1650,7 @@ export class DrivingRenderer {
       vehicle: this.vehicle.model.id,
       perspective: this.prefs.perspective,
       car: {
+        boostCharge:+c.boostCharge.toFixed(3),boostActive:c.boostActive,turbo:+c.turbo.toFixed(3),rpm:Math.round(c.rpm),gear:c.gear,
         x: +c.x.toFixed(2),
         y: +c.y.toFixed(2),
         yaw: +c.yaw.toFixed(3),

@@ -4,6 +4,7 @@ import {
   useState,
   type PointerEvent,
   type RefObject,
+  type CSSProperties,
 } from "react";
 import type { DrivingInput } from "./input";
 import type { Controls } from "./physics";
@@ -20,9 +21,11 @@ const actions: Record<Action, Partial<Controls>> = {
 export function TouchControls({
   inputRef,
   tilt,
+  boostCharge,
 }: {
   inputRef: RefObject<DrivingInput | null>;
   tilt: boolean;
+  boostCharge:number;
 }) {
   const contacts = useRef(
     new Map<number, { action: Action; patch: Partial<Controls> }>(),
@@ -67,11 +70,12 @@ export function TouchControls({
       const group = event.currentTarget.parentElement!.getBoundingClientRect();
       const button = event.currentTarget.getBoundingClientRect();
       const middle = group.top + group.height / 2;
-      if (Math.abs(event.clientY - middle) > 5)
+      if (event.clientX>=button.left-5&&Math.abs(event.clientY - middle) > 5)
         patch.throttle = event.clientY < middle ? 1 : -1;
       // Keep the pedal held when the same thumb slides toward the handbrake.
-      patch.handbrake =
-        event.clientX < button.left + (patch.handbrake ? 16 : 5);
+      const beside=event.clientX<button.left+((patch.handbrake||patch.boost)?16:5);
+      patch.handbrake=beside&&event.clientY>=middle;
+      patch.boost=beside&&event.clientY<middle;
     } else if (contact.action === "left" || contact.action === "right") {
       const bounds = event.currentTarget.parentElement!.getBoundingClientRect();
       const x = event.clientX - bounds.left - bounds.width / 2;
@@ -81,6 +85,7 @@ export function TouchControls({
       patch.steer === contact.patch.steer &&
       patch.throttle === contact.patch.throttle &&
       patch.handbrake === contact.patch.handbrake
+      &&patch.boost===contact.patch.boost
     )
       return;
     contact.patch = patch;
@@ -133,9 +138,23 @@ export function TouchControls({
         onPointerDown={(event) => event.preventDefault()}
       >
         {button("handbrake", "Handbrake", "Handbrake")}
+        <BoostButton inputRef={inputRef} charge={boostCharge}/>
         {button("throttle", "Accelerate", "↑", "Forward")}
         {button("reverse", "Reverse", "↓", "Brake / reverse")}
       </div>
     </div>
   );
+}
+
+export function BoostButton({inputRef,charge}:{inputRef:RefObject<DrivingInput|null>;charge:number}){
+ const [held,setHeld]=useState(false),pointer=useRef<number|null>(null);
+ useEffect(()=>()=>{if(pointer.current!==null)inputRef.current?.releaseTouch(pointer.current);inputRef.current?.releaseTouch(-991);},[inputRef]);
+ const release=()=>{if(pointer.current!==null)inputRef.current?.releaseTouch(pointer.current);pointer.current=null;inputRef.current?.releaseTouch(-991);setHeld(false);};
+ return <button type="button" className="driving-boost" aria-label="Boost" aria-pressed={held} title="Hold for boost · B on keyboard · recharges after release" style={{'--boost-charge':Math.round(charge*100)+'%'} as CSSProperties}
+  onPointerDown={event=>{if(!inputRef.current?.active)return;event.preventDefault();event.currentTarget.setPointerCapture(event.pointerId);pointer.current=event.pointerId;inputRef.current.holdTouch(event.pointerId,{boost:true});setHeld(true);}}
+  onPointerUp={release} onPointerCancel={release} onLostPointerCapture={release} onBlur={release}
+  onKeyDown={event=>{if(![' ','Enter'].includes(event.key)||!inputRef.current?.active)return;event.preventDefault();event.stopPropagation();inputRef.current.holdTouch(-991,{boost:true});setHeld(true);}}
+  onKeyUp={event=>{if([' ','Enter'].includes(event.key)){event.preventDefault();event.stopPropagation();release();}}}>
+  <span>Boost</span><small>{Math.round(charge*100)}%</small>
+ </button>;
 }

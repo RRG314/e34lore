@@ -1,3 +1,4 @@
+import {steeringBadge} from './steering-badge.mjs';
 import {T,M,box,cylinder,ring,tube,pin,loft,patch,bead,hardware,roundel,outward} from './2002-turbo-common.mjs';
 import {instrumentText} from './instrument-lettering.mjs';
 
@@ -58,13 +59,17 @@ export function turboInterior({add,assembly,panels,bodyPoint,topPoint,sourcePart
   dial(g,{at:[.447,.916,.035],radius:.034,max:12,step:3,label:'CLOCK'});
   dial(g,{at:[.447,.916,.126],radius:.034,max:10,step:2,label:'bar x 0.1',redFrom:6});
  },{parent:dashboard,systems:['system:interior','system:electrical'],cabinVisible:true,shift:[-.1,1.45,.25]});
+ add('e20:dashboard:auxiliary-dials','Clock and boost-gauge instruments',g=>{
+  dial(g,{at:[.447,.916,.035],radius:.034,max:12,step:3,label:'CLOCK'});
+  dial(g,{at:[.447,.916,.126],radius:.034,max:10,step:2,label:'bar x 0.1',redFrom:6});
+ },{parent:'e20:dashboard:auxiliary-gauges',systems:['system:interior','system:electrical'],cabinVisible:true,shift:[-.2,1.55,.25]});
  add('e20:dashboard:glovebox','Passenger glove-box door, latch and hinges',g=>{
   box(g,[.026,.158,.56],[.533,.735,.32],M.trim,.012);box(g,[.018,.015,.071],[.512,.796,.30],M.chrome,.003);
   for(const z of [.10,.54]){cylinder(g,.006,.03,[.54,.662,z],M.steel,'z',12);hardware(g,[.54,.66,z],'x',.003,.01);}
  },{parent:dashboard,systems:['system:interior'],cabinVisible:true,shift:[-.1,.8,.55]});
  add('e20:dashboard:glovebox-bin','Glove-box storage bin',g=>{
-  box(g,[.12,.008,.51],[.63,.664,.32],M.trim,.003);for(const z of [.068,.572])box(g,[.12,.12,.008],[.63,.72,z],M.trim,.003);
- },{parent:dashboard,systems:['system:interior'],behindTrim:true,shift:[.1,1,.4]});
+  box(g,[.12,.008,.51],[.63,.664,.32],M.trim,.003);box(g,[.008,.12,.51],[.69,.72,.32],M.trim,.004);for(const z of [.068,.572])box(g,[.12,.12,.008],[.63,.72,z],M.trim,.003);
+ },{parent:dashboard,systems:['system:interior'],cabinVisible:true,shift:[.1,1,.4]});
  add('e20:dashboard:grab-rail','Passenger dashboard grab rail',g=>{
   tube(g,[[.538,.795,.01],[.50,.795,.05],[.50,.795,.56],[.54,.795,.60]],.008,M.trim,28);
  },{parent:dashboard,systems:['system:interior'],cabinVisible:true,shift:[-.2,1.05,.35]});
@@ -154,17 +159,18 @@ export function turboInterior({add,assembly,panels,bodyPoint,topPoint,sourcePart
    for(let i=0;i<7;i++)tube(g,Array.from({length:20},(_,j)=>bodyPoint(-.38+j*1.02/19,.40+i*.049,s,-.052)),.0017,M.dark,24);
    tube(g,Array.from({length:20},(_,j)=>bodyPoint(-.37+j*1.0/19,.823,s,-.046)),.012,M.trim,24);
   },{parent:door,systems:['system:interior','system:body'],cabinVisible:true,shift:[0,.05,-s*.45]});
+  const fitted=(x,y,inset)=>bodyPoint(x,y,s,-inset);
   add(door+':armrest','Door pull and armrest',g=>{
    tube(g,[[-.08,.63,s*.713],[.02,.66,s*.68],[.23,.66,s*.68],[.33,.61,s*.713]],.014,M.trim,24);box(g,[.36,.035,.048],[.12,.60,s*.695],M.trim,.013);
   },{parent:door,systems:['system:interior'],cabinVisible:true,shift:[0,.1,-s*.60]});
   add(door+':window-crank','Manual window crank and knob',g=>{
-   cylinder(g,.015,.020,[.43,.57,s*.706],M.chrome,'z',24);pin(g,[.43,.57,s*.697],[.36,.52,s*.68],.007,M.chrome,12);cylinder(g,.013,.023,[.36,.52,s*.671],M.dark,'z',20);
+   cylinder(g,.015,.020,fitted(.43,.57,.052),M.chrome,'z',24);pin(g,fitted(.43,.57,.065),fitted(.36,.52,.082),.007,M.chrome,12);cylinder(g,.013,.023,fitted(.36,.52,.090),M.dark,'z',20);
   },{parent:door,systems:['system:interior'],cabinVisible:true,shift:[0,.1,-s*.7]});
   add(door+':inside-release','Interior door release and locking pin',g=>{
-   ring(g,.018,.011,.008,[.54,.738,s*.714],M.chrome,'z',24);pin(g,[.54,.738,s*.706],[.49,.736,s*.698],.006,M.chrome,12);cylinder(g,.004,.035,[-.33,.857,s*.736],M.dark,'y',12);
+   ring(g,.018,.011,.008,fitted(.54,.738,.051),M.chrome,'z',24);pin(g,fitted(.54,.738,.059),fitted(.49,.736,.067),.006,M.chrome,12);cylinder(g,.004,.035,fitted(-.33,.850,.048),M.dark,'y',12);
   },{parent:door,systems:['system:interior'],cabinVisible:true,shift:[0,.1,-s*.7]});
   add(door+':card-fixings','Door trim retaining clips and handle screws',g=>{
-   for(const x of [-.36,-.1,.24,.61])for(const y of [.35,.79]){cylinder(g,.004,.014,[x,y,s*.748],M.trim,'z',12);hardware(g,[x,y,s*.720],'z',.002,.007);}
+   for(const x of [-.36,-.1,.24,.61])for(const y of [.35,.79]){cylinder(g,.004,.014,fitted(x,y,.030),M.trim,'z',12);hardware(g,fitted(x,y,.043),'z',.002,.007);}
   },{parent:door,systems:['system:interior'],behindTrim:true,shift:[0,.15,-s*.8]});
   add('e20:interior:rear-quarter-trim-'+side,'Rear interior quarter trim and armrest',g=>{
    box(g,[.55,.46,.018],[-.71,.62,s*.640],M.trim,.015);outward(patch(g,M.trim,(u,v)=>{const x=-.98+u*.54,p=bodyPoint(x,.865,s,-.025);return[x,.855+.010*v,s*.640*(1-v)+p[2]*v];},24,4),[0,1,0]);box(g,[.28,.035,.05],[-.76,.61,s*.613],M.trim,.01);
@@ -196,6 +202,7 @@ export function turboInterior({add,assembly,panels,bodyPoint,topPoint,sourcePart
   for(const a of [Math.PI,Math.PI*.46,-Math.PI*.46]){const spoke=box(local,[.006,.122,.036],[0,Math.cos(a)*.109,Math.sin(a)*.109],M.dark,.002);spoke.rotation.x=a;}
   const logo=new T.Group();roundel(logo,[0,0,0],'x',.021);logo.position.x=.025;local.add(logo);local.applyMatrix4(wheelFrame);g.add(local);
  },{parent:cabin,systems:['system:interior','system:steering'],cabinVisible:true,shift:[-.45,.8,-.25]});
+ add('e20:interior:steering-wheel:badge','Steering-wheel centre badge',g=>{const frame=new T.Group();frame.rotation.z=-Math.atan2(.39,.92);frame.position.set(.30,.895,-.32);steeringBadge(frame,[-.055,0,0],.021);g.add(frame);},{parent:'e20:interior:steering-wheel',systems:['system:interior','system:steering'],cabinVisible:true,shift:[-.45,.8,-.25]});
  add('e20:interior:steering-column','Steering column, shrouds and column stalk',g=>{
   pin(g,[.30,.895,-.32],[.62,.73,-.32],.020,M.dark,24);pin(g,[.62,.73,-.32],[.74,.62,-.36],.012,M.steel,20);tube(g,[[.41,.90,-.35],[.40,.91,-.46],[.37,.93,-.48]],.004,M.dark,20);cylinder(g,.009,.023,[.37,.93,-.48],M.dark,'z',16);
  },{parent:cabin,systems:['system:interior','system:steering'],cabinVisible:true,shift:[-.25,.55,-.25]});

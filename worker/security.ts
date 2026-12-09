@@ -17,6 +17,7 @@ const publicTrafficPages = new Set([
   "/app", "/vehicles", "/library", "/roadmap",
   "/community/topics", "/community/garages", "/community/specialists",
   "/community/cars", "/community/issues", "/community/policies",
+  "/community/cars/demo/custom-e92-335i", "/community/cars/demo/2002-turbo",
 ]);
 
 /** Applied at the response boundary, including errors and streamed RSC replies. */

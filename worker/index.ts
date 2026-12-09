@@ -20,9 +20,9 @@ const worker = {
         headers: { Location: asset, "Cache-Control": "public, max-age=31536000, immutable" },
       }));
     }
-    if (env.ASSETS && /^(?:\/models\/|\/catalog\/workshop\/)/.test(pathname) && ['GET','HEAD'].includes(request.method)) {
+    if (env.ASSETS && /^(?:\/models\/|\/catalog\/workshop\/|\/scanner-runtime\/)/.test(pathname) && ['GET','HEAD'].includes(request.method)) {
       const response=await env.ASSETS.fetch(request);
-      // Static JSON and geometry are precompressed during packaging. Preserve
+      // Models, catalog JSON and OCR cores are precompressed during packaging. Preserve
       // HTTP content encoding rather than compressing the gzip stream twice.
       return secureResponse(request,response,response.headers.get('Content-Encoding')==='gzip');
     }

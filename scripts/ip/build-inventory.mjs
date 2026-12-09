@@ -24,6 +24,17 @@ for(const asset of turboManifest.assets)overrides.set('public'+asset.url,{...tur
  family:asset.id==='body:2002ti'?'model-derivative':'generated-geometry',creator:asset.id==='body:2002ti'?'Kemal Çolak; E34 Lore adaptation':'E34 Lore procedural reconstruction',
  source:asset.id==='body:2002ti'?bodySource.url:'tools/build-2002-turbo.mjs',changes:bodySource.changes});
 for(const file of [turboRelease.manifestUrl,'/models/e20-lore/r1/NOTICE.txt'])overrides.set('public'+file,{...turboRights,family:'model-derivative',creator:'Kemal Çolak; E34 Lore',source:bodySource.url,changes:bodySource.changes});
+const e92Release=await json('data/digital-twin/e92-eddie-reference.json');
+const e92Manifest=await json('public'+e92Release.manifestUrl);
+const e92Source=(await json('data/digital-twin/e92-eddie-sources.json')).assetReview.find(asset=>asset.decision==='Body source');
+const e92Rights={family:'model-derivative',creator:'Mike Pan; E34 Lore adaptation',source:e92Source.url,sourceRecord:'data/digital-twin/e92-eddie-sources.json',license:'CC BY-SA 4.0',licenseUrl:'https://creativecommons.org/licenses/by-sa/4.0/',attribution:e92Source.attribution,changes:e92Source.changes,ownership:'Body creator retains original rights. Adaptation shared under CC BY-SA 4.0, to the extent applicable. No rights over manufacturer marks or customer photographs are claimed.',permittedUses:'Share and adapt, including commercially, with attribution and ShareAlike. Preserve the embedded MgOpen lettering notice.',review:e92Source.evidence};
+for(const asset of e92Manifest.assets)overrides.set('public'+asset.url,{...e92Rights,assetId:asset.id,...(asset.id.startsWith('authored:')?{family:'generated-geometry',creator:'E34 Lore',source:'tools/build-e92-featured.mjs'}:{})});
+for(const file of [e92Release.manifestUrl,'/models/e92-lore/r1/NOTICE.txt'])overrides.set('public'+file,e92Rights);
+overrides.set('public/assets/featured/e92-custom-demo.jpg',{...e92Rights,changes:'Rendered from the assembled E34 Lore E92 model. No customer photograph is incorporated.'});
+overrides.set('public/assets/featured/2002-turbo-demo.jpg',{...turboRights,family:'model-derivative',creator:'Kemal Çolak; E34 Lore adaptation',source:bodySource.url,changes:'Rendered from the assembled E34 Lore 2002 Turbo model.'});
+for(const file of ['data/digital-twin/source-geometry/e92-coupe/exterior.glb','data/digital-twin/source-geometry/e92-coupe/NOTICE.txt'])overrides.set(file,e92Rights);
+for(const family of ['e92','e20'])for(const ext of ['glb','json'])overrides.set('data/digital-twin/source-geometry/hero-details/'+family+'-details.'+ext,{...(family==='e92'?e92Rights:turboRights),family:'generated-geometry',creator:'E34 Lore'+(family==='e92'?'; Mike Pan body adaptation':'; Kemal Çolak body-fitted trim adaptation'),source:'tools/digital-twin/hero_coachwork.py',changes:'Separate FreeCAD castings and Blender coachwork, upholstery and trim; source images excluded.'});
+overrides.set('data/digital-twin/source-geometry/hero-details/NOTICE.txt',{...e92Rights,family:'model-derivative',creator:'E34 Lore',license:'CC BY-SA 4.0 (E92); CC BY 4.0 (2002)',source:'tools/digital-twin/hero_coachwork.py'});
 for (const p of await json('data/driving/props.json')) overrides.set('public'+p.file, {
   family:'model-derivative',creator:p.creator,source:p.source,license:p.license,licenseUrl:p.licenseUrl,
   sourceRecord:'data/driving/props.json',attribution:`${p.title} by ${p.creator}; ${p.source}; ${p.licenseUrl}`,
