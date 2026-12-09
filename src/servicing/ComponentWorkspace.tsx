@@ -18,7 +18,7 @@ import {PartCompatibility} from '../components/PartCompatibility';
 import {CatalogProcedureLinks} from '../digital-twin/public/CatalogProcedures';
 import {ReportAction} from '../reports/ReportAction';
 import {referenceRelease,referencesForSeries} from '../digital-twin/public/load-reference';
-import {resolveVehicleReference,referenceCandidates} from '../vehicle/reference-context';
+import {resolveVehicleReference,referenceCandidates,comparisonReferenceChoices} from '../vehicle/reference-context';
 import {sourceDrawingAdapter,preferredCatalogContext,preferredCatalogPosition,orderingNotes,formatCatalogCondition,catalogContextMatch,catalogProductionDateStatus,type CatalogPosition,type SourceDrawing,type CatalogAssembly} from '../domain/catalog';
 import {catalogOrderingRows,catalogPositionAllowed} from '../lib/catalog-integrity';
 import {useVehicleCatalog} from '../lib/use-vehicle-catalog';
@@ -97,7 +97,8 @@ export function ComponentWorkspace({anchor,selected,vehicle,navigation,onSelect,
  const matchingReferences=vehicle.model?referenceCandidates(vehicleReferences,vehicle):vehicleReferences;
  const pinned=explicitReference?referenceRelease(context.modelRevision??undefined,explicitReference):null;
  const explicit=pinned&&"label" in pinned&&seriesForModel(pinned.id)===series?pinned:undefined;
- const allowedReferences=explicit&&!matchingReferences.some(r=>r.id===explicit.id)?[explicit,...matchingReferences]:matchingReferences;
+ const comparisonReferences=comparisonReferenceChoices(vehicleReferences,vehicle);
+ const allowedReferences=explicit&&!comparisonReferences.some(r=>r.id===explicit.id)?[explicit,...comparisonReferences]:comparisonReferences;
  const reference=explicit||automatic;
  const catalogHref=componentHref({partId:selected.id,positionId:position?.id||selected.positionId,assemblyId:position?.assembly_id||selected.assemblyId,catalogContextId:position?.context_id||selected.contextId,referenceId:reference?.id,modelRevision:context.modelRevision||undefined},navigation);
  const pick=(id:string)=>{const p=records.find(p=>p.id===id);if(p)onSelect({id:p.part_id,name:p.parts.name,number_normalized:p.parts.number_normalized,positionId:p.id,assemblyId:p.assembly_id,contextId:p.context_id})};
@@ -124,7 +125,7 @@ export function ComponentWorkspace({anchor,selected,vehicle,navigation,onSelect,
       configuration:positionContext?.name||'Configuration not recorded',
       restrictions:orderingNotes(position).map(note=>note.name+': '+formatCatalogCondition(note.name,note.value)).join(' · ')||'No production or equipment restrictions recorded; check the original source.',
     }:undefined}/></div>
-  <section id="scan-location"><h3>Location in your car</h3><label>Reference model<select value={reference?.id||''} onChange={e=>setReference(e.target.value)}><option value="">Choose a reference model</option>{allowedReferences.map(r=><option key={r.id} value={r.id}>{r.label}</option>)}</select></label>
+  <section id="scan-location"><h3>Location in your car</h3>{vehicle.model&&!matchingReferences.length&&!reference&&<p>No 3D reference matches this configuration. Choose a car below to compare its layout.</p>}<label>Reference model<select value={reference?.id||''} onChange={e=>setReference(e.target.value)}><option value="">Choose a reference model</option>{allowedReferences.map(r=><option key={r.id} value={r.id}>{r.label}</option>)}</select></label>
   {reference?<><button type="button" className="button outline" aria-expanded={showLocation} aria-controls="scan-location-preview" onClick={()=>setShowLocation(show=>!show)}>{showLocation?'Hide 3D part location':'Show 3D part location'}</button><div id="scan-location-preview" hidden={!showLocation}>{showLocation&&<Suspense fallback={<p role="status">Loading the interactive car…</p>}><Car key={reference.id+':'+selected.id} embedded initialVehicle={navigation.vehicle} initialScan={navigation.scan} initialPart={selected.id} initialCatalogPosition={('contextId' in reference&&reference.contextId===position?.context_id)?position?.id:undefined} initialSystem="vehicle" initialReference={reference.id} initialModelRevision={context.modelRevision?String(context.modelRevision):undefined}/></Suspense>}</div></>:<p>Choose the model and transmission to show the matching interactive car.</p>}
   </section>
   <details className="scan-source-details"><summary>Full assembly diagram & part list</summary><h3>OEM assembly diagram</h3><p>The complete assembly stays visible. Select a numbered position to inspect its part.</p>

@@ -20,6 +20,11 @@ export function referenceCandidates<T extends VehicleReference>(rows:readonly T[
  if(vehicle.steering==='RHD')return [];
  return rows.filter(r=>r.model===vehicle.model&&(!vehicle.body||r.body===vehicle.body)&&(!vehicle.transmission||r.transmission.toLowerCase()===vehicle.transmission.toLowerCase())&&engineMatches(r.engine,vehicle.engine,r.model));
 }
+/** Offer other released layouts for explicit comparison without calling them a match. */
+export function comparisonReferenceChoices<T extends VehicleReference>(rows:readonly T[],vehicle:Vehicle){
+ const matching=referenceCandidates(rows,vehicle),ids=new Set(matching.map(row=>row.id));
+ return [...matching,...rows.filter(row=>!ids.has(row.id))];
+}
 export function resolveVehicleReference<T extends VehicleReference>(rows:readonly T[],vehicle:Vehicle,explicit?:string){
  if(explicit){const selected=rows.find(r=>r.id===explicit);return {selected,candidates:selected?[selected]:[],status:selected?'explicit' as const:'missing' as const};}
  if(!vehicle.model)return{selected:rows[0],candidates:rows.slice(0,1),status:'default' as const};

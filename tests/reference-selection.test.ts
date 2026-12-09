@@ -7,7 +7,7 @@ vi.mock('../src/digital-twin/public/local-e34-detail',async()=>{
 });
 import {emptyVehicle} from '../src/data/catalog';
 import {vehicleReferences,referenceRelease} from '../src/digital-twin/public/load-reference';
-import {engineMatches,resolveVehicleReference,switchReferenceHref,referenceVehicle} from '../src/vehicle/reference-context';
+import {engineMatches,resolveVehicleReference,switchReferenceHref,referenceVehicle,comparisonReferenceChoices} from '../src/vehicle/reference-context';
 import {preferredCatalogContext,type CatalogContext} from '../src/domain/catalog';
 import {starterReferences} from '../src/references/context';
 import {externalReferenceUrl} from '../supabase/functions/_shared/external-reference.mjs';
@@ -49,6 +49,12 @@ describe('vehicle-specific reference navigation',()=>{
   expect(engineMatches('M20','M20B25','325i')).toBe(true);
   expect(engineMatches('M20','M20B27','325i')).toBe(false);
   expect(engineMatches('M42','M42B18','318ti')).toBe(true);
+ });
+ it('keeps other released layouts selectable without automatically matching an unsupported body',()=>{
+  const rows=[{id:'coupe',model:'325i',engine:'M20',body:'Coupe',transmission:'Manual',year:1991}];
+  const vehicle={...emptyVehicle,model:'325i',engine:'M20B25',body:'Sedan',transmission:'Manual'};
+  expect(resolveVehicleReference(rows,vehicle).selected).toBeUndefined();
+  expect(comparisonReferenceChoices(rows,vehicle).map(row=>row.id)).toEqual(['coupe']);
  });
  it('orders model, body and transmission consistently',()=>{
   expect(vehicleReferences.map(r=>r.label)).toEqual(['525i Sedan · Automatic','525i Sedan · Manual','530i Sedan · Automatic','530i Sedan · Manual','530i Touring · Automatic','530i Touring · Manual','535i Sedan · Automatic','535i Sedan · Manual','540i Sedan · Automatic','540i Sedan · Manual']);
