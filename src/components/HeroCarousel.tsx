@@ -1,6 +1,6 @@
 "use client";
 
-import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useState, type ReactNode } from 'react';
 import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
 import { DocumentLink } from './DocumentLink';
 import { useApp } from './context';
@@ -17,11 +17,13 @@ const availableSeries = seriesIds.filter(seriesAvailable);
 const availableModels = availableSeries.flatMap(series => referencesForSeries(series).map(reference => ({ ...reference, series })));
 type GalleryModel = (typeof availableModels[number] & {showcase?:undefined}) | (HeroShowcase & {series:Series;showcase:HeroShowcase});
 
-export function HeroCarousel({ allSeries = false }: { allSeries?: boolean }) {
-    return <Suspense fallback={<div className="hero-photo"><div className="hero-demo-placeholder" role="status">Loading the interactive cars…</div></div>}><HeroGallery allSeries={allSeries}/></Suspense>;
+type HeroLayout = (gallery: ReactNode, featuredBuild: string | null) => ReactNode;
+export function HeroCarousel({ allSeries = false, render }: { allSeries?: boolean; render?: HeroLayout }) {
+    const placeholder = <div className="hero-photo"><div className="hero-demo-placeholder" role="status">Loading the interactive cars…</div></div>;
+    return <Suspense fallback={render ? render(placeholder, null) : placeholder}><HeroGallery allSeries={allSeries} render={render}/></Suspense>;
 }
 
-function HeroGallery({ allSeries }: { allSeries: boolean }) {
+function HeroGallery({ allSeries, render }: { allSeries: boolean; render?: HeroLayout }) {
     const context = useApp();
     const params=useSearchParams();
     const eligibleShowcases=heroShowcases.filter(vehicle=>vehicle.home||vehicle.landingSeries===context.series);
@@ -103,7 +105,7 @@ function HeroGallery({ allSeries }: { allSeries: boolean }) {
         return '/workshop?' + new URLSearchParams({ mode: 'explore', reference: id, revision: String(revision) });
     }
 
-    return <section id={allSeries||eligibleShowcases.length?'hero-vehicles':undefined} className={'hero-photo'+(selected?.showcase?' hero-showcase':'')} aria-roledescription="carousel" aria-label={allSeries ? 'Explore BMW vehicles' : 'Explore the BMW ' + series.toUpperCase()}
+    const gallery = <section id={allSeries||eligibleShowcases.length?'hero-vehicles':undefined} className={'hero-photo'+(selected?.showcase?' hero-showcase':'')} aria-roledescription="carousel" aria-label={allSeries ? 'Explore BMW vehicles' : 'Explore the BMW ' + series.toUpperCase()}
         onPointerEnter={event => { if (event.pointerType === 'mouse') setHovered(true); }}
         onPointerLeave={event => { if (event.pointerType === 'mouse') setHovered(false); }}
         onFocusCapture={event => { if (!(event.target as HTMLElement).closest('[data-rotation-toggle]')) stop(); }}>
@@ -158,4 +160,6 @@ function HeroGallery({ allSeries }: { allSeries: boolean }) {
             }}>{paused || reduced ? <Play size={15}/> : <Pause size={15}/>}</button>
         </div>
     </section>;
+    const featuredBuild = !photo && selected?.showcase ? selected.showcase.detailHref.split('/').at(-1) || null : null;
+    return render ? render(gallery, featuredBuild) : gallery;
 }

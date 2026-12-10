@@ -13,7 +13,6 @@ export const heroShowcases:readonly HeroShowcase[] = [{
   href: '/?hero=e20-2002-turbo#hero-vehicles',
   detailHref: '/community/cars/demo/2002-turbo',
   home:true,controlLabel:'2002 Turbo',presentationLabel:'Featured classic',
-  shopCredit:{label:'Visit Forced Induction Motorsport',url:'https://www.fimotorsport.com/'},
   creditText:'Body adapted from Kemal Çolak’s 2002ti. Turbo exterior, interior, mechanical reconstruction, articulation and livery by E34 Lore.',
   featuredLabel:'Featured assemblies',featured:[{id:'m10:engine',label:'M10 Turbo engine'},{id:'m10:turbo',label:'KKK turbocharger'},{id:'m10:injection',label:'Kugelfischer injection'},{id:'e20:clutch',label:'Flywheel & clutch'},{id:'getrag-242:assembly',label:'Four-speed gearbox'},{id:'e20:dashboard',label:'Period cockpit'}],
 },{

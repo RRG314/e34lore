@@ -66,6 +66,9 @@ export const recognitionSchema = z.object({
   }),
 });
 export type Recognition = z.infer<typeof recognitionSchema>;
+export function recognitionMatchesBuild(card: Recognition, slug: string | null) {
+  return !!slug && !!card.public_links.featured?.some((build) => build === slug);
+}
 export function recognitionBuildPhotos(
   cards: readonly Recognition[],
   slug: string,
@@ -73,11 +76,7 @@ export function recognitionBuildPhotos(
 ) {
   const seen = new Set<string>();
   return cards
-    .filter((card) =>
-      card.public_links.featured?.includes(
-        slug as "custom-e92-335i" | "2002-turbo",
-      ),
-    )
+    .filter((card) => recognitionMatchesBuild(card, slug))
     .flatMap((card) =>
       card.photos
         .filter((photo) => photo.source === source)

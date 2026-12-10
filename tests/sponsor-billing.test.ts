@@ -8,6 +8,7 @@ import {
   recognitionContext,
   recognitionSchema,
   recognitionBuildPhotos,
+  recognitionMatchesBuild,
   recognitionRows,
   recognitionCsv,
 } from "../src/sponsorship/recognition";
@@ -112,6 +113,9 @@ describe("sponsor recognition and sandbox billing", () => {
       recognitionSchema.parse({ ...base, slot: "home" }),
       recognitionSchema.parse({ ...base, slot: "footer" }),
     ];
+    expect(recognitionMatchesBuild(cards[0], "custom-e92-335i")).toBe(true);
+    expect(recognitionMatchesBuild(cards[0], "2002-turbo")).toBe(false);
+    expect(recognitionMatchesBuild(cards[0], null)).toBe(false);
     expect(
       recognitionBuildPhotos(
         cards,

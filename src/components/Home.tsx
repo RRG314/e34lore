@@ -54,7 +54,7 @@ export function Home() {
           <ArrowRight size={23} />
         </button>
       </form>
-      <section className="home-hero">
+      <HeroCarousel render={(gallery, featuredBuild) => <><section className="home-hero">
         <div className="hero-copy">
           <div className="chassis-identity"><img src={brand.grille} alt="" width={100} height={28}/><strong>{brand.name}</strong></div>
           <div className="eyebrow">
@@ -87,9 +87,9 @@ export function Home() {
             <ArrowRight size={15} />
           </DocumentLink>
         </div>
-        <HeroCarousel />
+        {gallery}
       </section>
-      <RecognitionSlot slot="home"/>
+      <RecognitionSlot slot="home" featuredBuild={featuredBuild}/></>}/>
       <section className="lore-owner-callout">
         <div>
           <span className="eyebrow">THE GARAGES</span>

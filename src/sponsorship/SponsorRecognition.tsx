@@ -19,6 +19,7 @@ import {
   recognitionSchema,
   recognitionContext,
   recognitionBuildPhotos,
+  recognitionMatchesBuild,
   type Recognition,
   type RecognitionEvent,
   type RecognitionSlotName,
@@ -154,7 +155,7 @@ export function useSponsorActivity() {
   return useCallback(
     (event: RecognitionEvent) =>
       cards
-        .filter((card) => card.slot !== "footer")
+        .filter((card) => card.slot === "profile" || card.slot === "featured")
         .forEach((card) => track(card, event)),
     [cards, track],
   );
@@ -309,9 +310,18 @@ function BusinessRecognition({
     </aside>
   );
 }
-export function RecognitionSlot({ slot }: { slot: RecognitionSlotName }) {
+export function RecognitionSlot({
+  slot,
+  featuredBuild,
+}: {
+  slot: RecognitionSlotName;
+  featuredBuild?: string | null;
+}) {
   const { cards } = useContext(Context),
-    selected = cards.filter((c) => c.slot === slot);
+    selected = cards.filter(
+      (c) => c.slot === slot &&
+        (featuredBuild === undefined || recognitionMatchesBuild(c, featuredBuild)),
+    );
   if (!selected.length) return null;
   return (
     <section

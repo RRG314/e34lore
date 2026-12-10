@@ -32,7 +32,10 @@ describe('featured vehicle demos',()=>{
   expect(featuredDemos.map(car=>car.model.id)).toEqual(['e92-eddie-335i','e20-2002-turbo']);
   expect(featuredDemo('custom-e92-335i')?.title).toBe('Custom BMW E92 335i');
   expect(featuredDemo('missing')).toBeUndefined();
-  for(const car of featuredDemos){expect(car.source.url).toMatch(/^https:\/\/www.fimotorsport.com\//);expect(publicShareUrl('/community/cars/demo/'+car.slug)).toBe('https://e34lore.com/community/cars/demo/'+car.slug);}
+  expect(featuredDemo('custom-e92-335i')?.source.url).toMatch(/^https:\/\/www.fimotorsport.com\//);
+  expect(featuredDemo('2002-turbo')?.source.url).toMatch(/^https:\/\/www.bmw-m.com\//);
+  expect(heroShowcases.find(car=>car.id==='e20-2002-turbo')?.shopCredit).toBeUndefined();
+  for(const car of featuredDemos)expect(publicShareUrl('/community/cars/demo/'+car.slug)).toBe('https://e34lore.com/community/cars/demo/'+car.slug);
   expect(publicShareUrl('/community/cars/demo/private-garage')).toBeNull();
  });
  it('excludes reference photographs from the released media registry and build plugin',()=>{

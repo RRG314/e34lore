@@ -12,7 +12,7 @@ export const featuredDemos=[
   details:['M10 four-cylinder','KKK turbocharger','Four-speed manual','Motorsport appearance'],
   description:'A reconstructed 1973–1975 BMW 2002 Turbo with a period cabin, M10 engine bay and separate mechanical assemblies. Open the body panels, inspect individual components and take the car apart.',
   cover:'/assets/featured/2002-turbo-demo.jpg',
-  source:{label:'Visit Forced Induction Motorsport',url:'https://www.fimotorsport.com/'}},
+  source:{label:'BMW 2002 Turbo history',url:'https://www.bmw-m.com/en/topics/magazine-article-pool/bmw-2002-turbo-e20.html'}},
 ] as const;
 
 export function featuredDemo(slug:string){return featuredDemos.find(car=>car.slug===slug);}
