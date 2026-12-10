@@ -9,6 +9,7 @@ import {
   recognitionSchema,
   recognitionBuildPhotos,
   recognitionMatchesBuild,
+  recognitionMatchesHero,
   recognitionRows,
   recognitionCsv,
 } from "../src/sponsorship/recognition";
@@ -95,7 +96,10 @@ describe("sponsor recognition and sandbox billing", () => {
       title: "Fixture",
       body: "",
       ends_at: "2027-01-01",
-      public_links: { featured: ["custom-e92-335i"] },
+      public_links: {
+        featured: ["custom-e92-335i"],
+        hero_references: ["e34-525i-sedan-automatic", "e34-reconstruction-reference"],
+      },
       photos: [
         {
           url: "https://shop.example/car.jpg",
@@ -116,6 +120,41 @@ describe("sponsor recognition and sandbox billing", () => {
     expect(recognitionMatchesBuild(cards[0], "custom-e92-335i")).toBe(true);
     expect(recognitionMatchesBuild(cards[0], "2002-turbo")).toBe(false);
     expect(recognitionMatchesBuild(cards[0], null)).toBe(false);
+    expect(
+      recognitionMatchesHero(cards[0], {
+        kind: "reference",
+        id: "e34-525i-sedan-automatic",
+      }),
+    ).toBe(true);
+    expect(
+      recognitionMatchesHero(cards[0], {
+        kind: "reference",
+        id: "e34-reconstruction-reference",
+      }),
+    ).toBe(true);
+    expect(
+      recognitionMatchesHero(cards[0], {
+        kind: "reference",
+        id: "e30-325i-coupe-manual",
+      }),
+    ).toBe(false);
+    expect(recognitionMatchesHero(cards[0], null)).toBe(false);
+    expect(
+      recognitionMatchesHero(cards[0], {
+        kind: "featured",
+        id: "custom-e92-335i",
+      }),
+    ).toBe(true);
+    expect(recognitionMatchesBuild(cards[0], "e34-525i-sedan-automatic")).toBe(
+      false,
+    );
+    expect(
+      recognitionBuildPhotos(
+        cards,
+        "e34-525i-sedan-automatic",
+        "https://shop.example/build",
+      ),
+    ).toEqual([]);
     expect(
       recognitionBuildPhotos(
         cards,

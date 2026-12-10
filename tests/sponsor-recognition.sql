@@ -10,7 +10,7 @@ insert into e34_private.specialist_businesses(slug,name,details,origin)values('w
 select set_config('request.jwt.claims','{"sub":"fee00000-0000-4000-8000-000000000001","session_id":"fee00000-0000-4000-9000-000000000001","aal":"aal2","role":"authenticated"}',true);
 set local role authenticated;
 do $$declare s jsonb;c jsonb;begin
- s=public.sponsor_admin('record',jsonb_build_object('entity','sponsorships','reason','Create a complimentary fixture agreement','record',jsonb_build_object('id','fee00000-0000-4000-a000-000000000001','name','Workshop fixture','website_url','https://workshop.example','contract_cents',0,'arrangement','complimentary','designation','founding','founding_since',current_date,'branding_permission','Synthetic authorized branding permission','business_slug','workshop-fixture','internal_notes','PRIVATE NOTE MUST NOT LEAK','public_links',jsonb_build_object('featured',jsonb_build_array('custom-e92-335i')))));
+ s=public.sponsor_admin('record',jsonb_build_object('entity','sponsorships','reason','Create a complimentary fixture agreement','record',jsonb_build_object('id','fee00000-0000-4000-a000-000000000001','name','Workshop fixture','website_url','https://workshop.example','contract_cents',0,'arrangement','complimentary','designation','founding','founding_since',current_date,'branding_permission','Synthetic authorized branding permission','business_slug','workshop-fixture','internal_notes','PRIVATE NOTE MUST NOT LEAK','public_links',jsonb_build_object('featured',jsonb_build_array('custom-e92-335i'),'hero_references',jsonb_build_array('e34-525i-sedan-automatic')))));
  perform public.sponsor_admin('approve_branding',jsonb_build_object('id',s->>'id','expected_updated_at',s->>'updated_at','authorized',true));
  s=(select x from jsonb_array_elements(public.sponsor_admin('read')->'sponsors')x where x->>'id'=s->>'id');
  s=public.sponsor_admin('record',jsonb_build_object('entity','sponsorships','reason','Approve the synthetic agreement and dates','expected_updated_at',s->>'updated_at','record',jsonb_build_object('id',s->>'id','status','approved','contract_evidence_url','https://workshop.example/permission','recognition_status','active','recognition_start',current_date)));
@@ -36,6 +36,7 @@ reset role;
 select set_config('request.jwt.claims','{"role":"anon"}',true);set local role anon;
 do $$declare cards jsonb;ctx jsonb='{"page":"/","series":"e34","systems":[]}';begin
  cards=public.sponsor_recognition(ctx);
+ if cards->0->'public_links'->'hero_references'<>'["e34-525i-sedan-automatic"]'::jsonb then raise exception 'Approved homepage reference missing';end if;
  if jsonb_array_length(cards)<>2 or not cards @> '[{"slot":"home"},{"slot":"footer"}]'::jsonb or jsonb_array_length(cards->0->'photos')<>1 or cards::text like '%PRIVATE%' or cards->0 ? 'contract_cents' or cards->0 ? 'owner_user_id' then raise exception 'Public projection leaked private terms or wrong placement';end if;
  if not public.record_recognition_event('fee00000-0000-4000-b000-000000000001','impression',ctx,'fee00000-0000-4000-c000-000000000001') then raise exception 'Valid visible event rejected';end if;
  if public.record_recognition_event('fee00000-0000-4000-b000-000000000001','impression',ctx,'fee00000-0000-4000-c000-000000000001') then raise exception 'Duplicate impression accepted';end if;
@@ -60,5 +61,11 @@ do $$declare metrics jsonb;begin
  if public.sponsor_recognition('{"page":"/","series":"e34","systems":[]}')->0->'photos'<>'[]'::jsonb then raise exception 'Unpublished business photos leaked';end if;
  update e34_private.advertising_campaigns set status='suspended' where id='fee00000-0000-4000-b000-000000000001';
  if public.sponsor_recognition('{"page":"/","series":"e34","systems":[]}')<>'[]'::jsonb then raise exception 'Paused sponsor remains visible';end if;
+ begin
+  update e34_private.sponsorships set public_links=jsonb_build_object('hero_references',jsonb_build_array('https://example.invalid/private')) where id='fee00000-0000-4000-a000-000000000001';
+  raise exception 'Invalid homepage reference accepted';
+ exception when raise_exception then if sqlerrm<>'Choose supported homepage vehicle references.' then raise;end if;end;
+ update e34_private.sponsorships set public_links=public_links||'{"hero_references":["e34-reconstruction-reference"]}'::jsonb where id='fee00000-0000-4000-a000-000000000001';
+ if exists(select 1 from e34_private.sponsorships where id='fee00000-0000-4000-a000-000000000001' and (branding_approved_at is not null or recognition_status<>'inactive')) then raise exception 'Changed homepage placement kept its old approval';end if;
 end $$;
 rollback;

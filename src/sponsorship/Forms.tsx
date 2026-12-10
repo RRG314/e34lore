@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { referencesForSeries } from "../digital-twin/public/load-reference";
 import { recognitionSlots } from "./recognition";
 import { sponsorshipUtc } from "./domain";
 import {
@@ -111,6 +112,7 @@ export function RecordForm({
                   "builds",
                 ].flatMap((k) => (f.get(k) ? [[k, f.get(k)]] : [])),
                 ["featured", f.getAll("featured")],
+                ["hero_references", f.getAll("hero_references")],
               ]),
               status: f.get("status"),
               contract_cents: cents(f.get("amount")),
@@ -322,6 +324,28 @@ export function RecordForm({
               />
             </label>
           ))}
+          <fieldset className="span-all">
+            <legend>Homepage vehicle placements</legend>
+            <p>
+              Select reference cars that may show this sponsor beneath the
+              model.
+            </p>
+            {chassis.flatMap((series) =>
+              referencesForSeries(series).map((reference) => (
+                <label key={reference.id}>
+                  <input
+                    type="checkbox"
+                    name="hero_references"
+                    value={reference.id}
+                    defaultChecked={editor.record.public_links?.hero_references?.includes(
+                      reference.id,
+                    )}
+                  />
+                  {series.toUpperCase()} · {reference.label}
+                </label>
+              )),
+            )}
+          </fieldset>
           <fieldset className="span-all">
             <legend>Documented featured builds</legend>
             {[

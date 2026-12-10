@@ -10,6 +10,7 @@ import {
   useMemo,
   type ReactNode,
 } from "react";
+import type { HeroVehicleIdentity } from "../hero/showcases";
 import { z } from "zod";
 import { db, useApp } from "../components/context";
 import { DocumentLink } from "../components/DocumentLink";
@@ -19,7 +20,7 @@ import {
   recognitionSchema,
   recognitionContext,
   recognitionBuildPhotos,
-  recognitionMatchesBuild,
+  recognitionMatchesHero,
   type Recognition,
   type RecognitionEvent,
   type RecognitionSlotName,
@@ -312,15 +313,16 @@ function BusinessRecognition({
 }
 export function RecognitionSlot({
   slot,
-  featuredBuild,
+  heroVehicle,
 }: {
   slot: RecognitionSlotName;
-  featuredBuild?: string | null;
+  heroVehicle?: HeroVehicleIdentity | null;
 }) {
   const { cards } = useContext(Context),
     selected = cards.filter(
-      (c) => c.slot === slot &&
-        (featuredBuild === undefined || recognitionMatchesBuild(c, featuredBuild)),
+      (c) =>
+        c.slot === slot &&
+        (heroVehicle === undefined || recognitionMatchesHero(c, heroVehicle)),
     );
   if (!selected.length) return null;
   return (

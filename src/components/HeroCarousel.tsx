@@ -10,14 +10,14 @@ import { modelChoices, photoReference, vehiclePhotos } from '../series/gallery';
 import { referencesForSeries } from '../digital-twin/public/load-reference';
 import {rememberReferenceChoice,useReferenceSelection} from '../vehicle/use-reference-selection';
 import { useSearchParams } from 'next/navigation';
-import { heroShowcases, heroShowcase, heroVehicleOrder, type HeroShowcase } from '../hero/showcases';
+import { heroShowcases, heroShowcase, heroVehicleOrder, type HeroShowcase, type HeroVehicleIdentity } from '../hero/showcases';
 
 const WorkshopDemo = lazy(() => import('./WorkshopDemo').then(module => ({ default: module.WorkshopDemo })));
 const availableSeries = seriesIds.filter(seriesAvailable);
 const availableModels = availableSeries.flatMap(series => referencesForSeries(series).map(reference => ({ ...reference, series })));
 type GalleryModel = (typeof availableModels[number] & {showcase?:undefined}) | (HeroShowcase & {series:Series;showcase:HeroShowcase});
 
-type HeroLayout = (gallery: ReactNode, featuredBuild: string | null) => ReactNode;
+type HeroLayout = (gallery: ReactNode, heroVehicle: HeroVehicleIdentity | null) => ReactNode;
 export function HeroCarousel({ allSeries = false, render }: { allSeries?: boolean; render?: HeroLayout }) {
     const placeholder = <div className="hero-photo"><div className="hero-demo-placeholder" role="status">Loading the interactive cars…</div></div>;
     return <Suspense fallback={render ? render(placeholder, null) : placeholder}><HeroGallery allSeries={allSeries} render={render}/></Suspense>;
@@ -160,6 +160,8 @@ function HeroGallery({ allSeries, render }: { allSeries: boolean; render?: HeroL
             }}>{paused || reduced ? <Play size={15}/> : <Pause size={15}/>}</button>
         </div>
     </section>;
-    const featuredBuild = !photo && selected?.showcase ? selected.showcase.detailHref.split('/').at(-1) || null : null;
-    return render ? render(gallery, featuredBuild) : gallery;
+    const heroVehicle: HeroVehicleIdentity | null = photo || !selected ? null : selected.showcase
+        ? {kind:'featured',id:selected.showcase.detailHref.split('/').at(-1)!}
+        : {kind:'reference',id:selected.id};
+    return render ? render(gallery, heroVehicle) : gallery;
 }

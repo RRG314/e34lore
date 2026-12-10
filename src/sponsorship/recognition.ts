@@ -1,3 +1,4 @@
+import type { HeroVehicleIdentity } from "../hero/showcases";
 import { z } from "zod";
 import { publicHttpsUrl, csvCell } from "../domain/affiliates";
 export const recognitionSlots = [
@@ -59,6 +60,10 @@ export const recognitionSchema = z.object({
     facebook: z.string().refine(publicHttpsUrl).optional(),
     instagram: z.string().refine(publicHttpsUrl).optional(),
     builds: z.string().refine(publicHttpsUrl).optional(),
+    hero_references: z
+      .array(z.string().regex(/^e(30|34|36)-[a-z0-9-]{1,140}$/))
+      .max(30)
+      .optional(),
     featured: z
       .array(z.enum(["custom-e92-335i", "2002-turbo"]))
       .max(10)
@@ -66,8 +71,22 @@ export const recognitionSchema = z.object({
   }),
 });
 export type Recognition = z.infer<typeof recognitionSchema>;
-export function recognitionMatchesBuild(card: Recognition, slug: string | null) {
-  return !!slug && !!card.public_links.featured?.some((build) => build === slug);
+export function recognitionMatchesBuild(
+  card: Recognition,
+  slug: string | null,
+) {
+  return (
+    !!slug && !!card.public_links.featured?.some((build) => build === slug)
+  );
+}
+export function recognitionMatchesHero(
+  card: Recognition,
+  vehicle: HeroVehicleIdentity | null,
+) {
+  if (!vehicle) return false;
+  return vehicle.kind === "featured"
+    ? recognitionMatchesBuild(card, vehicle.id)
+    : !!card.public_links.hero_references?.includes(vehicle.id);
 }
 export function recognitionBuildPhotos(
   cards: readonly Recognition[],

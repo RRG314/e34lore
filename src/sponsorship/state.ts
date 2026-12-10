@@ -37,7 +37,7 @@ export type Sponsor = {
   designation?: 'sponsor'|'founding'; founding_since?: string|null; arrangement?: 'complimentary'|'paid';
   recognition_status?: 'inactive'|'active'|'archived'; recognition_start?:string|null; recognition_end?:string|null;
   branding_permission?:string;branding_approved_at?:string|null;benefits?:string;internal_notes?:string;development_discount?:string;
-  public_links?: {phone?:string;appointment?:string;facebook?:string;instagram?:string;builds?:string;featured?:string[]};
+  public_links?: {phone?:string;appointment?:string;facebook?:string;instagram?:string;builds?:string;hero_references?:string[];featured?:string[]};
   updated_at?: string;
 };
 export type Targeting = {

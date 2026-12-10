@@ -35,7 +35,7 @@ export function PlatformHome() {
   const available=seriesIds.filter(seriesAvailable);
   const chassis=new Intl.ListFormat('en',{style:'long',type:'conjunction'}).format(available.map(id=>seriesDefinitions[id].chassis));
   return <div className="platform-home">
-    <HeroCarousel allSeries render={(gallery, featuredBuild) => <><section className="platform-hero">
+    <HeroCarousel allSeries render={(gallery, heroVehicle) => <><section className="platform-hero">
       <div className="platform-hero-copy"><span className="eyebrow">{seriesDefinitions[series].name.toUpperCase()} / BMW TECHNICAL REFERENCE</span><h1>Workshop, parts<br/>&amp; repair reference.</h1><p>Explore the car in 3D, find an OEM part and follow the service information. {chassis} references share one account and one Garage.</p>
         <form className="platform-search" action="/search"><input type="hidden" name="scope" value="all"/><Search size={21} aria-hidden="true"/><input type="search" name="q" aria-label="Search all vehicles and references" placeholder="Part number, repair, symptom or model" required/><button type="submit">Search</button></form>
         <div className="platform-hero-actions"><DocumentLink className="button primary" href="/workshop"><Wrench size={18} aria-hidden="true"/>Open Workshop</DocumentLink><DocumentLink series="e34" href="/vehicles" className="button outline">Choose a vehicle</DocumentLink></div><DocumentLink className="home-get-started text-link" series="e34" href="/help">New here? Find your way around.</DocumentLink>
@@ -43,7 +43,7 @@ export function PlatformHome() {
       </div>
       <div className="platform-hero-model">{gallery}</div>
     </section>
-    <RecognitionSlot slot="home" featuredBuild={featuredBuild}/></>}/>
+    <RecognitionSlot slot="home" heroVehicle={heroVehicle}/></>}/>
     <section className="platform-vehicle-section" aria-labelledby="home-vehicles"><div className="section-heading"><div><span className="eyebrow">THE VEHICLES</span><h2 id="home-vehicles">Choose your BMW.</h2></div><DocumentLink series="e34" className="text-link" href="/vehicles">Browse vehicles &amp; coverage</DocumentLink></div><VehicleEntries ids={available.slice(0,3)}/></section>
     <section className="platform-workbench" aria-labelledby="home-workbench">
       <div><span className="eyebrow">AT THE CAR</span><h2 id="home-workbench">Find the part.<br/>Plan the repair.</h2><p>Start with a photo, a known number or the assembled car. Keep the catalog conditions and manual references with the job.</p>

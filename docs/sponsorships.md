@@ -12,7 +12,7 @@ Approved business photographs reuse the specialist directory’s moderated photo
 
 Business recognition and work attribution are separate. Associate only documented customer builds; sponsorship alone does not establish who built a vehicle. The specialist directory’s organic ranking, customer ratings, technical claims and fitment results remain independent.
 
-The placement beneath a homepage hero follows the visible interactive vehicle. It appears only for a build associated with that sponsor, and disappears on other cars or photograph slides. The footer banner remains available independently.
+The placement beneath a homepage hero follows the visible interactive vehicle. It appears for the agreement’s selected homepage reference cars or documented featured builds, and disappears on other cars or photograph slides. Selecting a reference car for sponsorship does not identify it as a customer build. The footer banner remains available independently.
 
 ## Agreements and publication
 

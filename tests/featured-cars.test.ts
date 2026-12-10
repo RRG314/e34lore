@@ -10,13 +10,13 @@ import {seriesDefinitions,seriesIds} from '../src/series/registry';
 
 afterEach(()=>{vi.unstubAllEnvs();vi.unstubAllGlobals();vi.restoreAllMocks();});
 describe('featured vehicle demos',()=>{
- it('keeps each chassis reference first and the 2002 second without replacing its other models',()=>{
+ it('keeps each chassis reference first and the E92 second without replacing its other models',()=>{
   for(const series of seriesIds){
    const references=[{id:seriesDefinitions[series].reference},{id:series+'-other-reference'}],featured=heroShowcases.filter(car=>car.home||car.landingSeries===series);
    const ordered=heroVehicleOrder<{id:string}>(references,featured,seriesDefinitions[series].reference);
    expect(ordered[0].id).toBe(seriesDefinitions[series].reference);
-   expect(ordered[1].id).toBe('e20-2002-turbo');
-   expect(ordered[2].id).toBe('e92-eddie-335i');
+   expect(ordered[1].id).toBe('e92-eddie-335i');
+   expect(ordered[2].id).toBe('e20-2002-turbo');
    expect(new Set(ordered.map(car=>car.id)).size).toBe(references.length+featured.length);
    expect(references.every(reference=>ordered.some(car=>car.id===reference.id))).toBe(true);
   }
