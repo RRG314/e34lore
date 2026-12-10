@@ -110,7 +110,7 @@ export function WorkshopDemo({ onInteraction, series: requestedSeries, reference
         <div className="hero-demo-stage">
             <div className="hero-demo-canvas" ref={host}/>
             <div className="hero-demo-label">
-                {showcase&&<DocumentLink className="hero-featured-label" href={showcase.detailHref}>Featured car · Demo <ArrowUpRight size={14} aria-hidden="true"/></DocumentLink>}
+                {showcase&&<DocumentLink className="hero-featured-label" href={showcase.detailHref}>{showcase.presentationLabel || "Featured car"} <ArrowUpRight size={14} aria-hidden="true"/></DocumentLink>}
                 <span className="eyebrow">{showcase?showcase.title.toUpperCase():'EXPLORE THE '+seriesCode}</span>
             </div>
             {showcase&&<button className="showcase-expand" aria-label={fullscreen.expanded?'Close expanded vehicle':'Expand '+showcase.controlLabel+' viewer'} onClick={()=>void fullscreen.toggle(shell.current)}>{fullscreen.expanded?<Minimize2 size={18}/>:<Maximize2 size={18}/>}</button>}
@@ -128,7 +128,7 @@ export function WorkshopDemo({ onInteraction, series: requestedSeries, reference
         <CameraControls renderer={renderer} ready={!status} cabin={!!view.cabin}/>
         <div className="hero-demo-controls">
             <label htmlFor="hero-separation">Assembled</label>
-            <input aria-label="Demo exploded view separation" id="hero-separation" type="range" min={0} max={4} step={.01} value={view.explosion} disabled={!!status}
+            <input aria-label="Exploded view separation" id="hero-separation" type="range" min={0} max={4} step={.01} value={view.explosion} disabled={!!status}
                 onChange={event => {
                     onInteraction();
                     setView(view => ({ ...view, explosion: Number(event.target.value), openPanels: [], cabin: null }));
@@ -141,7 +141,7 @@ export function WorkshopDemo({ onInteraction, series: requestedSeries, reference
                     }
                 }}/>
             <span>Exploded</span>
-            {!status && !!model?.openingPanels?.length && canOpenPanels(view) && <select aria-label="Open or close a demo panel" value="" onChange={event => {
+            {!status && !!model?.openingPanels?.length && canOpenPanels(view) && <select aria-label="Open or close a body panel" value="" onChange={event => {
                 const panel = model.openingPanels?.find(panel => panel.id === event.target.value);
                 if (panel) choosePanel(panel);
             }}>
@@ -150,7 +150,7 @@ export function WorkshopDemo({ onInteraction, series: requestedSeries, reference
                     {view.openPanels?.includes(panel.id) ? 'Close ' : 'Open '}{panel.label.toLowerCase()}
                 </option>)}
             </select>}
-            <button aria-label="Reassemble demo car" title="Reassemble" onClick={reassemble}><RotateCcw size={16}/></button>
+            <button aria-label="Reassemble car" title="Reassemble" onClick={reassemble}><RotateCcw size={16}/></button>
         </div>
         {showcase&&model&&<ShowcaseControls key={resetVersion} showcase={showcase} model={model} view={view} setView={setView} renderer={renderer} ready={!status}/>}
     </div>;

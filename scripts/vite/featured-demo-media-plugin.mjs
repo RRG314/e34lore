@@ -10,7 +10,7 @@ export function featuredDemoMedia(command){
   const url='/__featured-demo-media/'+slug+'/'+path.basename(file);
   files.set(url,path.resolve(file));(photos[slug]??=[]).push({src:url,alt,credit,source});
  };
- for(const [file,alt]of [['IMG_4270.jpg','Custom E92 exterior'],['IMG_4282.jpg','Red leather interior and driver controls'],['IMG_4274.jpg','Single-turbo engine bay'],['IMG_4280.jpg','Rear bodywork and carbon trunk']])
+ for(const [file,alt]of [['IMG_4270.jpg','Custom E92 exterior'],['IMG_4282.jpg','Red leather interior and driver controls'],['IMG_4280.jpg','Rear bodywork and carbon trunk']])
   add('custom-e92-335i','work/e92-fim/references/'+file,alt,'Photo: Forced Induction Motorsport','https://www.fimotorsport.com/customer-builds/eddies-e92-335i');
  for(const [file,alt]of [['factory-profile.jpg','BMW 2002 Turbo side profile'],['factory-cabin.jpg','Period BMW 2002 Turbo cockpit'],['factory-engine.jpg','BMW M10 Turbo engine reference']])
   add('2002-turbo','work/2002-turbo/references/'+file,alt,'Reference: BMW M','https://www.bmw-m.com/en/topics/magazine-article-pool/bmw-2002-turbo-e20.html');

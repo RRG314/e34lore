@@ -115,7 +115,7 @@ function HeroGallery({ allSeries }: { allSeries: boolean }) {
                 <label><span>3D reference</span><select aria-label="Interactive car" value={selected?.id || ''} onChange={event => chooseModel(event.target.value)}>
                     {!selected&&<option value="" disabled>{context.vehicleReady?'Choose a 3D reference':'Loading your vehicle…'}</option>}
                     {firstReference&&<option value={firstReference.id}>{firstReference.series.toUpperCase()} · {firstReference.label}</option>}
-                    {!!eligibleShowcases.length&&<optgroup label="Featured cars · Demo">{eligibleShowcases.map(vehicle=><option key={vehicle.id} value={vehicle.id}>{vehicle.label}</option>)}</optgroup>}
+                    {!!eligibleShowcases.length&&<optgroup label="Featured builds">{eligibleShowcases.map(vehicle=><option key={vehicle.id} value={vehicle.id}>{vehicle.label}</option>)}</optgroup>}
                     {(allSeries ? availableSeries : [context.series]).map(id => <optgroup label={id.toUpperCase()} key={id}>
                         {modelChoices(id, referencesForSeries(id)).filter(model=>model.id!==firstReference?.id).map(model => <option value={model.id} key={model.id} disabled={!model.available}>
                             {model.label}{!model.available ? ' · Coming soon' : ''}

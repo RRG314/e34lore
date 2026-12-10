@@ -6,7 +6,9 @@ Sponsorships use the existing business directory, private commercial ledger and 
 
 `/sponsors` presents current partners and the application process. `/sponsors/account` contains a business’s private applications, campaigns and reports. Administrators manage agreements, branding, placements and reporting at `/manage/sponsors` with a current verified MFA session.
 
-Link the agreement to the existing specialist profile by its slug and matching business website. Recognition can appear below the homepage hero, in the footer, on that business profile, beside a documented featured build, in Build Studio, or alongside relevant technical content. Campaigns select chassis, systems and placement types. A page displays a sponsor once, preferring its relevant content placement over the footer. Private Garage, account, scanner capture and management pages do not display recognition.
+Link the agreement to the existing specialist profile by its slug and matching business website. Recognition can appear below the homepage hero, in the footer, on that business profile, beside a documented featured build, in Build Studio, or alongside relevant technical content. Campaigns select chassis, systems and placement types. Public pages can show a persistent sponsor logo strip in the footer and one relevant content placement per sponsor. The two locations are measured separately. Up to six eligible sponsors appear, with founding sponsors listed first. Private Garage, account, scanner capture and management pages do not display recognition.
+
+Approved business photographs reuse the specialist directory’s moderated photo records and credits. A featured-build gallery includes only photos whose source matches that build’s documented source page. No member uploads or private Garage photographs enter these galleries.
 
 Business recognition and work attribution are separate. Associate only documented customer builds; sponsorship alone does not establish who built a vehicle. The specialist directory’s organic ranking, customer ratings, technical claims and fitment results remain independent.
 
@@ -24,7 +26,7 @@ Recognition has its own publication control. It does not enable advertising netw
 
 ## Measurement and reports
 
-Recognition uses anonymous activity totals. It does not set a visitor cookie or store an IP address, VIN, search term, account identity or referrer. One per-page random receipt token prevents duplicate counting on rerenders and retries. Impressions require at least half the placement on screen for one continuous second while the document is visible.
+Recognition uses anonymous activity totals. It does not set a visitor cookie or store an IP address, VIN, search term, account identity or referrer. One per-page random receipt token prevents duplicate counting on rerenders and retries within each placement. A footer impression and a relevant content impression are separate placements; neither is a unique visitor count. Impressions require at least half the placement on screen for one continuous second while the document is visible.
 
 Reports distinguish visible impressions, placement clicks, profile views, website referrals, booking-link clicks, phone clicks, featured-build views, completed model loads and sharing handoffs. A click does not establish a customer, appointment, purchase or delivered social post. Identifiable staff, marked test accounts and the sponsor’s own account are excluded. Browser automation is excluded where detectable; the totals are not independently audited advertising measurements.
 

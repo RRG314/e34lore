@@ -18,6 +18,7 @@ import { recognitionFeaturesEnabled } from "../site/site-use";
 import {
   recognitionSchema,
   recognitionContext,
+  recognitionBuildPhotos,
   type Recognition,
   type RecognitionEvent,
   type RecognitionSlotName,
@@ -58,7 +59,7 @@ export function RecognitionProvider({
     )
       .then(
         ({ data, error }) => {
-          const result = z.array(recognitionSchema).max(6).safeParse(data);
+          const result = z.array(recognitionSchema).max(12).safeParse(data);
           if (active)
             setResponse({
               key,
@@ -118,7 +119,7 @@ export function RecognitionProvider({
         user?.app_metadata?.role === "admin"
       )
         return;
-      const id = response.token + ":" + card.id + ":" + event;
+      const id = response.token + ":" + card.id + ":" + card.slot + ":" + event;
       if (sent.current.has(id)) return;
       sent.current.add(id);
       void Promise.resolve(
@@ -127,6 +128,7 @@ export function RecognitionProvider({
           event_name: event,
           context: JSON.parse(key),
           event_token: response.token,
+          placement_slot: card.slot,
         }),
       ).catch(() => {});
     },
@@ -150,8 +152,18 @@ export function RecognitionProvider({
 export function useSponsorActivity() {
   const { cards, track } = useContext(Context);
   return useCallback(
-    (event: RecognitionEvent) => cards.forEach((card) => track(card, event)),
+    (event: RecognitionEvent) =>
+      cards
+        .filter((card) => card.slot !== "footer")
+        .forEach((card) => track(card, event)),
     [cards, track],
+  );
+}
+export function useSponsorBuildPhotos(slug: string, source: string) {
+  const { cards } = useContext(Context);
+  return useMemo(
+    () => recognitionBuildPhotos(cards, slug, source),
+    [cards, slug, source],
   );
 }
 function BusinessRecognition({
@@ -282,7 +294,7 @@ function BusinessRecognition({
             {card.public_links.featured?.map((slug) => (
               <DocumentLink
                 key={slug}
-                href={"/community/cars/" + slug}
+                href={"/community/cars/demo/" + slug}
                 onClick={() => track(card, "click")}
               >
                 {slug === "custom-e92-335i"
@@ -302,14 +314,34 @@ export function RecognitionSlot({ slot }: { slot: RecognitionSlotName }) {
     selected = cards.filter((c) => c.slot === slot);
   if (!selected.length) return null;
   return (
-    <div className="sponsor-recognition-region">
-      {selected.map((card) => (
-        <BusinessRecognition
-          key={card.id}
-          card={card}
-          compact={slot === "footer"}
-        />
-      ))}
-    </div>
+    <section
+      className={
+        "sponsor-recognition-region" +
+        (slot === "footer" ? " sponsor-footer" : "")
+      }
+      aria-label={slot === "footer" ? "Our sponsors" : "Sponsors"}
+    >
+      {slot === "footer" && (
+        <div className="sponsor-footer-heading">
+          <h2>Our sponsors</h2>
+          <DocumentLink series="e34" href="/sponsors">
+            Become a sponsor ↗
+          </DocumentLink>
+        </div>
+      )}
+      <div
+        className={
+          slot === "footer" ? "sponsor-logo-grid" : "sponsor-context-grid"
+        }
+      >
+        {selected.map((card) => (
+          <BusinessRecognition
+            key={card.id}
+            card={card}
+            compact={slot === "footer"}
+          />
+        ))}
+      </div>
+    </section>
   );
 }

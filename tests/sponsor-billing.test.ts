@@ -6,6 +6,8 @@ import {
 } from "../supabase/functions/sponsor-billing/core.mjs";
 import {
   recognitionContext,
+  recognitionSchema,
+  recognitionBuildPhotos,
   recognitionRows,
   recognitionCsv,
 } from "../src/sponsorship/recognition";
@@ -65,6 +67,75 @@ function fixture() {
   };
 }
 describe("sponsor recognition and sandbox billing", () => {
+  it("allows the public car directory without accepting private account paths", () => {
+    expect(recognitionContext("/community/cars", "e30")).not.toBeNull();
+    expect(recognitionContext("/community/specialists", "e34")).not.toBeNull();
+    for (const page of [
+      "/garage",
+      "/account",
+      "/manage/sponsors",
+      "/sponsors/account",
+      "/community/specialists/submissions",
+      "/scanner",
+    ])
+      expect(recognitionContext(page, "e34")).toBeNull();
+  });
+  it("uses only approved photos from the documented build and deduplicates placements", () => {
+    const base = {
+      id,
+      sponsor_id: rid,
+      name: "Fixture",
+      website_url: "https://shop.example",
+      logo_url: null,
+      public_description: "",
+      business_slug: "shop",
+      designation: "founding",
+      founding_since: "2026-12-09",
+      title: "Fixture",
+      body: "",
+      ends_at: "2027-01-01",
+      public_links: { featured: ["custom-e92-335i"] },
+      photos: [
+        {
+          url: "https://shop.example/car.jpg",
+          credit: "Fixture",
+          source: "https://shop.example/build",
+        },
+        {
+          url: "https://shop.example/other.jpg",
+          credit: "Fixture",
+          source: "https://shop.example/other",
+        },
+      ],
+    };
+    const cards = [
+      recognitionSchema.parse({ ...base, slot: "home" }),
+      recognitionSchema.parse({ ...base, slot: "footer" }),
+    ];
+    expect(
+      recognitionBuildPhotos(
+        cards,
+        "custom-e92-335i",
+        "https://shop.example/build",
+      ),
+    ).toHaveLength(1);
+    expect(
+      recognitionBuildPhotos(cards, "2002-turbo", "https://shop.example/build"),
+    ).toEqual([]);
+    expect(
+      recognitionSchema.safeParse({
+        ...base,
+        slot: "home",
+        photos: [
+          {
+            url: "https://shop.example/car.jpg?token=private",
+            credit: "Fixture",
+            source: "https://shop.example/build",
+          },
+        ],
+      }).success,
+    ).toBe(false);
+  });
   it("requires an explicit sandbox key and rejects live keys", () => {
     expect(() => stripeClient("sk_live_fixture")).toThrow();
     expect(() => stripeClient("rk_test_fixture")).not.toThrow();

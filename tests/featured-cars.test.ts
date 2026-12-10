@@ -56,6 +56,7 @@ describe('featured vehicle demos',()=>{
   expect(request('/__featured-demo-media/custom-e92-335i/IMG_4282.jpg','HEAD').body).toBeUndefined();
   const calls=read.mock.calls.length;
   expect(request('/__featured-demo-media/custom-e92-335i/secrets.txt').status).toBe(404);
+  expect(request('/__featured-demo-media/custom-e92-335i/IMG_4274.jpg').status).toBe(404);
   expect(request('/__featured-demo-media/custom-e92-335i/IMG_4282.jpg','POST').status).toBe(405);
   expect(read.mock.calls).toHaveLength(calls);
  });

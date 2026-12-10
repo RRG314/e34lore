@@ -22,6 +22,19 @@ export const recognitionEvents = [
   "share",
 ] as const;
 export type RecognitionEvent = (typeof recognitionEvents)[number];
+const businessPhoto = z.object({
+  url: z
+    .string()
+    .max(600)
+    .refine(
+      (value) =>
+        !!publicHttpsUrl(value) &&
+        !new URL(value).search &&
+        /\.(jpe?g|png|webp)$/i.test(new URL(value).pathname),
+    ),
+  credit: z.string().min(1).max(180),
+  source: z.string().max(600).refine(publicHttpsUrl),
+});
 export const recognitionSchema = z.object({
   id: z.string().uuid(),
   sponsor_id: z.string().uuid(),
@@ -36,6 +49,7 @@ export const recognitionSchema = z.object({
   body: z.string().max(500),
   ends_at: z.string(),
   slot: z.enum(recognitionSlots),
+  photos: z.array(businessPhoto).max(6).default([]),
   public_links: z.object({
     phone: z
       .string()
@@ -52,11 +66,39 @@ export const recognitionSchema = z.object({
   }),
 });
 export type Recognition = z.infer<typeof recognitionSchema>;
+export function recognitionBuildPhotos(
+  cards: readonly Recognition[],
+  slug: string,
+  source: string,
+) {
+  const seen = new Set<string>();
+  return cards
+    .filter((card) =>
+      card.public_links.featured?.includes(
+        slug as "custom-e92-335i" | "2002-turbo",
+      ),
+    )
+    .flatMap((card) =>
+      card.photos
+        .filter((photo) => photo.source === source)
+        .map((photo) => ({
+          src: photo.url,
+          alt: "Customer build · " + card.name,
+          credit: photo.credit,
+          source: photo.source,
+        })),
+    )
+    .filter((photo) => {
+      if (seen.has(photo.src)) return false;
+      seen.add(photo.src);
+      return true;
+    });
+}
 export function recognitionContext(page: string, series: string, mode = "") {
   if (!["e30", "e34", "e36"].includes(series) || /[?#]/.test(page)) return null;
   const route = page.replace(/^\/e(?:30|34|36)(?=\/|$)/, "") || "/";
   if (
-    !/^\/(?:$|sponsors$|community(?:\/specialists(?:\/[a-z0-9-]+)?|\/cars\/demo\/(?:custom-e92-335i|2002-turbo))?$|(?:quick-reference|electrical|manual|roadmap|help|resources|library)$|workshop$|(?:repairs|guides|articles|encyclopedia|parts)(?:\/[a-z0-9_-]+){0,2}\/?$)/.test(
+    !/^\/(?:$|sponsors$|community(?:\/specialists(?:\/(?!submissions(?:\/|$))[a-z0-9-]+)?|\/cars(?:\/demo\/(?:custom-e92-335i|2002-turbo))?|\/topics(?:\/[a-z0-9-]+)?|\/policies|\/[0-9a-f-]{36})?$|(?:quick-reference|electrical|manual|roadmap|help|resources|library)$|workshop$|(?:repairs|guides|articles|encyclopedia|parts)(?:\/[a-z0-9_-]+){0,2}\/?$)/.test(
       route,
     )
   )

@@ -6,10 +6,11 @@ insert into auth.users(id,email,email_confirmed_at,created_at,is_anonymous) valu
 insert into auth.sessions(id,user_id,aal) values('fee00000-0000-4000-9000-000000000001','fee00000-0000-4000-8000-000000000001','aal2'),('fee00000-0000-4000-9000-000000000002','fee00000-0000-4000-8000-000000000002','aal1');
 insert into auth.mfa_factors(user_id,status)values('fee00000-0000-4000-8000-000000000001','verified');
 insert into e34_private.staff_roles(user_id,role)values('fee00000-0000-4000-8000-000000000001','admin');
+insert into e34_private.specialist_businesses(slug,name,details,origin)values('workshop-fixture','Workshop fixture',e34_private.specialist_details('{"website":"https://workshop.example","photos":[{"url":"https://workshop.example/build.jpg","credit":"Workshop fixture","source":"https://workshop.example/customer-build"}]}'),'business_website');
 select set_config('request.jwt.claims','{"sub":"fee00000-0000-4000-8000-000000000001","session_id":"fee00000-0000-4000-9000-000000000001","aal":"aal2","role":"authenticated"}',true);
 set local role authenticated;
 do $$declare s jsonb;c jsonb;begin
- s=public.sponsor_admin('record',jsonb_build_object('entity','sponsorships','reason','Create a complimentary fixture agreement','record',jsonb_build_object('id','fee00000-0000-4000-a000-000000000001','name','Workshop fixture','website_url','https://workshop.example','contract_cents',0,'arrangement','complimentary','designation','founding','founding_since',current_date,'branding_permission','Synthetic authorized branding permission','internal_notes','PRIVATE NOTE MUST NOT LEAK','public_links',jsonb_build_object('featured',jsonb_build_array('custom-e92-335i')))));
+ s=public.sponsor_admin('record',jsonb_build_object('entity','sponsorships','reason','Create a complimentary fixture agreement','record',jsonb_build_object('id','fee00000-0000-4000-a000-000000000001','name','Workshop fixture','website_url','https://workshop.example','contract_cents',0,'arrangement','complimentary','designation','founding','founding_since',current_date,'branding_permission','Synthetic authorized branding permission','business_slug','workshop-fixture','internal_notes','PRIVATE NOTE MUST NOT LEAK','public_links',jsonb_build_object('featured',jsonb_build_array('custom-e92-335i')))));
  perform public.sponsor_admin('approve_branding',jsonb_build_object('id',s->>'id','expected_updated_at',s->>'updated_at','authorized',true));
  s=(select x from jsonb_array_elements(public.sponsor_admin('read')->'sponsors')x where x->>'id'=s->>'id');
  s=public.sponsor_admin('record',jsonb_build_object('entity','sponsorships','reason','Approve the synthetic agreement and dates','expected_updated_at',s->>'updated_at','record',jsonb_build_object('id',s->>'id','status','approved','contract_evidence_url','https://workshop.example/permission','recognition_status','active','recognition_start',current_date)));
@@ -35,15 +36,29 @@ reset role;
 select set_config('request.jwt.claims','{"role":"anon"}',true);set local role anon;
 do $$declare cards jsonb;ctx jsonb='{"page":"/","series":"e34","systems":[]}';begin
  cards=public.sponsor_recognition(ctx);
- if jsonb_array_length(cards)<>1 or cards->0->>'slot'<>'home' or cards::text like '%PRIVATE%' or cards->0 ? 'contract_cents' or cards->0 ? 'owner_user_id' then raise exception 'Public projection leaked private terms or wrong placement';end if;
+ if jsonb_array_length(cards)<>2 or not cards @> '[{"slot":"home"},{"slot":"footer"}]'::jsonb or jsonb_array_length(cards->0->'photos')<>1 or cards::text like '%PRIVATE%' or cards->0 ? 'contract_cents' or cards->0 ? 'owner_user_id' then raise exception 'Public projection leaked private terms or wrong placement';end if;
  if not public.record_recognition_event('fee00000-0000-4000-b000-000000000001','impression',ctx,'fee00000-0000-4000-c000-000000000001') then raise exception 'Valid visible event rejected';end if;
  if public.record_recognition_event('fee00000-0000-4000-b000-000000000001','impression',ctx,'fee00000-0000-4000-c000-000000000001') then raise exception 'Duplicate impression accepted';end if;
+ if not public.record_recognition_event('fee00000-0000-4000-b000-000000000001','impression',ctx,'fee00000-0000-4000-c000-000000000001','footer') then raise exception 'Footer impression was deduplicated against the home placement';end if;
+ if public.record_recognition_event('fee00000-0000-4000-b000-000000000001','impression',ctx,'fee00000-0000-4000-c000-000000000001','footer') then raise exception 'Duplicate footer impression accepted';end if;
+ if public.record_recognition_event('fee00000-0000-4000-b000-000000000001','impression',ctx,'fee00000-0000-4000-c000-000000000001','profile') then raise exception 'Unrendered placement accepted';end if;
+ if public.record_recognition_event('fee00000-0000-4000-b000-000000000001','model_open','{"page":"/community/cars/demo/custom-e92-335i","series":"e30","systems":[]}','fee00000-0000-4000-c000-000000000001','footer') then raise exception 'Footer counted a model load';end if;
+ if public.sponsor_recognition('{"page":"/community/specialists/other-shop","series":"e34","systems":[]}')->0->>'slot'<>'footer' then raise exception 'Footer disappeared on an unrelated profile';end if;
+ if public.sponsor_recognition('{"page":"/repairs/brakes","series":"e34","systems":["brakes"]}')->0->>'slot'<>'footer' then raise exception 'Footer disappeared on an unrelated repair';end if;
  if public.record_recognition_event('fee00000-0000-4000-b000-000000000001','model_open',ctx,'fee00000-0000-4000-c000-000000000002') then raise exception 'Wrong context accepted';end if;
  if public.sponsor_recognition('{"page":"/garage","series":"e34","systems":[]}')<>'[]'::jsonb or public.sponsor_recognition('{"page":"/","series":"e34","systems":[],"vin":"private"}')<>'[]'::jsonb then raise exception 'Private context accepted';end if;
- if jsonb_array_length(public.sponsor_recognition('{"page":"/community/cars/demo/custom-e92-335i","series":"e30","systems":[]}'))<>1 then raise exception 'Documented featured association missing';end if;
- if public.sponsor_recognition('{"page":"/community/cars/demo/2002-turbo","series":"e30","systems":[]}')<>'[]'::jsonb then raise exception 'Undocumented customer association inferred';end if;
+ if jsonb_array_length(public.sponsor_recognition('{"page":"/community/cars/demo/custom-e92-335i","series":"e30","systems":[]}'))<>2 then raise exception 'Documented featured association missing';end if;
+ if public.sponsor_recognition('{"page":"/community/cars/demo/2002-turbo","series":"e30","systems":[]}')->0->>'slot'<>'footer' or jsonb_array_length(public.sponsor_recognition('{"page":"/community/cars/demo/2002-turbo","series":"e30","systems":[]}'))<>1 then raise exception 'Undocumented customer association inferred';end if;
  begin perform public.sponsor_admin('read');raise exception 'Admin access leaked';exception when insufficient_privilege then null;end;
  begin perform public.sponsor_billing_sync('{}');raise exception 'Billing service access leaked';exception when insufficient_privilege then null;end;
 end $$;
 reset role;
+do $$declare metrics jsonb;begin
+ select recognition_metrics into metrics from e34_private.advertising_daily where campaign_id='fee00000-0000-4000-b000-000000000001' and day=(now() at time zone 'UTC')::date;
+ if metrics->>'home:impression'<>'1' or metrics->>'footer:impression'<>'1' then raise exception 'Placement totals do not match accepted receipts';end if;
+ update e34_private.specialist_businesses set state='closed' where slug='workshop-fixture';
+ if public.sponsor_recognition('{"page":"/","series":"e34","systems":[]}')->0->'photos'<>'[]'::jsonb then raise exception 'Unpublished business photos leaked';end if;
+ update e34_private.advertising_campaigns set status='suspended' where id='fee00000-0000-4000-b000-000000000001';
+ if public.sponsor_recognition('{"page":"/","series":"e34","systems":[]}')<>'[]'::jsonb then raise exception 'Paused sponsor remains visible';end if;
+end $$;
 rollback;

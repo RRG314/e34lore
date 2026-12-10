@@ -928,3 +928,5 @@
 
 .featured-demo-drive{display:flex;justify-content:flex-end;padding:10px 0}.featured-demo-tabs{margin-bottom:0}
 .featured-demo-tools{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);gap:12px}.featured-demo-tools .featured-demo-tabs{border:0}.featured-demo-tools .featured-demo-drive{padding:0}.featured-demo-page .featured-demo-intro{padding:0;margin:18px 0}.featured-demo-page .featured-demo-intro h1{font-size:clamp(32px,4vw,44px);line-height:1.08;margin:8px 0}.featured-demo-page .featured-demo-intro .featured-demo-badge{padding:4px 8px}@media(max-width:600px){.featured-demo-tools{flex-wrap:wrap;gap:8px;padding-bottom:8px}.featured-demo-tools .featured-demo-tabs{flex:1;min-width:240px}.featured-demo-tools .featured-demo-drive{margin-left:auto}}
+
+.featured-demo-cover.featured-build-photo img{object-fit:cover;object-position:center 65%}
