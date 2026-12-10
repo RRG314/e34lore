@@ -10,6 +10,8 @@ Link the agreement to the existing specialist profile by its slug and matching b
 
 Approved business photographs reuse the specialist directory’s moderated photo records and credits. A business profile can hold up to twelve photographs, with captions and optional links to registered interactive vehicles. Featured-vehicle galleries use those explicit links, or a matching vehicle-specific source page for older records. A general business homepage does not associate every photograph with one vehicle. No member uploads or private Garage photographs enter these galleries.
 
+Profiles load the full gallery through `specialist_gallery`. Directory summaries keep up to six photos for compatibility with existing clients. Sponsor recognition returns up to six photos, prioritizing the sponsor’s associated interactive vehicles.
+
 Business recognition and work attribution are separate. Record the documented connection: work performed by the business, or a vehicle photographed at its workshop. Sponsorship and a workshop photograph alone do not establish who built or modified a vehicle. The specialist directory’s organic ranking, customer ratings, technical claims and fitment results remain independent.
 
 The placement beneath a homepage hero follows the visible interactive vehicle. It appears for the agreement’s selected homepage reference cars or documented featured builds, and disappears on other cars or photograph slides. Selecting a reference car for sponsorship does not identify it as a customer build. The footer banner remains available independently.

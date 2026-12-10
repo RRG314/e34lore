@@ -1,11 +1,18 @@
 /* eslint-disable @next/next/no-img-element -- Credited business photographs use public sources and the source CDN's responsive sizes. */
 import { Maximize2 } from 'lucide-react';
-import { businessPhotoSources, safeBusinessUrl, safePhoto, type BusinessProfile } from '../domain/specialist-directory';
+import { businessGallerySchema, businessPhotoSources, safeBusinessUrl, safePhoto, type BusinessProfile } from '../domain/specialist-directory';
 import { featuredDemo } from '../hero/featured-cars';
 import { DocumentLink } from './DocumentLink';
+import { db } from './context';
+import { useKeyedResource } from '../hooks/use-keyed-resource';
 
 export function BusinessPhotos({ business }: { business: BusinessProfile }) {
-  const photos = business.details.photos.filter(photo => safePhoto(photo.url));
+  const gallery = useKeyedResource(business.slug+':'+business.updated_at, async signal => {
+    const {data,error}=await db.rpc('specialist_gallery',{target_slug:business.slug}).abortSignal(signal);
+    if(error)throw error;
+    return businessGallerySchema.parse(data);
+  },{timeoutMs:8000,failureMessage:'More photos could not load.'});
+  const photos = (gallery.data ?? business.details.photos).filter(photo => safePhoto(photo.url));
   if (!photos.length) return null;
   return <section className="directory-workshop-gallery" aria-label="Workshop photographs">
     <h2>From the workshop</h2>
@@ -29,5 +36,6 @@ export function BusinessPhotos({ business }: { business: BusinessProfile }) {
         </figure>;
       })}
     </div>
+    {gallery.error && <p role="status">{gallery.error} <button className="text-link" onClick={gallery.retry}>Try again</button></p>}
   </section>;
 }
