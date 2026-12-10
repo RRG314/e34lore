@@ -12,9 +12,10 @@ export const specialistServices={maintenance:'Maintenance',diagnostics:'Diagnost
  interior:'Upholstery & trim',restoration:'Restoration',performance:'Performance',machining:'Machining',parts:'Parts sourcing','air-conditioning':'Air conditioning',cooling:'Cooling system'} as const;
 const list=z.array(z.string().max(600)).max(24).default([]);
 const photo=z.object({url:z.string().max(600),credit:z.string().max(180),source:z.string().max(600)});
+const businessPhoto=photo.extend({caption:z.string().max(120).default(''),model_reference:z.enum(['custom-e92-335i','2002-turbo']).nullable().default(null)});
 const details=z.object({address:z.string().default(''),phone:z.string().default(''),website:z.string().default(''),description:z.string().default(''),
  hours:z.string().default(''),categories:list,services:list,manufacturers:list,chassis:list,engines:list,source_urls:list,
- photos:z.array(photo).max(6).default([]),business_type:z.string().default('unknown'),classic:z.boolean().default(false)});
+ photos:z.array(businessPhoto).max(12).default([]),business_type:z.string().default('unknown'),classic:z.boolean().default(false)});
 export const businessSchema=z.object({id:z.string().uuid(),slug:z.string(),name:z.string(),city:z.string(),region:z.string(),country:z.string(),
  latitude:z.number().nullable(),longitude:z.number().nullable(),details,origin:z.enum(['business_website','business_owner','community','openstreetmap']),
  state:z.enum(['published','closed','merged']),canonical_slug:z.string().nullable(),owner_verified:z.boolean(),featured_radius_km:z.number().nullable().optional(),checked_at:z.string().nullable(),updated_at:z.string(),
@@ -43,6 +44,12 @@ export function safePhoto(value:string){
  const safe=safeBusinessUrl(value);if(!safe)return '';
  const url=new URL(safe);
  return url.protocol==='https:'&&!url.search&&/\.(jpe?g|png|webp)$/i.test(url.pathname)?safe:'';
+}
+export function businessPhotoSources(value:string){
+ const src=safePhoto(value);
+ if(!src)return {src:''};
+ if(new URL(src).hostname!=='images.squarespace-cdn.com')return {src};
+ return {src:src+'?format=750w',srcSet:src+'?format=500w 500w, '+src+'?format=750w 750w, '+src+'?format=1500w 1500w',sizes:'(max-width: 580px) 100vw, (max-width: 900px) 50vw, 33vw'};
 }
 export function evidenceReasons(b:DirectoryBusiness,filters:Partial<DirectoryFilters>={}){
  const reasons:string[]=[];

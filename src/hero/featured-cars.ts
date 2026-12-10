@@ -10,9 +10,9 @@ export const featuredDemos=[
  {slug:'2002-turbo',model:heroShowcases.find(car=>car.id==='e20-2002-turbo')!,
   label:'Featured classic',title:'BMW 2002 Turbo',intro:'White Motorsport bodywork, a period cockpit and the turbocharged M10.',
   details:['M10 four-cylinder','KKK turbocharger','Four-speed manual','Motorsport appearance'],
-  description:'A reconstructed 1973–1975 BMW 2002 Turbo with a period cabin, M10 engine bay and separate mechanical assemblies. Open the body panels, inspect individual components and take the car apart.',
+  description:'A classic 2002 Turbo photographed in the Forced Induction Motorsport workshop. The interactive car is a period 1973–1975 reference with a cabin, M10 engine bay and separate mechanical assemblies. Open the body panels, inspect individual components and take the car apart.',
   cover:'/assets/featured/2002-turbo-demo.jpg',
-  source:{label:'BMW 2002 Turbo history',url:'https://www.bmw-m.com/en/topics/magazine-article-pool/bmw-2002-turbo-e20.html'}},
+  source:{label:'Photographed at Forced Induction Motorsport',url:'https://www.fimotorsport.com/'}},
 ] as const;
 
 export function featuredDemo(slug:string){return featuredDemos.find(car=>car.slug===slug);}

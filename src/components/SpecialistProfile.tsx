@@ -13,6 +13,7 @@ import {geocodeDirectory,loadBusiness} from '../lib/specialist-api';
 import {manufacturerId,safeBusinessUrl,safePhoto,specialistServices,specialistCategories,shopMapLinks,type DirectoryReview,type SearchPoint,type BusinessProfile} from '../domain/specialist-directory';
 import {seriesIds} from '../series/registry';
 import {ReportAction} from '../reports/ReportAction';
+import {BusinessPhotos} from './BusinessPhotos';
 type ContributionKind='business'|'experience'|'response'|'correction'|'claim'|'report';
 const ProfileMap=lazy(()=>import('./SpecialistMap').then(module=>({default:module.SpecialistMap})));
 const date=(value:string)=>new Date(value).toLocaleDateString(undefined,{year:'numeric',month:'long',day:'numeric'});
@@ -51,7 +52,7 @@ export function BusinessProfilePage({slug,embedded=false}:{slug:string;embedded?
    {b.origin==='openstreetmap'&&!b.checked_at&&<p className="directory-evidence">Map-sourced capabilities have not been checked. Owner experiences are shown separately below.</p>}
    {b.details.hours&&<p><strong>Listed hours:</strong> {b.details.hours}</p>}
   </section>
-  {b.details.photos.filter(p=>safePhoto(p.url)).length>0&&<section aria-label="Workshop photographs"><h2>From the workshop</h2><div className="directory-photos">{b.details.photos.filter(p=>safePhoto(p.url)).map(p=><figure key={p.url}><img src={safePhoto(p.url)} alt={'Customer work at '+b.name} loading="lazy" referrerPolicy="no-referrer"/><figcaption>{p.credit} {safeBusinessUrl(p.source)&&<a href={safeBusinessUrl(p.source)} target="_blank" rel="noreferrer">Source</a>}</figcaption></figure>)}</div></section>}
+  <BusinessPhotos business={b}/>
   <BusinessReviews business={b} onForm={setForm} onRefresh={()=>setRevision(n=>n+1)}/>
   <nav className="directory-card-actions" aria-label="Review pages"><label>Review order <select value={order} onChange={event=>{setOrder(event.target.value);setOffset(0);}}><option value="recent">Most recent</option><option value="highest">Highest rated</option><option value="lowest">Lowest rated</option></select></label>{(offset>0||b.review_has_more)&&<><button className="button outline" disabled={!offset} onClick={()=>setOffset(n=>Math.max(0,n-25))}>Previous reviews</button><span>Page {offset/25+1}</span><button className="button outline" disabled={!b.review_has_more} onClick={()=>setOffset(n=>n+25)}>More reviews</button></>}</nav>
   <section className="directory-profile-sources"><h2>Listing information</h2><p>{b.origin==='openstreetmap'?'Map data from OpenStreetMap contributors, licensed under ODbL.':b.origin==='business_website'?'Service and location information from the business website.':b.origin==='business_owner'?'Information supplied by the business.':'Community-supplied business information.'}{b.checked_at?' Information checked '+date(b.checked_at)+'.':''}</p>

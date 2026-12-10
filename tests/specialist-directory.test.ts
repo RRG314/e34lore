@@ -1,10 +1,26 @@
 import {describe,it,expect,vi} from 'vitest';
 import {geoapifyProvider,openStreetMapProvider,osmBusiness,publicWebsite} from '../supabase/functions/specialists/providers.mjs';
 import {specialistService} from '../supabase/functions/specialists/core.mjs';
-import {distanceKm,businessSchema,rankSpecialists,specialistFinderHref,specialistServiceForSystem,shopMapLinks,type DirectoryFilters} from '../src/domain/specialist-directory';
+import {distanceKm,businessSchema,businessPhotoSources,rankSpecialists,specialistFinderHref,specialistServiceForSystem,shopMapLinks,type DirectoryFilters} from '../src/domain/specialist-directory';
 const filters:DirectoryFilters={query:'',category:'',service:'',chassis:'e34',engine:'',manufacturer:'bmw',scope:'nearby',sort:'relevance',business_type:'',classic:false,recommended:false,owner_verified:false};
 const business=(extra:Record<string,unknown>={})=>businessSchema.parse({id:'53500000-0000-4000-8000-000000000001',slug:'test-workshop',name:'Town Garage',city:'Town',region:'',country:'US',latitude:39,longitude:-77,details:{},origin:'openstreetmap',state:'published',canonical_slug:null,owner_verified:false,checked_at:null,updated_at:'2026-11-30',recommendations:0,...extra});
 describe('specialist evidence and geography',()=>{
+ it('accepts a bounded workshop gallery with optional registered model references',()=>{
+  const photo={url:'https://shop.example/car.jpg',credit:'Photo: Workshop',source:'https://shop.example/build',caption:'Customer car',model_reference:'custom-e92-335i'};
+  const gallery=Array.from({length:12},()=>photo);
+  expect(business({details:{photos:gallery}}).details.photos).toHaveLength(12);
+  expect(()=>business({details:{photos:[...gallery,photo]}})).toThrow();
+  expect(()=>business({details:{photos:[{...photo,model_reference:'https://example.com/private'}]}})).toThrow();
+  expect(business({details:{photos:[{url:photo.url,credit:photo.credit,source:photo.source}]}}).details.photos[0].model_reference).toBeNull();
+ });
+ it('requests smaller source-CDN photos without accepting credentials or signed links',()=>{
+  const image='https://images.squarespace-cdn.com/content/v1/site/car.jpg';
+  expect(businessPhotoSources(image).src).toBe(image+'?format=750w');
+  expect(businessPhotoSources(image).srcSet).toContain('1500w');
+  expect(businessPhotoSources('https://shop.example/car.jpg')).toEqual({src:'https://shop.example/car.jpg'});
+  expect(businessPhotoSources(image+'?token=private').src).toBe('');
+  expect(businessPhotoSources('https://user:password@shop.example/car.jpg').src).toBe('');
+ });
  it('ranks documented owner work above a BMW keyword without evidence',()=>{
   const unknown=business({name:'BMW Specialist Marketing',id:'53500000-0000-4000-8000-000000000002'});
   const known=business({experience_chassis:['e34'],experience_services:['electrical'],recommendations:1});

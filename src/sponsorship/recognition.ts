@@ -35,6 +35,8 @@ const businessPhoto = z.object({
     ),
   credit: z.string().min(1).max(180),
   source: z.string().max(600).refine(publicHttpsUrl),
+  caption: z.string().max(120).default(''),
+  model_reference: z.enum(['custom-e92-335i','2002-turbo']).nullable().default(null),
 });
 export const recognitionSchema = z.object({
   id: z.string().uuid(),
@@ -50,7 +52,7 @@ export const recognitionSchema = z.object({
   body: z.string().max(500),
   ends_at: z.string(),
   slot: z.enum(recognitionSlots),
-  photos: z.array(businessPhoto).max(6).default([]),
+  photos: z.array(businessPhoto).max(12).default([]),
   public_links: z.object({
     phone: z
       .string()
@@ -98,10 +100,12 @@ export function recognitionBuildPhotos(
     .filter((card) => recognitionMatchesBuild(card, slug))
     .flatMap((card) =>
       card.photos
-        .filter((photo) => photo.source === source)
+        .filter((photo) => photo.model_reference
+          ? photo.model_reference === slug
+          : photo.source === source && new URL(source).pathname !== '/')
         .map((photo) => ({
           src: photo.url,
-          alt: "Customer build · " + card.name,
+          alt: photo.caption || "Vehicle at " + card.name,
           credit: photo.credit,
           source: photo.source,
         })),

@@ -85,7 +85,7 @@ export async function generateMetadata({
         (path[0] === "repairs" ? repairTopic(path[1],series)?.title : undefined) ||
         article?.title ||
         editorial?.title ||
-        (demo ? demo.title+' · Demo' : undefined) ||
+        (demo ? demo.title+' · '+demo.label : undefined) ||
         (path[0] === "community" && path[1] === "cars" ? "Featured cars" : undefined) ||
         (path[0] === "community" && path[1] === "garages" ? "Member garages" : undefined) ||
         (path[0] === 'community' && path[1] === 'specialists' ? 'BMW specialists & owner recommendations' : undefined) ||

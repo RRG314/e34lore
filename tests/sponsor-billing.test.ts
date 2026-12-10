@@ -165,6 +165,17 @@ describe("sponsor recognition and sandbox billing", () => {
     expect(
       recognitionBuildPhotos(cards, "2002-turbo", "https://shop.example/build"),
     ).toEqual([]);
+    const mixedGallery=recognitionSchema.parse({...base,slot:'home',photos:[
+      ...Array.from({length:9},(_,index)=>({url:`https://shop.example/other-${index}.jpg`,credit:'Fixture',source:'https://shop.example/other'})),
+      ...Array.from({length:3},(_,index)=>({url:`https://shop.example/build-${index}.jpg`,credit:'Fixture',source:'https://shop.example/build'})),
+    ]});
+    expect(recognitionBuildPhotos([mixedGallery], 'custom-e92-335i', 'https://shop.example/build')).toHaveLength(3);
+    expect(recognitionSchema.safeParse({...mixedGallery,photos:[...mixedGallery.photos,mixedGallery.photos[0]]}).success).toBe(false);
+    const linkedPhotos=recognitionSchema.parse({...base,slot:'home',public_links:{featured:['2002-turbo']},photos:[
+      {url:'https://shop.example/r8.jpg',credit:'Fixture',source:'https://shop.example/'},
+      {url:'https://shop.example/2002.jpg',credit:'Fixture',source:'https://shop.example/',model_reference:'2002-turbo'},
+    ]});
+    expect(recognitionBuildPhotos([linkedPhotos],'2002-turbo','https://shop.example/').map(photo=>photo.src)).toEqual(['https://shop.example/2002.jpg']);
     expect(
       recognitionSchema.safeParse({
         ...base,

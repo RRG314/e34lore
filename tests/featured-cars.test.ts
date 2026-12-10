@@ -33,8 +33,8 @@ describe('featured vehicle demos',()=>{
   expect(featuredDemo('custom-e92-335i')?.title).toBe('Custom BMW E92 335i');
   expect(featuredDemo('missing')).toBeUndefined();
   expect(featuredDemo('custom-e92-335i')?.source.url).toMatch(/^https:\/\/www.fimotorsport.com\//);
-  expect(featuredDemo('2002-turbo')?.source.url).toMatch(/^https:\/\/www.bmw-m.com\//);
-  expect(heroShowcases.find(car=>car.id==='e20-2002-turbo')?.shopCredit).toBeUndefined();
+  expect(featuredDemo('2002-turbo')?.source.url).toBe('https://www.fimotorsport.com/');
+  expect(heroShowcases.find(car=>car.id==='e20-2002-turbo')?.shopCredit?.label).toBe('Photographed at Forced Induction Motorsport');
   for(const car of featuredDemos)expect(publicShareUrl('/community/cars/demo/'+car.slug)).toBe('https://e34lore.com/community/cars/demo/'+car.slug);
   expect(publicShareUrl('/community/cars/demo/private-garage')).toBeNull();
  });
