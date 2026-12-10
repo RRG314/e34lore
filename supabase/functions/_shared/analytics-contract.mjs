@@ -24,6 +24,9 @@ export function normalizeSearch(raw) {
   return [...new Set(tokens)].slice(0, 8).join(" ") || "other technical search";
 }
 export const EVENT_NAMES = new Set([
+  'community_editor_open','community_draft_started','community_auth_required','community_validation_error',
+  'community_publish_attempt','community_publish_success','community_publish_error',
+  'community_reply_attempt','community_reply_success','community_reply_error',
   "guidance_first_action", "guidance_start", "guidance_action", "guidance_review", "guidance_skip", "guidance_close", "guidance_end", "guidance_finish",
   "build_open",
   "build_create",
@@ -84,6 +87,8 @@ const keys = new Set([
 const optionalString = (o, k, n) =>
   o[k] === undefined || (typeof o[k] === "string" && o[k].length <= n);
 export function validEvent(e) {
+  if (typeof e?.name === 'string' && e.name.startsWith('community_') &&
+      (e.resource !== '/community' || Object.keys(e).some(k => !['v','id','page','name','resource','at','seq'].includes(k)))) return false;
   if (
     !e ||
     typeof e !== "object" ||

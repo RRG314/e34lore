@@ -59,7 +59,6 @@ const GarageMaintenance=lazy(()=>import('../maintenance/GarageMaintenance').then
 const VinRegistry=lazy(()=>import('../vehicle/VinRegistry').then(m=>({default:m.VinRegistry})));
 const VehicleReports=lazy(()=>import('../reports/Reports').then(m=>({default:m.VehicleReports})));
 const SharedVehicleReport=lazy(()=>import('../reports/Reports').then(m=>({default:m.SharedVehicleReport})));
-import { UsageAnalytics } from "./UsageAnalytics";
 import { Home } from "./Home";
 import { PlatformHome, VehicleDirectory, TechnicalLibrary } from "./PlatformPages";
 import { partsNavigation } from "../domain/navigation";
@@ -315,7 +314,6 @@ function Site({
         <RecognitionSlot slot="build"/>
         <AdvertisingSlot ads={advertisements} placement="public_bottom" path={publicPath}/>
       </main>
-      <UsageAnalytics path={publicPath}/>
       <Analytics path={publicPath} viewMode={String(query.mode || '')} privateView={section==='reports'||!!query.configuration_revision||path[1]==="repair"||(section==="sponsors"&&path[1]==="account")}/>
       <footer>
         <RecognitionSlot slot="footer"/>

@@ -12,6 +12,8 @@ import { attachRepairContext, repairComposeContext, repairComposeDefaults, repai
 import { specialistThreadPrefix } from "../community/specialists";
 import { ArrowUpRight, ArrowLeft, MessageSquare, Search, CheckCircle2, Send, Trash2, Pencil, Check, Link as LinkIcon, History } from "lucide-react";
 import { db, useApp } from "./context";
+import { track, flush } from '../analytics/client';
+import { submitContribution } from '../community/submission';
 import { displayModel, modelKey, seriesDefinitions, seriesForModel, seriesHref, seriesIds, type Series } from "../series/registry";
 import { articles, quickSymptoms, systems, parts, emptyVehicle, sanitizeVehicle } from "../data/catalog";
 import { GarageAvatar,useGarageAvatars } from "./GarageProfile";
@@ -270,7 +272,7 @@ export function CommunityPage({boardQuery}:{boardQuery?:Record<string,string|und
   );
 }
 function QuestionForm({boardSelection}:{boardSelection:CommunityBoardSelection}) {
-  const { vehicle, user, authReady, requireAuth, toast, series, seriesEnabled } = useApp();
+  const { vehicle, user, requireAuth, series, seriesEnabled } = useApp();
   const startBoard = communityBoards.find(item=>item.id===boardSelection.board);
   const [composeSeries, setComposeSeries] = useState<Series>(series);
   const [specialistDraft,setSpecialistDraft]=useState(false);
@@ -279,6 +281,8 @@ function QuestionForm({boardSelection}:{boardSelection:CommunityBoardSelection})
   const draftStorageKey = useRef(communityDraftStorageKey(defaultDraftKey,user?.id));
   const [repairContext, setRepairContext] = useState<ReturnType<typeof repairComposeContext>>(null);
   const [busy, setBusy] = useState(false),
+    [submitError, setSubmitError] = useState(''),
+    [draftStored, setDraftStored] = useState(true),
     [storedDraft, setDraft] = useState<CommunityDraft>({
       chapter: "",
       title: "",
@@ -598,10 +602,31 @@ function QuestionForm({boardSelection}:{boardSelection:CommunityBoardSelection})
     draft.guideStep,setLinkError,setLinkReady,setLinkedBuild,setLinkedGarage,setLinkedNode,setLinkedPart,setLinkedPosition,
   ]);
   useEffect(() => {
-    if (context)
-      sessionStorage.setItem(draftStorageKey.current, JSON.stringify(draft));
+    if (!context) return;
+    try { sessionStorage.setItem(draftStorageKey.current, JSON.stringify(draft)); setDraftStored(true); }
+    catch { setDraftStored(false); }
   }, [draft, context, specialistDraft]);
-  const update = (k: string, v: string) => setDraft((d) => ({ ...d, [k]: v }));
+  const startedWriting = useRef(false);
+  const openedEditor = useRef(false);
+  useEffect(()=>{if(!openedEditor.current){openedEditor.current=true;track('community_editor_open','/community');}},[]);
+  const update = (k: string, v: string) => {
+    if ((k === 'title' || k === 'body') && v.trim() && !startedWriting.current) {
+      startedWriting.current = true; track('community_draft_started','/community');
+    }
+    setDraft((d) => ({ ...d, [k]: v }));
+  };
+  const signInToPost = () => {
+    try {
+      sessionStorage.setItem(draftStorageKey.current,JSON.stringify(draft));
+      sessionStorage.setItem('e34.community.draft-handoff.v2',draftStorageKey.current);
+    } catch {
+      if (draft.title.trim() || draft.body.trim()) {
+        setSubmitError('This browser cannot save the draft. Copy your text before leaving this tab to sign in.'); return false;
+      }
+    }
+    track('community_auth_required','/community');
+    requireAuth(); return false;
+  };
   const backHref = repairContext ? repairOwnerPostsHref(repairContext.topic) :
     specialistDraft ? '/community/specialists' : communityBoardHref(boardSelection);
   const backSeries = repairContext ? repairContext.topic.series??'e34' : series;
@@ -618,12 +643,16 @@ function QuestionForm({boardSelection}:{boardSelection:CommunityBoardSelection})
       />
       <div className="question-layout">
         <form
+          onInvalidCapture={()=>track('community_validation_error','/community')}
           onSubmit={async (e) => {
             e.preventDefault();
+            if (busy) return;
+            setSubmitError('');
             if (!linkReady || linkError) return;
             if (draft.body.trim() === templateBody(draft.template).trim() ||
                 (specialistDraft && draft.body.trim() === specialistTemplate.current)) {
-              toast("Add your observations to the template before posting.");
+              setSubmitError("Add your observations to the template before posting.");
+              track('community_validation_error','/community');
               return;
             }
             let title = draft.title.trim();
@@ -631,18 +660,21 @@ function QuestionForm({boardSelection}:{boardSelection:CommunityBoardSelection})
               const business = title.toLocaleLowerCase().startsWith(specialistThreadPrefix.toLocaleLowerCase())
                 ? title.slice(specialistThreadPrefix.length).trim() : title;
               if (!business) {
-                toast("Add the business name to your discussion title.");
+                setSubmitError("Add the business name to your discussion title.");
+                track('community_validation_error','/community');
                 return;
               }
               title = specialistThreadPrefix + " " + business;
               if (title.length > 160) {
-                toast("Shorten the title so it fits with the BMW specialist label (160 characters total).");
+                setSubmitError("Shorten the title so it fits with the BMW specialist label (160 characters total).");
+                track('community_validation_error','/community');
                 return;
               }
             }
-            if(!user)try{sessionStorage.setItem('e34.community.draft-handoff.v2',draftStorageKey.current);}catch{}
+            if (!user) return signInToPost();
             if (!user?.is_anonymous && !requireAuth()) return;
             setBusy(true);
+            track('community_publish_attempt','/community');
             const linkedDraft = repairContext ? attachRepairContext(draft, repairContext.topic) : draft;
             const values = {
                 title,
@@ -680,18 +712,24 @@ function QuestionForm({boardSelection}:{boardSelection:CommunityBoardSelection})
                 ),
                 observations: linkedDraft.observations,
               };
-            const { data, error } = user?.is_anonymous
-              ? await db.rpc("submit_guest_contribution", { payload: values })
-              : await db.from("threads").insert(values).select("id").single();
+            const result = await submitContribution(user.is_anonymous
+              ? db.rpc("submit_guest_contribution", { payload: values }).abortSignal(AbortSignal.timeout(15000))
+              : db.from("threads").insert(values).select("id").abortSignal(AbortSignal.timeout(15000)).single(),!user.is_anonymous);
             setBusy(false);
-            if (error) toast(error.message);
+            if (result.error) {
+              setSubmitError(result.error); track('community_publish_error','/community');
+            }
             else {
-              sessionStorage.removeItem(draftStorageKey.current);
+              track('community_publish_success','/community');
+              void flush(true);
+              try { sessionStorage.removeItem(draftStorageKey.current); } catch { /* Publication is already confirmed. */ }
               location.href = user?.is_anonymous ? "/account?guest=submitted" :
-                seriesHref(communityBoardHref(boardSelection,"/community/" + data.id),composeSeries);
+                seriesHref(communityBoardHref(boardSelection,"/community/" + result.id),composeSeries);
             }
           }}
         >
+          {!user && <Notice><p>Sign in to publish a discussion. You can write first; your draft stays in this tab.</p><button type="button" className="button outline" onClick={signInToPost}>Sign in to post</button></Notice>}
+          {user && !user.is_anonymous && !user.email_confirmed_at && <Notice tone="warning">Confirm your email before publishing. <DocumentLink href="/account">Open your account</DocumentLink></Notice>}
           <label>
             {repairContext ? repairContext.intent === 'repair-writeup' ? 'Walkthrough title' : 'Comment title' : 'Discussion title'}
             <input
@@ -939,14 +977,10 @@ function QuestionForm({boardSelection}:{boardSelection:CommunityBoardSelection})
             </div>
           </details>
           <div className="small muted">
-            Draft saved in this tab. Keep VINs and contact details private.
+            {draftStored ? 'Draft saved in this tab.' : 'This browser could not save the draft. Keep this tab open and copy your text before leaving.'} Keep VINs and contact details private.
             Publish car photos from your shared garage.
           </div>
-          {authReady && !user && (
-            <Notice>
-              Sign in to publish. Your draft is saved in this tab.
-            </Notice>
-          )}
+          {submitError && <div role="alert"><Notice tone="warning">{submitError}</Notice></div>}
           <ContributionNotice/>
           <div className="form-actions">
             <DocumentLink href={backHref} series={backSeries} className="button quiet">
@@ -954,9 +988,9 @@ function QuestionForm({boardSelection}:{boardSelection:CommunityBoardSelection})
             </DocumentLink>
             <button
               className="button primary"
-              disabled={busy || !linkReady || !!linkError}
+              disabled={busy || !linkReady || !!linkError || (!!user && !user.is_anonymous && !user.email_confirmed_at)}
             >
-              {busy ? "Publishing…" : repairContext?.intent === "repair-writeup" ? "Publish my walkthrough" : repairContext ? "Post comment or question" : "Post discussion"}
+              {busy ? "Publishing…" : !user ? 'Sign in to post' : repairContext?.intent === "repair-writeup" ? "Publish my walkthrough" : repairContext ? "Post comment or question" : "Post discussion"}
               <ArrowUpRight size={17} />
             </button>
           </div>
@@ -1024,6 +1058,7 @@ function Discussion({id,boardSelection}:{id:string;boardSelection:CommunityBoard
     [loading, setLoading] = useState(true),
     [error, setError] = useState(""),
     [body, setBody] = useState(""),
+    [publishError, setPublishError] = useState(''),
     [busy, setBusy] = useState(false),
     [revision, setRevision] = useState(0),
     [history, setHistory] = useState<{
@@ -1040,6 +1075,25 @@ function Discussion({id,boardSelection}:{id:string;boardSelection:CommunityBoard
     } | null>(null);
   const avatars=useGarageAvatars([...(thread?[thread.author_id]:[]),...posts.map(post=>post.author_id)]);
   const postedReply = useRef<string|null>(null);
+  const replyDraftKey = communityDraftStorageKey('e34.reply.'+id,user?.id);
+  const replyDraftReady = useRef('');
+  useEffect(()=>{
+    let saved = '';
+    try {
+      const guestKey=communityDraftStorageKey('e34.reply.'+id);
+      if(user?.id && sessionStorage.getItem('e34.community.reply-handoff.v1')===guestKey){
+        const guest=sessionStorage.getItem(guestKey);
+        if(guest) sessionStorage.setItem(replyDraftKey,guest);
+        sessionStorage.removeItem(guestKey);sessionStorage.removeItem('e34.community.reply-handoff.v1');
+      }
+      saved=sessionStorage.getItem(replyDraftKey)||'';
+    } catch { /* A reply remains usable when browser storage is unavailable. */ }
+    setBody(saved.slice(0,20000));replyDraftReady.current=replyDraftKey;
+  },[replyDraftKey,id,user?.id]);
+  const updateReply=(value:string)=>{
+    setBody(value);
+    try {if(replyDraftReady.current===replyDraftKey)sessionStorage.setItem(replyDraftKey,value);} catch {}
+  };
   useEffect(()=>{
     const id = postedReply.current;
     if (!id || !posts.some(post=>post.id===id)) return;
@@ -1443,25 +1497,38 @@ function Discussion({id,boardSelection}:{id:string;boardSelection:CommunityBoard
             <form
               id="write-reply"
               className="reply-form"
+              onInvalidCapture={()=>track('community_validation_error','/community')}
               onSubmit={async (e) => {
                 e.preventDefault();
+                if(busy)return;
+                setPublishError('');
+                if(!user){
+                  try {
+                    sessionStorage.setItem(replyDraftKey,body);
+                    sessionStorage.setItem('e34.community.reply-handoff.v1',replyDraftKey);
+                  } catch {setPublishError('Copy your reply before leaving this tab to sign in. This browser could not save it.');return;}
+                  track('community_auth_required','/community');requireAuth();return;
+                }
                 if (!user?.is_anonymous && !requireAuth()) return;
                 setBusy(true);
-                const { data, error } = user?.is_anonymous
-                  ? await db.rpc("submit_guest_contribution", { payload: { body }, target_thread: id })
-                  : await db.from("posts").insert({ thread_id: id, body }).select("id").single();
+                track('community_reply_attempt','/community');
+                const result = await submitContribution(user.is_anonymous
+                  ? db.rpc("submit_guest_contribution", { payload: { body }, target_thread: id }).abortSignal(AbortSignal.timeout(15000))
+                  : db.from("posts").insert({ thread_id: id, body }).select("id").abortSignal(AbortSignal.timeout(15000)).single(),!user.is_anonymous);
                 setBusy(false);
-                if (error) toast(error.message);
+                if (result.error) {setPublishError(result.error);track('community_reply_error','/community');}
                 else {
+                  track('community_reply_success','/community');
                   setBody("");
+                  try {sessionStorage.removeItem(replyDraftKey);} catch {}
                   if (user?.is_anonymous) toast("Reply submitted for moderator review. Track it in Your guest submissions.");
                   else {
                     if (replyMore || posts.length>=50) {
                       setReplyCursor(null);
                       setReplyPrevious([]);
-                      setFocusPost(data.id);
+                      setFocusPost(result.id);
                     }
-                    postedReply.current = data.id;
+                    postedReply.current = result.id;
                     toast('Reply posted.');
                   }
                   setRevision((r) => r + 1);
@@ -1477,12 +1544,14 @@ function Discussion({id,boardSelection}:{id:string;boardSelection:CommunityBoard
                   minLength={user?.is_anonymous ? 40 : 2}
                   maxLength={20000}
                   value={body}
-                  onChange={(e) => setBody(e.target.value)}
+                  onChange={(e) => updateReply(e.target.value)}
                   placeholder="Share a test, an observation or a source. Explain which configuration it applies to."
                 />
               </label>
-              <button className="button primary" disabled={busy}>
-                {busy ? "Posting…" : "Post reply"}
+              {publishError && <div role="alert"><Notice tone="warning">{publishError}</Notice></div>}
+              {user && !user.is_anonymous && !user.email_confirmed_at && <Notice tone="warning">Confirm your email before replying. <DocumentLink href="/account">Open your account</DocumentLink></Notice>}
+              <button className="button primary" disabled={busy || (!!user && !user.is_anonymous && !user.email_confirmed_at)}>
+                {busy ? "Posting…" : !user ? 'Sign in to reply' : "Post reply"}
                 <Send size={16} />
               </button>
             </form>

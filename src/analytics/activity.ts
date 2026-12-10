@@ -4,6 +4,16 @@ import {shareActivityLabels} from '../domain/sharing';
 
 export const publicActivityLabels: Readonly<Record<string, string>> = {
   ...shareActivityLabels,
+  community_editor_open: 'Opened the discussion editor',
+  community_draft_started: 'Started writing a discussion',
+  community_auth_required: 'Needed sign-in before posting',
+  community_validation_error: 'Post needs more information',
+  community_publish_attempt: 'Submitted a discussion',
+  community_publish_success: 'Published a discussion',
+  community_publish_error: 'Discussion publication failed',
+  community_reply_attempt: 'Submitted a reply',
+  community_reply_success: 'Published a reply',
+  community_reply_error: 'Reply publication failed',
   guidance_first_action: "First useful action after opening a guide",
   guidance_first_15s: "First guided action within 15 seconds",
   guidance_first_60s: "First guided action within one minute",
@@ -54,15 +64,19 @@ export const publicActivityLabels: Readonly<Record<string, string>> = {
 };
 
 const counted = new Map<string, number>();
+const countedOnce = new Set<string>();
 let view = '';
+let visit = 0;
 
-export function beginActivityView() {
-  if (typeof location === 'undefined') return;
-  const next = activityPage(location.href || location.pathname + location.search, location.origin);
-  const key = next && JSON.stringify([location.pathname,next]);
+export function beginActivityView(href?: string) {
+  if (typeof location === 'undefined') return visit;
+  const address = href || location.href || location.pathname + location.search;
+  const next = activityPage(address, location.origin);
+  const key = JSON.stringify([new URL(address,location.origin).pathname,next]);
   // React effect replay is the same view. Returning to a route later is a new view.
-  if (!key || view === key) return;
-  view = key; counted.clear();
+  if (!key || view === key) return visit;
+  view = key; counted.clear(); countedOnce.clear();
+  return ++visit;
 }
 
 /** Anonymous daily counts. Actions are rate limited locally; there is no stored browser identifier. */
@@ -76,7 +90,8 @@ export function countPublicActivity(action: string, selectedSeries?: string) {
   const now = Date.now();
   const once = action === 'page_view' || action === 'engagement' || action === 'scanner_open' || action.startsWith('share_arrival_');
   const last = counted.get(key);
-  if (last !== undefined && (once || now - last < 1000)) return;
+  if (once ? countedOnce.has(key) : last !== undefined && now - last < 1000) return;
+  if (once) countedOnce.add(key);
   counted.set(key, now);
   if (counted.size > 100) counted.delete(counted.keys().next().value!);
   const mobile = /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent);

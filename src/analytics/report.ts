@@ -282,9 +282,9 @@ export function summaryText(r: Report) {
       (x) =>
         `${x.month} ${x.channel} ${x.currency}: estimated ${x.estimated_cents}; confirmed net ${x.confirmed_net_cents}; receipts ${x.received_cents}.`,
     ),
-    "Clicks do not establish sales; RPM is unavailable because opt-in views and all-traffic revenue are different cohorts.",
+    "Clicks do not establish sales; RPM is unavailable because measured views and all-traffic revenue are different cohorts.",
     "",
-    "Visit and journey figures use the opt-in sample. The public activity counts are automatic. Cloudflare reports public traffic separately.",
+    "Visit and journey figures use measured public-page activity, excluding opt-outs and browser privacy signals. The public activity counts are automatic. Cloudflare reports public traffic separately.",
     organic,
     "Integration status: " +
       Object.entries(r.integrations || {})

@@ -129,7 +129,7 @@ const tabs = [
   "Pages & accounts",
   "Retention & audience",
   "Activity",
-  "Opt-in visits",
+  "Browser visits",
   "Search",
   "Content & workshop",
   "Journeys",
@@ -152,15 +152,15 @@ function AudienceReport({audience}:{audience:Audience}) {
       {metric:'Saved cars · now',count:members.cars},{metric:'Accounts with saved cars · now',count:members.owners_with_cars},
       {metric:'Service records · now',count:members.service_records},
     ]} columns={[["metric","Metric"],["count","Count"]]}/>
-    {audience.member_activity&&<><h3>Signed-in activity & return visits</h3><p>{audience.member_activity.active_members.toLocaleString()} active members · {audience.member_activity.sessions.toLocaleString()} member sessions in the selected dates. Collection began {new Date(audience.member_activity.started_at).toLocaleDateString()}. A session starts after 30 minutes without a recorded visit. These figures cover signed-in public-page visits; they exclude guests, staff, test accounts and members who opt out.</p><Table rows={audience.member_activity.retention.map(r=>({day:'Day '+r.day,eligible:r.eligible,returned:r.returned,rate:r.rate===null?'Not yet reportable':r.rate+'%'}))} columns={[["day","Return after confirmation"],["eligible","Eligible members"],["returned","Returned"],["rate","Retention"]]}/><p>Only completed return days after collection began are eligible. Rates require five eligible members. These are confirmed-member cohorts, separate from optional browser retention. Account sessions combine activity across devices.</p><Table rows={audience.member_activity.daily} columns={[["day","UTC date"],["members","Active members"],["sessions","Member sessions"],["views","Recorded visits"]]}/></>}
+    {audience.member_activity&&<><h3>Signed-in activity & return visits</h3><p>{audience.member_activity.active_members.toLocaleString()} active members · {audience.member_activity.sessions.toLocaleString()} member sessions in the selected dates. Collection began {new Date(audience.member_activity.started_at).toLocaleDateString()}. A session starts after 30 minutes without a recorded visit. These figures cover signed-in public-page visits; they exclude guests, staff, test accounts and members who opt out.</p><Table rows={audience.member_activity.retention.map(r=>({day:'Day '+r.day,eligible:r.eligible,returned:r.returned,rate:r.rate===null?'Not yet reportable':r.rate+'%'}))} columns={[["day","Return after confirmation"],["eligible","Eligible members"],["returned","Returned"],["rate","Retention"]]}/><p>Only completed return days after collection began are eligible. Rates require five eligible members. These are confirmed-member cohorts, separate from browser retention. Account sessions combine activity across devices.</p><Table rows={audience.member_activity.daily} columns={[["day","UTC date"],["members","Active members"],["sessions","Member sessions"],["views","Recorded visits"]]}/></>}
     <h3>Browser retention</h3>
     <p>For browsers first observed in the selected dates, the share that returned on exactly Day 1, 7 or 28 (UTC). Only completed return days with collection coverage qualify. The current partial day is excluded. At least {audience.minimum_cohort} eligible browser IDs are required to show a rate.</p>
     <Table rows={audience.retention.map(row=>({day:'Day '+row.day,eligible:row.eligible,returned:row.returned,rate:row.rate===null?'Not yet reportable':row.rate+'%'}))} columns={[["day","Return day"],["eligible","Eligible IDs"],["returned","Returned IDs"],["rate","Retention"]]}/>
-    <p className="analytics-caption">This is the optional browser sample, not all visitors or account retention. IDs expire after 30 days; Day 30 cannot be measured reliably. New collection needs time to mature. Deleted history and browser resets affect the sample.</p>
+    <p className="analytics-caption">This is the browser sample, not all visitors or account retention. IDs expire after 30 days; Day 30 cannot be measured reliably. New collection needs time to mature. Deleted history and browser resets affect the sample.</p>
     <h3>Signup cohorts</h3>
     <Table rows={audience.signup_weeks} columns={[["week","Week beginning (UTC)"],["registrations","Registered"],["confirmed","Now confirmed"]]}/>
     <h3>Collection health</h3>
-    <p>{health.enabled?'Optional collection is enabled.':'Optional collection is paused.'} {health.pages_7d===0?'No optional public-page observations arrived in the last seven days. Retention and detailed journeys are unavailable for that period.':`${health.pages_7d.toLocaleString()} optional public-page observations arrived in the last seven days.`}</p>
+    <p>{health.enabled?'Browser collection is enabled.':'Browser collection is paused.'} {health.pages_7d===0?'No public-page observations arrived in the last seven days. Retention and detailed journeys are unavailable for that period.':`${health.pages_7d.toLocaleString()} public-page observations arrived in the last seven days.`}</p>
     <p>Latest accepted page: {health.latest_page?new Date(health.latest_page).toLocaleString():'None recorded'}. {health.dropped_7d} events were rejected by collection limits in the last seven days. These health figures use the current seven-day window.</p>
     <p>Automatic page and feature counts continue independently. Cloudflare supplies visits, devices, countries and referring websites. Neither source can reconstruct historical retention.</p>
   </section>;
@@ -185,6 +185,9 @@ function PageActivity({traffic}: {traffic:SiteActivity}) {
     <Table rows={traffic.rows.filter(row=>row.action==='page_view')} columns={[["title","Page"],["chassis","Chassis"],["view_mode","Mode"],["device","Device"],["app","Browser or app"],["events","Views"]]}/>
     <h3>Feature use and failures</h3>
     <Table rows={traffic.rows.filter(row=>!['page_view','engagement'].includes(row.action)).map(row=>({...row,action:publicActivityLabels[row.action]||row.action.replaceAll('_',' ')}))} columns={[["title","Page"],["chassis","Chassis"],["action","Action"],["device","Device"],["events","Count"]]}/>
+    <h3>Community publishing</h3>
+    <p>Editor opens are page visits, not attempted posts or unique people. These separate counts show where publishing stops; they do not contain titles, drafts or member identities.</p>
+    <Table rows={Object.entries(publicActivityLabels).filter(([action])=>action.startsWith('community_')).map(([action,label])=>({stage:label,count:traffic.rows.filter(row=>row.action===action).reduce((n,row)=>n+row.events,0)}))} columns={[["stage","Stage"],["count","Count"]]}/>
     <h3>Public sharing</h3>
     <p>Sharing actions open a composer, copy a link or hand it to a device. They do not confirm that a message was sent or a post was published. Arrivals count tagged page openings, including repeat visits; they are not unique people.</p>
     <Table rows={sharingBreakdown(traffic.rows)} columns={[["channel","Channel"],["actions","Sharing actions"],["arrivals","Tagged arrivals"]]}/>
@@ -224,17 +227,17 @@ function PrintableReport({report}: {report: Report}) {
     {report.audience && <AudienceReport audience={report.audience}/>}
     <h2>Report notes</h2>
     <p>Visitors, traffic sources and countries are reported separately in Cloudflare Web Analytics.
-      Supabase API requests are not visitors. Basic activity counts are automatic; detailed session observations are an opt-in sample.
+      Supabase API requests are not visitors. Basic activity counts are automatic; detailed session observations exclude opt-outs and browser privacy signals.
       No historical traffic is reconstructed.</p>
     <p>Historical section counters are separate from the newer page-level report.
       Operational totals describe retained records created within the selected period; deleted records are excluded.</p>
     {report.current.available && <>
-      <h2>Optional browser sample</h2>
+      <h2>Browser activity sample</h2>
       <p>{report.current.views} page views · {report.current.sessions} sessions · {report.current.browsers} distinct browsers.
-        These are observations from browsers that opted in, not total site traffic.</p>
+        These are observations from measured browsers, not total site traffic.</p>
     </>}
     {report.current.pages.length > 0 && <>
-      <h2>Most viewed content in the optional sample</h2>
+      <h2>Most viewed content in the browser sample</h2>
       <table><thead><tr><th>Content</th><th>Views</th></tr></thead><tbody>
         {report.current.pages.slice(0, 5).map((page, index) => <tr key={index}><td>{page.title}</td><td>{page.views}</td></tr>)}
       </tbody></table>
@@ -507,7 +510,7 @@ export function AnalyticsDashboard() {
             <Shield size={17} />
             <span>
               {report.enabled
-                ? "The activity reports below count visits and actions from browsers that opt in."
+                ? "The activity reports below count visits and actions from measured browsers."
                 : "Expanded collection paused. Historical section counts remain available."}{" "}
               {c.available &&
                 !c.complete &&
@@ -520,7 +523,7 @@ export function AnalyticsDashboard() {
             Generated {new Date(report.generated_at).toLocaleString()} · Selected dates {range.first} through {range.last} (UTC).
             Recorded through {report.end.replace('T', ' ').replace('Z', ' UTC')} (end exclusive).
             Comparison {report.previous_start.replace('T', ' ').replace('Z', ' UTC')} to {report.previous_end.replace('T', ' ').replace('Z', ' UTC')} (end exclusive), with the same elapsed duration.
-            Content filters apply to the optional browser sample; automatic activity, community and commercial totals remain site-wide.
+            Content filters apply to the browser sample; automatic activity, community and commercial totals remain site-wide.
           </p>
           <nav className="analytics-tabs" aria-label="Analytics reports">
             {tabs.map((t) => (
@@ -538,7 +541,7 @@ export function AnalyticsDashboard() {
             <p>Application activity and retained account, Garage and community records for the selected period.</p>
             <div className="analytics-business-cards">{businessMetrics(report).map(metric=><article key={metric.label}><span>{metric.label}</span><strong>{metric.value === null ? 'Not recorded' : metric.value.toLocaleString()}</strong><small>{metric.source}</small></article>)}</div>
             {report.traffic ? <button className="button outline" onClick={()=>setTab('Pages & accounts')}>View pages, feature use and account health</button> : <Notice>Page-level collection is unavailable. Historical counters below remain available; refresh after the reporting update is installed.</Notice>}
-            <div className="analytics-sources"><h3>Where to find each report</h3><dl><div><dt>Visitors, page views, countries and traffic sources</dt><dd>Cloudflare Web Analytics. Its cookie-free traffic report runs automatically on eligible public pages. Longer date ranges can use sampling; visits are not unique people.</dd></div><div><dt>Feature use, registrations and community activity</dt><dd>This dashboard. Basic action counts are automatic across E30, E34 and E36; account and community figures come from retained records.</dd></div><div><dt>Database, authentication, storage and API requests</dt><dd>Supabase. These describe backend usage and health; they do not count website visitors.</dd></div><div><dt>Detailed journeys and performance samples</dt><dd>The optional browser sample in the other tabs. Its figures do not represent every visitor.</dd></div></dl></div>
+            <div className="analytics-sources"><h3>Where to find each report</h3><dl><div><dt>Visitors, page views, countries and traffic sources</dt><dd>Cloudflare Web Analytics. Its cookie-free traffic report runs automatically on eligible public pages. Longer date ranges can use sampling; visits are not unique people.</dd></div><div><dt>Feature use, registrations and community activity</dt><dd>This dashboard. Basic action counts are automatic across E30, E34 and E36; account and community figures come from retained records.</dd></div><div><dt>Database, authentication, storage and API requests</dt><dd>Supabase. These describe backend usage and health; they do not count website visitors.</dd></div><div><dt>Detailed journeys and performance samples</dt><dd>The browser sample in the other tabs. Its figures do not represent every visitor.</dd></div></dl></div>
             <p className="analytics-caption">Page-level counts and historical section counts have different start dates and are reported separately. Private content and identities are excluded.</p>
             <DocumentLink className="text-link" href="/manage/partners">Advertising and affiliate status</DocumentLink>
           </section>}
@@ -554,7 +557,7 @@ export function AnalyticsDashboard() {
               />
             </>
           )}
-          {tab === "Opt-in visits" && (
+          {tab === "Browser visits" && (
             <>
               <div className="analytics-cards">
                 {(
@@ -772,8 +775,8 @@ export function AnalyticsDashboard() {
               />
               <h2>Component scanner</h2>
               <p>
-                Opt-in scanner counts appear above. Inference timing requires
-                performance consent. Analytics excludes photos, OCR text, VINs
+                Measured scanner counts appear above. Inference timing requires
+                performance measurement. Analytics excludes photos, OCR text, VINs
                 and private scan IDs.
               </p>
             </>
@@ -865,7 +868,7 @@ export function AnalyticsDashboard() {
               <p>
                 {c.performance_pages
                   ? `${c.performance_pages} public pages permitted performance reporting.`
-                  : "Unavailable: no performance-consented page observations in this range."}{" "}
+                  : "Unavailable: no performance-enabled page observations in this range."}{" "}
                 LCP and INP use milliseconds; CLS is unitless. A missing INP can
                 mean no qualifying interaction. Small samples are exploratory.
               </p>
@@ -947,7 +950,7 @@ export function AnalyticsDashboard() {
                 subtracted from confirmed earnings. Receipts are separate
                 cash-flow records and must not be added to earnings. Currencies
                 stay separate. RPM is unavailable: all-traffic revenue and
-                optional page views are different cohorts.
+                measured page views are different cohorts.
               </p>
               <DocumentLink href="/manage/partners" className="button outline">
                 Commercial records and approvals
@@ -1072,10 +1075,10 @@ export function AnalyticsDashboard() {
             <>
               <h2>Collection controls</h2>
               <p>
-                Privacy revision 2 adds a separately optional random browser
+                Privacy revision 2 uses an expiring random browser
                 identifier, public-page measurements, technical search topics
-                and performance categories. Existing section-count and
-                commercial preferences do not grant this new permission.
+                and performance categories. Collection starts automatically
+                unless the browser has opted out or sends a privacy signal.
               </p>
               <p>
                 Data is retained for 90 days. Browser IDs expire after 30 days.
@@ -1093,7 +1096,7 @@ export function AnalyticsDashboard() {
                 Known automation and signed-in staff are excluded. Collection is
                 capped at 240 events per browser/hour, 5,000 events per day and
                 100,000 retained events, with a separate 16 MiB storage budget for the analytics collector.
-                This is a consent-based sample, not an exhaustive traffic count.
+                This sample excludes opt-outs, browser privacy signals, blocked requests, staff and test accounts. It is not an exhaustive traffic count.
                 Failed delivery and blocked scripts can reduce observations.
               </p>
               {!report.enabled && (
@@ -1104,7 +1107,7 @@ export function AnalyticsDashboard() {
                     onChange={(e) => setApproved(e.target.checked)}
                   />
                   I approve privacy revision 2 and its public notice, and
-                  authorize offering these optional measurements to visitors.
+                  authorize these public-page measurements with browser privacy controls.
                 </label>
               )}
               <button

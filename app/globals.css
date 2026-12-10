@@ -2640,6 +2640,9 @@ tr.selected td:first-child button {
   grid-template-columns: 1fr 260px;
   gap: 45px;
 }
+.discussion-layout > * {
+  min-width: 0;
+}
 .original-post {
   background: var(--white);
   padding: 27px;
@@ -4424,7 +4427,7 @@ footer {
     display: none;
   }
   .discussion-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 30px;
   }
   .thread-context {
@@ -4445,6 +4448,7 @@ footer {
   }
   .thread-context dl {
     display: flex;
+    flex-wrap: wrap;
     gap: 15px;
     align-items: center;
     margin: 0;

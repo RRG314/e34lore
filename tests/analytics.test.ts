@@ -65,6 +65,13 @@ const dependencies = () => ({
   knownPages: new Set<string>(),
 });
 describe("analytics privacy contract", () => {
+  it('measures publishing outcomes without accepting post contents or identities',()=>{
+    for(const name of ['community_editor_open','community_draft_started','community_auth_required','community_validation_error','community_publish_attempt','community_publish_success','community_publish_error','community_reply_attempt','community_reply_success','community_reply_error']) {
+      expect(validEvent(event({name,resource:'/community'}))).toBe(true);
+      expect(validEvent(event({name,resource:'/community',topic:'private draft'}))).toBe(false);
+      expect(validEvent(event({name,resource:'/garage'}))).toBe(false);
+    }
+  });
   it.each([
     "me@example.com water pump",
     "WBAHD6312SBJ12345",

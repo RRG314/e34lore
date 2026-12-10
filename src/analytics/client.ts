@@ -4,7 +4,7 @@ import { featureActivity } from "../lib/feature-activity";
 import { db } from "../lib/supabase";
 import backend, { demoBackend } from "../lib/backend";
 import resources from "./resources.json";
-import { countPublicActivity } from "./activity";
+import { beginActivityView, countPublicActivity } from "./activity";
 import {
   categoryFor,
   normalizeSearch,
@@ -27,9 +27,22 @@ export const emptyPreferences: Preferences = {
   search: false,
   performance: false,
 };
+export const automaticPreferences: Preferences = {
+  revision: 2,
+  traffic: true,
+  search: true,
+  performance: true,
+};
+export function browserPrivacySignal() {
+  return typeof navigator !== 'undefined' &&
+    ((navigator as Navigator & {globalPrivacyControl?: boolean}).globalPrivacyControl === true || navigator.doNotTrack === '1');
+}
 export function preferences(): Preferences {
   try {
-    const p = JSON.parse(localStorage.getItem(preferenceKey) || "null");
+    if (browserPrivacySignal()) return emptyPreferences;
+    const saved = localStorage.getItem(preferenceKey);
+    if (saved === null) return localStorage.getItem('e34.usage.enabled') === 'no' ? emptyPreferences : automaticPreferences;
+    const p = JSON.parse(saved);
     return p?.revision === 2
       ? {
           revision: 2,
@@ -63,6 +76,7 @@ export function publicResource(href: string): string | null {
     const path = url.pathname.replace(/\/$/, "") || "/";
     if (["/parts", "/e30/parts", "/e36/parts"].includes(path)) return path + "/catalog";
     if (registry.has(path)) return path;
+    if (path === '/community/new') return '/community';
     if (/^\/community\/cars\/demo\/(?:custom-e92-335i|2002-turbo)$/.test(path)) return '/community/cars';
     if (/^\/builds\/[0-9a-f-]{36}$/.test(path)) return "/builds";
     if (/^\/community\/[0-9a-f-]{36}$/.test(path)) return "/community";
@@ -88,6 +102,9 @@ export function resourceTarget(href: string) {
   }
 }
 type EventName =
+  | 'community_editor_open' | 'community_draft_started' | 'community_auth_required' | 'community_validation_error'
+  | 'community_publish_attempt' | 'community_publish_success' | 'community_publish_error'
+  | 'community_reply_attempt' | 'community_reply_success' | 'community_reply_error'
   | "guidance_first_action" | "guidance_start" | "guidance_action" | "guidance_review" | "guidance_skip" | "guidance_close" | "guidance_end" | "guidance_finish"
   | "build_open"
   | "build_create"
@@ -161,6 +178,7 @@ export type AnalyticsEvent = Fields & {
   seq: number;
 };
 type RecordingContext = {
+  visit: number;
   page: string;
   resource: string;
   visitor: string;
@@ -435,6 +453,7 @@ export async function flush(keepalive = false) {
 export async function startRecording(path: string, allowed = true) {
   if (demoBackend) return () => {};
   stopRecording();
+  const visit = beginActivityView(location.pathname ? undefined : path);
   const consent = preferences();
   if (
     !allowed ||
@@ -462,10 +481,11 @@ export async function startRecording(path: string, allowed = true) {
   const visitor = browserId();
   if (!visitor) return () => {};
   active =
-    lastView?.resource === resource && lastView.visitor === visitor
+    lastView?.visit === visit && lastView.resource === resource && lastView.visitor === visitor
       ? { ...lastView, consent, expires: browserExpiry() }
       : {
           page: randomId(),
+          visit,
           resource,
           visitor,
           expires: browserExpiry(),
@@ -477,6 +497,8 @@ export async function startRecording(path: string, allowed = true) {
         };
   lastView = active;
   track("page_view", resource);
+  await flush();
+  if (generation !== currentGeneration) return () => {};
   let lastActivity = Date.now(),
     lastTick = Date.now(),
     live = true;

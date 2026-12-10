@@ -10,6 +10,7 @@ import {
   preferences,
   setPreferences,
   emptyPreferences,
+  automaticPreferences,
   startRecording,
   stopRecording,
   track,
@@ -149,17 +150,26 @@ describe("consent-aware client collection", () => {
     Object.assign(location,{pathname:'/e34/workshop'});beginActivityView();countPublicActivity('page_view');
     expect(net).toHaveBeenCalledTimes(3);
   });
-  it("does nothing by default and does not upgrade legacy consent", async () => {
-    storage.setItem("e34.usage.enabled", "yes");
+  it("starts public measurement automatically and preserves explicit opt-outs", async () => {
+    expect(preferences()).toEqual(automaticPreferences);
+    const done=await startRecording('/workshop');
+    expect(net).toHaveBeenCalledTimes(1);
+    expect(JSON.parse(net.mock.calls[0][1].body).events[0].name).toBe('page_view');
+    done();net.mockClear();mocks.rpc.mockClear();
+    setPreferences(emptyPreferences);
+    await startRecording('/workshop');
+    expect(net).not.toHaveBeenCalled();expect(mocks.rpc).not.toHaveBeenCalled();
+    storage.removeItem(preferenceKey);storage.setItem('e34.usage.enabled','no');
     expect(preferences()).toEqual(emptyPreferences);
-    await startRecording("/workshop");
-    track("component_select", "/workshop");
-    await flush();
-    expect(net).not.toHaveBeenCalled();
-    expect(mocks.rpc).not.toHaveBeenCalled();
-    expect(storage.getItem("e34.analytics.browser.v2")).toBeNull();
   });
-  it("records only after explicit revision-2 consent and configuration", async () => {
+  it.each(['globalPrivacyControl','doNotTrack'])('honors %s without creating a browser ID',async(signal)=>{
+    Object.assign(navigator,{[signal]:signal==='globalPrivacyControl'?true:'1'});
+    expect(preferences()).toEqual(emptyPreferences);
+    await startRecording('/workshop');
+    expect(net).not.toHaveBeenCalled();
+    expect(storage.getItem('e34.analytics.browser.v2')).toBeNull();
+  });
+  it("honors individual measurement choices and sends the initial view immediately", async () => {
     setPreferences({
       revision: 2,
       traffic: true,
@@ -175,11 +185,10 @@ describe("consent-aware client collection", () => {
     });
     track("js_error", "/workshop", { code: "javascript" });
     await flush();
-    expect(net).toHaveBeenCalledTimes(1);
-    const payload = JSON.parse(net.mock.calls[0][1].body);
+    expect(net).toHaveBeenCalledTimes(2);
+    const payload = JSON.parse(net.mock.calls[1][1].body);
     expect(validEnvelope(payload)).toBe(true);
     expect(payload.events.map((e: { name: string }) => e.name)).toEqual([
-      "page_view",
       "explode",
     ]);
     expect(payload.referrer).toBe("forum.example.com");
@@ -191,6 +200,8 @@ describe("consent-aware client collection", () => {
     const cleanup=await startRecording('/workshop');
     let finish!:(value:unknown)=>void;
     mocks.session.mockImplementationOnce(()=>new Promise(resolve=>{finish=resolve;}));
+    track('explode','/workshop',{value:1});
+    net.mockClear();
     cleanup();
     stopRecording();
     finish({data:{session:null}});
@@ -206,6 +217,7 @@ describe("consent-aware client collection", () => {
       performance: false,
     });
     const cleanup = await startRecording("/workshop");
+    net.mockClear();
     track("explode", "/workshop", { value: 4 });
     setPreferences(emptyPreferences);
     await flush();
@@ -254,11 +266,11 @@ describe("consent-aware client collection", () => {
       search: false,
       performance: false,
     });
-    const cleanup = await startRecording("/workshop");
-    const task = flush();
+    const startup = startRecording("/workshop");
+    await vi.waitFor(()=>expect(mocks.session).toHaveBeenCalled());
     setPreferences(emptyPreferences);
     finish({ data: { session: null } });
-    await task;
+    const cleanup=await startup;
     expect(net).not.toHaveBeenCalled();
     cleanup();
   });
@@ -298,15 +310,27 @@ describe("legacy catalog identity compatibility", () => {
     const cleanup = await startRecording("/parts");
     track("component_select", "part:" + id);
     await flush();
-    const payload = JSON.parse(net.mock.calls[0][1].body);
+    const payload = JSON.parse(net.mock.calls[1][1].body);
     expect(payload.events.map((e: { resource: string }) => e.resource)).toEqual(
-      ["/parts/catalog", "part:" + id],
+      ["part:" + id],
     );
     cleanup();
   });
 });
 
 describe("stable document measurements and authoritative session recovery", () => {
+  it('counts a return from a private page as a new public view without sending the private address',async()=>{
+    Object.assign(location,{pathname:'/workshop'});
+    const first=await startRecording('/workshop');first();
+    Object.assign(location,{pathname:'/garage'});beginActivityView();
+    await startRecording('/garage');
+    Object.assign(location,{pathname:'/workshop'});
+    const next=await startRecording('/workshop');
+    const batches=net.mock.calls.filter(call=>String(call[0]).endsWith('/functions/v1/analytics')).map(call=>JSON.parse(call[1].body));
+    expect(batches).toHaveLength(2);
+    expect(batches[0].events[0].page).not.toBe(batches[1].events[0].page);
+    expect(JSON.stringify(batches)).not.toContain('/garage');next();
+  });
   it("keeps a document identity and sequence when measurement choices change", async () => {
     net.mockImplementation(
       async () =>
@@ -449,8 +473,7 @@ describe("stale collector responses", () => {
       search: false,
       performance: false,
     });
-    const oldStop = await startRecording("/workshop");
-    const old = flush();
+    const old = startRecording("/workshop");
     await vi.waitFor(() => expect(net).toHaveBeenCalledTimes(1));
     setPreferences({
       revision: 2,
@@ -458,7 +481,6 @@ describe("stale collector responses", () => {
       search: true,
       performance: false,
     });
-    oldStop();
     const done = await startRecording("/workshop");
     finish(new Response(JSON.stringify({ accepted: 0, status: "excluded" })));
     await old;

@@ -13,6 +13,7 @@ import {
   startRecording,
   stopRecording,
   forgetBrowser,
+  browserPrivacySignal,
   type Preferences,
 } from "./client";
 export function Analytics({
@@ -37,7 +38,7 @@ export function Analytics({
       /^\/(?:manage|account|garage|reports)(?:\/|$)/.test(path)
     )
       return;
-    const key = user.id + ":" + path + ":" + viewMode;
+    const key = user.id + ":" + path + ":" + viewMode + ":" + beginActivityView();
     if (memberView.current === key) return;
     memberView.current = key;
     void Promise.resolve(
@@ -45,9 +46,9 @@ export function Analytics({
     ).catch(() => {});
   }, [authReady, user, path, viewMode, privateView]);
   useEffect(() => {
+    beginActivityView();
     if (/^\/(?:e(?:30|34|36)\/)?(?:reports|garage\/reports)(?:\/|$)/.test(path))
       return;
-    beginActivityView();
     countPublicActivity("page_view");
     const channel = sharedArrival(location.href);
     if (channel) countPublicActivity("share_arrival_" + channel);
@@ -129,14 +130,14 @@ export function AnalyticsPreferences() {
   };
   return (
     <div className="analytics-preferences">
-      <h3>Optional visit measurements</h3>
+      <h3>Website activity measurements</h3>
       <p>
         {enabled
-          ? "You can choose the measurements below. All are off until you opt in."
+          ? browserPrivacySignal() ? "Browser-linked measurements are off because your browser requests privacy protection." : "These measurements run automatically unless you turn them off. Your saved choices are respected."
           : "Expanded visit measurements are not active. Changing a preference does not enable a disabled measurement service."}
       </p>
       <p>
-        When enabled and accepted, a random browser identifier lasts 30 days.
+        When enabled, a random browser identifier lasts 30 days.
         Public pages and interactions are kept for 90 days, with sessions ending
         after 30 minutes of inactivity or four hours. This identifies a browser,
         not a person. Private account, garage, support and management pages are
@@ -166,7 +167,7 @@ export function AnalyticsPreferences() {
             <input
               type="checkbox"
               checked={prefs[key]}
-              disabled={!enabled || (key !== "traffic" && !prefs.traffic)}
+              disabled={!enabled || browserPrivacySignal() || (key !== "traffic" && !prefs.traffic)}
               onChange={(e) => change(key, e.target.checked)}
             />
             {label}
@@ -175,7 +176,7 @@ export function AnalyticsPreferences() {
         </div>
       ))}
       <p>
-        Turning these off stops collection. The identifier stays on this device
+        Turning these off stops browser-linked measurements. Anonymous page and action totals remain separate. The identifier stays on this device
         until its 30-day expiry so you can still request deletion. To remove its
         already collected visit history, use the button below before clearing
         browser data. History without a remaining identifier expires within 90
@@ -193,7 +194,7 @@ export function AnalyticsPreferences() {
             await forgetBrowser();
             setPrefs(emptyPreferences);
             setMessage(
-              "This browser’s visit history was removed and optional visit measurements are off.",
+              "This browser’s visit history was removed and browser-linked measurements are off.",
             );
           } catch (e) {
             setMessage(e instanceof Error ? e.message : "Please try again.");
