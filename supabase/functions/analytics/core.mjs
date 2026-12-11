@@ -1,8 +1,9 @@
 import { boundedBody, RequestBodyError } from "../_shared/request.mjs";
 import { validEnvelope, UUID } from "../_shared/analytics-contract.mjs";
 import {
-  searchConsoleReport,
-  refreshSearchConsole,
+  searchConsoleConfigured,
+  syncSearchConsole,
+  dispatchSearchConsole,
 } from "./search-console.mjs";
 import { getDomain } from "tldts";
 export const origins = [
@@ -41,10 +42,15 @@ export function referrerDomain(value) {
     return null;
   }
 }
+/** @param {Request} request
+ * @param {{rpc:Function, identity:Function, isStaff:Function, authorize?:Function, providerConfig?:object, knownPages:Set<string>, workerRuntime?:Function}} services
+ */
 export async function analyticsService(
   request,
-  { rpc, identity, isStaff, authorize, providerConfig, knownPages },
+  { rpc, identity, isStaff, authorize, providerConfig, knownPages, workerRuntime = undefined },
 ) {
+  if (new URL(request.url).pathname.endsWith("/search-console/dispatch"))
+    return dispatchSearchConsole(request, {rpc, providerConfig, knownPages, workerRuntime});
   const origin = request.headers.get("origin") || "";
   const headers = {
     "Content-Type": "application/json",
@@ -87,11 +93,7 @@ export async function analyticsService(
       );
       if (!authorize || !(await authorize(token)))
         return reply({ error: "Administrator MFA required" }, 403);
-      if (
-        !providerConfig?.clientId ||
-        !providerConfig?.clientSecret ||
-        !providerConfig?.refreshToken
-      )
+      if (!searchConsoleConfigured(providerConfig))
         return reply(
           {
             error:
@@ -101,20 +103,7 @@ export async function analyticsService(
         );
       if (Object.keys(body).some((k) => !["start", "end"].includes(k)))
         return reply({ error: "Invalid sync request" }, 400);
-      const accessToken = await refreshSearchConsole(providerConfig);
-      const result = await searchConsoleReport({
-        property: providerConfig.property || "sc-domain:e34lore.com",
-        start: body.start,
-        end: body.end,
-        accessToken,
-        knownPages,
-      });
-      await rpc("analytics_gsc_import", { payload: result });
-      return reply({
-        synced: true,
-        rows: result.rows.length,
-        capped: result.capped,
-      });
+      return reply(await syncSearchConsole(body, {rpc, providerConfig, knownPages}));
     }
     // Forget is available even while paused and is not blocked by bot/staff exclusion.
     if (new URL(request.url).pathname.endsWith("/forget")) {

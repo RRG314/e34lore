@@ -20,11 +20,13 @@ Deno.serve((request) => {
       resources.filter((r) => r.id.startsWith("/")).map((r) => r.id),
     ),
     providerConfig: {
+      serviceAccount: Deno.env.get("GSC_SERVICE_ACCOUNT_JSON"),
       clientId: Deno.env.get("GSC_CLIENT_ID"),
       clientSecret: Deno.env.get("GSC_CLIENT_SECRET"),
       refreshToken: Deno.env.get("GSC_REFRESH_TOKEN"),
       property: "sc-domain:e34lore.com",
     },
+    workerRuntime: () => rpc("analytics_gsc_runtime", {}),
     authorize: async (token: string) => {
       const u = await admin.auth.getUser(token);
       if (u.error || !u.data.user) return false;

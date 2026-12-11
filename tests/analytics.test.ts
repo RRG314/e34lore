@@ -294,7 +294,64 @@ describe("range and reporting semantics", () => {
   });
 });
 
-describe("Search Console preparation", () => {
+describe("Search Console reporting", () => {
+  it('signs a read-only service assertion without leaking the key in errors',async()=>{
+    const {refreshSearchConsole}=await import('../supabase/functions/analytics/search-console.mjs');
+    const keys=await crypto.subtle.generateKey({name:'RSASSA-PKCS1-v1_5',modulusLength:2048,publicExponent:new Uint8Array([1,0,1]),hash:'SHA-256'},true,['sign','verify']);
+    const bytes=await crypto.subtle.exportKey('pkcs8',keys.privateKey);
+    const account={type:'service_account',client_email:'reporting@example-project.iam.gserviceaccount.com',private_key_id:'a'.repeat(40),private_key:'-----BEGIN PRIVATE KEY-----\n'+Buffer.from(bytes).toString('base64')+'\n-----END PRIVATE KEY-----'};
+    const fetcher=vi.fn(async(url,init)=>{
+      expect(url).toBe('https://oauth2.googleapis.com/token');
+      const body=init.body as URLSearchParams;
+      expect(body.get('grant_type')).toBe('urn:ietf:params:oauth:grant-type:jwt-bearer');
+      const [header,payload,signature]=body.get('assertion')!.split('.');
+      const claims=JSON.parse(Buffer.from(payload,'base64url').toString());
+      expect(claims.scope).toBe('https://www.googleapis.com/auth/webmasters.readonly');
+      expect(claims.aud).toBe('https://oauth2.googleapis.com/token');
+      expect(claims.exp-claims.iat).toBe(3600);
+      expect(claims.sub).toBeUndefined();
+      expect(await crypto.subtle.verify('RSASSA-PKCS1-v1_5',keys.publicKey,Buffer.from(signature,'base64url'),new TextEncoder().encode(header+'.'+payload))).toBe(true);
+      return new Response(JSON.stringify({access_token:'fixture-access',token_type:'Bearer'}));
+    });
+    expect(await refreshSearchConsole({serviceAccount:JSON.stringify(account),fetcher})).toBe('fixture-access');
+    await expect(refreshSearchConsole({serviceAccount:account,fetcher:async()=>new Response('PRIVATE PROVIDER RESPONSE',{status:400})})).rejects.toThrow(/^Search Console reporting authorization needs attention$/);
+  });
+  it('uses completed Google Pacific dates for a rolling seven-day refresh',async()=>{
+    const {dailySearchConsoleRange}=await import('../supabase/functions/analytics/search-console.mjs');
+    expect(dailySearchConsoleRange(new Date('2026-12-11T02:00:00Z'))).toEqual({start:'2026-12-03',end:'2026-12-09'});
+    expect(dailySearchConsoleRange(new Date('2026-07-01T08:00:00Z'))).toEqual({start:'2026-06-24',end:'2026-06-30'});
+    expect(dailySearchConsoleRange(new Date('2026-12-11T02:00:00Z'),true)).toEqual({start:'2026-09-11',end:'2026-12-09'});
+  });
+  it('rejects unauthorized daily jobs before accessing Google',async()=>{
+    const d={...dependencies(),workerRuntime:vi.fn(async()=>({worker_key:'a'.repeat(64),last_synced:null})),providerConfig:{serviceAccount:'fixture'}};
+    const response=await analyticsService(new Request('https://example.invalid/analytics/search-console/dispatch',{method:'POST'}),d);
+    expect(response.status).toBe(403);expect(d.rpc).not.toHaveBeenCalled();expect(d.workerRuntime).not.toHaveBeenCalled();
+    expect(await response.text()).not.toContain('a'.repeat(64));
+  });
+  it('imports historical data on the first daily job and refreshes seven days thereafter',async()=>{
+    const {dispatchSearchConsole}=await import('../supabase/functions/analytics/search-console.mjs');
+    const queried:Record<string,unknown>[]=[];
+    vi.stubGlobal('fetch',vi.fn(async(url,init)=>{
+      if(String(url)==='https://oauth2.googleapis.com/token') return new Response(JSON.stringify({access_token:'fixture-access',token_type:'Bearer'}));
+      queried.push(JSON.parse(String(init.body)));
+      return new Response(JSON.stringify({rows:[]}));
+    }));
+    const runtime={worker_key:'a'.repeat(64),last_synced:null as string|null};
+    const d={rpc:vi.fn(),workerRuntime:async()=>runtime,providerConfig:{clientId:'fixture',clientSecret:'fixture',refreshToken:'fixture'},knownPages:new Set(['/']),now:new Date('2026-12-11T02:00:00Z')};
+    const request=()=>new Request('https://example.invalid/search-console/dispatch',{method:'POST',headers:{Authorization:'Bearer '+runtime.worker_key}});
+    try {
+      expect((await dispatchSearchConsole(request(),d)).status).toBe(200);
+      expect(queried).toHaveLength(3);
+      expect(queried.every(q=>q.startDate==='2026-09-11' && q.endDate==='2026-12-09' && q.dataState==='final')).toBe(true);
+      expect(d.rpc).toHaveBeenCalledWith('analytics_gsc_import',{payload:expect.objectContaining({start:'2026-09-11',end:'2026-12-09'})});
+      runtime.last_synced='2026-12-10T01:00:00Z';queried.length=0;
+      expect((await dispatchSearchConsole(request(),d)).status).toBe(200);
+      expect(queried.every(q=>q.startDate==='2026-12-03')).toBe(true);
+      runtime.last_synced='2026-12-11T01:45:00Z';queried.length=0;
+      expect(await (await dispatchSearchConsole(request(),d)).json()).toEqual({synced:false,reason:'recent_sync'});
+      expect(queried).toHaveLength(0);
+    } finally {vi.unstubAllGlobals();}
+  });
   it("only queries E34 property, final data, preserves missing dates and scrubs topics", async () => {
     const { searchConsoleReport } = await import(
       "../supabase/functions/analytics/search-console.mjs"

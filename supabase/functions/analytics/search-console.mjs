@@ -4,6 +4,112 @@ export const properties = new Set([
   "https://e34lore.com/",
   "https://www.e34lore.com/",
 ]);
+export function searchConsoleConfigured(config) {
+  return !!(
+    config?.serviceAccount ||
+    (config?.clientId && config?.clientSecret && config?.refreshToken)
+  );
+}
+
+const base64url = bytes => btoa(String.fromCharCode(...bytes))
+  .replaceAll('+', '-').replaceAll('/', '_').replace(/=+$/, '');
+const encode = value => base64url(new TextEncoder().encode(JSON.stringify(value)));
+
+/** The credential is server-only; Google receives a one-hour, read-only assertion. */
+async function serviceAccountToken(value, fetcher) {
+  try {
+    const account = typeof value === 'string' ? JSON.parse(value) : value;
+    if (
+      account?.type !== 'service_account' ||
+      !/^[a-z0-9._-]+@[a-z0-9-]+\.iam\.gserviceaccount\.com$/.test(account.client_email || '') ||
+      !/^[a-f0-9]{40}$/.test(account.private_key_id || '') ||
+      typeof account.private_key !== 'string' || account.private_key.length > 10000
+    )
+      throw Error('Invalid reporting credential');
+    const pem = account.private_key
+      .replace('-----BEGIN PRIVATE KEY-----', '')
+      .replace('-----END PRIVATE KEY-----', '')
+      .replace(/\s/g, '');
+    const key = await crypto.subtle.importKey(
+      'pkcs8', Uint8Array.from(atob(pem), c => c.charCodeAt(0)),
+      {name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256'}, false, ['sign'],
+    );
+    const now = Math.floor(Date.now() / 1000);
+    const assertion = encode({alg: 'RS256', typ: 'JWT', kid: account.private_key_id}) + '.' + encode({
+      iss: account.client_email,
+      scope: 'https://www.googleapis.com/auth/webmasters.readonly',
+      aud: 'https://oauth2.googleapis.com/token',
+      iat: now,
+      exp: now + 3600,
+    });
+    const signature = await crypto.subtle.sign(
+      'RSASSA-PKCS1-v1_5', key, new TextEncoder().encode(assertion),
+    );
+    const response = await fetcher('https://oauth2.googleapis.com/token', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+      body: new URLSearchParams({
+        grant_type: 'urn:ietf:params:oauth:grant-type:jwt-bearer',
+        assertion: assertion + '.' + base64url(new Uint8Array(signature)),
+      }),
+      signal: AbortSignal.timeout(10000),
+    });
+    if (!response.ok) throw Error('Google authorization failed');
+    const token = await response.json();
+    if (typeof token.access_token !== 'string' || token.token_type !== 'Bearer') throw Error('Invalid token');
+    return token.access_token;
+  } catch {
+    throw Error('Search Console reporting authorization needs attention');
+  }
+}
+
+export function dailySearchConsoleRange(now = new Date(), initial = false) {
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'America/Los_Angeles', year: 'numeric', month: '2-digit', day: '2-digit',
+  }).formatToParts(now);
+  const get = type => parts.find(part => part.type === type).value;
+  const today = Date.parse(get('year') + '-' + get('month') + '-' + get('day') + 'T00:00:00Z');
+  return {
+    start: new Date(today - (initial ? 90 : 7) * 86400000).toISOString().slice(0, 10),
+    end: new Date(today - 86400000).toISOString().slice(0, 10),
+  };
+}
+
+export async function syncSearchConsole({start, end}, {rpc, providerConfig, knownPages}) {
+  const accessToken = await refreshSearchConsole(providerConfig);
+  const result = await searchConsoleReport({
+    property: providerConfig.property || 'sc-domain:e34lore.com',
+    start, end, accessToken, knownPages,
+  });
+  await rpc('analytics_gsc_import', {payload: result});
+  return {synced: true, rows: result.rows.length, capped: result.capped};
+}
+
+/** Cron uses its own Vault key, never a member token or the service-role key. */
+export async function dispatchSearchConsole(request, {rpc, providerConfig, knownPages, workerRuntime, now}) {
+  const reply = (status, body) => new Response(JSON.stringify(body), {
+    status, headers: {'Content-Type': 'application/json', 'Cache-Control': 'no-store'},
+  });
+  if (request.method !== 'POST') return reply(405, {error: 'Method not allowed'});
+  try {
+    const authorization = request.headers.get('authorization') || '';
+    if (!/^Bearer [a-f0-9]{64}$/.test(authorization))
+      return reply(403, {error: 'Worker authorization required'});
+    const runtime = await workerRuntime?.();
+    if (!runtime?.worker_key || authorization !== 'Bearer ' + runtime.worker_key)
+      return reply(403, {error: 'Worker authorization required'});
+    if (!searchConsoleConfigured(providerConfig))
+      return reply(409, {error: 'Search Console authorization is not configured'});
+    const current = now || new Date();
+    if (runtime.last_synced && current.getTime() - Date.parse(runtime.last_synced) < 3600000)
+      return reply(200, {synced: false, reason: 'recent_sync'});
+    return reply(200, await syncSearchConsole(
+      dailySearchConsoleRange(current, !runtime.last_synced), {rpc, providerConfig, knownPages},
+    ));
+  } catch {
+    return reply(503, {error: 'Search Console daily sync could not complete'});
+  }
+}
 /** Read-only, final web-search data. Google dates are Pacific, not site UTC days. */
 export async function searchConsoleReport({
   property,
@@ -123,12 +229,15 @@ export async function searchConsoleReport({
     search_type: "web",
   };
 }
+/** @param {{clientId?: string|null, clientSecret?: string|null, refreshToken?: string|null, serviceAccount?: string|{type:string,client_email:string,private_key_id:string,private_key:string}|null, fetcher?: typeof fetch}} config */
 export async function refreshSearchConsole({
-  clientId,
-  clientSecret,
-  refreshToken,
+  clientId = null,
+  clientSecret = null,
+  refreshToken = null,
+  serviceAccount = null,
   fetcher = fetch,
 }) {
+  if (serviceAccount) return serviceAccountToken(serviceAccount,fetcher);
   if (!clientId || !clientSecret || !refreshToken)
     throw Error("Search Console authorization is not configured");
   const response = await fetcher("https://oauth2.googleapis.com/token", {
